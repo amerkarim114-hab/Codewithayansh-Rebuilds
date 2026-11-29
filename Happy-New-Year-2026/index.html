@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year 2026 | AMER KARIM</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a0a5c;font-family:"Comic Sans MS",system-ui,cursive}canvas{position:fixed;inset:0}
+.brand{position:fixed;left:18px;top:12px;z-index:9;font:800 15px system-ui;letter-spacing:3px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:9;font:12px system-ui;color:#aac}
+#num{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);font:700 min(22vw,200px) system-ui;color:#8fb4ff;letter-spacing:6px;display:flex;overflow:hidden;height:1.1em;line-height:1.1em;z-index:3;transition:filter .3s}
+.d{display:block;height:1.1em;overflow:hidden;width:.62em;text-align:center}.d span{display:block;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+#hny{position:fixed;left:50%;top:22%;transform:translate(-50%,0) scale(.3);font-size:min(9vw,84px);color:#ff9ad8;opacity:0;transition:all 1s;text-shadow:0 0 18px #ff5ac4;z-index:3;white-space:nowrap}.on #hny{opacity:1;transform:translate(-50%,0)}
+#bl{position:fixed;left:50%;top:6%;width:44px;height:52px;margin-left:-22px;border-radius:50%;background:#ffe14d;z-index:3;transition:.2s;box-shadow:0 0 20px #ffe14d}#bl:after{content:"";position:absolute;left:21px;top:52px;width:2px;height:90px;background:#ffe14d}.pop #bl{transform:scale(2.4);opacity:0}
+#re{position:fixed;right:16px;top:12px;z-index:9;border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}</style></head><body><div class="brand">AMER KARIM</div><div class="credit">Idea: Codewithayansh (Facebook reel). Code written by Amer Karim. Click anywhere for fireworks.</div><button id="re">Replay</button>
+<canvas id="c"></canvas><div id="hny">Happy New Year</div><div id="bl"></div><div id="num"></div>
+<script>
+const num=document.getElementById('num');let ds=[];function build(){num.innerHTML='';ds=[];'2025'.split('').forEach((c,i)=>{const d=document.createElement('div');d.className='d';const s=document.createElement('span');s.innerHTML=(i==3?['5','6']:[c,c]).map(x=>`<div style="height:1.1em">${x}</div>`).join('');d.appendChild(s);num.appendChild(d);ds.push(s)})}
+const cv=document.getElementById('c'),g=cv.getContext('2d');let W,H,dpr;function rs(){dpr=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+let ps=[],t0=0,fired=0,ph=0;function boom(x,y){const h=Math.random()*360;for(let i=0;i<70;i++){const a=Math.random()*6.283,v=1+Math.random()*5;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}}
+addEventListener('pointerdown',e=>boom(e.clientX,e.clientY));
+function start(){document.body.classList.remove('pop','on');build();t0=performance.now();ph=0;fired=0;ps=[]}
+function tick(now){const t=(now-t0)/1000;if(ph==0&&t>1.2){ph=1;ds[3].style.transform='translateY(-1.1em)'}if(ph==1&&t>3){ph=2;document.body.classList.add('pop')}if(ph==2&&t>3.4){ph=3;document.body.classList.add('on');for(let i=0;i<5;i++)setTimeout(()=>boom(W*(.15+Math.random()*.7),H*(.15+Math.random()*.4)),i*350)}
+ if(ph==3&&t>6&&Math.random()<.03)boom(W*(.1+Math.random()*.8),H*(.1+Math.random()*.4));
+ g.fillStyle='rgba(10,10,92,.25)';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.99;p.l-=.012;g.fillStyle=`hsla(${p.h},100%,65%,${Math.max(0,p.l)})`;g.fillRect(p.x,p.y,3,3)});ps=ps.filter(p=>p.l>0);g.globalCompositeOperation='source-over';requestAnimationFrame(tick)}
+document.getElementById('re').onclick=start;start();requestAnimationFrame(tick);
+</script></body></html>

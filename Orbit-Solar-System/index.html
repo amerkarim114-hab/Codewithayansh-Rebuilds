@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orbit — Solar System Explorer</title>
+<meta name="description" content="An interactive solar system explorer with real orbital periods, planet data and a hand-built canvas renderer. Built by Amer Karim with HTML, CSS and JavaScript." />
+<meta name="author" content="Amer Karim" />
+<meta name="theme-color" content="#05060b" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <div class="brand-text">
+        <h1>Orbit</h1>
+        <p>Solar System Explorer</p>
+      </div>
+    </div>
+
+    <div class="readout">
+      <div class="readout-item">
+        <span class="readout-label">Date</span>
+        <span id="sim-date" class="readout-value">28 Nov 2026</span>
+      </div>
+      <div class="readout-item">
+        <span class="readout-label">Rate</span>
+        <span id="sim-rate" class="readout-value">3.2 d/s</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-play" class="btn btn-icon" type="button" aria-label="Pause the simulation" aria-pressed="true"></button>
+      <button id="btn-reset" class="btn" type="button">Reset view</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <canvas id="sky" tabindex="0" role="img"
+      aria-label="Animated map of the solar system. Eight planets orbit the Sun at speeds matching their real orbital periods. Drag to pan, scroll to zoom, and click a planet to read its data."></canvas>
+
+    <aside id="info" class="info" aria-live="polite"></aside>
+
+    <p class="hint">Drag to pan · Scroll to zoom · Click a planet</p>
+  </main>
+
+  <footer class="controls">
+    <div class="control control-speed">
+      <label for="speed">Speed</label>
+      <input id="speed" type="range" min="0" max="100" step="1" value="55" />
+    </div>
+
+    <div class="control">
+      <label for="focus">Focus</label>
+      <select id="focus">
+        <option value="free">Free view</option>
+      </select>
+    </div>
+
+    <div class="control toggles">
+      <label class="switch"><input type="checkbox" id="toggle-orbits" checked /><span>Orbits</span></label>
+      <label class="switch"><input type="checkbox" id="toggle-labels" checked /><span>Labels</span></label>
+    </div>
+
+    <p class="credit">Built by <strong>Amer Karim</strong> · HTML, CSS &amp; JavaScript</p>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

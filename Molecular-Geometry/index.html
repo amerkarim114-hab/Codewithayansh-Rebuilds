@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MOLECULE — real molecular geometry in 3D · Amer Karim</title>
+<meta name="description" content="Six real molecules built from measured bond lengths and angles: water, methane, ammonia, carbon dioxide, benzene and sulfur hexafluoride. Ball and stick in 3D, with every bond angle computed from the coordinates. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#080a12; --panel:rgba(14,17,28,.86); --line:rgba(255,255,255,.10);
+    --ink:#f3f5ff; --muted:#96a0bb; --accent:#f97316; --accent2:#38bdf8;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#f1f3f9; --panel:rgba(255,255,255,.92); --line:rgba(10,15,35,.12);
+    --ink:#0b1220; --muted:#55607a; --accent:#c2410c; --accent2:#0369a1;
+    --shadow:0 18px 44px rgba(20,30,60,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(800px 560px at 22% 14%, rgba(249,115,22,.13), transparent 62%),
+      radial-gradient(900px 620px at 82% 82%, rgba(56,189,248,.14), transparent 62%),
+      linear-gradient(180deg,#080a12 0%,#0a0d18 60%,#0c1018 100%);
+  }
+  html[data-theme="light"] body::before{
+    background:
+      radial-gradient(800px 560px at 22% 14%, rgba(249,115,22,.22), transparent 62%),
+      radial-gradient(900px 620px at 82% 82%, rgba(56,189,248,.24), transparent 62%),
+      linear-gradient(180deg,#f6f7fc 0%,#eef1f8 60%,#f2f5fb 100%);
+  }
+  #stage{position:fixed; inset:0; z-index:1; display:block; width:100%; height:100%; touch-action:none}
+  header{position:fixed; z-index:4; inset-block-start:0; inset-inline:0; display:flex; align-items:center; gap:10px; padding:16px 20px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#1b0a02; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:13px; letter-spacing:.16em}
+  .brand span span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s}
+  .chip:hover{border-color:var(--accent)}
+  #hud{position:fixed; z-index:4; inset-inline-start:20px; inset-block-end:20px; width:302px; padding:16px; border-radius:18px; background:var(--panel); border:1px solid var(--line); backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 96px); overflow:auto}
+  #hud h2{margin:0 0 4px; font-size:13px; letter-spacing:.14em; text-transform:uppercase}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  .mols{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:12px}
+  .mol{padding:9px 8px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit; transition:.16s; text-align:start}
+  .mol:hover{color:var(--ink); border-color:var(--accent)}
+  .mol[aria-pressed="true"]{background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#1b0a02; font-weight:700; border-color:transparent}
+  .mol small{display:block; font-size:10px; opacity:.75; font-weight:400}
+  label.field{display:block; margin-bottom:9px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:5px}
+  .row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+  .stat b{display:block; font-size:16px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #angles{margin-top:10px; font-size:11.5px; color:var(--muted); line-height:1.7; max-height:96px; overflow:auto}
+  #angles b{color:var(--ink); font-weight:600}
+  #angles code{color:var(--accent); font-family:ui-monospace,Menlo,monospace}
+  #legend{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; font-size:11px; color:var(--muted)}
+  #legend i{display:inline-block; width:9px; height:9px; border-radius:99px; margin-inline-end:4px}
+  #about{position:fixed; inset:0; z-index:9; display:none; place-items:center; padding:20px; background:rgba(3,5,10,.66); backdrop-filter:blur(6px)}
+  #about.on{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#0b0f1a; color:#f3f5ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0b1220}
+  .sheet h3{margin:0 0 12px; font-size:18px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; z-index:12; display:none; place-items:center; padding:24px; text-align:center; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback p{color:var(--muted); max-width:420px; margin:10px auto 0; line-height:1.7}
+  .toast{position:fixed; z-index:11; inset-block-end:22px; inset-inline-end:22px; padding:11px 16px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; opacity:0; transform:translateY(8px); transition:.25s; pointer-events:none; box-shadow:var(--shadow)}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D molecular model"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">MOLECULE</b><span data-i18n="tagline">Real molecular geometry · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The geometry</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Molecule</h2>
+  <p class="sub" data-i18n="panelSub">Six molecules built from their measured bond lengths and angles, not from a model file. Every angle under the model is computed from the coordinates you are looking at.</p>
+  <div class="mols" id="mols" role="group" aria-label="Molecules">
+    <button class="mol" data-mol="water" aria-pressed="true">H₂O<small data-i18n="mWater">water</small></button>
+    <button class="mol" data-mol="methane" aria-pressed="false">CH₄<small data-i18n="mMethane">methane</small></button>
+    <button class="mol" data-mol="ammonia" aria-pressed="false">NH₃<small data-i18n="mAmmonia">ammonia</small></button>
+    <button class="mol" data-mol="co2" aria-pressed="false">CO₂<small data-i18n="mCo2">carbon dioxide</small></button>
+    <button class="mol" data-mol="benzene" aria-pressed="false">C₆H₆<small data-i18n="mBenzene">benzene</small></button>
+    <button class="mol" data-mol="sf6" aria-pressed="false">SF₆<small data-i18n="mSf6">sulfur hexafluoride</small></button>
+  </div>
+  <label class="field"><span data-i18n="atomSize">Atom size</span><output id="outAtom">1.00</output>
+    <input id="rngAtom" type="range" min="0.4" max="1.8" step="0.05" value="1" />
+  </label>
+  <label class="field"><span data-i18n="bondSize">Bond thickness</span><output id="outBond">1.00</output>
+    <input id="rngBond" type="range" min="0.3" max="2" step="0.05" value="1" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="spin">Rotate</button>
+    <button class="pill" id="btnLabels" aria-pressed="true" data-i18n="labels">Labels</button>
+    <button class="pill" id="btnSpace" aria-pressed="false" data-i18n="space">Ball and stick</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stAtoms">—</b><span data-i18n="statAtoms">atoms</span></div>
+    <div class="stat"><b id="stBonds">—</b><span data-i18n="statBonds">bonds</span></div>
+    <div class="stat"><b id="stMass">—</b><span data-i18n="statMass">mass</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+  <div id="angles"></div>
+  <div id="legend"></div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Where the shapes come from</h3>
+    <p data-i18n="aboutP1">A molecule's shape is not chosen, it is measured. Each model here is built from the published bond length and bond angle: water at <code>0.9584 Å</code> and <code>104.45°</code>, methane at <code>1.087 Å</code> with the tetrahedral <code>109.47°</code>, benzene as a flat hexagon with <code>1.39 Å</code> carbons and <code>120°</code> corners.</p>
+    <p data-i18n="aboutP2">The angles printed under the controls are not typed in. They are computed from the three coordinates of each pair of bonds, using the dot product of the two bond vectors, so if the geometry is wrong the number shows it.</p>
+    <p data-i18n="aboutP3">The colours follow the CPK convention used in chemistry: hydrogen white, carbon grey, oxygen red, nitrogen blue, fluorine pale green, sulfur yellow. Ball-and-stick keeps the atoms small so the bonds and the shape stay visible; turn it off for space-filling, where each atom is drawn at its van der Waals radius.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------------- i18n ---------------- */
+const DICT = {
+  en:{
+    brand:'MOLECULE', tagline:'Real molecular geometry · Amer Karim',
+    panelTitle:'Molecule', panelSub:'Six molecules built from their measured bond lengths and angles, not from a model file. Every angle under the model is computed from the coordinates you are looking at.',
+    mWater:'water', mMethane:'methane', mAmmonia:'ammonia', mCo2:'carbon dioxide', mBenzene:'benzene', mSf6:'sulfur hexafluoride',
+    atomSize:'Atom size', bondSize:'Bond thickness',
+    spin:'Rotate', labels:'Labels', space:'Ball and stick', save:'Save image',
+    statAtoms:'atoms', statBonds:'bonds', statMass:'mass', statFps:'fps',
+    aboutTitle:'Where the shapes come from',
+    aboutP1:'A molecule shape is not chosen, it is measured. Each model here is built from the published bond length and bond angle: water at 0.9584 Å and 104.45°, methane at 1.087 Å with the tetrahedral 109.47°, benzene as a flat hexagon with 1.39 Å carbons and 120° corners.',
+    aboutP2:'The angles printed under the controls are not typed in. They are computed from the three coordinates of each pair of bonds, using the dot product of the two bond vectors, so if the geometry is wrong the number shows it.',
+    aboutP3:'The colours follow the CPK convention used in chemistry: hydrogen white, carbon grey, oxygen red, nitrogen blue, fluorine pale green, sulfur yellow. Ball-and-stick keeps the atoms small so the bonds and the shape stay visible; turn it off for space-filling, where each atom is drawn at its van der Waals radius.',
+    math:'The geometry', close:'Close', saved:'Image saved', angles:'Bond angles',
+    fbTitle:'This needs WebGL', fbText:'Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.'
+  },
+  ar:{
+    brand:'جزيء', tagline:'هندسة جزيئية حقيقية · عامر كريم',
+    panelTitle:'الجزيء', panelSub:'ستة جزيئات مبنية من أطوال وروابط وزوايا مقاسة، مش من ملف جاهز. كل زاوية تحت الموديل محسوبة من الإحداثيات اللي بتشوفها.',
+    mWater:'ميّة', mMethane:'ميثان', mAmmonia:'نشادر', mCo2:'ثاني أكسيد الكربون', mBenzene:'بنزين', mSf6:'سادس فلوريد الكبريت',
+    atomSize:'حجم الذرة', bondSize:'تخانة الرابطة',
+    spin:'دوران', labels:'الأسماء', space:'كرات وعصيان', save:'حفظ صورة',
+    statAtoms:'ذرات', statBonds:'روابط', statMass:'الكتلة', statFps:'إطار/ث',
+    aboutTitle:'الأشكال بتيجي منين',
+    aboutP1:'شكل الجزيء مش مختار، هو مقاس. كل موديل هنا مبني من طول الرابطة وزاوية الرابطة المنشورة: الميّة 0.9584 أنجستروم و104.45 درجة، الميثان 1.087 أنجستروم بزاوية رباعي الأوجه 109.47، والبنزين سداسي مسطح كربونه 1.39 أنجستروم وزواياه 120 درجة.',
+    aboutP2:'الزوايا اللي مكتوبة تحت الأزرار مش مكتوبة بالإيد. هي محسوبة من الإحداثيات التلاتة لكل زوج روابط، بضرب نقطي لمتجهي الرابطة، فلو الهندسة غلط الرقم هو اللي هيبان.',
+    aboutP3:'الألوان بتتبع عرف CPK المستخدم في الكيمياء: الهيدروجين أبيض، الكربون رمادي، الأكسجين أحمر، النيتروجين أزرق، الفلور أخضر فاتح، والكبريت أصفر. وضع الكرات والعصيان بيخلي الذرات صغيرة علشان الروابط والشكل يبانوا؛ اقفله يبقى ملء الفراغ، وكل ذرة بتترسم بنصف قطر فان دير فالس.',
+    math:'الهندسة', close:'إغلاق', saved:'تم حفظ الصورة', angles:'زوايا الروابط',
+    fbTitle:'محتاج WebGL', fbText:'المتصفح مقدرش يبدأ سياق ثلاثي الأبعاد. جرّب كروم أو فايرفوكس أو سفاري حديث مع تشغيل تسريع الرسومات.'
+  }
+};
+let lang='en';
+const t = k => DICT[lang][k] ?? DICT.en[k];
+function applyLang(next){
+  lang = next;
+  const ar = lang==='ar';
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = DICT[lang][el.getAttribute('data-i18n')];
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.getElementById('btnLang').textContent = ar?'English':'العربية';
+  renderAngles();
+  try{ localStorage.setItem('molecule.lang', lang); }catch(e){}
+}
+function applyTheme(next){
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('molecule.theme', next); }catch(e){}
+}
+
+/* ==GEOM CORE== */
+/* Molecules built from published bond lengths and angles. Units: angstrom. */
+const MOL = (() => {
+  const v = (x,y,z) => ({x,y,z});
+  const sub = (a,b) => v(a.x-b.x, a.y-b.y, a.z-b.z);
+  const len = a => Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+  function angle(a, b, c){
+    // angle at b, between the bonds b->a and b->c
+    const u = sub(a,b), w = sub(c,b);
+    const d = (u.x*w.x+u.y*w.y+u.z*w.z)/(len(u)*len(w));
+    return Math.acos(Math.max(-1, Math.min(1, d))) * 180/Math.PI;
+  }
+
+  /* --- water: O at the origin, two O-H bonds of 0.9584 A at 104.45 deg --- */
+  function water(){
+    const r = 0.9584, half = 104.45/2 * Math.PI/180;
+    const atoms = [
+      {el:'O', p:v(0,0,0)},
+      {el:'H', p:v(r*Math.sin(half), r*Math.cos(half), 0)},
+      {el:'H', p:v(-r*Math.sin(half), r*Math.cos(half), 0)}
+    ];
+    return {name:'H2O', atoms, bonds:[[0,1],[0,2]]};
+  }
+
+  /* --- methane: tetrahedral, C-H 1.087 A --- */
+  function methane(){
+    const r = 1.087;
+    const k = 1/Math.sqrt(3);
+    const dirs = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+    const atoms = [{el:'C', p:v(0,0,0)}];
+    const bonds = [];
+    dirs.forEach((d,i) => {
+      atoms.push({el:'H', p:v(d[0]*k*r, d[1]*k*r, d[2]*k*r)});
+      bonds.push([0, i+1]);
+    });
+    return {name:'CH4', atoms, bonds};
+  }
+
+  /* --- ammonia: N-H 1.012 A, H-N-H 106.7 deg, pyramidal --- */
+  function ammonia(){
+    const r = 1.012, a = 106.7*Math.PI/180;
+    // three hydrogens 120 deg apart on a cone. For a cone half-angle phi, the angle
+    // between two of them is cos t = cos^2 phi - 0.5 sin^2 phi, so phi follows from t.
+    const cosT = Math.cos(a);
+    const rad = Math.sqrt((1 - cosT)/1.5);
+    const z = Math.sqrt(Math.max(0, 1 - rad*rad));
+    const atoms = [{el:'N', p:v(0,0,0)}];
+    const bonds = [];
+    for(let i=0;i<3;i++){
+      const th = i*2*Math.PI/3;
+      atoms.push({el:'H', p:v(rad*Math.cos(th)*r, rad*Math.sin(th)*r, z*r)});
+      bonds.push([0, i+1]);
+    }
+    // put the lone pair pointing down the -z side and centre the molecule
+    let cz = 0; atoms.forEach(a2 => cz += a2.p.z); cz /= atoms.length;
+    atoms.forEach(a2 => a2.p.z -= cz);
+    return {name:'NH3', atoms, bonds};
+  }
+
+  /* --- carbon dioxide: linear, C=O 1.16 A --- */
+  function co2(){
+    const r = 1.16;
+    return {name:'CO2', atoms:[{el:'O', p:v(0,0,r)},{el:'C', p:v(0,0,0)},{el:'O', p:v(0,0,-r)}], bonds:[[1,0],[1,2]]};
+  }
+
+  /* --- benzene: regular hexagon, C-C 1.39 A, C-H 1.09 A --- */
+  function benzene(){
+    const rc = 1.39, rh = rc + 1.09;
+    const atoms = [], bonds = [];
+    for(let i=0;i<6;i++){
+      const th = i*Math.PI/3;
+      atoms.push({el:'C', p:v(rc*Math.cos(th), 0, rc*Math.sin(th))});
+    }
+    for(let i=0;i<6;i++) bonds.push([i, (i+1)%6]);
+    for(let i=0;i<6;i++){
+      const th = i*Math.PI/3;
+      atoms.push({el:'H', p:v(rh*Math.cos(th), 0, rh*Math.sin(th))});
+      bonds.push([i, 6+i]);
+    }
+    return {name:'C6H6', atoms, bonds, aromatic:true};
+  }
+
+  /* --- sulfur hexafluoride: octahedral, S-F 1.564 A --- */
+  function sf6(){
+    const r = 1.564;
+    const dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+    const atoms = [{el:'S', p:v(0,0,0)}];
+    const bonds = [];
+    dirs.forEach((d,i) => { atoms.push({el:'F', p:v(d[0]*r, d[1]*r, d[2]*r)}); bonds.push([0, i+1]); });
+    return {name:'SF6', atoms, bonds};
+  }
+
+  /* every distinct bond angle at a central atom, for the readout */
+  function bondAngles(mol){
+    const out = [];
+    const byAtom = new Map();
+    mol.bonds.forEach(([i,j]) => {
+      if(!byAtom.has(i)) byAtom.set(i, []);
+      if(!byAtom.has(j)) byAtom.set(j, []);
+      byAtom.get(i).push(j);
+      byAtom.get(j).push(i);
+    });
+    byAtom.forEach((nbrs, centre) => {
+      for(let a=0;a<nbrs.length;a++) for(let b=a+1;b<nbrs.length;b++){
+        const A = mol.atoms[nbrs[a]].p, B = mol.atoms[centre].p, C = mol.atoms[nbrs[b]].p;
+        out.push({centre, a:nbrs[a], b:nbrs[b], angle:angle(A,B,C)});
+      }
+    });
+    return out;
+  }
+
+  /* the distinct angle values, rounded, with a count */
+  function distinctAngles(mol){
+    const groups = new Map();
+    bondAngles(mol).forEach(x => {
+      const key = x.angle.toFixed(1);
+      if(!groups.has(key)) groups.set(key, {angle:+key, count:0, centre:x.centre, a:x.a, b:x.b});
+      groups.get(key).count++;
+    });
+    return [...groups.values()].sort((x,y)=>x.angle-y.angle);
+  }
+
+  const ATOMIC_MASS = {H:1.008, C:12.011, N:14.007, O:15.999, F:18.998, S:32.06};
+  function mass(mol){ return mol.atoms.reduce((s,a) => s + (ATOMIC_MASS[a.el]||0), 0); }
+  function bondLengths(mol){
+    return mol.bonds.map(([i,j]) => len(sub(mol.atoms[i].p, mol.atoms[j].p)));
+  }
+
+  return {water, methane, ammonia, co2, benzene, sf6, angle, bondAngles, distinctAngles, mass, bondLengths};
+})();
+/* ==END GEOM CORE== */
+
+/* ---------------- state ---------------- */
+const BUILDERS = {water:MOL.water, methane:MOL.methane, ammonia:MOL.ammonia, co2:MOL.co2, benzene:MOL.benzene, sf6:MOL.sf6};
+const state = { mol:'water', atom:1, bond:1, spin:true, labels:true, space:false };
+let molecule = BUILDERS.water();
+
+/* CPK colours and van der Waals radii (angstrom) */
+const ELEMENTS = {
+  H:{color:0xffffff, r:1.20, name:'H'},
+  C:{color:0x4b5563, r:1.70, name:'C'},
+  N:{color:0x3b82f6, r:1.55, name:'N'},
+  O:{color:0xef4444, r:1.52, name:'O'},
+  F:{color:0xa7f3d0, r:1.47, name:'F'},
+  S:{color:0xfacc15, r:1.80, name:'S'}
+};
+
+/* ---------------- scene ---------------- */
+const canvas = document.getElementById('stage');
+let renderer;
+try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true, powerPreference:'high-performance'}); }
+catch(e){ document.getElementById('fallback').classList.add('on'); }
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.1, 200);
+camera.position.set(4.2, 3.1, 5.6);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .07;
+controls.autoRotate = true; controls.autoRotateSpeed = .7;
+controls.minDistance = 2; controls.maxDistance = 24;
+
+scene.add(new THREE.AmbientLight(0xffffff, .62));
+const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(6, 9, 7); scene.add(key);
+const fill = new THREE.DirectionalLight(0x7dd3fc, .7); fill.position.set(-7, -4, -5); scene.add(fill);
+const warm = new THREE.DirectionalLight(0xfbbf24, .35); warm.position.set(2, -8, 3); scene.add(warm);
+
+const root = new THREE.Group();
+scene.add(root);
+let group = new THREE.Group();
+root.add(group);
+
+const sphereGeo = new THREE.SphereGeometry(1, 24, 18);
+const cylGeo = new THREE.CylinderGeometry(1, 1, 1, 16, 1, false);
+
+function clear(){
+  group.traverse(o => { if(o.geometry && o.geometry !== sphereGeo && o.geometry !== cylGeo) o.geometry.dispose(); });
+  root.remove(group);
+  group = new THREE.Group();
+  root.add(group);
+}
+
+function bondMesh(a, b, radius, color){
+  const A = new THREE.Vector3(a.x, a.y, a.z), B = new THREE.Vector3(b.x, b.y, b.z);
+  const d = new THREE.Vector3().subVectors(B, A);
+  const m = new THREE.Mesh(cylGeo, new THREE.MeshStandardMaterial({color, roughness:.45, metalness:.15}));
+  m.position.copy(A).add(B).multiplyScalar(.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.clone().normalize());
+  m.scale.set(radius, d.length(), radius);
+  return m;
+}
+
+function labelSprite(text, color){
+  const cv = document.createElement('canvas'); cv.width = cv.height = 96;
+  const cx = cv.getContext('2d');
+  cx.fillStyle = '#' + new THREE.Color(color).getHexString();
+  cx.font = 'bold 58px "Segoe UI",system-ui,sans-serif';
+  cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  cx.fillText(text, 48, 52);
+  const tex = new THREE.CanvasTexture(cv);
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthWrite:false, depthTest:false}));
+  spr.scale.setScalar(0.5);
+  return spr;
+}
+
+function build(){
+  clear();
+  const atoms = molecule.atoms, bonds = molecule.bonds;
+  // centre the molecule
+  let cx=0, cy=0, cz=0;
+  atoms.forEach(a => { cx += a.p.x; cy += a.p.y; cz += a.p.z; });
+  cx /= atoms.length; cy /= atoms.length; cz /= atoms.length;
+
+  // bonds first so atoms sit on top
+  bonds.forEach(([i,j]) => {
+    const A = atoms[i].p, B = atoms[j].p;
+    const isAromatic = molecule.aromatic && Math.abs(i-j) === 1 || (molecule.aromatic && Math.abs(i-j) === 5);
+    const col = molecule.aromatic ? 0x94a3b8 : 0x9aa4b2;
+    const r = 0.085 * state.bond * (isAromatic ? 1.15 : 1);
+    group.add(bondMesh({x:A.x-cx,y:A.y-cy,z:A.z-cz}, {x:B.x-cx,y:B.y-cy,z:B.z-cz}, r, col));
+  });
+
+  atoms.forEach(a => {
+    const el = ELEMENTS[a.el] || ELEMENTS.C;
+    const rad = (state.space ? el.r : el.r*0.22) * state.atom;
+    const mesh = new THREE.Mesh(sphereGeo, new THREE.MeshStandardMaterial({
+      color: el.color, roughness: state.space ? .55 : .34, metalness: .22,
+      transparent: state.space, opacity: state.space ? .92 : 1
+    }));
+    mesh.position.set(a.p.x-cx, a.p.y-cy, a.p.z-cz);
+    mesh.scale.setScalar(rad);
+    group.add(mesh);
+    if(state.labels && !state.space){
+      const spr = labelSprite(a.el, a.el === 'C' ? 0xdbeafe : el.color);
+      spr.position.set(a.p.x-cx, a.p.y-cy + rad + 0.22, a.p.z-cz);
+      group.add(spr);
+    }
+  });
+
+  // frame
+  let maxR = 0;
+  atoms.forEach(a => { maxR = Math.max(maxR, Math.hypot(a.p.x-cx, a.p.y-cy, a.p.z-cz)); });
+  const want = maxR*4.6 + 2.4;
+  const dirv = camera.position.clone().normalize();
+  if(!controls._framed){ controls._framed = true; }
+  camera.position.copy(dirv.multiplyScalar(want));
+  controls.target.set(0,0,0);
+
+  // readouts
+  document.getElementById('stAtoms').textContent = atoms.length;
+  document.getElementById('stBonds').textContent = bonds.length;
+  document.getElementById('stMass').textContent = MOL.mass(molecule).toFixed(2);
+  renderAngles();
+  renderLegend();
+}
+
+function renderAngles(){
+  const el = document.getElementById('angles');
+  if(!el) return;
+  const rows = MOL.distinctAngles(molecule);
+  const bonds = MOL.bondLengths(molecule);
+  const bmin = Math.min(...bonds), bmax = Math.max(...bonds);
+  let html = '<div><b>' + t('angles') + '</b></div>';
+  rows.slice(0, 4).forEach(r => {
+    const a = molecule.atoms[r.centre].el;
+    const b = molecule.atoms[r.a].el;
+    const c = molecule.atoms[r.b].el;
+    html += '<div><code>' + b + '–' + a + '–' + c + '</code> ' + r.angle.toFixed(1) + '°' + (r.count > 1 ? ' ×' + r.count : '') + '</div>';
+  });
+  html += '<div style="margin-top:6px"><b>' + (lang === 'ar' ? 'أطوال الروابط' : 'Bond lengths') + '</b> ' +
+          (Math.abs(bmax-bmin) < 0.005 ? bmin.toFixed(3) : bmin.toFixed(3) + '–' + bmax.toFixed(3)) + ' Å</div>';
+  el.innerHTML = html;
+}
+
+function renderLegend(){
+  const el = document.getElementById('legend');
+  if(!el) return;
+  const seen = new Set();
+  let html = '';
+  molecule.atoms.forEach(a => {
+    if(seen.has(a.el)) return;
+    seen.add(a.el);
+    const el2 = ELEMENTS[a.el];
+    html += '<span><i style="background:#' + new THREE.Color(el2.color).getHexString() + '"></i>' + a.el + '</span>';
+  });
+  el.innerHTML = html;
+}
+
+/* ---------------- ui ---------------- */
+const $ = id => document.getElementById(id);
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('show'), 1600);
+}
+
+document.querySelectorAll('.mol').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mol').forEach(b => b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    state.mol = btn.dataset.mol;
+    molecule = BUILDERS[state.mol]();
+    controls._framed = false;
+    build();
+  });
+});
+
+$('rngAtom').addEventListener('input', e => { state.atom = +e.target.value; $('outAtom').textContent = state.atom.toFixed(2); build(); });
+$('rngBond').addEventListener('input', e => { state.bond = +e.target.value; $('outBond').textContent = state.bond.toFixed(2); build(); });
+$('btnSpin').addEventListener('click', e => {
+  state.spin = !state.spin; controls.autoRotate = state.spin;
+  e.currentTarget.setAttribute('aria-pressed', String(state.spin));
+});
+$('btnLabels').addEventListener('click', e => {
+  state.labels = !state.labels;
+  e.currentTarget.setAttribute('aria-pressed', String(state.labels));
+  build();
+});
+$('btnSpace').addEventListener('click', e => {
+  state.space = !state.space;
+  e.currentTarget.setAttribute('aria-pressed', String(state.space));
+  e.currentTarget.textContent = state.space ? (lang === 'ar' ? 'ملء الفراغ' : 'Space filling') : t('space');
+  build();
+});
+$('btnShot').addEventListener('click', () => {
+  renderer.render(scene, camera);
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = 'molecule-amer-karim.png';
+  a.click();
+  toast(t('saved'));
+});
+$('btnAbout').addEventListener('click', () => $('about').classList.add('on'));
+$('btnCloseAbout').addEventListener('click', () => $('about').classList.remove('on'));
+$('about').addEventListener('click', e => { if(e.target === $('about')) $('about').classList.remove('on'); });
+$('btnLang').addEventListener('click', () => applyLang(lang === 'en' ? 'ar' : 'en'));
+$('btnTheme').addEventListener('click', () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+});
+
+/* ---------------- loop ---------------- */
+let last = performance.now(), fps = 60, fpsAcc = 0, fpsN = 0, statT = 0;
+function frame(now){
+  const dt = (now-last)/1000; last = now;
+  fpsAcc += dt; fpsN++;
+  if(fpsAcc > 0.4){ fps = fpsN/fpsAcc; fpsAcc = 0; fpsN = 0; }
+  controls.update();
+  renderer.render(scene, camera);
+  if(now - statT > 300){ statT = now; $('stFps').textContent = Math.round(fps); }
+  requestAnimationFrame(frame);
+}
+function resize(){
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+  renderer.setSize(innerWidth, innerHeight, false);
+}
+addEventListener('resize', resize);
+resize();
+
+try{
+  const sl = localStorage.getItem('molecule.lang'); if(sl) applyLang(sl);
+  const th = localStorage.getItem('molecule.theme'); if(th) applyTheme(th);
+}catch(e){}
+build();
+requestAnimationFrame(frame);
+</script>
+<script>
+/* Ambient sound: synthesized with Web Audio, no samples. Starts on first click. */
+(function(){
+  var P = {"vol": 0.45, "lfo": 0.14, "tones": [{"f": 261.6, "g": 0.1}, {"f": 392, "g": 0.07}, {"f": 523.2, "g": 0.03}], "noise": {"type": "highpass", "f": 2500, "g": 0.04, "sweep": 0.08}, "tick": {"f": 700, "g": 0.08, "every": 2300}};
+  var ctx=null, master=null, on=false, nodes=[];
+  var btn=document.createElement('button');
+  btn.id='ambBtn'; btn.type='button'; btn.setAttribute('aria-pressed','false');
+  btn.textContent='Sound off';
+  btn.style.cssText='position:fixed;z-index:20;inset-inline-end:18px;inset-block-end:18px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,24,.72);color:#dfe6f5;font:600 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)';
+  document.body.appendChild(btn);
+  function build(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    P.tones.forEach(function(t,i){
+      var o=ctx.createOscillator(); o.type=t.type||'sine'; o.frequency.value=t.f;
+      var g=ctx.createGain(); g.gain.value=t.g;
+      var l=ctx.createOscillator(); l.frequency.value=(P.lfo||0.07)*(1+i*0.37);
+      var lg=ctx.createGain(); lg.gain.value=t.g*0.45; l.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(); l.start();
+    });
+    if(P.noise){
+      var len=ctx.sampleRate*3, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0), last=0;
+      for(var k=0;k<len;k++){var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[k]=last*3.5;}
+      var n=ctx.createBufferSource(); n.buffer=b; n.loop=true;
+      var f=ctx.createBiquadFilter(); f.type=P.noise.type||'lowpass'; f.frequency.value=P.noise.f; f.Q.value=P.noise.q||0.7;
+      var ng=ctx.createGain(); ng.gain.value=P.noise.g;
+      var sw=ctx.createOscillator(); sw.frequency.value=P.noise.sweep||0.05;
+      var sg=ctx.createGain(); sg.gain.value=P.noise.f*0.5; sw.connect(sg); sg.connect(f.frequency);
+      n.connect(f); f.connect(ng); ng.connect(master); n.start(); sw.start();
+    }
+    if(P.tick){
+      (function tick(){
+        if(!ctx) return;
+        if(on){
+          var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+          o.frequency.value=P.tick.f; g.gain.setValueAtTime(P.tick.g,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t+0.08);
+        }
+        setTimeout(tick,P.tick.every);
+      })();
+    }
+    return true;
+  }
+  btn.addEventListener('click',function(){
+    if(!ctx && !build()) return;
+    on=!on;
+    if(ctx.state==='suspended') ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(on?P.vol:0,ctx.currentTime+1.2);
+    btn.textContent=on?'Sound on':'Sound off';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+})();
+</script>
+
+</body>
+</html>

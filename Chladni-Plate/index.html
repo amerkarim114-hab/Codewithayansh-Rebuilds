@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WAVE — Chladni figures, plate frequency and solver · Amer Karim</title>
+<meta name="description" content="A 3D Chladni plate: sand grains migrate to the nodal lines of a real standing-wave solution as you change the mode. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#04060a; --panel:rgba(12,16,26,.85); --line:rgba(255,255,255,.10);
+    --ink:#eef2ff; --muted:#96a0bd; --accent:#5eead4; --accent2:#60a5fa;
+    --shadow:0 20px 60px rgba(0,0,0,.5);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eef1f8; --panel:rgba(255,255,255,.9); --line:rgba(10,15,35,.12);
+    --ink:#0c1222; --muted:#5a6480; --accent:#0d9488; --accent2:#2563eb;
+    --shadow:0 18px 44px rgba(20,30,60,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0}
+  body{font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  #stage{position:fixed; inset:0; display:block}
+  header{position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:14px; padding:16px 22px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#04070d; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:14px; letter-spacing:.16em; font-weight:800}
+  .brand span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s, transform .12s}
+  .chip:hover{border-color:var(--accent)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+
+  #hud{position:fixed; z-index:20; inset-inline-start:22px; inset-block-end:22px; width:min(350px, calc(100vw - 44px)); background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 130px); overflow:auto}
+  #hud h2{margin:0 0 2px; font-size:15px}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  .modes{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px}
+  .mode{padding:8px 2px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:11.5px; cursor:pointer; font-family:inherit; transition:.16s}
+  .mode:hover{color:var(--ink); border-color:var(--accent)}
+  .mode[aria-pressed="true"]{background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#04070d; font-weight:800; border-color:transparent}
+  label.field{display:block; margin-bottom:10px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:6px}
+  .row{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:9px 11px}
+  html[data-theme="light"] .stat{background:rgba(10,20,50,.04)}
+  .stat b{display:block; font-size:14px}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; z-index:25; inset:0; display:none; place-items:center; padding:24px; background:rgba(4,6,12,.74); backdrop-filter:blur(6px)}
+  #about.open{display:grid}
+  .sheet{width:min(660px,100%); max-height:82vh; overflow:auto; background:#0a0f19; color:#eef2ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0c1222}
+  .sheet h3{margin:0 0 10px; font-size:20px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; display:none; place-items:center; text-align:center; padding:30px; z-index:30; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback div{max-width:460px}
+  #fallback h1{font-size:22px; margin:0 0 10px}
+  #fallback p{color:var(--muted); font-size:14px; line-height:1.7}
+  .toast{position:fixed; z-index:40; inset-inline:0; top:74px; margin:auto; width:max-content; background:var(--panel); border:1px solid var(--accent); padding:9px 16px; border-radius:999px; font-size:12.5px; opacity:0; transform:translateY(-8px); transition:.25s; pointer-events:none}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D Chladni plate"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">WAVE</b><span data-i18n="tagline">Chladni plate · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: plate lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The physics</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Plate lab">
+ <div class="box">
+  <h3>Plate lab: how fast does a plate have to shake?</h3>
+  <p>The 3D plate shows the pattern. This lab gives the physics behind the number: the resonance frequency of a real thin square plate of a chosen material, size and thickness (simply supported edges, thin plate theory). The same mode numbers m and n draw the sand pattern in the 3D scene.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Plate and sand</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">D = E h&sup3; / (12 (1 &minus; &nu;&sup2;)) &nbsp; f = (&pi;/2) &radic;(D/&rho;h) (m&sup2; + n&sup2;) / L&sup2; &nbsp; &lambda; = 2L / &radic;(m&sup2; + n&sup2;)</div>
+    <p>A plate bends, and it resists bending with the stiffness D. A thin plate can only ring at special frequencies. Each one is a standing wave with m half-waves one way and n the other, and the frequency grows with m&sup2; + n&sup2;. At that frequency, parts of the plate swing and the lines between them stay still. Sand is thrown off the swinging parts and collects on the still lines, the nodal lines.</p>
+    <label class="field"><span>Material (typical values)</span><select id="s1mat"></select></label>
+    <label class="field"><span>Mode m</span><output id="o1m"></output><input id="s1m" type="range" min="1" max="8" step="1" value="3"></label>
+    <label class="field"><span>Mode n</span><output id="o1n"></output><input id="s1n" type="range" min="1" max="8" step="1" value="2"></label>
+    <label class="field"><span>Side length L</span><output id="o1L"></output><input id="s1L" type="range" min="10" max="40" step="1" value="20"></label>
+    <label class="field"><span>Thickness h</span><output id="o1h"></output><input id="s1h" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+  </div><div>
+    <canvas id="c1" width="520" height="420"></canvas>
+    <div class="out"><div>Stiffness D<b id="o1D"></b></div><div>Resonance frequency f<b id="o1f"></b></div><div>Wavelength &lambda;<b id="o1w"></b></div><div>Bending-wave speed v<b id="o1v"></b></div></div>
+    <p id="o1note"></p>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Mode</h2>
+  <p class="sub" data-i18n="panelSub">A square plate driven at one of its resonant modes. The sand slides off the moving parts and piles up where the plate stands still.</p>
+  <div class="modes" id="modes" role="group" aria-label="Modes">
+    <button class="mode" data-m="1" data-n="2" aria-pressed="false">1,2</button>
+    <button class="mode" data-m="2" data-n="3" aria-pressed="true">2,3</button>
+    <button class="mode" data-m="3" data-n="4" aria-pressed="false">3,4</button>
+    <button class="mode" data-m="4" data-n="5" aria-pressed="false">4,5</button>
+    <button class="mode" data-m="2" data-n="5" aria-pressed="false">2,5</button>
+    <button class="mode" data-m="5" data-n="6" aria-pressed="false">5,6</button>
+    <button class="mode" data-m="6" data-n="7" aria-pressed="false">6,7</button>
+    <button class="mode" data-m="3" data-n="7" aria-pressed="false">3,7</button>
+  </div>
+  <label class="field"><span data-i18n="m">Mode m</span><output id="outM">2</output>
+    <input id="rngM" type="range" min="1" max="9" step="1" value="2" />
+  </label>
+  <label class="field"><span data-i18n="n">Mode n</span><output id="outN">3</output>
+    <input id="rngN" type="range" min="1" max="9" step="1" value="3" />
+  </label>
+  <label class="field"><span data-i18n="amp">Amplitude</span><output id="outAmp">0.22</output>
+    <input id="rngAmp" type="range" min="0.05" max="0.45" step="0.01" value="0.22" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSym" aria-pressed="true" data-i18n="sym">Symmetric</button>
+    <button class="pill" id="btnStrike" data-i18n="strike">Strike the plate</button>
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stMode">2,3</b><span data-i18n="statMode">mode</span></div>
+    <div class="stat"><b id="stNodes">4</b><span data-i18n="statNodes">nodal lines</span></div>
+    <div class="stat"><b id="stSettled">0%</b><span data-i18n="statSettled">settled</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Why the sand makes a pattern</h3>
+    <p data-i18n="aboutP1">A plate driven at a resonant frequency does not move as a whole. It divides into regions that swing one way, regions that swing the other, and lines between them that do not move at all. Those lines are the nodes.</p>
+    <p data-i18n="aboutP2">Sand does not gather at the loudest part, it gathers at the quietest. The moving surface throws the grains off; the still lines keep them. So the figure you see is a map of where the plate is not moving, which is why it looks nothing like the vibration itself.</p>
+    <p data-i18n="aboutP3">The displacement here is <code>z = A[cos(nπx)cos(mπy) + cos(mπx)cos(nπy)]</code> on a square of side 2, the standing-wave solution for a free square plate in its symmetric family. The grains follow the downhill direction of |z|, computed numerically, so they settle onto the zero set of that function rather than onto a drawing of it.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------------- i18n ---------------- */
+const DICT = {
+  en:{
+    brand:'WAVE', tagline:'Chladni plate · Amer Karim',
+    panelTitle:'Mode', panelSub:'A square plate driven at one of its resonant modes. The sand slides off the moving parts and piles up where the plate stands still.',
+    m:'Mode m', n:'Mode n', amp:'Amplitude', sym:'Symmetric', strike:'Strike the plate', autoRotate:'Auto-rotate', save:'Save image',
+    statMode:'mode', statNodes:'nodal lines', statSettled:'settled', statFps:'fps',
+    aboutTitle:'Why the sand makes a pattern',
+    aboutP1:'A plate driven at a resonant frequency does not move as a whole. It divides into regions that swing one way, regions that swing the other, and lines between them that do not move at all. Those lines are the nodes.',
+    aboutP2:'Sand does not gather at the loudest part, it gathers at the quietest. The moving surface throws the grains off; the still lines keep them. So the figure you see is a map of where the plate is not moving, which is why it looks nothing like the vibration itself.',
+    aboutP3:'The displacement here is z = A[cos(nπx)cos(mπy) + cos(mπx)cos(nπy)] on a square of side 2, the standing-wave solution for a free square plate in its symmetric family. The grains follow the downhill direction of |z|, computed numerically, so they settle onto the zero set of that function rather than onto a drawing of it.',
+    math:'The physics', close:'Close', saved:'Image saved', struck:'Plate struck',
+    fbTitle:'This needs WebGL', fbText:'Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.'
+  },
+  ar:{
+    brand:'موجة', tagline:'لوح شلادني · عامر كريم',
+    panelTitle:'الوضع', panelSub:'لوح مربع بيتحرك على أحد أنماط رنينه. الرمل بيتزحلق من الأجزاء المتحركة ويتجمع في الأماكن اللي اللوح واقف فيها.',
+    m:'الوضع m', n:'الوضع n', amp:'السعة', sym:'متماثل', strike:'اضرب اللوح', autoRotate:'دوران تلقائي', save:'حفظ صورة',
+    statMode:'الوضع', statNodes:'خطوط عقدية', statSettled:'مستقر', statFps:'إطار/ث',
+    aboutTitle:'الرمل بيعمل شكل ليه',
+    aboutP1:'اللوح لما بيتحرك على تردد رنين، مش بيتحرك كله مع بعض. بيتقسم لمناطق بتتحرك في اتجاه، ومناطق بتتحرك في العكس، وخطوط بينهم مش بتتحرك خالص. الخطوط دي هي العقد.',
+    aboutP2:'الرمل مش بيتجمع عند أعلى صوت، بيتجمع عند أهدى مكان. السطح المتحرك بيطيّر الحبيبات، والخطوط الساكنة بتحتفظ بيها. يعني الشكل اللي بتشوفه خريطة للأماكن اللي اللوح مش بيتحرك فيها.',
+    aboutP3:'الإزاحة هنا z = A[cos(nπx)cos(mπy) + cos(mπx)cos(nπy)] على مربع طول ضلعه 2، وهو حل الموجة الواقفة للوح مربع حر في عائلته المتماثلة. الحبيبات بتتحرك في اتجاه الهبوط لمقدار |z| محسوب عدديًا، فبتستقر على مجموعة الأصفار نفسها مش على رسم ليها.',
+    math:'الفيزياء', close:'إغلاق', saved:'تم حفظ الصورة', struck:'اللوح اتضرب',
+    fbTitle:'محتاج WebGL', fbText:'المتصفح مقدرش يبدأ سياق ثلاثي الأبعاد. جرّب كروم أو فايرفوكس أو سفاري حديث مع تشغيل تسريع الرسومات.'
+  }
+};
+let lang='en';
+const t = k => DICT[lang][k] ?? DICT.en[k];
+function applyLang(next){
+  lang = next;
+  const ar = lang==='ar';
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = DICT[lang][el.getAttribute('data-i18n')];
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.getElementById('btnLang').textContent = ar?'English':'العربية';
+  try{ localStorage.setItem('wave.lang', lang); }catch(e){}
+}
+function applyTheme(next){
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('wave.theme', next); }catch(e){}
+}
+
+/* ---------------- physics ---------------- */
+const state = { m:2, n:3, amp:0.22, sym:true, particles:30000, spin:true };
+
+function zAt(x, y){
+  const a = Math.cos(state.n*Math.PI*x) * Math.cos(state.m*Math.PI*y);
+  const b = Math.cos(state.m*Math.PI*x) * Math.cos(state.n*Math.PI*y);
+  return state.amp * (a + (state.sym ? b : -b));
+}
+function absZ(x, y){ return Math.abs(zAt(x,y)); }
+
+/* ---------------- scene ---------------- */
+const canvas = document.getElementById('stage');
+let renderer;
+try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'}); }
+catch(e){ document.getElementById('fallback').classList.add('on'); }
+
+if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.setClearColor(0x04060a,1);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.01, 100);
+  camera.position.set(2.0, 1.7, 2.6);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = .08;
+  controls.minDistance = 1.6; controls.maxDistance = 8;
+  controls.autoRotate = true; controls.autoRotateSpeed = .5;
+
+  // plate
+  const SEG = 120;
+  const plateGeo = new THREE.PlaneGeometry(2, 2, SEG, SEG);
+  const plateMat = new THREE.MeshStandardMaterial({
+    color:0x1b2436, metalness:.35, roughness:.55, side:THREE.DoubleSide,
+    transparent:true, opacity:.92, wireframe:false
+  });
+  const plate = new THREE.Mesh(plateGeo, plateMat);
+  plate.rotation.x = -Math.PI/2;
+  scene.add(plate);
+
+  const wireGeo = new THREE.PlaneGeometry(2, 2, 40, 40);
+  const wireMat = new THREE.MeshBasicMaterial({color:0x5eead4, wireframe:true, transparent:true, opacity:.10});
+  const wire = new THREE.Mesh(wireGeo, wireMat);
+  wire.rotation.x = -Math.PI/2;
+  scene.add(wire);
+
+  scene.add(new THREE.AmbientLight(0xffffff, .55));
+  const key = new THREE.DirectionalLight(0x9ad9ff, 1.1); key.position.set(2,4,3); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xff9d6b, .5); rim.position.set(-3,2,-2); scene.add(rim);
+
+  function displacePlate(){
+    const pos = plateGeo.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const x = pos.getX(i), y = pos.getY(i); // plane is in XY before rotation
+      pos.setZ(i, zAt(x, -y));
+    }
+    pos.needsUpdate = true;
+    plateGeo.computeVertexNormals();
+    const wpos = wireGeo.attributes.position;
+    for(let i=0;i<wpos.count;i++){
+      const x = wpos.getX(i), y = wpos.getY(i);
+      wpos.setZ(i, zAt(x, -y) + 0.004);
+    }
+    wpos.needsUpdate = true;
+  }
+  displacePlate();
+
+  // sand
+  const N = state.particles;
+  const gPos = new Float32Array(N*3);
+  const gCol = new Float32Array(N*3);
+  const sand = { x:new Float32Array(N), y:new Float32Array(N) };
+  const sandGeo = new THREE.BufferGeometry();
+  sandGeo.setAttribute('position', new THREE.BufferAttribute(gPos,3));
+  sandGeo.setAttribute('color', new THREE.BufferAttribute(gCol,3));
+  const sandMat = new THREE.PointsMaterial({size:0.008, vertexColors:true, transparent:true, opacity:.95, depthWrite:false, sizeAttenuation:true});
+  const sandPoints = new THREE.Points(sandGeo, sandMat);
+  scene.add(sandPoints);
+
+  const cNear = new THREE.Color(0xffffff);
+  const cFar = new THREE.Color(0x2b7fa8);
+
+  function scatter(){
+    for(let i=0;i<N;i++){
+      sand.x[i] = (Math.random()*2-1)*0.98;
+      sand.y[i] = (Math.random()*2-1)*0.98;
+    }
+    writeSand();
+  }
+  function writeSand(){
+    for(let i=0;i<N;i++){
+      const x = sand.x[i], y = sand.y[i];
+      const z = zAt(x, y);
+      gPos[i*3] = x; gPos[i*3+1] = z + 0.006; gPos[i*3+2] = -y;
+      const d = Math.min(1, Math.abs(z)/Math.max(0.0001, state.amp*0.5));
+      const c = cNear.clone().lerp(cFar, d);
+      gCol[i*3] = c.r; gCol[i*3+1] = c.g; gCol[i*3+2] = c.b;
+    }
+    sandGeo.attributes.position.needsUpdate = true;
+    sandGeo.attributes.color.needsUpdate = true;
+  }
+  scatter();
+
+  const H = 0.008;
+  let settledFrac = 0;
+  function stepSand(){
+    const lr = 0.012;
+    let settled = 0;
+    for(let i=0;i<N;i++){
+      let x = sand.x[i], y = sand.y[i];
+      const z = absZ(x,y);
+      if(z < state.amp*0.06){ settled++; continue; }
+      const gx = (absZ(x+H,y) - absZ(x-H,y)) / (2*H);
+      const gy = (absZ(x,y+H) - absZ(x,y-H)) / (2*H);
+      const len = Math.hypot(gx,gy) || 1;
+      x -= lr * gx/len;
+      y -= lr * gy/len;
+      if(x < -0.985) x = -0.985; if(x > 0.985) x = 0.985;
+      if(y < -0.985) y = -0.985; if(y > 0.985) y = 0.985;
+      sand.x[i] = x; sand.y[i] = y;
+    }
+    settledFrac = settled/N;
+  }
+
+  /* ---------------- ui ---------------- */
+  const elM = document.getElementById('rngM'), elN = document.getElementById('rngN'), elAmp = document.getElementById('rngAmp');
+  const outM = document.getElementById('outM'), outN = document.getElementById('outN'), outAmp = document.getElementById('outAmp');
+  function updateModeUI(){
+    outM.textContent = state.m; outN.textContent = state.n;
+    elM.value = state.m; elN.value = state.n;
+    document.getElementById('stMode').textContent = state.m + ',' + state.n;
+    // nodal line estimate: zeros of the symmetric/antisymmetric combination
+    document.getElementById('stNodes').textContent = (state.m + state.n - 2) + (state.sym ? 2 : 1);
+    document.querySelectorAll('[data-m]').forEach(b=>{
+      b.setAttribute('aria-pressed', String(+b.dataset.m===state.m && +b.dataset.n===state.n));
+    });
+  }
+  elM.addEventListener('input', ()=>{ state.m = +elM.value; updateModeUI(); displacePlate(); writeSand(); });
+  elN.addEventListener('input', ()=>{ state.n = +elN.value; updateModeUI(); displacePlate(); writeSand(); });
+  elAmp.addEventListener('input', ()=>{
+    state.amp = +elAmp.value; outAmp.textContent = state.amp.toFixed(2);
+    displacePlate(); writeSand();
+  });
+  document.querySelectorAll('[data-m]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      state.m = +b.dataset.m; state.n = +b.dataset.n;
+      updateModeUI(); displacePlate(); writeSand();
+    });
+  });
+  const btnSym = document.getElementById('btnSym');
+  btnSym.addEventListener('click', ()=>{
+    state.sym = !state.sym;
+    btnSym.setAttribute('aria-pressed', String(state.sym));
+    updateModeUI(); displacePlate(); writeSand();
+  });
+  document.getElementById('btnStrike').addEventListener('click', ()=>{ scatter(); toast(t('struck')); });
+  const btnSpin = document.getElementById('btnSpin');
+  btnSpin.addEventListener('click', ()=>{
+    state.spin = !state.spin; controls.autoRotate = state.spin;
+    btnSpin.setAttribute('aria-pressed', String(state.spin));
+  });
+  document.getElementById('btnShot').addEventListener('click', ()=>{
+    renderer.render(scene, camera);
+    const a = document.createElement('a');
+    a.href = renderer.domElement.toDataURL('image/png');
+    a.download = `chladni-${state.m}-${state.n}.png`; a.click();
+    toast(t('saved'));
+  });
+  canvas.addEventListener('dblclick', ()=>{ camera.position.set(2.0,1.7,2.6); controls.target.set(0,0,0); controls.update(); });
+
+  /* ---------------- loop ---------------- */
+  let frames=0, last=performance.now(), acc=0;
+  const fpsEl = document.getElementById('stFps'), settledEl = document.getElementById('stSettled');
+  function tick(now){
+    requestAnimationFrame(tick);
+    stepSand();
+    writeSand();
+    controls.update();
+    renderer.render(scene, camera);
+    frames++;
+    if(now-last>500){
+      fpsEl.textContent = Math.round(frames*1000/(now-last));
+      settledEl.textContent = Math.round(settledFrac*100) + '%';
+      frames=0; last=now;
+    }
+  }
+  requestAnimationFrame(tick);
+
+  addEventListener('resize', ()=>{
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  });
+  const onTheme = ()=>{
+    const light = document.documentElement.getAttribute('data-theme')==='light';
+    renderer.setClearColor(light?0xeef1f8:0x04060a,1);
+    plateMat.color.setHex(light?0xd7deef:0x1b2436);
+    wireMat.opacity = light?0.18:0.10;
+  };
+  new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  onTheme();
+  updateModeUI();
+}
+
+let toastTimer;
+function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1600); }
+
+document.getElementById('btnLang').addEventListener('click', ()=>applyLang(lang==='en'?'ar':'en'));
+document.getElementById('btnTheme').addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+});
+const about = document.getElementById('about');
+document.getElementById('btnAbout').addEventListener('click', ()=>about.classList.add('open'));
+document.getElementById('btnCloseAbout').addEventListener('click', ()=>about.classList.remove('open'));
+about.addEventListener('click', e=>{ if(e.target===about) about.classList.remove('open'); });
+addEventListener('keydown', e=>{ if(e.key==='Escape') about.classList.remove('open'); });
+
+let sl='en', st='dark';
+try{ sl = localStorage.getItem('wave.lang')||'en'; st = localStorage.getItem('wave.theme')||'dark'; }catch(e){}
+applyTheme(st); applyLang(sl);
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){ const VIS=window.SOLVER.VIS, fmt=window.SOLVER.fmt;
+/* Chladni sand simulation: the plate shades with the sign of z, sand takes random steps whose size is proportional to |z|, so it collects where z = 0. */
+function chl(cv,W,H,t,V,st){
+  const m=Math.round(V.m||3), n=Math.round(V.n||2), N=2600;
+  const key=m+','+n;
+  const z=(x,y)=>Math.cos(n*Math.PI*x)*Math.cos(m*Math.PI*y)+Math.cos(m*Math.PI*x)*Math.cos(n*Math.PI*y);
+  if(st.key!==key||!st.p){ st.key=key; st.t0=t; st.p=new Float32Array(2*N); for(let i=0;i<N;i++){st.p[2*i]=Math.random()*2-1;st.p[2*i+1]=Math.random()*2-1;} }
+  const S=Math.min(W,H)-40, ox=(W-S)/2, oy=(H-S)/2-6;
+  VIS.bg(cv,W,H);
+  const ph=Math.sin(2*Math.PI*1.2*(t-st.t0)); // shown slowed down
+  const g=24; for(let i=0;i<g;i++)for(let j=0;j<g;j++){const x=-1+(i+.5)*2/g,y=-1+(j+.5)*2/g,v=z(x,y)*ph/2; cv.fillStyle=v>0?'rgba(94,234,212,'+Math.min(.45,Math.abs(v)*.45)+')':'rgba(96,165,250,'+Math.min(.45,Math.abs(v)*.45)+')'; cv.fillRect(ox+i*S/g,oy+j*S/g,S/g+1,S/g+1);}
+  for(let k=0;k<3;k++)for(let i=0;i<N;i++){let x=st.p[2*i],y=st.p[2*i+1]; const a=Math.abs(z(x,y)); const s=0.045*a*a/(1+a); const th=Math.random()*6.2832; x+=Math.cos(th)*s; y+=Math.sin(th)*s; if(x<-1)x=-1; if(x>1)x=1; if(y<-1)y=-1; if(y>1)y=1; st.p[2*i]=x; st.p[2*i+1]=y;}
+  cv.fillStyle='#fde68a'; for(let i=0;i<N;i++){cv.fillRect(ox+(st.p[2*i]+1)/2*S,oy+(st.p[2*i+1]+1)/2*S,1.6,1.6);}
+  cv.strokeStyle='rgba(255,255,255,.35)'; cv.strokeRect(ox,oy,S,S);
+  VIS.label(cv,'mode m = '+m+', n = '+n+(V.f?'   f = '+fmt(V.f)+' Hz (shown slowed down)':'   (shown slowed down)'),ox,H-8);
+}
+window.WAVE_CHL=chl;
+const bars=(items)=>(cv,W,H,t,V,st)=>{V.__bars=items(V);VIS.bars(cv,W,H,t,V,st);};
+window.WAVE_EQS=[
+ {name:'Plate stiffness: D = E h³ / (12 (1 − ν²))',law:'D = E*1e9*(h/1000)^3/(12*(1-nu^2))',vars:{D:{label:'Bending stiffness',unit:'N·m'},E:{label:"Young's modulus",unit:'GPa'},h:{label:'Plate thickness',unit:'mm'},nu:{label:"Poisson's ratio",unit:''}},forms:{D:'E*1e9*(h/1000)^3/(12*(1-nu^2))',E:'D*12*(1-nu^2)/(h/1000)^3/1e9',h:'(D*12*(1-nu^2)/(E*1e9))^(1/3)*1000'},ex:{unknown:'D',vals:{E:69,h:1,nu:0.33}},note:'D says how hard the plate is to bend. Doubling the thickness makes it 8 times stiffer.',vis:bars(V=>[['Stiffness D',V.D,'#5eead4','N·m']])},
+ {name:'Resonance frequency: f = (π/2) √(D/ρh) (m² + n²) / L²',law:'f = pi/2*sqrt(D/(rho*h/1000))*(m^2+n^2)/(L/100)^2',vars:{f:{label:'Resonance frequency',unit:'Hz'},D:{label:'Bending stiffness',unit:'N·m'},rho:{label:'Density',unit:'kg/m³'},h:{label:'Plate thickness',unit:'mm'},L:{label:'Side length',unit:'cm'},m:{label:'Mode number m',unit:''},n:{label:'Mode number n',unit:''}},forms:{f:'pi/2*sqrt(D/(rho*h/1000))*(m^2+n^2)/(L/100)^2',L:'sqrt(pi/2*sqrt(D/(rho*h/1000))*(m^2+n^2)/f)*100',D:'(f*(L/100)^2/((m^2+n^2)*pi/2))^2*rho*h/1000'},ex:{unknown:'f',vals:{D:6.4527,rho:2700,h:1,L:20,m:3,n:2}},note:'Thin plate, simply supported edges. A higher mode (bigger m² + n²) rings at a higher frequency, and a bigger plate rings lower.',vis:chl},
+ {name:'Wavelength of a mode: λ = 2L / √(m² + n²)',law:'lam = 2*L/sqrt(m^2+n^2)',vars:{lam:{label:'Wavelength',unit:'cm'},L:{label:'Side length',unit:'cm'},m:{label:'Mode number m',unit:''},n:{label:'Mode number n',unit:''}},forms:{lam:'2*L/sqrt(m^2+n^2)',L:'lam*sqrt(m^2+n^2)/2'},ex:{unknown:'lam',vals:{L:20,m:3,n:2}},note:'Mode (m, n) fits m half-waves one way and n the other, so the wavenumber is k = π√(m² + n²)/L and λ = 2π/k.',vis:chl},
+ {name:'Bending-wave speed: v = √(2π f) (D/ρh)^¼',law:'v = sqrt(2*pi*f)*(D/(rho*h/1000))^(1/4)',vars:{v:{label:'Bending-wave speed',unit:'m/s'},f:{label:'Frequency',unit:'Hz'},D:{label:'Bending stiffness',unit:'N·m'},rho:{label:'Density',unit:'kg/m³'},h:{label:'Plate thickness',unit:'mm'}},forms:{v:'sqrt(2*pi*f)*(D/(rho*h/1000))^(1/4)',f:'v^2/(2*pi)/sqrt(D/(rho*h/1000))'},ex:{unknown:'v',vals:{f:789.4,D:6.4527,rho:2700,h:1}},note:'Bending waves are dispersive: the speed depends on the frequency (ω = k²√(D/ρh)), unlike sound in air.',vis:bars(V=>[['Bending wave in the plate',V.v,'#5eead4','m/s'],['Sound in air (343 m/s)',343,'#94a3b8','m/s']])}
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);
+const MAT={'Aluminium':{E:69,rho:2700,nu:0.33},'Steel':{E:200,rho:7850,nu:0.30},'Glass':{E:70,rho:2500,nu:0.22},'Brass':{E:100,rho:8500,nu:0.34}};
+$('s1mat').innerHTML=Object.keys(MAT).map(k=>'<option>'+k+'</option>').join('');
+const s={m:3,n:2,L:20,h:1,mat:'Aluminium'};
+const Dof=(E,h,nu)=>E*1e9*Math.pow(h/1000,3)/(12*(1-nu*nu));
+const fof=(D,rho,h,L,m,n)=>Math.PI/2*Math.sqrt(D/(rho*h/1000))*(m*m+n*n)/Math.pow(L/100,2);
+const F=x=>(+x.toPrecision(5)).toString();
+let st1={}, raf=0, t0=performance.now();
+function calc(){const M=MAT[s.mat];const D=Dof(M.E,s.h,M.nu),f=fof(D,M.rho,s.h,s.L,s.m,s.n),lam=2*s.L/Math.sqrt(s.m*s.m+s.n*s.n),v=Math.sqrt(2*Math.PI*f)*Math.pow(D/(M.rho*s.h/1000),.25);return {D,f,lam,v,M};}
+function upd(){
+  $('o1m').textContent='m = '+s.m;$('o1n').textContent='n = '+s.n;$('o1L').textContent=s.L+' cm';$('o1h').textContent=s.h.toFixed(1)+' mm';
+  const r=calc(); $('o1D').textContent=F(r.D)+' N·m';$('o1f').textContent=F(r.f)+' Hz';$('o1w').textContent=F(r.lam)+' cm';$('o1v').textContent=F(r.v)+' m/s';
+  $('o1note').textContent='Check: v = f × λ = '+F(r.f)+' × '+F(r.lam/100)+' = '+F(r.f*r.lam/100)+' m/s. '+(Math.abs(r.f*r.lam/100-r.v)/r.v<1e-9?'It matches the wave speed.':'');
+}
+function loop(){ if(!$('lab').classList.contains('open')||!$('p1').classList.contains('on')){raf=0;return;} const r=calc(); const c=$('c1'); window.WAVE_CHL(c.getContext('2d'),c.width,c.height,(performance.now()-t0)/1000,{m:s.m,n:s.n,f:r.f},st1); raf=requestAnimationFrame(loop); }
+function start(){upd(); if(!raf)raf=requestAnimationFrame(loop);}
+$('s1mat').onchange=e=>{s.mat=e.target.value;upd()};
+['m','n','L'].forEach(k=>$('s1'+k).oninput=e=>{s[k]=+e.target.value;upd()}); $('s1h').oninput=e=>{s.h=+e.target.value;upd()};
+function solved(){
+  const M=MAT.Aluminium, L=20, h=1;
+  const D=Dof(M.E,h,M.nu), f11=fof(D,M.rho,h,L,1,1), f32=fof(D,M.rho,h,L,3,2), lam=2*L/Math.sqrt(13), v=Math.sqrt(2*Math.PI*f32)*Math.pow(D/(M.rho*h/1000),.25);
+  $('sp1').innerHTML='<h3 style="font-size:16px">Problem 1: stiffness and lowest note of an aluminium plate</h3>'+
+   '<p><b>Given:</b> square plate L = 20 cm, thickness h = 1 mm, E = 69 GPa, &nu; = 0.33, &rho; = 2700 kg/m&sup3;.</p><p><b>Find:</b> D and the lowest resonance (m = 1, n = 1).</p>'+
+   '<div class="law">D = E h&sup3; / (12 (1 &minus; &nu;&sup2;)) = 69&times;10&#8313; &times; (0.001)&sup3; / (12 &times; '+F(1-M.nu*M.nu)+') = <b>'+F(D)+' N&middot;m</b></div>'+
+   '<div class="law">&radic;(D/&rho;h) = &radic;('+F(D)+' / ('+M.rho+' &times; 0.001)) = '+F(Math.sqrt(D/(M.rho*h/1000)))+' m&sup2;/s</div>'+
+   '<div class="law">f<sub>11</sub> = (&pi;/2) &times; '+F(Math.sqrt(D/(M.rho*h/1000)))+' &times; (1 + 1) / 0.2&sup2; = <b>'+F(f11)+' Hz</b></div>'+
+   '<div class="row"><button class="pill" id="sp1go">Show on the plate</button></div>';
+  $('sp2').innerHTML='<h3 style="font-size:16px">Problem 2: the mode (3, 2) on the same plate</h3>'+
+   '<p><b>Given:</b> the same plate, m = 3, n = 2.</p><p><b>Find:</b> frequency, wavelength and bending-wave speed.</p>'+
+   '<div class="law">f<sub>32</sub> = f<sub>11</sub> &times; (9 + 4)/(1 + 1) = '+F(f11)+' &times; 6.5 = <b>'+F(f32)+' Hz</b></div>'+
+   '<div class="law">&lambda; = 2L / &radic;(m&sup2; + n&sup2;) = 40 / &radic;13 = <b>'+F(lam)+' cm</b></div>'+
+   '<div class="law">v = &radic;(2&pi;f) (D/&rho;h)<sup>1/4</sup> = <b>'+F(v)+' m/s</b></div>'+
+   '<p>Check: f &times; &lambda; = '+F(f32)+' &times; '+F(lam/100)+' = '+F(f32*lam/100)+' m/s, equal to v. The sand picture for this mode is in the first tab.</p><div class="row"><button class="pill" id="sp2go">Show on the plate</button></div>';
+  $('sp1go').onclick=()=>{Object.assign(s,{m:1,n:1,L:20,h:1,mat:'Aluminium'});sync();document.querySelector('[data-pane=p1]').click();};
+  $('sp2go').onclick=()=>{Object.assign(s,{m:3,n:2,L:20,h:1,mat:'Aluminium'});sync();document.querySelector('[data-pane=p1]').click();};
+  return {D,f11,f32,lam,v};
+}
+function sync(){['m','n','L','h'].forEach(k=>$('s1'+k).value=s[k]);$('s1mat').value=s.mat;st1={};}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+  if(b.dataset.pane==='p1')start(); if(b.dataset.pane==='p2')solved(); if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.WAVE_EQS);}
+});
+const open=()=>{$('lab').classList.add('open');start();};
+$('btnLearn').onclick=open; $('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__LAB={solved,calc,open,s,sync};
+})();
+</script>
+<a id="colablink" href="https://colab.research.google.com/drive/1LzcsQNB38vJQ31NSyYB5DPy7ALWHIeIx" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

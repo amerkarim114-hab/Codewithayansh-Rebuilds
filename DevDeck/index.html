@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="DevDeck: a working index of AI developer tools that live inside Slack. Search, filter, compare and plan a stack.">
+<title>DevDeck - AI dev tool index by AMER KARIM</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="AMER KARIM, DevDeck home">
+    <span class="brand-mark" aria-hidden="true"><span>AK</span></span>
+    <span class="brand-text">
+      <strong>AMER KARIM</strong>
+      <span class="brand-sub">DevDeck <span class="dim">/</span> AI dev tool index</span>
+    </span>
+  </a>
+
+  <form class="search" role="search" id="searchForm" autocomplete="off">
+    <label class="sr-only" for="q">Search tools</label>
+    <span class="search-icon" aria-hidden="true"></span>
+    <input id="q" name="q" type="search" placeholder="Search tools, tags, what they do" spellcheck="false">
+    <kbd aria-hidden="true">/</kbd>
+  </form>
+
+  <div class="topbar-actions">
+    <a class="btn btn-quiet" href="#/notes">Build notes</a>
+    <button class="btn btn-icon" id="themeBtn" type="button" aria-label="Switch to light theme" aria-pressed="false">
+      <span class="theme-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="statusline" aria-hidden="true">
+  <span class="status-item"><b id="statTools">13</b> tools indexed</span>
+  <span class="status-sep"></span>
+  <span class="status-item"><b id="statCats">7</b> categories</span>
+  <span class="status-sep"></span>
+  <span class="status-item">listing text checked <b>29 Nov 2026</b></span>
+  <span class="status-sep"></span>
+  <span class="status-item">keys: <b>/</b> search, <b>Esc</b> close, <b>c</b> compare</span>
+</div>
+
+<main id="main">
+  <div id="catalogView">
+    <aside class="rail" aria-label="Filters">
+      <div class="rail-block">
+        <h2 class="rail-title">Pricing</h2>
+        <div id="pricingFilters" class="checklist"></div>
+      </div>
+      <div class="rail-block">
+        <h2 class="rail-title">Category</h2>
+        <div id="categoryFilters" class="checklist"></div>
+      </div>
+      <div class="rail-block rail-actions">
+        <button class="btn btn-quiet btn-block" id="resetBtn" type="button">Reset filters</button>
+        <button class="btn btn-block" id="stackBtn" type="button">
+          Stack planner <span class="count-pill" id="stackCount">0</span>
+        </button>
+      </div>
+      <p class="rail-note">Pricing labels are copied from each listing. No prices were inferred.</p>
+    </aside>
+
+    <section class="results" aria-labelledby="resultsTitle">
+      <div class="toolbar">
+        <h1 class="results-title" id="resultsTitle">
+          <span id="resultCount" aria-live="polite">13 tools</span>
+          <span class="dim" id="filterHint"></span>
+        </h1>
+        <div class="toolbar-controls">
+          <label class="select-wrap">
+            <span class="sr-only">Sort results</span>
+            <select id="sortSel">
+              <option value="rank">Listing order</option>
+              <option value="name">Name A to Z</option>
+              <option value="pricing">Pricing model</option>
+            </select>
+          </label>
+          <div class="viewtoggle" role="group" aria-label="Layout">
+            <button type="button" data-view="grid" class="is-on" aria-pressed="true">Grid</button>
+            <button type="button" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="grid" class="grid" role="list"></div>
+
+      <div id="empty" class="empty" hidden>
+        <p class="empty-title">Nothing matches that.</p>
+        <p class="empty-body">Try a shorter word, or reset the filters.</p>
+        <button class="btn" type="button" id="emptyReset">Reset filters</button>
+      </div>
+    </section>
+  </div>
+
+  <article id="notesView" class="notes" hidden>
+    <a class="backlink" href="#/">&larr; Back to the index</a>
+    <h1>Build notes</h1>
+    <p class="lede">DevDeck is a static site with no framework, no build server and no tracking. This page documents how it is put together, so the code can be read and changed by someone else.</p>
+
+    <h2>1. Data pipeline</h2>
+    <p><code>tools.json</code> is the only source of truth. <code>build.py</code> checks it, then writes <code>data.js</code>. The check rejects duplicate ids, unknown pricing or category ids, missing fields, broken rank order and anything that looks like markup inside listing text. A bad edit fails the build instead of shipping a broken card.</p>
+    <pre><code>python3 build.py
+# ok 13 tools, 7 categories -> data.js</code></pre>
+
+    <h2>2. Front end</h2>
+    <p>Plain HTML, CSS and JavaScript. The browser gets one HTML file, one stylesheet, one generated data file and one script. There is no runtime dependency, so the page also works from a local folder.</p>
+    <ul>
+      <li>Rendering builds DOM nodes with <code>document.createElement</code> and sets text with <code>textContent</code>. No data string is ever parsed as HTML.</li>
+      <li>State lives in one object: query, pricing, category, sort, layout, compare list, stack list, theme.</li>
+      <li>Compare, stack and theme persist in <code>localStorage</code>, wrapped in try/catch so private mode cannot break the page.</li>
+      <li>Views are hash routes: <code>#/</code> for the index, <code>#/tool/&lt;id&gt;</code> for a detail sheet, <code>#/notes</code> for this page. The back button works.</li>
+    </ul>
+
+    <h2>3. Accessibility</h2>
+    <ul>
+      <li>Skip link, landmarks, real headings in order.</li>
+      <li>Result count is an <code>aria-live</code> region, so filtering is announced.</li>
+      <li>Dialogs use <code>role="dialog"</code>, <code>aria-modal</code>, focus trap, Escape to close, and focus returned to the button that opened them.</li>
+      <li>Every control is reachable by keyboard; visible focus ring; the layout survives at 200% zoom.</li>
+      <li><code>prefers-reduced-motion</code> turns off transitions.</li>
+    </ul>
+
+    <h2>4. Security choices</h2>
+    <ul>
+      <li>A Content-Security-Policy meta tag allows only same-origin scripts, styles and images. No inline handlers, no third-party requests.</li>
+      <li>Search input is treated as text. It filters, it is never inserted as markup.</li>
+      <li>No account, no cookie, no analytics: there is nothing to leak.</li>
+      <li>The "Before you install" notes treat each tool as a permission decision, which is the same habit a security review uses.</li>
+    </ul>
+
+    <h2>5. What each course module contributed</h2>
+    <table class="table">
+      <thead><tr><th>Course</th><th>Used here</th></tr></thead>
+      <tbody>
+        <tr><td>Responsive Web Design (freeCodeCamp)</td><td>Semantic HTML, Flexbox rail and toolbar, CSS Grid card layout, media queries, focus and contrast rules, reduced motion.</td></tr>
+        <tr><td>JavaScript Essentials 1 (Cisco)</td><td>Arrays and objects for the catalogue, <code>map</code>/<code>filter</code>/<code>sort</code> for search, event delegation, form and keyboard events, JSON, error handling, modules by file.</td></tr>
+        <tr><td>Introduction to Cybersecurity (Cisco)</td><td>Least privilege in the install notes, input handling, CSP, no third-party scripts, and the reminder that a tool's access is the real cost.</td></tr>
+        <tr><td>Python Essentials 1 (Cisco)</td><td><code>build.py</code>: dictionaries and lists, loops, functions, exceptions, file I/O, and a schema check that fails loudly.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Honest limits</h2>
+    <ul>
+      <li>Listing text comes from four screenshots taken on 29 Nov 2026. Vendors change their listings; re-check before you rely on a pricing label.</li>
+      <li>The "use when" and "before you install" lines are my reading, not vendor claims.</li>
+      <li>Nothing here is connected to Slack. No install, no OAuth, no workspace access.</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="footer">
+  <p><b>AMER KARIM</b> &middot; DevDeck. Listing text captured from Slack Marketplace screenshots on 29 Nov 2026. Not affiliated with Slack or the vendors listed. No prices were inferred.</p>
+</footer>
+
+<div id="compareBar" class="compare-bar" hidden>
+  <div class="compare-inner">
+    <span class="compare-label">Compare <b id="compareCount">0</b>/3</span>
+    <div id="compareChips" class="chips"></div>
+    <button class="btn btn-primary" type="button" id="compareOpen">Open comparison</button>
+    <button class="btn btn-quiet" type="button" id="compareClear">Clear</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-panel" id="sheetPanel"></div>
+</div>
+
+<div class="modal" id="compareDlg" role="dialog" aria-modal="true" aria-labelledby="compareTitle" hidden>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="compareTitle">Side by side</h2>
+      <button class="btn btn-icon" type="button" data-close aria-label="Close comparison">&times;</button>
+    </div>
+    <div class="modal-body" id="compareBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="stackDlg" role="dialog" aria-modal="true" aria-labelledby="stackTitle" hidden>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="stackTitle">Stack planner</h2>
+      <button class="btn btn-icon" type="button" data-close aria-label="Close stack planner">&times;</button>
+    </div>
+    <div class="modal-body" id="stackBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

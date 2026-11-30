@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ATOM — hydrogen orbitals in 3D, energy levels and solver · Amer Karim</title>
+<meta name="description" content="Hydrogen electron orbitals rendered as point clouds sampled from the real wavefunctions: 1s, 2s, 2p, 3s, 3p, 3d and 4f. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#05060b; --panel:rgba(12,16,28,.84); --line:rgba(255,255,255,.10);
+    --ink:#eef2ff; --muted:#98a2c0; --pos:#59c7ff; --neg:#ff7a8a; --accent:#7dd3fc;
+    --shadow:0 20px 60px rgba(0,0,0,.5);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eef1f9; --panel:rgba(255,255,255,.9); --line:rgba(10,15,35,.12);
+    --ink:#0d1224; --muted:#5a6480; --pos:#0b74b8; --neg:#c02a3c; --accent:#0b74b8;
+    --shadow:0 18px 44px rgba(20,30,60,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0}
+  body{font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  #stage{position:fixed; inset:0; display:block}
+
+  header{position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:14px; padding:16px 22px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--pos),var(--neg)); color:#04070d; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:14px; letter-spacing:.16em; font-weight:800}
+  .brand span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s, transform .12s}
+  .chip:hover{border-color:var(--accent)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+
+  #hud{position:fixed; z-index:20; inset-inline-start:22px; inset-block-end:22px; width:min(360px, calc(100vw - 44px)); background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 130px); overflow:auto}
+  #hud h2{margin:0 0 2px; font-size:15px}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  .orbitals{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px}
+  .orb{padding:8px 4px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:11.5px; cursor:pointer; font-family:inherit; transition:.16s}
+  .orb:hover{color:var(--ink); border-color:var(--accent)}
+  .orb[aria-pressed="true"]{background:linear-gradient(140deg,var(--pos),var(--neg)); color:#04070d; font-weight:800; border-color:transparent}
+  label.field{display:block; margin-bottom:10px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:6px}
+  .row{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:9px 11px}
+  html[data-theme="light"] .stat{background:rgba(10,20,50,.04)}
+  .stat b{display:block; font-size:14px}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  .legend{display:flex; gap:14px; margin-top:10px; font-size:11.5px; color:var(--muted); align-items:center}
+  .dot{width:9px;height:9px;border-radius:50%; display:inline-block; margin-inline-end:5px}
+
+  #about{position:fixed; z-index:25; inset:0; display:none; place-items:center; padding:24px; background:rgba(4,6,12,.74); backdrop-filter:blur(6px)}
+  #about.open{display:grid}
+  .sheet{width:min(660px,100%); max-height:82vh; overflow:auto; background:#0b0f19; color:#eef2ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0d1224}
+  .sheet h3{margin:0 0 10px; font-size:20px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; display:none; place-items:center; text-align:center; padding:30px; z-index:30; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback div{max-width:460px}
+  #fallback h1{font-size:22px; margin:0 0 10px}
+  #fallback p{color:var(--muted); font-size:14px; line-height:1.7}
+  .toast{position:fixed; z-index:40; inset-inline:0; top:74px; margin:auto; width:max-content; background:var(--panel); border:1px solid var(--accent); padding:9px 16px; border-radius:999px; font-size:12.5px; opacity:0; transform:translateY(-8px); transition:.25s; pointer-events:none}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+    .orbitals{grid-template-columns:repeat(4,1fr)}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+:root{--accent2:#ffd08a}
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D hydrogen orbital"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">ATOM</b><span data-i18n="tagline">Hydrogen orbitals · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: atom lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The physics</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Atom lab">
+ <div class="box">
+  <h3>Atom lab: energy levels and the light of hydrogen</h3>
+  <p>The 3D orbitals show where the electron is likely to be. This lab shows how much energy each level has and what happens when the electron jumps. It uses the Bohr model values for hydrogen: Ry = 13.6057 eV, hc = 1239.84 eV&middot;nm, Bohr radius a<sub>0</sub> = 0.05292 nm.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Levels and jumps</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">E<sub>n</sub> = &minus;13.6 eV / n&sup2; &nbsp; &Delta;E = Ry (1/n<sub>f</sub>&sup2; &minus; 1/n<sub>i</sub>&sup2;) &nbsp; &lambda; = hc / &Delta;E</div>
+    <p>An electron in an atom can only have certain energies, the levels n = 1, 2, 3 and so on. The ground state n = 1 has the lowest energy, &minus;13.6 eV. Zero is a free electron. To move up, the atom must absorb a photon with exactly the energy difference. When the electron falls, the atom emits a photon with that same energy, and the energy sets the colour.</p>
+    <p>Jumps that end on n = 2 are the Balmer series and give the visible lines. Jumps that end on n = 1 are the Lyman series in the ultraviolet.</p>
+    <label class="field"><span>Start level n<sub>i</sub></span><output id="o1i"></output><input id="s1i" type="range" min="2" max="7" step="1" value="3"></label>
+    <label class="field"><span>End level n<sub>f</sub></span><output id="o1f"></output><input id="s1f" type="range" min="1" max="6" step="1" value="2"></label>
+    <div class="row"><button class="pill" data-j="3,2">Red line (3 to 2)</button><button class="pill" data-j="4,2">Blue-green (4 to 2)</button><button class="pill" data-j="2,1">Lyman alpha (2 to 1)</button></div>
+  </div><div>
+    <canvas id="c1" width="520" height="380"></canvas>
+    <div class="out"><div>Photon energy &Delta;E<b id="o1E"></b></div><div>Wavelength &lambda;<b id="o1L"></b></div><div>Series<b id="o1S"></b></div><div>Region of the spectrum<b id="o1R"></b></div></div>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 id="orbTitle" data-i18n="panelTitle">Orbital</h2>
+  <p class="sub" id="orbSub" data-i18n="panelSub">Each cloud is sampled from the real hydrogen wavefunction. Blue and red are the two signs of the wavefunction, not two different electrons.</p>
+  <div class="orbitals" id="orbitals" role="group" aria-label="Orbitals">
+    <button class="orb" data-orb="1s" aria-pressed="false">1s</button>
+    <button class="orb" data-orb="2s" aria-pressed="false">2s</button>
+    <button class="orb" data-orb="2p" aria-pressed="false">2p</button>
+    <button class="orb" data-orb="3s" aria-pressed="false">3s</button>
+    <button class="orb" data-orb="3p" aria-pressed="false">3p</button>
+    <button class="orb" data-orb="3dz2" aria-pressed="true">3d z²</button>
+    <button class="orb" data-orb="3dxy" aria-pressed="false">3d xy</button>
+    <button class="orb" data-orb="4f" aria-pressed="false">4f</button>
+  </div>
+  <label class="field"><span data-i18n="points">Points</span><output id="outPoints">60,000</output>
+    <input id="rngPoints" type="range" min="10000" max="150000" step="10000" value="60000" />
+  </label>
+  <label class="field"><span data-i18n="size">Point size</span><output id="outSize">1.2</output>
+    <input id="rngSize" type="range" min="0.4" max="3.6" step="0.2" value="1.2" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnSlice" aria-pressed="false" data-i18n="slice">Cut-away</button>
+    <button class="pill" id="btnReset" data-i18n="reset">Reset view</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stPoints">60,000</b><span data-i18n="statPoints">points</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+    <div class="stat"><b id="stNodes">0</b><span data-i18n="statNodes">radial nodes</span></div>
+    <div class="stat"><b id="stExtent">8.0</b><span data-i18n="statExtent">extent a₀</span></div>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--pos)"></i><span data-i18n="legPos">ψ positive</span></span>
+    <span><i class="dot" style="background:var(--neg)"></i><span data-i18n="legNeg">ψ negative</span></span>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">What you are looking at</h3>
+    <p data-i18n="aboutP1">An electron in a hydrogen atom has no path. What it has is a wavefunction ψ, and |ψ|² is the chance of finding it at a point. These clouds are that chance, made visible: points are scattered by rejection sampling, so denser regions are places the electron is more likely to be found.</p>
+    <p data-i18n="aboutP2">The colours are the sign of ψ. Where it changes sign the density falls to zero: that surface is a node. Radial nodes come from the radius and increase with the principal quantum number; angular nodes come from the shape and are the flat or conical surfaces you can see in the p, d and f clouds.</p>
+    <p data-i18n="aboutP3">The functions used here are the exact non-relativistic hydrogen solutions in Bohr radii, with the angular parts written in Cartesian form. Nothing is pre-rendered and no texture is loaded: the cloud is rebuilt in the browser every time you change the orbital or the point count.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------- i18n ---------- */
+const DICT = {
+  en:{
+    brand:'ATOM', tagline:'Hydrogen orbitals · Amer Karim',
+    panelTitle:'Orbital', panelSub:'Each cloud is sampled from the real hydrogen wavefunction. Blue and red are the two signs of the wavefunction, not two different electrons.',
+    points:'Points', size:'Point size', autoRotate:'Auto-rotate', slice:'Cut-away', reset:'Reset view', save:'Save image',
+    statPoints:'points', statFps:'fps', statNodes:'radial nodes', statExtent:'extent a₀',
+    legPos:'ψ positive', legNeg:'ψ negative',
+    aboutTitle:'What you are looking at',
+    aboutP1:'An electron in a hydrogen atom has no path. What it has is a wavefunction ψ, and |ψ|² is the chance of finding it at a point. These clouds are that chance, made visible: points are scattered by rejection sampling, so denser regions are places the electron is more likely to be found.',
+    aboutP2:'The colours are the sign of ψ. Where it changes sign the density falls to zero: that surface is a node. Radial nodes come from the radius and increase with the principal quantum number; angular nodes come from the shape and are the flat or conical surfaces you can see in the p, d and f clouds.',
+    aboutP3:'The functions used here are the exact non-relativistic hydrogen solutions in Bohr radii, with the angular parts written in Cartesian form. Nothing is pre-rendered and no texture is loaded: the cloud is rebuilt in the browser every time you change the orbital or the point count.',
+    math:'The physics', close:'Close', saved:'Image saved',
+    fbTitle:'This needs WebGL', fbText:'Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.',
+    orbNames:{'1s':'1s','2s':'2s','2p':'2p','3s':'3s','3p':'3p','3dz2':'3d z²','3dxy':'3d xy','4f':'4f'}
+  },
+  ar:{
+    brand:'ذرّة', tagline:'مدارات الهيدروجين · عامر كريم',
+    panelTitle:'المدار', panelSub:'كل سحابة متولّدة من دالة الموجة الحقيقية للهيدروجين. الأزرق والأحمر هما إشارتا الدالة، مش إلكترونين مختلفين.',
+    points:'عدد النقط', size:'حجم النقطة', autoRotate:'دوران تلقائي', slice:'قطع نصف', reset:'إعادة العرض', save:'حفظ صورة',
+    statPoints:'نقطة', statFps:'إطار/ث', statNodes:'عقد قطرية', statExtent:'المدى a₀',
+    legPos:'الدالة موجبة', legNeg:'الدالة سالبة',
+    aboutTitle:'إنت بتشوف إيه',
+    aboutP1:'الإلكترون في ذرة الهيدروجين ملهوش مسار. اللي عنده دالة موجة ψ، ومربعها |ψ|² هو احتمال وجوده في نقطة معينة. السحابة دي هي الاحتمال ده بشكل مرئي: النقط بتتوزع بأخذ عينات رفض، فالأماكن الكثيفة هي الأماكن اللي احتمال وجود الإلكترون فيها أعلى.',
+    aboutP2:'الألوان هي إشارة الدالة. لما الإشارة تتغير، الكثافة تبقى صفر: السطح ده اسمه عقدة. العقد القطرية بتيجي من نصف القطر وبتزيد مع رقم الكم الرئيسي، والعقد الزاوية بتيجي من الشكل وهي الأسطح المستوية أو المخروطية اللي بتشوفها في مدارات p و d و f.',
+    aboutP3:'الدوال المستخدمة هنا هي حلول هيدروجين غير نسبية بالضبط بوحدات نصف قطر بور، والجزء الزاوي مكتوب بالصيغة الديكارتية. مفيش صور جاهزة ولا تكستشر: السحابة بتتبني جوه المتصفح كل مرة تغيّر المدار أو عدد النقط.',
+    math:'الفيزياء', close:'إغلاق', saved:'تم حفظ الصورة',
+    fbTitle:'محتاج WebGL', fbText:'المتصفح مقدرش يبدأ سياق ثلاثي الأبعاد. جرّب كروم أو فايرفوكس أو سفاري حديث مع تشغيل تسريع الرسومات.',
+    orbNames:{'1s':'1s','2s':'2s','2p':'2p','3s':'3s','3p':'3p','3dz2':'3d z²','3dxy':'3d xy','4f':'4f'}
+  }
+};
+let lang='en';
+const t = k => DICT[lang][k] ?? DICT.en[k];
+function applyLang(next){
+  lang = next;
+  const ar = lang==='ar';
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = DICT[lang][el.getAttribute('data-i18n')];
+    if (typeof v==='string') el.textContent = v;
+  });
+  document.getElementById('btnLang').textContent = ar?'English':'العربية';
+  document.getElementById('stPoints').textContent = state.points.toLocaleString(ar?'ar-EG':'en-US');
+  try{ localStorage.setItem('atom.lang', lang); }catch(e){}
+}
+function applyTheme(next){
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('atom.theme', next); }catch(e){}
+}
+
+/* ---------- wavefunctions (a0 = 1) ---------- */
+const ORB = {
+  '1s':  { l:'1s',  rmax: 9,  nodes: 0, fn:(x,y,z)=>{ const r=Math.hypot(x,y,z); return Math.exp(-r); } },
+  '2s':  { l:'2s',  rmax: 22, nodes: 1, fn:(x,y,z)=>{ const r=Math.hypot(x,y,z); return (2-r)*Math.exp(-r/2); } },
+  '2p':  { l:'2p',  rmax: 18, nodes: 0, fn:(x,y,z)=>{ const r=Math.hypot(x,y,z); return r*Math.exp(-r/2)*(z/(r||1)); } },
+  '3s':  { l:'3s',  rmax: 40, nodes: 2, fn:(x,y,z)=>{ const r=Math.hypot(x,y,z); return (27-18*r+2*r*r)*Math.exp(-r/3); } },
+  '3p':  { l:'3p',  rmax: 34, nodes: 1, fn:(x,y,z)=>{ const r=Math.hypot(x,y,z); return (6*r-r*r)*Math.exp(-r/3)*(z/(r||1)); } },
+  '3dz2':{ l:'3dz2',rmax: 34, nodes: 0, fn:(x,y,z)=>{ const r=Math.hypot(x,y,z); const c=r?z/r:0; return r*r*Math.exp(-r/3)*(3*c*c-1); } },
+  '3dxy':{ l:'3dxy',rmax: 34, nodes: 0, fn:(x,y,z)=>{ const r=Math.hypot(x,y,z); return r*r*Math.exp(-r/3)*((r?x*y/(r*r):0)); } },
+  '4f':  { l:'4f',  rmax: 46, nodes: 0, fn:(x,y,z)=>{ const r=Math.hypot(x,y,z); const c=r?z/r:0; return r*r*r*Math.exp(-r/4)*(5*c*c*c-3*c); } }
+};
+
+
+
+/* radial part R(r) of each orbital, in Bohr radii */
+const RADIAL = {
+  '1s':  r => Math.exp(-r),
+  '2s':  r => (2-r)*Math.exp(-r/2),
+  '2p':  r => r*Math.exp(-r/2),
+  '3s':  r => (27-18*r+2*r*r)*Math.exp(-r/3),
+  '3p':  r => (6*r-r*r)*Math.exp(-r/3),
+  '3dz2':r => r*r*Math.exp(-r/3),
+  '3dxy':r => r*r*Math.exp(-r/3),
+  '4f':  r => r*r*r*Math.exp(-r/4)
+};
+/* angular part Y(theta,phi) written in Cartesian components, with its peak value */
+const ANGULAR = {
+  '1s':  { fn:()=>1,                                  max:1 },
+  '2s':  { fn:()=>1,                                  max:1 },
+  '2p':  { fn:(x,y,z,r)=>z/(r||1),                     max:1 },
+  '3s':  { fn:()=>1,                                  max:1 },
+  '3p':  { fn:(x,y,z,r)=>z/(r||1),                     max:1 },
+  '3dz2':{ fn:(x,y,z,r)=>{const c=r?z/r:0; return 3*c*c-1;}, max:2 },
+  '3dxy':{ fn:(x,y,z,r)=>{const s=r?Math.hypot(x,y)/r:0; return s*s*((r&&x*y>=0)?1:-1);}, max:1 },
+  '4f':  { fn:(x,y,z,r)=>{const c=r?z/r:0; return 5*c*c*c-3*c;}, max:2 }
+};
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+
+/* sample the cloud: radius from the radial probability density, direction by rejection on the angular part */
+function sampleCloud(key, n, seed){
+  const o = ORB[key];
+  const R = o.rmax;
+  const radial = RADIAL[key];
+  const angular = ANGULAR[key];
+  const rnd = mulberry32(seed);
+
+  // cumulative distribution of P(r) proportional to r^2 R(r)^2
+  const BINS = 1024;
+  const cdf = new Float64Array(BINS+1);
+  let acc = 0;
+  for(let i=1;i<=BINS;i++){
+    const r = R*i/BINS;
+    const Rv = radial(r);
+    acc += r*r*Rv*Rv;
+    cdf[i] = acc;
+  }
+  for(let i=1;i<=BINS;i++) cdf[i] /= acc;
+
+  const pos = new Float32Array(n*3);
+  const col = new Float32Array(n*3);
+  const cPos = new THREE.Color(0x59c7ff), cNeg = new THREE.Color(0xff7a8a);
+  let got = 0, guard = 0;
+  while(got < n && guard < n*60){
+    guard++;
+    // radius by inverse CDF
+    const u = rnd();
+    let lo = 0, hi = BINS;
+    while(lo < hi){ const mid = (lo+hi)>>1; if(cdf[mid] < u) lo = mid+1; else hi = mid; }
+    const r = R*lo/BINS;
+    // uniform direction
+    const cz = rnd()*2-1, ph = rnd()*Math.PI*2, sr = Math.sqrt(1-cz*cz);
+    const x = r*sr*Math.cos(ph), y = r*sr*Math.sin(ph), z = r*cz;
+    const a = angular.fn(x,y,z,r);
+    const pAcc = (a*a)/(angular.max*angular.max);
+    if(rnd() <= pAcc){
+      pos[got*3] = x; pos[got*3+1] = z; pos[got*3+2] = y;
+      const c = a >= 0 ? cPos : cNeg;
+      const f = 0.5 + 0.5*Math.min(1, pAcc + 0.35);
+      col[got*3] = c.r*f; col[got*3+1] = c.g*f; col[got*3+2] = c.b*f;
+      got++;
+    }
+  }
+  // scale so the drawn cloud fills a unit sphere, keep the physical extent for the readout
+  let rmax = 0;
+  for(let i=0;i<got;i++){
+    const d = Math.hypot(pos[i*3],pos[i*3+1],pos[i*3+2]);
+    if(d > rmax) rmax = d;
+  }
+  const k = rmax > 0 ? 1/rmax : 1;
+  for(let i=0;i<got*3;i++) pos[i] *= k;
+  return { pos, col, count: got, extent: rmax };
+}
+
+/* ---------- scene ---------- */
+const state = { orb:'3dz2', points:60000, size:1.2, spin:true, slice:false };
+const canvas = document.getElementById('stage');
+let renderer;
+try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'}); }
+catch(e){ document.getElementById('fallback').classList.add('on'); }
+
+if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.setClearColor(0x05060b,1);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.01, 100);
+  camera.position.set(2.2, 1.5, 2.4);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = .08;
+  controls.minDistance = 1.4; controls.maxDistance = 9;
+  controls.autoRotate = true; controls.autoRotateSpeed = .6;
+
+  // nucleus
+  const nucleus = new THREE.Mesh(
+    new THREE.SphereGeometry(0.022, 24, 18),
+    new THREE.MeshBasicMaterial({color:0xffffff})
+  );
+  scene.add(nucleus);
+
+  const geometry = new THREE.BufferGeometry();
+  let positions = new Float32Array(state.points*3);
+  let colors = new Float32Array(state.points*3);
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors,3));
+
+  const material = new THREE.PointsMaterial({
+    size: state.size*0.006, vertexColors:true, transparent:true, opacity:0.75,
+    depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true
+  });
+  const cloud = new THREE.Points(geometry, material);
+  scene.add(cloud);
+
+  let lastCloud = null;
+  function rebuild(){
+    const { pos, col, count, extent } = sampleCloud(state.orb, state.points, 4242);
+    lastCloud = { pos, col, count };
+    paintFull();
+    document.getElementById('stNodes').textContent = ORB[state.orb].nodes;
+    document.getElementById('stExtent').textContent = extent.toFixed(1);
+  }
+
+  function paintFull(){
+    const { pos, col, count } = lastCloud;
+    positions = new Float32Array(count*3);
+    colors = new Float32Array(count*3);
+    positions.set(pos.subarray(0, count*3));
+    colors.set(col.subarray(0, count*3));
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions,3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors,3));
+    geometry.setDrawRange(0, count);
+    geometry.computeBoundingSphere();
+    document.getElementById('stPoints').textContent = count.toLocaleString(lang==='ar'?'ar-EG':'en-US');
+  }
+
+  function applySlice(){
+    if(!state.slice){ paintFull(); return; }
+    const { pos, col, count } = lastCloud;
+    let keep = 0;
+    for(let i=0;i<count;i++){ if(pos[i*3+2] <= 0.02) keep++; }
+    const p2 = new Float32Array(keep*3), c2 = new Float32Array(keep*3);
+    let w = 0;
+    for(let i=0;i<count;i++){
+      if(pos[i*3+2] <= 0.02){
+        p2[w*3]=pos[i*3]; p2[w*3+1]=pos[i*3+1]; p2[w*3+2]=pos[i*3+2];
+        c2[w*3]=col[i*3]; c2[w*3+1]=col[i*3+1]; c2[w*3+2]=col[i*3+2];
+        w++;
+      }
+    }
+    geometry.setAttribute('position', new THREE.BufferAttribute(p2,3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(c2,3));
+    geometry.setDrawRange(0, keep);
+    geometry.computeBoundingSphere();
+    document.getElementById('stPoints').textContent = keep.toLocaleString(lang==='ar'?'ar-EG':'en-US');
+  }
+
+  rebuild();
+
+  /* controls */
+  const elPoints = document.getElementById('rngPoints');
+  const elSize = document.getElementById('rngSize');
+  elPoints.addEventListener('input', ()=>{
+    state.points = +elPoints.value;
+    document.getElementById('outPoints').textContent = state.points.toLocaleString(lang==='ar'?'ar-EG':'en-US');
+    rebuild();
+  });
+  elSize.addEventListener('input', ()=>{
+    state.size = +elSize.value;
+    document.getElementById('outSize').textContent = state.size.toFixed(1);
+    material.size = state.size*0.006;
+  });
+  document.querySelectorAll('[data-orb]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-orb]').forEach(x=>x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true');
+      state.orb = b.dataset.orb;
+      state.slice = false;
+      document.getElementById('btnSlice').setAttribute('aria-pressed','false');
+      rebuild();
+    });
+  });
+  const btnSpin = document.getElementById('btnSpin');
+  btnSpin.addEventListener('click', ()=>{
+    state.spin = !state.spin; controls.autoRotate = state.spin;
+    btnSpin.setAttribute('aria-pressed', String(state.spin));
+  });
+  const btnSlice = document.getElementById('btnSlice');
+  btnSlice.addEventListener('click', ()=>{
+    state.slice = !state.slice;
+    btnSlice.setAttribute('aria-pressed', String(state.slice));
+    applySlice();
+  });
+  function resetView(){
+    camera.position.set(2.2, 1.5, 2.4);
+    controls.target.set(0,0,0); controls.update();
+  }
+  document.getElementById('btnReset').addEventListener('click', resetView);
+  canvas.addEventListener('dblclick', resetView);
+  document.getElementById('btnShot').addEventListener('click', ()=>{
+    renderer.render(scene, camera);
+    const a = document.createElement('a');
+    a.href = renderer.domElement.toDataURL('image/png');
+    a.download = `atom-${state.orb}.png`; a.click();
+    toast(t('saved'));
+  });
+
+  let frames=0,last=performance.now();
+  const fpsEl = document.getElementById('stFps');
+  function tick(now){
+    requestAnimationFrame(tick);
+    controls.update();
+    renderer.render(scene, camera);
+    frames++;
+    if(now-last>600){ fpsEl.textContent = Math.round(frames*1000/(now-last)); frames=0; last=now; }
+  }
+  requestAnimationFrame(tick);
+  addEventListener('resize', ()=>{
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  });
+  const onTheme = ()=>{
+    const light = document.documentElement.getAttribute('data-theme')==='light';
+    renderer.setClearColor(light?0xeef1f9:0x05060b,1);
+    nucleus.material.color.setHex(light?0x111827:0xffffff);
+    material.opacity = light?0.62:0.75;
+  };
+  new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  onTheme();
+}
+
+let toastTimer;
+function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1800); }
+
+document.getElementById('btnLang').addEventListener('click', ()=>applyLang(lang==='en'?'ar':'en'));
+document.getElementById('btnTheme').addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+});
+const about = document.getElementById('about');
+document.getElementById('btnAbout').addEventListener('click', ()=>about.classList.add('open'));
+document.getElementById('btnCloseAbout').addEventListener('click', ()=>about.classList.remove('open'));
+about.addEventListener('click', e=>{ if(e.target===about) about.classList.remove('open'); });
+addEventListener('keydown', e=>{ if(e.key==='Escape') about.classList.remove('open'); });
+
+let sl='en', st='dark';
+try{ sl = localStorage.getItem('atom.lang')||'en'; st = localStorage.getItem('atom.theme')||'dark'; }catch(e){}
+applyTheme(st); applyLang(sl);
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){ const VIS=window.SOLVER.VIS, fmt=window.SOLVER.fmt;
+const Ry=13.605693123, hc=1239.84198, RnM=0.010973731568, a0=0.0529177210903, alpha=1/137.035999084, c=299792458;
+const bars=(items)=>(cv,W,H,t,V,st)=>{V.__bars=items(V);VIS.bars(cv,W,H,t,V,st);};
+window.ATOM_EQS=[
+ {name:'Energy level: E = −Ry / n²',law:'E = -Ry/n^2',consts:{Ry},constUnits:{Ry:'eV (13.6057)'},vars:{E:{label:'Energy of level n',unit:'eV'},n:{label:'Level number n (1, 2, 3 ...)',unit:''}},forms:{E:'-Ry/n^2',n:'sqrt(-Ry/E)'},ex:{unknown:'E',vals:{n:2}},note:'Hydrogen, Bohr model. n = 1 is the ground state, E = 0 is a free electron.',vis:bars(V=>[['Level energy |E|',Math.abs(V.E),'#38bdf8','eV'],['Ionisation energy from this level',Math.abs(V.E),'#fbbf24','eV']])},
+ {name:'Photon energy: ΔE = Ry (1/n_f² − 1/n_i²)',law:'dE = Ry*(1/nf^2-1/ni^2)',consts:{Ry},constUnits:{Ry:'eV (13.6057)'},vars:{dE:{label:'Photon energy emitted',unit:'eV'},nf:{label:'Final level n_f',unit:''},ni:{label:'Initial level n_i (higher)',unit:''}},forms:{dE:'Ry*(1/nf^2-1/ni^2)',ni:'1/sqrt(1/nf^2-dE/Ry)',nf:'1/sqrt(1/ni^2+dE/Ry)'},ex:{unknown:'dE',vals:{nf:2,ni:3}},note:'The electron falls from n_i to n_f and emits one photon with this energy.',vis:bars(V=>[['Photon energy',V.dE,'#fbbf24','eV'],['Ionisation energy (13.6 eV)',Ry,'#38bdf8','eV']])},
+ {name:'Photon wavelength: λ = hc / E',law:'lam = hc/E',consts:{hc},constUnits:{hc:'eV·nm (1239.84)'},vars:{lam:{label:'Wavelength',unit:'nm'},E:{label:'Photon energy',unit:'eV'}},forms:{lam:'hc/E',E:'hc/lam'},ex:{unknown:'lam',vals:{E:1.8897}},note:'Visible light is about 400 nm (violet) to 700 nm (red). 1.8897 eV is the n = 3 to 2 step.',vis:bars(V=>[['Wavelength',V.lam,'#f87171','nm'],['Red edge of visible light',700,'#94a3b8','nm']])},
+ {name:'Rydberg formula: 1/λ = R (1/n_f² − 1/n_i²)',law:'lam = 1/(RnM*(1/nf^2-1/ni^2))',consts:{RnM},constUnits:{RnM:'1/nm (0.0109737)'},vars:{lam:{label:'Wavelength',unit:'nm'},nf:{label:'Final level n_f',unit:''},ni:{label:'Initial level n_i (higher)',unit:''}},forms:{lam:'1/(RnM*(1/nf^2-1/ni^2))',ni:'1/sqrt(1/nf^2-1/(RnM*lam))'},ex:{unknown:'lam',vals:{nf:2,ni:3}},note:'Balmer series (n_f = 2) gives the visible lines of hydrogen. n_f = 1 is the ultraviolet Lyman series.',vis:bars(V=>[['Wavelength',V.lam,'#f87171','nm'],['Red edge of visible light',700,'#94a3b8','nm']])},
+ {name:'Orbit radius: r = a₀ n²',law:'r = a0*n^2',consts:{a0},constUnits:{a0:'nm (0.0529177)'},vars:{r:{label:'Orbit radius',unit:'nm'},n:{label:'Level number n',unit:''}},forms:{r:'a0*n^2',n:'sqrt(r/a0)'},ex:{unknown:'r',vals:{n:3}},note:'a₀ is the Bohr radius, the radius of the first orbit.',vis:bars(V=>[['Radius',V.r,'#34d399','nm'],['First orbit (a₀)',a0,'#94a3b8','nm']])},
+ {name:'Electron speed: v = α c / n',law:'v = alpha*c/n',consts:{alpha,c},constUnits:{alpha:'(1/137.036)',c:'m/s'},vars:{v:{label:'Electron speed',unit:'m/s'},n:{label:'Level number n',unit:''}},forms:{v:'alpha*c/n',n:'alpha*c/v'},ex:{unknown:'v',vals:{n:1}},note:'In the ground state the electron moves at about 0.73% of the speed of light.',vis:bars(V=>[['Speed',V.v,'#a78bfa','m/s'],['Speed of light / 100',c/100,'#94a3b8','m/s']])}
+];})();
+</script>
+<script>(function(){
+const Ry=13.605693123, hc=1239.84198, a0=0.0529177210903;
+const $=id=>document.getElementById(id);
+const En=n=>-Ry/(n*n);
+function region(l){return l<10?'X-ray':l<380?'Ultraviolet':l<=750?'Visible':'Infrared';}
+function wl2rgb(l){let r=0,g=0,b=0;if(l>=380&&l<440){r=-(l-440)/60;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=-(l-645)/65}else if(l<=750){r=1}
+ const f=l<420?.3+.7*(l-380)/40:l>700?.3+.7*(750-l)/50:1;return 'rgb('+[r,g,b].map(v=>Math.round(255*Math.pow(Math.max(0,v)*f,.8))).join(',')+')';}
+const s={i:3,f:2};
+function draw1(){
+  if(s.f>=s.i)s.f=s.i-1; $('s1f').value=s.f; $('s1i').value=s.i;
+  $('o1i').textContent='n = '+s.i; $('o1f').textContent='n = '+s.f;
+  const E=En(s.i)-En(s.f), L=hc/E;
+  $('o1E').textContent=E.toFixed(4)+' eV'; $('o1L').textContent=L.toFixed(1)+' nm';
+  $('o1S').textContent=s.f===1?'Lyman':s.f===2?'Balmer':s.f===3?'Paschen':'Brackett or higher'; $('o1R').textContent=region(L);
+  const c=$('c1'),x=c.getContext('2d'),W=c.width,H=c.height; x.clearRect(0,0,W,H);
+  const py=e=>20+(-e)/Ry*(H-60)*1; // 0 eV at top
+  const Y=e=>20+(0-e)/Ry*(H-70)*0.0+ (e/ -Ry)*(H-70)*1;
+  const yy=e=>20+(e/(-Ry))*(H-70); // e=0 -> 20, e=-13.6 -> H-50
+  x.font='12px sans-serif';
+  for(let n=1;n<=7;n++){const y=yy(En(n)); x.strokeStyle=(n===s.i||n===s.f)?'#fbbf24':'rgba(255,255,255,.35)';x.lineWidth=(n===s.i||n===s.f)?3:1.5;x.beginPath();x.moveTo(70,y);x.lineTo(W-120,y);x.stroke();if(n<=4||n===s.i||n===s.f){x.fillStyle='#96a0bd';x.fillText('n = '+n,14,y+4);x.fillText(En(n).toFixed(2)+' eV',W-112,y+4);}}
+  x.strokeStyle='#96a0bd';x.setLineDash([4,4]);x.beginPath();x.moveTo(70,yy(0));x.lineTo(W-120,yy(0));x.stroke();x.setLineDash([]);x.fillStyle='#96a0bd';x.fillText('0 eV  free electron',W-120,yy(0)+4);
+  const col=wl2rgb(L), ax=W/2-10;
+  x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.moveTo(ax,yy(En(s.i)));x.lineTo(ax,yy(En(s.f))-8);x.stroke();
+  x.fillStyle='#fff';x.beginPath();x.moveTo(ax,yy(En(s.f)));x.lineTo(ax-7,yy(En(s.f))-12);x.lineTo(ax+7,yy(En(s.f))-12);x.fill();
+  const pm=(yy(En(s.i))+yy(En(s.f)))/2; x.strokeStyle=(L>=380&&L<=750)?col:'#c4b5fd';x.lineWidth=3;x.beginPath();for(let k=0;k<=70;k++){const xx=ax+14+k*1.6,yv=pm+Math.sin(k*(0.55+0.3*(700/Math.max(L,100)))*0.5)*9;k?x.lineTo(xx,yv):x.moveTo(xx,yv)}x.stroke();
+  x.fillStyle='#e5e7eb';x.fillText('photon '+L.toFixed(0)+' nm',ax+18,pm-16);
+}
+$('s1i').oninput=e=>{s.i=+e.target.value;draw1()}; $('s1f').oninput=e=>{s.f=+e.target.value;draw1()};
+document.querySelectorAll('#p1 .pill').forEach(b=>b.onclick=()=>{const j=b.dataset.j.split(',');s.i=+j[0];s.f=+j[1];draw1()});
+function solved(){
+  const f=x=>(+x.toPrecision(5)).toString();
+  const E3=En(3),E2=En(2),dE=E3-E2,L=hc/dE; const dE2=En(2)-En(1);
+  $('sp1').innerHTML='<h3 style="font-size:16px">Problem 1: the red line of hydrogen (n = 3 to n = 2)</h3>'+
+   '<p><b>Given:</b> Ry = 13.6057 eV, hc = 1239.84 eV&middot;nm.</p><p><b>Find:</b> the photon energy and wavelength.</p>'+
+   '<div class="law">E<sub>3</sub> = &minus;13.6057/9 = '+f(E3)+' eV<br>E<sub>2</sub> = &minus;13.6057/4 = '+f(E2)+' eV</div>'+
+   '<div class="law">&Delta;E = E<sub>3</sub> &minus; E<sub>2</sub> = <b>'+f(dE)+' eV</b> (emitted)</div>'+
+   '<div class="law">&lambda; = hc / &Delta;E = 1239.84 / '+f(dE)+' = <b>'+L.toFixed(1)+' nm</b></div>'+
+   '<p>That is red light, the bright red line of hydrogen (measured about 656 nm).</p><div class="row"><button class="pill" id="sp1go">Show it on the levels</button></div>';
+  const I=-En(1), Ly=hc/dE2;
+  $('sp2').innerHTML='<h3 style="font-size:16px">Problem 2: ionisation energy and the first ultraviolet line</h3>'+
+   '<p><b>Given:</b> same constants.</p><p><b>Find:</b> the energy to remove the electron from n = 1, and the wavelength of the jump n = 2 to n = 1.</p>'+
+   '<div class="law">E<sub>ion</sub> = 0 &minus; E<sub>1</sub> = <b>'+f(I)+' eV</b></div>'+
+   '<div class="law">&Delta;E = 13.6057 (1/1 &minus; 1/4) = '+f(dE2)+' eV</div>'+
+   '<div class="law">&lambda; = 1239.84 / '+f(dE2)+' = <b>'+Ly.toFixed(1)+' nm</b></div>'+
+   '<p>This is below 380 nm, so it is ultraviolet and invisible. Also r<sub>n</sub> = a<sub>0</sub> n&sup2;: the radius of the n = 2 orbit is '+(a0*4).toFixed(4)+' nm, four times the n = 1 radius of '+a0.toFixed(4)+' nm.</p><div class="row"><button class="pill" id="sp2go">Show it on the levels</button></div>';
+  $('sp1go').onclick=()=>{s.i=3;s.f=2;document.querySelector('[data-pane=p1]').click();};
+  $('sp2go').onclick=()=>{s.i=2;s.f=1;document.querySelector('[data-pane=p1]').click();};
+}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+  if(b.dataset.pane==='p1')draw1(); if(b.dataset.pane==='p2')solved(); if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.ATOM_EQS);}
+});
+const open=()=>{$('lab').classList.add('open');draw1();};
+$('btnLearn').onclick=open; $('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__LAB={solved,draw1,open,En,s};
+})();
+</script>
+<a id="colablink" href="https://colab.research.google.com/drive/1gXpVmgekohvrK9iy6yb6Ie1bML8MMGS6" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

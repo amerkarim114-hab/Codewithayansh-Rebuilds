@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LABYRINTH — a 3D maze you can solve · Amer Karim</title>
+<meta name="description" content="A perfect maze generated in the browser and built in 3D: recursive backtracking, instanced walls, a breadth-first solve drawn as a glowing path, and a camera you can walk through it. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#070b10; --panel:rgba(12,18,26,.86); --line:rgba(255,255,255,.10);
+    --ink:#eef6ff; --muted:#93a4b8; --accent:#a3e635; --accent2:#22d3ee;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eef3f8; --panel:rgba(255,255,255,.92); --line:rgba(10,25,40,.12);
+    --ink:#0b1a26; --muted:#54677a; --accent:#4d7c0f; --accent2:#0e7490;
+    --shadow:0 18px 44px rgba(10,30,50,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(163,230,53,.13), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.14), transparent 62%),
+      linear-gradient(180deg,#070b10 0%,#08111a 60%,#0a1620 100%);
+  }
+  html[data-theme="light"] body::before{
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(163,230,53,.26), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.26), transparent 62%),
+      linear-gradient(180deg,#f7fbfd 0%,#eef4f9 60%,#f2f8fa 100%);
+  }
+  #stage{position:fixed; inset:0; z-index:1; display:block; width:100%; height:100%; touch-action:none}
+  header{position:fixed; z-index:4; inset-block-start:0; inset-inline:0; display:flex; align-items:center; gap:10px; padding:16px 20px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#0a1a08; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:13px; letter-spacing:.16em}
+  .brand span span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s}
+  .chip:hover{border-color:var(--accent)}
+  #hud{position:fixed; z-index:4; inset-inline-start:20px; inset-block-end:20px; width:300px; padding:16px; border-radius:18px; background:var(--panel); border:1px solid var(--line); backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 96px); overflow:auto}
+  #hud h2{margin:0 0 4px; font-size:13px; letter-spacing:.14em; text-transform:uppercase}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  label.field{display:block; margin-bottom:9px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:5px}
+  .row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+  .stat b{display:block; font-size:16px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; inset:0; z-index:9; display:none; place-items:center; padding:20px; background:rgba(3,7,12,.66); backdrop-filter:blur(6px)}
+  #about.on{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#08121a; color:#eef6ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0b1a26}
+  .sheet h3{margin:0 0 12px; font-size:18px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; z-index:12; display:none; place-items:center; padding:24px; text-align:center; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback p{color:var(--muted); max-width:420px; margin:10px auto 0; line-height:1.7}
+  .toast{position:fixed; z-index:11; inset-block-end:22px; inset-inline-end:22px; padding:11px 16px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; opacity:0; transform:translateY(8px); transition:.25s; pointer-events:none; box-shadow:var(--shadow)}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+
+#lab .row{display:block}</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D maze"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">LABYRINTH</b><span data-i18n="tagline">A 3D maze · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The algorithm</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">The maze</h2>
+  <p class="sub" data-i18n="panelSub">Carved by recursive backtracking on a grid of cells, then built in 3D with a wall on every edge the carve never crossed. A perfect maze: exactly one path between any two cells, and no loops.</p>
+  <label class="field"><span data-i18n="size">Size</span><output id="outSize">18</output>
+    <input id="rngSize" type="range" min="8" max="34" step="1" value="18" />
+  </label>
+  <label class="field"><span data-i18n="height">Wall height</span><output id="outH">1.00</output>
+    <input id="rngH" type="range" min="0.3" max="2.5" step="0.05" value="1" />
+  </label>
+  <label class="field"><span data-i18n="seed">Seed</span><output id="outSeed">7</output>
+    <input id="rngSeed" type="range" min="1" max="999" step="1" value="7" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSolve" aria-pressed="false" data-i18n="solve">Solve</button>
+    <button class="pill" id="btnWalk" aria-pressed="false" data-i18n="walk">Walk it</button>
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="spin">Rotate</button>
+    <button class="pill" id="btnNew" data-i18n="newMaze">New maze</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stCells">—</b><span data-i18n="statCells">cells</span></div>
+    <div class="stat"><b id="stWalls">—</b><span data-i18n="statWalls">walls</span></div>
+    <div class="stat"><b id="stPath">—</b><span data-i18n="statPath">path</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Maze mathematics lab">
+ <div class="box">
+  <h3>Maze lab: cells, passages, walls and the shortest way out</h3>
+  <p>A perfect maze is a spanning tree of a grid: every cell is reachable and there is exactly one route between any two cells. That one fact gives exact counting laws. The numbers below are not assumed. The page carves real mazes and counts them.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. The laws, counted</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">cells N = n&sup2; &nbsp; passages E = N &minus; 1 &nbsp; inner walls W = (n &minus; 1)&sup2;</div>
+    <p id="p1note"></p><div id="p1now"></div>
+  </div><div><h3 style="font-size:16px">Formula against a real carved maze</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a maze drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">How the maze is carved</h3>
+    <p data-i18n="aboutP1">Start with every cell walled off. Pick a cell, mark it visited, and walk to a random unvisited neighbour, knocking down the wall between the two and moving on. When a cell has no unvisited neighbours left, step back until one does. That is recursive backtracking, and it produces long winding corridors rather than the short dead ends of a random walk.</p>
+    <p data-i18n="aboutP2">Because every cell is visited exactly once and exactly one wall is removed each time a new cell is entered, the result has <code>cells − 1</code> openings: a tree. A tree has exactly one path between any two cells and no loops, which is what makes the maze perfect.</p>
+    <p data-i18n="aboutP3">The solve is a breadth-first search from the entrance, which finds the shortest path through the corridors. The walk mode flies the camera down that path so you can see the maze from the inside, at eye height.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------------- i18n ---------------- */
+const DICT = {
+  en:{
+    brand:'LABYRINTH', tagline:'A 3D maze · Amer Karim',
+    panelTitle:'The maze', panelSub:'Carved by recursive backtracking on a grid of cells, then built in 3D with a wall on every edge the carve never crossed. A perfect maze: exactly one path between any two cells, and no loops.',
+    size:'Size', height:'Wall height', seed:'Seed',
+    solve:'Solve', walk:'Walk it', spin:'Rotate', newMaze:'New maze', save:'Save image',
+    statCells:'cells', statWalls:'walls', statPath:'path', statFps:'fps',
+    aboutTitle:'How the maze is carved',
+    aboutP1:'Start with every cell walled off. Pick a cell, mark it visited, and walk to a random unvisited neighbour, knocking down the wall between the two and moving on. When a cell has no unvisited neighbours left, step back until one does. That is recursive backtracking, and it produces long winding corridors rather than the short dead ends of a random walk.',
+    aboutP2:'Because every cell is visited exactly once and exactly one wall is removed each time a new cell is entered, the result has cells minus one openings: a tree. A tree has exactly one path between any two cells and no loops, which is what makes the maze perfect.',
+    aboutP3:'The solve is a breadth-first search from the entrance, which finds the shortest path through the corridors. The walk mode flies the camera down that path so you can see the maze from the inside, at eye height.',
+    math:'The algorithm', close:'Close', saved:'Image saved', newOne:'New maze',
+    fbTitle:'This needs WebGL', fbText:'Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.'
+  },
+  ar:{
+    brand:'متاهة', tagline:'متاهة ثلاثية الأبعاد · عامر كريم',
+    panelTitle:'المتاهة', panelSub:'محفورة بالتراجع العودي على شبكة خلايا، وبعدين مبنية بثلاثة أبعاد بحيطة على كل حرف الحفر ما عداهوش. متاهة كاملة: مسار واحد بس بين أي خليتين، ومفيش حلقات مقفولة.',
+    size:'الحجم', height:'ارتفاع الحيطة', seed:'البذرة',
+    solve:'حلّها', walk:'امشي فيها', spin:'دوران', newMaze:'متاهة جديدة', save:'حفظ صورة',
+    statCells:'خلايا', statWalls:'حيطان', statPath:'المسار', statFps:'إطار/ث',
+    aboutTitle:'المتاهة بتتحفر إزاي',
+    aboutP1:'ابدأ وكل خلية مسدودة بحيطان. اختار خلية، علّمها إنها اتزارت، وامشي لخلية مجاورة ما اتزارتش، هد الحيطة اللي بينهم وكمّل. لما تخلص الجيران، ارجع لورا لحد ما تلاقي خلية ليها جار جديد. ده اسمه التراجع العودي، وبيطلع ممرات طويلة متعرجة مش نهايات قصيرة زي المشي العشوائي.',
+    aboutP2:'علشان كل خلية بتتزار مرة واحدة بس وحيطة واحدة بتتهد كل مرة تدخل خلية جديدة، الناتج فيه عدد خلايا ناقص واحد فتحة: شجرة. والشجرة ليها مسار واحد بس بين أي خليتين ومفيش فيها حلقات، وده اللي بيخلي المتاهة كاملة.',
+    aboutP3:'الحل بحث بالعرض من المدخل، وده بيلاقي أقصر مسار في الممرات. وضع المشي بيطير الكاميرا على المسار ده علشان تشوف المتاهة من جوه على ارتفاع العين.',
+    math:'الخوارزمية', close:'إغلاق', saved:'تم حفظ الصورة', newOne:'متاهة جديدة',
+    fbTitle:'محتاج WebGL', fbText:'المتصفح مقدرش يبدأ سياق ثلاثي الأبعاد. جرّب كروم أو فايرفوكس أو سفاري حديث مع تشغيل تسريع الرسومات.'
+  }
+};
+let lang='en';
+const t = k => DICT[lang][k] ?? DICT.en[k];
+function applyLang(next){
+  lang = next;
+  const ar = lang==='ar';
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = DICT[lang][el.getAttribute('data-i18n')];
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.getElementById('btnLang').textContent = ar?'English':'العربية';
+  try{ localStorage.setItem('labyrinth.lang', lang); }catch(e){}
+}
+function applyTheme(next){
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('labyrinth.theme', next); }catch(e){}
+}
+
+/* ==MAZE CORE== */
+/* Maze generation and solving, dependency free, so it can be tested in node. */
+const MAZE = (() => {
+  function makeRng(seed){
+    let s = (seed >>> 0) || 1;
+    return function(){
+      s ^= s << 13; s >>>= 0;
+      s ^= s >>> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  /* walls[i] is a 4-bit mask: 1 north, 2 east, 4 south, 8 west. Set means walled. */
+  function carve(n, seed){
+    const rng = makeRng(seed);
+    const walls = new Uint8Array(n*n).fill(15);
+    const seen = new Uint8Array(n*n);
+    const stack = [];
+    const idx = (x,y) => y*n + x;
+    let cx = 0, cy = 0;
+    seen[idx(cx,cy)] = 1;
+    let visited = 1;
+    const DIRS = [[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];  // dx,dy,wall,opposite
+    while(visited < n*n){
+      const options = [];
+      for(const d of DIRS){
+        const nx = cx + d[0], ny = cy + d[1];
+        if(nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+        if(seen[idx(nx,ny)]) continue;
+        options.push([nx, ny, d[2], d[3]]);
+      }
+      if(options.length){
+        const pick = options[Math.floor(rng()*options.length)];
+        walls[idx(cx,cy)] &= ~pick[2];
+        walls[idx(pick[0],pick[1])] &= ~pick[3];
+        stack.push([cx,cy]);
+        cx = pick[0]; cy = pick[1];
+        seen[idx(cx,cy)] = 1;
+        visited++;
+      } else if(stack.length){
+        const back = stack.pop();
+        cx = back[0]; cy = back[1];
+      } else break;
+    }
+    return {n, walls};
+  }
+
+  /* breadth-first solve from (0,0) to (n-1,n-1) */
+  function solve(maze){
+    const {n, walls} = maze;
+    const idx = (x,y) => y*n + x;
+    const prev = new Int32Array(n*n).fill(-1);
+    const seen = new Uint8Array(n*n);
+    const q = [0];
+    seen[0] = 1;
+    const DIRS = [[0,-1,1],[1,0,2],[0,1,4],[-1,0,8]];
+    while(q.length){
+      const cur = q.shift();
+      const x = cur % n, y = (cur - x)/n;
+      if(cur === n*n-1) break;
+      for(const d of DIRS){
+        if(walls[cur] & d[2]) continue;      // walled
+        const nx = x + d[0], ny = y + d[1];
+        if(nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+        const ni = idx(nx,ny);
+        if(seen[ni]) continue;
+        seen[ni] = 1;
+        prev[ni] = cur;
+        q.push(ni);
+      }
+    }
+    const path = [];
+    let cur = n*n-1;
+    if(!seen[cur]) return path;
+    while(cur !== -1){ path.push(cur); cur = prev[cur]; }
+    return path.reverse();
+  }
+
+  /* counts used by the readouts, and by the tests */
+  function openEdges(maze){
+    const {n, walls} = maze;
+    let open = 0;
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+      const i = y*n + x;
+      if(x < n-1 && !(walls[i] & 2)) open++;
+      if(y < n-1 && !(walls[i] & 4)) open++;
+    }
+    return open;
+  }
+  function wallSegments(maze){
+    const {n, walls} = maze;
+    let count = 0;
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+      const i = y*n + x;
+      if(walls[i] & 1) count++;
+      if(walls[i] & 8) count++;
+      if(y === n-1 && (walls[i] & 4)) count++;
+      if(x === n-1 && (walls[i] & 2)) count++;
+    }
+    return count;
+  }
+  /* every cell reachable from the entrance? */
+  function connected(maze){
+    const {n, walls} = maze;
+    const seen = new Uint8Array(n*n);
+    const stack = [0];
+    seen[0] = 1;
+    let count = 1;
+    const DIRS = [[0,-1,1],[1,0,2],[0,1,4],[-1,0,8]];
+    while(stack.length){
+      const cur = stack.pop();
+      const x = cur % n, y = (cur - x)/n;
+      for(const d of DIRS){
+        if(walls[cur] & d[2]) continue;
+        const nx = x + d[0], ny = y + d[1];
+        if(nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+        const ni = y*n + x + d[0] + d[1]*n;
+        if(seen[ni]) continue;
+        seen[ni] = 1; count++;
+        stack.push(ni);
+      }
+    }
+    return count === n*n;
+  }
+  return { carve, solve, openEdges, wallSegments, connected, makeRng };
+})();
+/* ==END MAZE CORE== */
+
+/* ---------------- state ---------------- */
+const state = { n:18, height:1, seed:7, solve:false, walk:false, spin:true };
+let maze = MAZE.carve(state.n, state.seed);
+let path = MAZE.solve(maze);
+
+/* ---------------- scene ---------------- */
+const canvas = document.getElementById('stage');
+let renderer;
+try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true, powerPreference:'high-performance'}); }
+catch(e){ document.getElementById('fallback').classList.add('on'); }
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(52, innerWidth/innerHeight, 0.05, 400);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .08;
+controls.autoRotate = true; controls.autoRotateSpeed = .4;
+
+scene.add(new THREE.AmbientLight(0xffffff, .55));
+const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(12, 26, 10); scene.add(key);
+const rim = new THREE.DirectionalLight(0x22d3ee, .8); rim.position.set(-14, 8, -12); scene.add(rim);
+
+const root = new THREE.Group();
+scene.add(root);
+
+const CELL = 1.6;
+const wallMat = new THREE.MeshStandardMaterial({color:0x8fa3b8, roughness:.72, metalness:.12});
+const floorMat = new THREE.MeshStandardMaterial({color:0x12212e, roughness:.9, metalness:.05});
+const pathMat = new THREE.MeshStandardMaterial({color:0xa3e635, emissive:0x3f6212, roughness:.4, metalness:.1});
+const endMat = new THREE.MeshStandardMaterial({color:0x22d3ee, emissive:0x0e7490, roughness:.35, metalness:.2});
+
+let mazeGroup = new THREE.Group();
+root.add(mazeGroup);
+let pathGroup = new THREE.Group();
+root.add(pathGroup);
+
+const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+
+function clearGroup(g){
+  g.traverse(o => { if(o.isMesh && o.geometry !== boxGeo) o.geometry.dispose(); });
+  while(g.children.length) g.remove(g.children[0]);
+}
+
+function build(){
+  clearGroup(mazeGroup);
+  clearGroup(pathGroup);
+  const {n, walls} = maze;
+  const off = (n*CELL)/2;
+
+  // floor
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(n*CELL, 0.2, n*CELL), floorMat);
+  floor.position.set(0, -0.1, 0);
+  mazeGroup.add(floor);
+
+  // walls, one thin box per walled edge
+  const t = 0.14, h = state.height;
+  const addWall = (x, z, w, d) => {
+    const m = new THREE.Mesh(boxGeo, wallMat);
+    m.scale.set(w, h, d);
+    m.position.set(x, h/2, z);
+    mazeGroup.add(m);
+  };
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    const i = y*n + x;
+    const cx = x*CELL - off + CELL/2;
+    const cz = y*CELL - off + CELL/2;
+    if(walls[i] & 1) addWall(cx, cz - CELL/2, CELL, t);
+    if(walls[i] & 8) addWall(cx - CELL/2, cz, t, CELL);
+    if(y === n-1 && (walls[i] & 4)) addWall(cx, cz + CELL/2, CELL, t);
+    if(x === n-1 && (walls[i] & 2)) addWall(cx + CELL/2, cz, t, CELL);
+  }
+
+  // the solved path, drawn as a low glowing ribbon of tiles
+  if(state.solve && path.length){
+    for(let k=0;k<path.length;k++){
+      const i = path[k];
+      const x = (i % n), y = Math.floor(i/n);
+      const tile = new THREE.Mesh(boxGeo, pathMat);
+      tile.scale.set(CELL*0.42, 0.06, CELL*0.42);
+      tile.position.set(x*CELL - off + CELL/2, 0.06, y*CELL - off + CELL/2);
+      pathGroup.add(tile);
+    }
+    // start and end markers
+    const start = new THREE.Mesh(new THREE.SphereGeometry(CELL*0.16, 16, 12), endMat);
+    start.position.set(-off + CELL/2, 0.24, -off + CELL/2);
+    pathGroup.add(start);
+    const end = new THREE.Mesh(new THREE.SphereGeometry(CELL*0.16, 16, 12), endMat);
+    end.position.set(off - CELL/2, 0.24, off - CELL/2);
+    pathGroup.add(end);
+  }
+
+  // frame the camera on the whole board
+  const span = n*CELL;
+  if(!state.walk){
+    controls.autoRotate = state.spin;
+    camera.position.set(span*0.72, span*0.86, span*0.96);
+    controls.target.set(0, 0, 0);
+    camera.fov = 52; camera.updateProjectionMatrix();
+  }
+
+  document.getElementById('stCells').textContent = n*n;
+  document.getElementById('stWalls').textContent = MAZE.wallSegments(maze);
+  document.getElementById('stPath').textContent = path.length ? path.length : '—';
+}
+
+/* ---------------- walk mode ---------------- */
+let walkT = 0;
+function walkStep(dt){
+  if(!path.length) return;
+  const {n} = maze;
+  const off = (n*CELL)/2;
+  walkT += dt * 0.9;
+  const total = path.length - 1;
+  if(total < 1) return;
+  const f = Math.min(total, walkT % (total + 6));
+  const k = Math.floor(f);
+  const frac = f - k;
+  const iA = path[Math.min(k, total)];
+  const iB = path[Math.min(k+1, total)];
+  const ax = (iA % n)*CELL - off + CELL/2, az = Math.floor(iA/n)*CELL - off + CELL/2;
+  const bx = (iB % n)*CELL - off + CELL/2, bz = Math.floor(iB/n)*CELL - off + CELL/2;
+  const px = ax + (bx-ax)*frac, pz = az + (bz-az)*frac;
+  const eye = Math.min(1.05, state.height*0.62);
+  camera.position.set(px, eye, pz);
+  const look = new THREE.Vector3(bx, eye, bz);
+  camera.lookAt(look);
+}
+
+/* ---------------- ui ---------------- */
+const $ = id => document.getElementById(id);
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('show'), 1600);
+}
+function rebuild(){
+  maze = MAZE.carve(state.n, state.seed);
+  path = MAZE.solve(maze);
+  build();
+}
+
+$('rngSize').addEventListener('input', e => { state.n = +e.target.value; $('outSize').textContent = state.n; rebuild(); });
+$('rngH').addEventListener('input', e => { state.height = +e.target.value; $('outH').textContent = state.height.toFixed(2); build(); });
+$('rngSeed').addEventListener('input', e => { state.seed = +e.target.value; $('outSeed').textContent = state.seed; rebuild(); });
+$('btnSolve').addEventListener('click', e => {
+  state.solve = !state.solve;
+  e.currentTarget.setAttribute('aria-pressed', String(state.solve));
+  build();
+});
+$('btnWalk').addEventListener('click', e => {
+  state.walk = !state.walk;
+  e.currentTarget.setAttribute('aria-pressed', String(state.walk));
+  controls.enabled = !state.walk;
+  controls.autoRotate = state.walk ? false : state.spin;
+  if(state.walk){
+    state.solve = true; $('btnSolve').setAttribute('aria-pressed','true');
+    walkT = 0;
+    build();
+    camera.fov = 70; camera.updateProjectionMatrix();
+  } else {
+    camera.fov = 52; camera.updateProjectionMatrix();
+    build();
+  }
+});
+$('btnSpin').addEventListener('click', e => {
+  state.spin = !state.spin;
+  controls.autoRotate = state.spin && !state.walk;
+  e.currentTarget.setAttribute('aria-pressed', String(state.spin));
+});
+$('btnNew').addEventListener('click', () => {
+  state.seed = (state.seed * 7919 + 13) % 999 + 1;
+  $('rngSeed').value = state.seed; $('outSeed').textContent = state.seed;
+  rebuild();
+  toast(t('newOne'));
+});
+$('btnShot').addEventListener('click', () => {
+  renderer.render(scene, camera);
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = 'labyrinth-amer-karim.png';
+  a.click();
+  toast(t('saved'));
+});
+$('btnAbout').addEventListener('click', () => $('about').classList.add('on'));
+$('btnCloseAbout').addEventListener('click', () => $('about').classList.remove('on'));
+$('about').addEventListener('click', e => { if(e.target === $('about')) $('about').classList.remove('on'); });
+$('btnLang').addEventListener('click', () => applyLang(lang === 'en' ? 'ar' : 'en'));
+$('btnTheme').addEventListener('click', () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+});
+
+/* ---------------- loop ---------------- */
+let last = performance.now(), fps = 60, fpsAcc = 0, fpsN = 0, statT = 0;
+function frame(now){
+  const dt = Math.min(0.05, (now-last)/1000); last = now;
+  fpsAcc += dt; fpsN++;
+  if(fpsAcc > 0.4){ fps = fpsN/fpsAcc; fpsAcc = 0; fpsN = 0; }
+  if(state.walk) walkStep(dt);
+  else controls.update();
+  renderer.render(scene, camera);
+  if(now - statT > 300){ statT = now; $('stFps').textContent = Math.round(fps); }
+  requestAnimationFrame(frame);
+}
+function resize(){
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1, 2));
+  renderer.setSize(innerWidth, innerHeight, false);
+}
+addEventListener('resize', resize);
+resize();
+
+try{
+  const sl = localStorage.getItem('labyrinth.lang'); if(sl) applyLang(sl);
+  const th = localStorage.getItem('labyrinth.theme'); if(th) applyTheme(th);
+}catch(e){}
+build();
+requestAnimationFrame(frame);
+</script>
+<script>
+/* Ambient sound: synthesized with Web Audio, no samples. Starts on first click. */
+(function(){
+  var P = {"vol": 0.5, "lfo": 0.04, "tones": [{"f": 55, "g": 0.2}, {"f": 58, "g": 0.14}, {"f": 82.4, "g": 0.05}], "noise": {"f": 300, "g": 0.2, "sweep": 0.03}, "tick": {"f": 900, "g": 0.12, "every": 3700}};
+  var ctx=null, master=null, on=false, nodes=[];
+  var btn=document.createElement('button');
+  btn.id='ambBtn'; btn.type='button'; btn.setAttribute('aria-pressed','false');
+  btn.textContent='Sound off';
+  btn.style.cssText='position:fixed;z-index:20;inset-inline-end:18px;inset-block-end:18px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,24,.72);color:#dfe6f5;font:600 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)';
+  document.body.appendChild(btn);
+  function build(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    P.tones.forEach(function(t,i){
+      var o=ctx.createOscillator(); o.type=t.type||'sine'; o.frequency.value=t.f;
+      var g=ctx.createGain(); g.gain.value=t.g;
+      var l=ctx.createOscillator(); l.frequency.value=(P.lfo||0.07)*(1+i*0.37);
+      var lg=ctx.createGain(); lg.gain.value=t.g*0.45; l.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(); l.start();
+    });
+    if(P.noise){
+      var len=ctx.sampleRate*3, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0), last=0;
+      for(var k=0;k<len;k++){var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[k]=last*3.5;}
+      var n=ctx.createBufferSource(); n.buffer=b; n.loop=true;
+      var f=ctx.createBiquadFilter(); f.type=P.noise.type||'lowpass'; f.frequency.value=P.noise.f; f.Q.value=P.noise.q||0.7;
+      var ng=ctx.createGain(); ng.gain.value=P.noise.g;
+      var sw=ctx.createOscillator(); sw.frequency.value=P.noise.sweep||0.05;
+      var sg=ctx.createGain(); sg.gain.value=P.noise.f*0.5; sw.connect(sg); sg.connect(f.frequency);
+      n.connect(f); f.connect(ng); ng.connect(master); n.start(); sw.start();
+    }
+    if(P.tick){
+      (function tick(){
+        if(!ctx) return;
+        if(on){
+          var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+          o.frequency.value=P.tick.f; g.gain.setValueAtTime(P.tick.g,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t+0.08);
+        }
+        setTimeout(tick,P.tick.every);
+      })();
+    }
+    return true;
+  }
+  btn.addEventListener('click',function(){
+    if(!ctx && !build()) return;
+    on=!on;
+    if(ctx.state==='suspended') ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(on?P.vol:0,ctx.currentTime+1.2);
+    btn.textContent=on?'Sound on':'Sound off';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+})();
+</script>
+
+<script>window.MAZE=(() => {
+  function makeRng(seed){
+    let s = (seed >>> 0) || 1;
+    return function(){
+      s ^= s << 13; s >>>= 0;
+      s ^= s >>> 17;
+      s ^= s << 5; s >>>= 0;
+      return s / 4294967296;
+    };
+  }
+
+  /* walls[i] is a 4-bit mask: 1 north, 2 east, 4 south, 8 west. Set means walled. */
+  function carve(n, seed){
+    const rng = makeRng(seed);
+    const walls = new Uint8Array(n*n).fill(15);
+    const seen = new Uint8Array(n*n);
+    const stack = [];
+    const idx = (x,y) => y*n + x;
+    let cx = 0, cy = 0;
+    seen[idx(cx,cy)] = 1;
+    let visited = 1;
+    const DIRS = [[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];  // dx,dy,wall,opposite
+    while(visited < n*n){
+      const options = [];
+      for(const d of DIRS){
+        const nx = cx + d[0], ny = cy + d[1];
+        if(nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+        if(seen[idx(nx,ny)]) continue;
+        options.push([nx, ny, d[2], d[3]]);
+      }
+      if(options.length){
+        const pick = options[Math.floor(rng()*options.length)];
+        walls[idx(cx,cy)] &= ~pick[2];
+        walls[idx(pick[0],pick[1])] &= ~pick[3];
+        stack.push([cx,cy]);
+        cx = pick[0]; cy = pick[1];
+        seen[idx(cx,cy)] = 1;
+        visited++;
+      } else if(stack.length){
+        const back = stack.pop();
+        cx = back[0]; cy = back[1];
+      } else break;
+    }
+    return {n, walls};
+  }
+
+  /* breadth-first solve from (0,0) to (n-1,n-1) */
+  function solve(maze){
+    const {n, walls} = maze;
+    const idx = (x,y) => y*n + x;
+    const prev = new Int32Array(n*n).fill(-1);
+    const seen = new Uint8Array(n*n);
+    const q = [0];
+    seen[0] = 1;
+    const DIRS = [[0,-1,1],[1,0,2],[0,1,4],[-1,0,8]];
+    while(q.length){
+      const cur = q.shift();
+      const x = cur % n, y = (cur - x)/n;
+      if(cur === n*n-1) break;
+      for(const d of DIRS){
+        if(walls[cur] & d[2]) continue;      // walled
+        const nx = x + d[0], ny = y + d[1];
+        if(nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+        const ni = idx(nx,ny);
+        if(seen[ni]) continue;
+        seen[ni] = 1;
+        prev[ni] = cur;
+        q.push(ni);
+      }
+    }
+    const path = [];
+    let cur = n*n-1;
+    if(!seen[cur]) return path;
+    while(cur !== -1){ path.push(cur); cur = prev[cur]; }
+    return path.reverse();
+  }
+
+  /* counts used by the readouts, and by the tests */
+  function openEdges(maze){
+    const {n, walls} = maze;
+    let open = 0;
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+      const i = y*n + x;
+      if(x < n-1 && !(walls[i] & 2)) open++;
+      if(y < n-1 && !(walls[i] & 4)) open++;
+    }
+    return open;
+  }
+  function wallSegments(maze){
+    const {n, walls} = maze;
+    let count = 0;
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+      const i = y*n + x;
+      if(walls[i] & 1) count++;
+      if(walls[i] & 8) count++;
+      if(y === n-1 && (walls[i] & 4)) count++;
+      if(x === n-1 && (walls[i] & 2)) count++;
+    }
+    return count;
+  }
+  /* every cell reachable from the entrance? */
+  function connected(maze){
+    const {n, walls} = maze;
+    const seen = new Uint8Array(n*n);
+    const stack = [0];
+    seen[0] = 1;
+    let count = 1;
+    const DIRS = [[0,-1,1],[1,0,2],[0,1,4],[-1,0,8]];
+    while(stack.length){
+      const cur = stack.pop();
+      const x = cur % n, y = (cur - x)/n;
+      for(const d of DIRS){
+        if(walls[cur] & d[2]) continue;
+        const nx = x + d[0], ny = y + d[1];
+        if(nx < 0 || ny < 0 || nx >= n || ny >= n) continue;
+        const ni = y*n + x + d[0] + d[1]*n;
+        if(seen[ni]) continue;
+        seen[ni] = 1; count++;
+        stack.push(ni);
+      }
+    }
+    return count === n*n;
+  }
+  return { carve, solve, openEdges, wallSegments, connected, makeRng };
+})();</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){
+const M=()=>window.MAZE;
+/* draw an n x n real maze (seeded), flood-fill explore by BFS, then the shortest path, then a walker */
+function bfsInfo(n,seed){const m=M().carve(n,seed);const path=M().solve(m);
+  const order=[];const seen=new Uint8Array(n*n);const q=[0];seen[0]=1;const D=[[0,-1,1],[1,0,2],[0,1,4],[-1,0,8]];
+  while(q.length){const c=q.shift();order.push(c);const x=c%n,y=(c-x)/n;for(const d of D){if(m.walls[c]&d[2])continue;const nx=x+d[0],ny=y+d[1];if(nx<0||ny<0||nx>=n||ny>=n)continue;const ni=ny*n+nx;if(seen[ni])continue;seen[ni]=1;q.push(ni);}}
+  return {m,path,order};}
+function drawMaze(c,W,H,t,n,seed,st,lines){
+  c.fillStyle='#05070f';c.fillRect(0,0,W,H);
+  n=Math.max(2,Math.min(40,Math.round(n)));
+  if(st.n!==n||st.seed!==seed){st.n=n;st.seed=seed;st.info=bfsInfo(n,seed);}
+  const {m,path,order}=st.info;const S=Math.floor(Math.min(H-24,W*0.5)/n),ox=14,oy=10;
+  const loop=10,ph=(t%loop)/loop;const exp=Math.min(order.length,Math.floor(order.length*Math.min(1,ph/0.55)));
+  c.fillStyle='rgba(56,189,248,.28)';for(let i=0;i<exp;i++){const k=order[i];c.fillRect(ox+(k%n)*S,oy+Math.floor(k/n)*S,S,S);}
+  let wk=-1;if(ph>0.55){const f=Math.min(1,(ph-0.55)/0.4)*(path.length-1);const i=Math.floor(f);
+    c.strokeStyle='#a3e635';c.lineWidth=Math.max(2,S/4);c.beginPath();for(let j=0;j<=i;j++){const k=path[j];const px=ox+(k%n+.5)*S,py=oy+(Math.floor(k/n)+.5)*S;j?c.lineTo(px,py):c.moveTo(px,py);}
+    const a=path[i],b=path[Math.min(i+1,path.length-1)],fr=f-i;const px=ox+((a%n)*(1-fr)+(b%n)*fr+.5)*S,py=oy+(Math.floor(a/n)*(1-fr)+Math.floor(b/n)*fr+.5)*S;c.lineTo(px,py);c.stroke();
+    c.fillStyle='#fff';c.beginPath();c.arc(px,py,Math.max(3,S/3),0,7);c.fill();wk=i;}
+  c.strokeStyle='#cbd5e1';c.lineWidth=Math.max(1,Math.min(2.5,S/8));c.beginPath();
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const w=m.walls[y*n+x],X=ox+x*S,Y=oy+y*S;
+    if(w&1){c.moveTo(X,Y);c.lineTo(X+S,Y);} if(w&8){c.moveTo(X,Y);c.lineTo(X,Y+S);}
+    if(y===n-1&&(w&4)){c.moveTo(X,Y+S);c.lineTo(X+S,Y+S);} if(x===n-1&&(w&2)){c.moveTo(X+S,Y);c.lineTo(X+S,Y+S);}}
+  c.stroke();
+  c.fillStyle='#9fb0cf';c.font='13px sans-serif';const tx=ox+n*S+22;
+  lines(st,{exp,wk,path,order,n}).forEach((s,i)=>c.fillText(s,tx,28+i*20));
+  c.fillStyle='#6b7a99';c.font='11px sans-serif';c.fillText('blue = cells the search has explored, green = shortest path',14,H-6);
+}
+const F=x=>(+x.toPrecision(5)).toString();
+const mk=(extra)=>(cv,W,H,t,V,st)=>drawMaze(cv.getContext?cv:cv,W,H,t,V.n,V.seed||7,st,(s,i)=>extra(V,s,i));
+const info=(n,seed)=>bfsInfo(n,seed||7);
+window.MZ={info,F,drawMaze};
+window.MAZE_EQS=[
+ {name:'Cells: N = n × n',law:'N = n^2',vars:{N:{label:'Number of cells',unit:'cells'},n:{label:'Cells along one side',unit:'cells'}},forms:{N:'n^2',n:'sqrt(N)'},ex:{unknown:'N',vals:{n:10}},note:'A square grid has n rows and n columns. Every cell is visited once by the carving algorithm.',prep:V=>{if(V.n===undefined)V.n=Math.round(Math.sqrt(V.N));},
+  vis:mk((V,s,i)=>['n = '+F(V.n)+' per side','cells N = '+F(V.N),'explored now: '+i.exp+' / '+i.order.length])},
+ {name:'Passages: E = N − 1',law:'E = n^2-1',vars:{E:{label:'Open passages between cells',unit:'passages'},n:{label:'Cells along one side',unit:'cells'}},forms:{E:'n^2-1',n:'sqrt(E+1)'},ex:{unknown:'E',vals:{n:10}},note:'The carving enters each cell except the first by knocking down exactly one wall, so a maze of N cells has N − 1 passages. A graph with N points and N − 1 links that is connected is a tree.',prep:V=>{if(V.n===undefined)V.n=Math.round(Math.sqrt(V.E+1));},
+  vis:mk((V,s,i)=>{const r=window.MAZE.openEdges(s.info.m);return ['n = '+F(V.n),'formula E = '+F(V.E),'counted in this maze: '+r,r===V.E?'they match':'(rounded size)'];})},
+ {name:'Inner walls: W = (n − 1)²',law:'W = (n-1)^2',vars:{W:{label:'Inner walls left standing',unit:'walls'},n:{label:'Cells along one side',unit:'cells'}},forms:{W:'(n-1)^2',n:'sqrt(W)+1'},ex:{unknown:'W',vals:{n:10}},note:'A grid has 2n(n − 1) inner wall slots. The maze removes n² − 1 of them, which leaves 2n(n − 1) − (n² − 1) = (n − 1)². The outer border is not counted.',prep:V=>{if(V.n===undefined)V.n=Math.round(Math.sqrt(V.W)+1);},
+  vis:mk((V,s,i)=>{const n=s.n,m=s.info.m;const slots=2*n*(n-1),open=window.MAZE.openEdges(m);return ['n = '+n,'wall slots 2n(n-1) = '+slots,'passages removed = '+open,'walls left = '+(slots-open),'formula (n-1)² = '+F((n-1)*(n-1))];})},
+ {name:'Walking time: t = L × s / v',law:'t = L*s/v',vars:{t:{label:'Time',unit:'s'},L:{label:'Steps along the path (cell to cell)',unit:'steps'},s:{label:'Length of one step (cell size)',unit:'m'},v:{label:'Walking speed',unit:'m/s'}},forms:{t:'L*s/v',L:'t*v/s',s:'t*v/L',v:'L*s/t'},ex:{unknown:'t',vals:{L:60,s:2,v:1.4}},note:'Distance = steps × cell size. Time = distance / speed. A typical walking speed is about 1.4 m/s.',
+  vis:(cv,W,H,t,V,st)=>{cv.fillStyle='#05070f';cv.fillRect(0,0,W,H);const loop=8,ph=Math.min(1,((t%(loop+1))/loop));const d=V.L*V.s,x0=40,x1=W-40;
+    cv.strokeStyle='#475569';cv.lineWidth=6;cv.beginPath();cv.moveTo(x0,H/2);cv.lineTo(x1,H/2);cv.stroke();
+    const n=Math.min(40,Math.floor(V.L));cv.strokeStyle='#94a3b8';cv.lineWidth=1;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;cv.beginPath();cv.moveTo(x,H/2-8);cv.lineTo(x,H/2+8);cv.stroke();}
+    cv.fillStyle='#a3e635';cv.beginPath();cv.arc(x0+(x1-x0)*ph,H/2,10,0,7);cv.fill();cv.fillStyle='#9fb0cf';cv.font='13px sans-serif';
+    cv.fillText('distance = '+F(d)+' m   speed = '+F(V.v)+' m/s',40,40);cv.fillText('time needed t = '+F(V.t)+' s',40,62);cv.fillText('elapsed in the run (real seconds): '+F(V.t*ph)+' s   walked: '+F(d*ph)+' m',40,H-30);}},
+ {name:'Share of the maze on the path: P = L / N × 100',law:'P = L/N*100',vars:{P:{label:'Share of cells on the shortest path',unit:'%'},L:{label:'Cells on the shortest path',unit:'cells'},N:{label:'Number of cells',unit:'cells'}},forms:{P:'L/N*100',L:'P*N/100',N:'L*100/P'},ex:{unknown:'P',vals:{L:29,N:225}},note:'How much of the maze you actually walk if you take the best route.',prep:V=>{V.n=Math.max(2,Math.round(Math.sqrt(V.N)));},
+  vis:mk((V,s,i)=>['N = '+F(V.N)+' cells','path cells L = '+F(V.L),'P = '+F(V.P)+' %','real path in this seed: '+s.info.path.length+' cells'])}
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);const F=window.MZ.F;
+const val=(id,d)=>{const e=$(id);return e?+e.value:d;};
+function stats(n,seed){const I=window.MZ.info(n,seed),m=I.m;const open=window.MAZE.openEdges(m);let dead=0;
+  for(let i=0;i<n*n;i++){const w=m.walls[i];const o=4-((w&1?1:0)+(w&2?1:0)+(w&4?1:0)+(w&8?1:0));if(o===1)dead++;}
+  return {cells:n*n,open,walls:2*n*(n-1)-open,path:I.path.length,steps:I.path.length-1,explored:I.order.length,dead,conn:window.MAZE.connected(m)};}
+function table(){
+  const n=val('rngSize',12),seed=val('rngSeed',7),s=stats(n,seed);
+  $('p1note').innerHTML='<b>The maze on screen: size '+n+', seed '+seed+'.</b> It has '+s.cells+' cells and '+s.open+' passages (formula n&sup2; &minus; 1 = '+(n*n-1)+'). '+s.walls+' inner walls stand (formula (n &minus; 1)&sup2; = '+((n-1)*(n-1))+'). The shortest route from the entrance to the exit crosses '+s.path+' cells, which is '+s.steps+' steps. '+s.dead+' cells are dead ends. All cells reachable: '+(s.conn?'yes':'no')+'.';
+  $('p1now').innerHTML='<p>Press Escape to go back and change the size slider: these numbers update the next time you open this panel.</p>';
+  let h='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><td><b>size n</b></td><td><b>N counted</b></td><td><b>E counted</b></td><td><b>E = N&minus;1</b></td><td><b>W counted</b></td><td><b>(n&minus;1)&sup2;</b></td></tr>';
+  let ok=true;for(const k of [3,5,10,20,40]){const r=stats(k,7);const e=(r.open===k*k-1),w=(r.walls===(k-1)*(k-1));ok=ok&&e&&w&&r.cells===k*k;h+='<tr><td>'+k+'</td><td>'+r.cells+'</td><td>'+r.open+'</td><td>'+(k*k-1)+'</td><td>'+r.walls+'</td><td>'+((k-1)*(k-1))+'</td></tr>';}
+  $('p1tab').innerHTML=h+'</table><p>Every row agrees: '+(ok?'yes, checked by the code just now.':'NO, mismatch!')+'</p>';
+}
+function solved(){
+  const n1=10,s1=stats(n1,7),n2=15,s2=stats(n2,7),L=s2.steps,cs=2,v=1.4,d=L*cs,t=d/v;
+  $('sp1').innerHTML='<h3 style="font-size:16px">Problem 1: size a maze</h3>'+
+   '<p><b>Given:</b> a square maze with 10 cells on each side, with one route between any two cells.</p><p><b>Find:</b> the number of cells, passages and inner walls.</p>'+
+   '<div class="law">N = n&sup2; = 10&sup2; = <b>'+F(n1*n1)+'</b> cells</div>'+
+   '<div class="law">E = N &minus; 1 = '+F(n1*n1)+' &minus; 1 = <b>'+F(n1*n1-1)+'</b> passages</div>'+
+   '<div class="law">W = (n &minus; 1)&sup2; = 9&sup2; = <b>'+F(81)+'</b> inner walls</div>'+
+   '<p>Check by carving a real 10 &times; 10 maze (seed 7) and counting: '+s1.cells+' cells, '+s1.open+' passages, '+s1.walls+' inner walls. They match the formulas.</p><div class="row"><button class="pill" id="sp1go">Show it in the maze</button></div>';
+  $('sp2').innerHTML='<h3 style="font-size:16px">Problem 2: how long to walk out</h3>'+
+   '<p><b>Given:</b> a 15 &times; 15 maze (seed 7). The shortest route found by breadth-first search crosses '+s2.path+' cells, so '+L+' steps. Assume each cell is 2 m long (our assumption) and you walk at 1.4 m/s.</p><p><b>Find:</b> the distance and the time.</p>'+
+   '<div class="law">distance = L &times; s = '+L+' &times; 2 = <b>'+F(d)+' m</b></div>'+
+   '<div class="law">t = distance / v = '+F(d)+' / 1.4 = <b>'+F(t)+' s</b></div>'+
+   '<div class="law">share of cells on the path = '+s2.path+' / '+s2.cells+' = <b>'+F(100*s2.path/s2.cells)+' %</b></div>'+
+   '<p>The step count comes from the real search on this maze. Cell size and walking speed are assumptions you can change in the solver.</p><div class="row"><button class="pill" id="sp2go">Show it in the maze</button></div>';
+  const go=(n,seed)=>{const a=$('rngSize'),b=$('rngSeed');a.value=n;b.value=seed;a.dispatchEvent(new Event('input'));b.dispatchEvent(new Event('input'));$('lab').classList.remove('open');};
+  $('sp1go').onclick=()=>go(n1,7);$('sp2go').onclick=()=>{go(n2,7);const w=$('btnWalk');if(w&&w.getAttribute('aria-pressed')!=='true')w.click();};
+}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+  if(b.dataset.pane==='p1')table();if(b.dataset.pane==='p2')solved();if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.MAZE_EQS);}
+});
+const open=()=>{$('lab').classList.add('open');table();};
+$('btnLearn').onclick=open;$('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+})();
+</script>
+<a id="colablink" href="https://colab.research.google.com/drive/1TzLKwUTYPUrLuKG-KT13EwrzcG2rgzEB" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:56px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

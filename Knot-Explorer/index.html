@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KNOT — torus knots, genus, crossings and solver · Amer Karim</title>
+<meta name="description" content="A 3D torus-knot explorer: change the winding numbers and watch a real tube geometry rebuild, with curvature colouring and a length readout. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#05060c; --panel:rgba(13,16,28,.86); --line:rgba(255,255,255,.10);
+    --ink:#eef2ff; --muted:#96a0bd; --accent:#fb7185; --accent2:#38bdf8;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#f1f1f9; --panel:rgba(255,255,255,.9); --line:rgba(10,15,35,.12);
+    --ink:#0c1222; --muted:#5a6480; --accent:#be123c; --accent2:#0369a1;
+    --shadow:0 18px 44px rgba(20,30,60,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0}
+  body{font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  #stage{position:fixed; inset:0; display:block}
+  header{position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:14px; padding:16px 22px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#04070d; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:14px; letter-spacing:.16em; font-weight:800}
+  .brand span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s, transform .12s}
+  .chip:hover{border-color:var(--accent)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  #hud{position:fixed; z-index:20; inset-inline-start:22px; inset-block-end:22px; width:min(360px, calc(100vw - 44px)); background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 130px); overflow:auto}
+  #hud h2{margin:0 0 2px; font-size:15px}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  .knots{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px}
+  .knot{padding:9px 4px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit; transition:.16s}
+  .knot:hover{color:var(--ink); border-color:var(--accent)}
+  .knot[aria-pressed="true"]{background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#04070d; font-weight:800; border-color:transparent}
+  label.field{display:block; margin-bottom:9px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:5px}
+  .row{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:9px 11px}
+  html[data-theme="light"] .stat{background:rgba(10,20,50,.04)}
+  .stat b{display:block; font-size:14px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; z-index:25; inset:0; display:none; place-items:center; padding:24px; background:rgba(4,6,12,.75); backdrop-filter:blur(6px)}
+  #about.open{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#0a0e19; color:#eef2ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0c1222}
+  .sheet h3{margin:0 0 10px; font-size:20px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; display:none; place-items:center; text-align:center; padding:30px; z-index:30; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback div{max-width:460px}
+  #fallback h1{font-size:22px; margin:0 0 10px}
+  #fallback p{color:var(--muted); font-size:14px; line-height:1.7}
+  .toast{position:fixed; z-index:40; inset-inline:0; top:74px; margin:auto; width:max-content; background:var(--panel); border:1px solid var(--accent); padding:9px 16px; border-radius:999px; font-size:12.5px; opacity:0; transform:translateY(-8px); transition:.25s; pointer-events:none}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:50vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D torus knot"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">KNOT</b><span data-i18n="tagline">Torus knots · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: knot lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The topology</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Knot lab">
+ <div class="box">
+  <h3>Knot lab: counting what a torus knot is</h3>
+  <p>A torus knot T(p,q) is a closed loop drawn on a doughnut. It winds p times around the axis and q times around the ring of the doughnut. Whole numbers p and q decide everything: how many separate loops there are, how complicated the knot is, and how many crossings it needs. This lab counts them, and checks the count on the picture.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Knot and counts</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">loops = gcd(p, q) &nbsp; genus g = (p &minus; 1)(q &minus; 1) / 2 &nbsp; crossings c = p (q &minus; 1) &nbsp; (p &gt; q &gt; 1)</div>
+    <p>If p and q have no common factor, the curve is one single closed loop, a knot. If they share a factor, the curve splits into gcd(p, q) separate loops linked together. If p or q is 1 the loop is just a plain circle (the unknot). The genus g is the number of handles of the smallest surface the knot can bound, and it is also the smallest number of crossing changes that unties the knot. The crossing number c is the fewest crossings any drawing of the knot needs. The picture on the right is the view from above, where the program counts the crossings it really draws.</p>
+    <label class="field"><span>p (around the axis)</span><output id="o1p"></output><input id="s1p" type="range" min="1" max="8" step="1" value="3"></label>
+    <label class="field"><span>q (around the ring)</span><output id="o1q"></output><input id="s1q" type="range" min="1" max="8" step="1" value="2"></label>
+    <div class="row"><button class="pill" data-kk="3,2">Trefoil (3,2)</button><button class="pill" data-kk="5,2">Cinquefoil (5,2)</button><button class="pill" data-kk="5,3">T(5,3)</button><button class="pill" data-kk="4,2">Two loops (4,2)</button></div>
+  </div><div>
+    <canvas id="c1" width="520" height="420"></canvas>
+    <div class="out"><div>Separate loops gcd(p, q)<b id="o1g"></b></div><div>Genus g<b id="o1G"></b></div><div>Crossings needed c<b id="o1c"></b></div><div>Crossings in this top view<b id="o1t"></b></div></div>
+    <p id="o1note"></p>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Winding</h2>
+  <p class="sub" data-i18n="panelSub">A torus knot is a single closed loop on the surface of a doughnut that goes p times around the hole and q times through it. Change either number and the knot rebuilds.</p>
+  <div class="knots" id="knots" role="group" aria-label="Knot presets">
+    <button class="knot" data-p="2" data-q="3" aria-pressed="true">2,3</button>
+    <button class="knot" data-p="2" data-q="5" aria-pressed="false">2,5</button>
+    <button class="knot" data-p="3" data-q="4" aria-pressed="false">3,4</button>
+    <button class="knot" data-p="3" data-q="5" aria-pressed="false">3,5</button>
+    <button class="knot" data-p="4" data-q="7" aria-pressed="false">4,7</button>
+    <button class="knot" data-p="5" data-q="6" aria-pressed="false">5,6</button>
+  </div>
+  <label class="field"><span data-i18n="p">p · around the hole</span><output id="outP">2</output>
+    <input id="rngP" type="range" min="1" max="9" step="1" value="2" />
+  </label>
+  <label class="field"><span data-i18n="q">q · through the hole</span><output id="outQ">3</output>
+    <input id="rngQ" type="range" min="1" max="9" step="1" value="3" />
+  </label>
+  <label class="field"><span data-i18n="tube">Tube radius</span><output id="outTube">0.16</output>
+    <input id="rngTube" type="range" min="0.04" max="0.30" step="0.01" value="0.16" />
+  </label>
+  <label class="field"><span data-i18n="radius">Torus radius</span><output id="outR">1.00</output>
+    <input id="rngR" type="range" min="0.5" max="1.6" step="0.05" value="1" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnWire" aria-pressed="false" data-i18n="wire">Wireframe</button>
+    <button class="pill" id="btnCurve" aria-pressed="false" data-i18n="curve">Show curve</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stPQ">2,3</b><span data-i18n="statPQ">p, q</span></div>
+    <div class="stat"><b id="stLen">—</b><span data-i18n="statLen">length</span></div>
+    <div class="stat"><b id="stTris">—</b><span data-i18n="statTris">triangles</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">What makes it a knot</h3>
+    <p data-i18n="aboutP1">Draw a loop on a doughnut that wraps p times around the ring and q times through the hole. If p and q share no factor, the loop closes only after p turns and the result is a single knotted circle. If they share a factor, you get several separate loops instead of one knot, and the page says so.</p>
+    <p data-i18n="aboutP2">The curve used here is <code>x = (R + r·cos(qt/p))·cos t</code>, <code>y = (R + r·cos(qt/p))·sin t</code>, <code>z = r·sin(qt/p)</code>, sampled from t = 0 to 2πp and swept into a tube. The length readout is the summed distance along that polyline, so it grows with both p and q.</p>
+    <p data-i18n="aboutP3">Colour follows the tangent direction, so you can follow the loop with your eye: hue changes as the curve turns, and the seam where the colours meet is where the loop closes. The (p,q) and (q,p) knots are the same knot seen from a different angle.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------------- i18n ---------------- */
+const DICT = {
+  en:{
+    brand:'KNOT', tagline:'Torus knots · Amer Karim',
+    panelTitle:'Winding', panelSub:'A torus knot is a single closed loop on the surface of a doughnut that goes p times around the hole and q times through it. Change either number and the knot rebuilds.',
+    p:'p · around the hole', q:'q · through the hole', tube:'Tube radius', radius:'Torus radius',
+    autoRotate:'Auto-rotate', wire:'Wireframe', curve:'Show curve', save:'Save image',
+    statPQ:'p, q', statLen:'length', statTris:'triangles', statFps:'fps',
+    aboutTitle:'What makes it a knot',
+    aboutP1:'Draw a loop on a doughnut that wraps p times around the ring and q times through the hole. If p and q share no factor, the loop closes only after p turns and the result is a single knotted circle. If they share a factor, you get several separate loops instead of one knot, and the page says so.',
+    aboutP2:'The curve used here is x = (R + r·cos(qt/p))·cos t, y = (R + r·cos(qt/p))·sin t, z = r·sin(qt/p), sampled from t = 0 to 2πp and swept into a tube. The length readout is the summed distance along that polyline, so it grows with both p and q.',
+    aboutP3:'Colour follows the tangent direction, so you can follow the loop with your eye: hue changes as the curve turns, and the seam where the colours meet is where the loop closes. The (p,q) and (q,p) knots are the same knot seen from a different angle.',
+    math:'The topology', close:'Close', saved:'Image saved', linked:'p and q share a factor: this is a link of separate loops, not one knot',
+    fbTitle:'This needs WebGL', fbText:'Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.'
+  },
+  ar:{
+    brand:'عقدة', tagline:'عقد الطارة · عامر كريم',
+    panelTitle:'اللف', panelSub:'عقدة الطارة حلقة واحدة مقفولة على سطح الطارة، بتلف p مرة حوالين الفتحة و q مرة من جواها. غيّر أي رقم والعقدة بتتبني من جديد.',
+    p:'p · حوالين الفتحة', q:'q · من جوه الفتحة', tube:'نصف قطر الأنبوب', radius:'نصف قطر الطارة',
+    autoRotate:'دوران تلقائي', wire:'شبكي', curve:'إظهار المنحنى', save:'حفظ صورة',
+    statPQ:'p، q', statLen:'الطول', statTris:'مثلثات', statFps:'إطار/ث',
+    aboutTitle:'إيه اللي بيخليها عقدة',
+    aboutP1:'ارسم حلقة على طارة بتلف p مرة حوالين الحلقة و q مرة من جوه الفتحة. لو p و q مفيش بينهم قاسم مشترك، الحلقة بتقفل بعد p لفة والنتيجة دایرة معقودة واحدة. لو بينهم قاسم مشترك، بتطلع كذا حلقة منفصلة مش عقدة واحدة، والصفحة بتقولك كده.',
+    aboutP2:'المنحنى هنا x = (R + r·cos(qt/p))·cos t و y = (R + r·cos(qt/p))·sin t و z = r·sin(qt/p)، بيتأخذ من t = 0 لـ 2πp وبيتحول لأنبوب. قراءة الطول هي مجموع المسافات على الخط ده، فبتزيد مع p و q.',
+    aboutP3:'اللون بيتبع اتجاه المماس، فتقدر تتابع الحلقة بعينك: الصبغة بتتغير مع دوران المنحنى، والمكان اللي الألوان بتلتقي فيه هو مكان قفل الحلقة. العقدة (p,q) هي نفس العقدة (q,p) من زاوية تانية.',
+    math:'التوبولوجي', close:'إغلاق', saved:'تم حفظ الصورة', linked:'p و q بينهم قاسم مشترك: دي حلقات منفصلة مش عقدة واحدة',
+    fbTitle:'محتاج WebGL', fbText:'المتصفح مقدرش يبدأ سياق ثلاثي الأبعاد. جرّب كروم أو فايرفوكس أو سفاري حديث مع تشغيل تسريع الرسومات.'
+  }
+};
+let lang='en';
+const t = k => DICT[lang][k] ?? DICT.en[k];
+function applyLang(next){
+  lang = next;
+  const ar = lang==='ar';
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = DICT[lang][el.getAttribute('data-i18n')];
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.getElementById('btnLang').textContent = ar?'English':'العربية';
+  try{ localStorage.setItem('knot.lang', lang); }catch(e){}
+}
+function applyTheme(next){
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('knot.theme', next); }catch(e){}
+}
+
+const gcd = (a,b)=> b ? gcd(b, a%b) : a;
+
+/* ---------------- curve ---------------- */
+const state = { p:2, q:3, tube:0.16, R:1, spin:true, wire:false, showCurve:false };
+
+function torusPoint(u, p, q, R, r){
+  const c = R + r*Math.cos(q*u/p);
+  return new THREE.Vector3(c*Math.cos(u), c*Math.sin(u), r*Math.sin(q*u/p));
+}
+
+function buildCurve(){
+  const { p, q, R } = state;
+  const r = 0.45;
+  const steps = Math.max(240, Math.min(2400, p*q*90));
+  const pts = [];
+  const T = Math.PI*2*p;
+  for(let i=0;i<=steps;i++){
+    pts.push(torusPoint(T*i/steps, p, q, R, r));
+  }
+  return new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
+}
+
+/* ---------------- scene ---------------- */
+const canvas = document.getElementById('stage');
+let renderer;
+try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'}); }
+catch(e){ document.getElementById('fallback').classList.add('on'); }
+
+if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.setClearColor(0x05060c,1);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.01, 100);
+  camera.position.set(2.6, 2.0, 3.4);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = .08;
+  controls.minDistance = 1.2; controls.maxDistance = 14;
+  controls.autoRotate = true; controls.autoRotateSpeed = .5;
+
+  scene.add(new THREE.AmbientLight(0xffffff, .55));
+  const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(3,4,5); scene.add(key);
+  const fill = new THREE.DirectionalLight(0x88bbff, .8); fill.position.set(-4,-2,-3); scene.add(fill);
+
+  const mat = new THREE.MeshStandardMaterial({color:0xffffff, metalness:.25, roughness:.35, vertexColors:true, wireframe:false});
+  const lineMat = new THREE.LineBasicMaterial({color:0x22d3ee, transparent:true, opacity:.9});
+
+  let mesh = null, line = null;
+
+  function disposeObj(o){ if(!o) return; scene.remove(o); o.geometry.dispose(); }
+
+  function rebuild(){
+    const curve = buildCurve();
+    const tubular = Math.max(200, Math.min(1600, state.p*state.q*120));
+    const radial = 20;
+    const geo = new THREE.TubeGeometry(curve, tubular, state.tube, radial, false);
+
+    // colour by tangent direction
+    const pos = geo.attributes.position;
+    const colors = new Float32Array(pos.count*3);
+    const c = new THREE.Color();
+    const P = new THREE.Vector3(), Q = new THREE.Vector3(), T = new THREE.Vector3();
+    for(let i=0;i<pos.count;i++){
+      const tParam = (i/(pos.count-1));
+      const tt = curve.getPointAt(Math.min(0.999999, tParam));
+      const tan = curve.getTangentAt(Math.min(0.999999, tParam));
+      c.setHSL((0.55 + 0.5*Math.atan2(tan.y, tan.x)/(Math.PI*2) + 1) % 1, 0.72, 0.58);
+      colors[i*3] = c.r; colors[i*3+1] = c.g; colors[i*3+2] = c.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colors,3));
+
+    disposeObj(mesh); disposeObj(line);
+    mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    const lp = new THREE.BufferGeometry().setFromPoints(curve.getPoints(600));
+    line = new THREE.Line(lp, lineMat);
+    line.visible = state.showCurve;
+    scene.add(line);
+
+    // stats
+    let len = 0;
+    const pts = curve.getPoints(900);
+    for(let i=1;i<pts.length;i++) len += pts[i].distanceTo(pts[i-1]);
+    document.getElementById('stLen').textContent = len.toFixed(1);
+    document.getElementById('stTris').textContent = (geo.index ? geo.index.count/3 : pos.count/3).toLocaleString('en-US');
+    document.getElementById('stPQ').textContent = state.p + ',' + state.q;
+    if(gcd(state.p, state.q) > 1) toast(t('linked'));
+  }
+
+  /* ui */
+  const elP = document.getElementById('rngP'), elQ = document.getElementById('rngQ');
+  const elTube = document.getElementById('rngTube'), elR = document.getElementById('rngR');
+  function syncUI(){
+    document.getElementById('outP').textContent = state.p;
+    document.getElementById('outQ').textContent = state.q;
+    document.getElementById('outTube').textContent = state.tube.toFixed(2);
+    document.getElementById('outR').textContent = state.R.toFixed(2);
+    elP.value = state.p; elQ.value = state.q; elTube.value = state.tube; elR.value = state.R;
+    document.querySelectorAll('[data-p]').forEach(b=>{
+      b.setAttribute('aria-pressed', String(+b.dataset.p===state.p && +b.dataset.q===state.q));
+    });
+  }
+  elP.addEventListener('input', ()=>{ state.p = +elP.value; syncUI(); rebuild(); });
+  elQ.addEventListener('input', ()=>{ state.q = +elQ.value; syncUI(); rebuild(); });
+  elTube.addEventListener('input', ()=>{ state.tube = +elTube.value; syncUI(); rebuild(); });
+  elR.addEventListener('input', ()=>{ state.R = +elR.value; syncUI(); rebuild(); });
+  document.querySelectorAll('[data-p]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      state.p = +b.dataset.p; state.q = +b.dataset.q; syncUI(); rebuild();
+    });
+  });
+  const btnSpin = document.getElementById('btnSpin');
+  btnSpin.addEventListener('click', ()=>{
+    state.spin = !state.spin; controls.autoRotate = state.spin;
+    btnSpin.setAttribute('aria-pressed', String(state.spin));
+  });
+  const btnWire = document.getElementById('btnWire');
+  btnWire.addEventListener('click', ()=>{
+    state.wire = !state.wire; mat.wireframe = state.wire;
+    btnWire.setAttribute('aria-pressed', String(state.wire));
+  });
+  const btnCurve = document.getElementById('btnCurve');
+  btnCurve.addEventListener('click', ()=>{
+    state.showCurve = !state.showCurve;
+    if(line) line.visible = state.showCurve;
+    btnCurve.setAttribute('aria-pressed', String(state.showCurve));
+  });
+  document.getElementById('btnShot').addEventListener('click', ()=>{
+    renderer.render(scene, camera);
+    const a = document.createElement('a');
+    a.href = renderer.domElement.toDataURL('image/png');
+    a.download = `knot-${state.p}-${state.q}.png`; a.click();
+    toast(t('saved'));
+  });
+  canvas.addEventListener('dblclick', ()=>{ camera.position.set(2.6,2.0,3.4); controls.target.set(0,0,0); controls.update(); });
+
+  rebuild(); syncUI();
+
+  let frames=0, last=performance.now();
+  const fpsEl = document.getElementById('stFps');
+  function tick(now){
+    requestAnimationFrame(tick);
+    controls.update();
+    renderer.render(scene, camera);
+    frames++;
+    if(now-last>500){ fpsEl.textContent = Math.round(frames*1000/(now-last)); frames=0; last=now; }
+  }
+  requestAnimationFrame(tick);
+
+  addEventListener('resize', ()=>{
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  });
+  const onTheme = ()=>{
+    const light = document.documentElement.getAttribute('data-theme')==='light';
+    renderer.setClearColor(light?0xf1f1f9:0x05060c,1);
+  };
+  new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  onTheme();
+}
+
+let toastTimer;
+function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2200); }
+
+document.getElementById('btnLang').addEventListener('click', ()=>applyLang(lang==='en'?'ar':'en'));
+document.getElementById('btnTheme').addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+});
+const about = document.getElementById('about');
+document.getElementById('btnAbout').addEventListener('click', ()=>about.classList.add('open'));
+document.getElementById('btnCloseAbout').addEventListener('click', ()=>about.classList.remove('open'));
+about.addEventListener('click', e=>{ if(e.target===about) about.classList.remove('open'); });
+addEventListener('keydown', e=>{ if(e.key==='Escape') about.classList.remove('open'); });
+
+let sl='en', st='dark';
+try{ sl = localStorage.getItem('knot.lang')||'en'; st = localStorage.getItem('knot.theme')||'dark'; }catch(e){}
+applyTheme(st); applyLang(sl);
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){ const VIS=window.SOLVER.VIS, fmt=window.SOLVER.fmt;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function curve(p,q,R,r,n){const pts=[];const N=Math.max(240,n||Math.round(180*p));for(let i=0;i<=N;i++){const t=2*Math.PI*p*i/N,th=q*t/p;pts.push([(R+r*Math.cos(th))*Math.cos(t),(R+r*Math.cos(th))*Math.sin(t),r*Math.sin(th)]);}return pts;}
+/* count real crossings of the top-view polyline (segments that cross at an interior point) */
+function crossings(pts){let c=0;const n=pts.length-1;const seg=[];for(let i=0;i<n;i++)seg.push([pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]]);
+ for(let i=0;i<n;i++){const a=seg[i];for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;const b=seg[j];
+  const d1=(b[2]-b[0])*(a[1]-b[1])-(b[3]-b[1])*(a[0]-b[0]),d2=(b[2]-b[0])*(a[3]-b[1])-(b[3]-b[1])*(a[2]-b[0]),d3=(a[2]-a[0])*(b[1]-a[1])-(a[3]-a[1])*(b[0]-a[0]),d4=(a[2]-a[0])*(b[3]-a[1])-(a[3]-a[1])*(b[2]-a[0]);
+  if(d1*d2<0&&d3*d4<0)c++;}}return c;}
+function view(cv,W,H,t,V,st){
+  const p=Math.max(1,Math.round(V.p||3)),q=Math.max(1,Math.round(V.q||2)),R=1,r=0.45,key=p+','+q;
+  if(st.key!==key){st.key=key;st.pts=curve(p,q,R,r);st.off=document.createElement('canvas');st.off.width=W;st.off.height=H;const o=st.off.getContext('2d');o.fillStyle='#05070f';o.fillRect(0,0,W,H);
+   const S=Math.min(W,H)*0.36/(R+r),cx=W/2,cy=H/2,P=st.pts,idx=[];for(let i=0;i<P.length-1;i++)idx.push(i);idx.sort((a,b)=>P[a][2]+P[a+1][2]-P[b][2]-P[b+1][2]);
+   o.lineCap='round';for(const i of idx){const z=(P[i][2]+P[i+1][2])/2/r,h=(i/P.length*360)%360;o.strokeStyle='#05070f';o.lineWidth=9;o.beginPath();o.moveTo(cx+P[i][0]*S,cy-P[i][1]*S);o.lineTo(cx+P[i+1][0]*S,cy-P[i+1][1]*S);o.stroke();o.strokeStyle='hsl('+h+',80%,'+(52+z*14)+'%)';o.lineWidth=5;o.stroke();}
+   st.S=S;st.cx=cx;st.cy=cy;st.cr=crossings(P);}
+  cv.drawImage(st.off,0,0);const P=st.pts,k=Math.floor((t*60)%(P.length-1)),a=P[k];cv.fillStyle='#fff';cv.beginPath();cv.arc(st.cx+a[0]*st.S,st.cy-a[1]*st.S,6,0,7);cv.fill();
+  VIS.label(cv,'T('+p+','+q+') seen from above: '+gcd(p,q)+' loop'+(gcd(p,q)>1?'s':'')+', '+st.cr+' crossings drawn',14,H-10);
+}
+window.KNOT_VIEW=view;window.KNOT_CROSS=(p,q)=>crossings(curve(p,q,1,0.45));
+const bars=(items)=>(cv,W,H,t,V,st)=>{V.__bars=items(V);VIS.bars(cv,W,H,t,V,st);};
+window.KNOT_EQS=[
+ {name:'Genus: g = (p − 1)(q − 1) / 2',law:'g = (p-1)*(q-1)/2',vars:{g:{label:'Genus (also the unknotting number)',unit:''},p:{label:'p (around the axis)',unit:''},q:{label:'q (around the ring)',unit:''}},forms:{g:'(p-1)*(q-1)/2',p:'2*g/(q-1)+1',q:'2*g/(p-1)+1'},ex:{unknown:'g',vals:{p:5,q:3}},note:'Valid when p and q have no common factor (a single knot). The trefoil has g = 1.',vis:view},
+ {name:'Crossing number: c = p (q − 1)  (p > q ≥ 2)',law:'c = p*(q-1)',vars:{c:{label:'Fewest crossings of the knot',unit:''},p:{label:'p (the larger number)',unit:''},q:{label:'q (the smaller number, at least 2)',unit:''}},forms:{c:'p*(q-1)',p:'c/(q-1)',q:'c/p+1'},ex:{unknown:'c',vals:{p:5,q:3}},note:'Valid for coprime p > q. No drawing of the knot can have fewer crossings. The trefoil needs 3.',vis:view},
+ {name:'Torus surface area: A = 4π² R r',law:'A = 4*pi^2*R*r',vars:{A:{label:'Surface area of the doughnut',unit:'square units'},R:{label:'Distance from axis to the ring centre',unit:'units'},r:{label:'Radius of the ring (tube)',unit:'units'}},forms:{A:'4*pi^2*R*r',R:'A/(4*pi^2*r)',r:'A/(4*pi^2*R)'},ex:{unknown:'A',vals:{R:2,r:0.6}},note:'The knot lies on this surface, so it can never be longer than a curve that fits on it.',vis:bars(V=>[['Surface area',V.A,'#5eead4','sq. units']])},
+ {name:'Torus volume: V = 2π² R r²',law:'V = 2*pi^2*R*r^2',vars:{V:{label:'Volume of the doughnut',unit:'cubic units'},R:{label:'Distance from axis to the ring centre',unit:'units'},r:{label:'Radius of the ring (tube)',unit:'units'}},forms:{V:'2*pi^2*R*r^2',R:'V/(2*pi^2*r^2)',r:'sqrt(V/(2*pi^2*R))'},ex:{unknown:'V',vals:{R:2,r:0.6}},note:'Volume of the solid doughnut: the area of the circle times the length of its path.',vis:bars(V=>[['Volume',V.V,'#fbbf24','cu. units']])}
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const s={p:3,q:2};
+const F=x=>(+x.toPrecision(5)).toString();
+let st1={},raf=0,t0=performance.now(),cr={};
+function counts(p,q){const g=gcd(p,q),hi=Math.max(p,q),lo=Math.min(p,q);return {loops:g,genus:(p-1)*(q-1)/2,cross:lo>=2?hi*(lo-1):0,top:q*(p-1)};}
+function upd(){
+  $('o1p').textContent='p = '+s.p;$('o1q').textContent='q = '+s.q;
+  const c=counts(s.p,s.q),single=c.loops===1&&s.p>1&&s.q>1;
+  $('o1g').textContent=c.loops;$('o1G').textContent=single?F(c.genus):'not a single knot';$('o1c').textContent=single?c.cross:(c.loops===1?'0 (plain circle)':'-');
+  const key=s.p+','+s.q;if(cr.key!==key){cr={key,v:window.KNOT_CROSS(s.p,s.q)};}
+  $('o1t').textContent=cr.v;
+  $('o1note').textContent='Check: the crossings drawn in this view are q(p \u2212 1) = '+s.q+' \u00d7 '+(s.p-1)+' = '+c.top+(cr.v===c.top?' (the program counted the same).':' (counted: '+cr.v+').')+(single?' The knot itself needs only '+c.cross+', because a smarter drawing has fewer.':'');
+}
+function loop(){if(!$('lab').classList.contains('open')||!$('p1').classList.contains('on')){raf=0;return;}const c=$('c1');window.KNOT_VIEW(c.getContext('2d'),c.width,c.height,(performance.now()-t0)/1000,{p:s.p,q:s.q},st1);raf=requestAnimationFrame(loop);}
+function start(){upd();if(!raf)raf=requestAnimationFrame(loop);}
+$('s1p').oninput=e=>{s.p=+e.target.value;upd()};$('s1q').oninput=e=>{s.q=+e.target.value;upd()};
+function sync(){$('s1p').value=s.p;$('s1q').value=s.q;}
+document.querySelectorAll('#p1 .pill').forEach(b=>b.onclick=()=>{const v=b.dataset.kk.split(',');s.p=+v[0];s.q=+v[1];sync();upd();});
+function solved(){
+  const a=counts(3,2),b=counts(5,3),d=counts(4,2),A=4*Math.PI*Math.PI*2*0.6,V=2*Math.PI*Math.PI*2*0.36;
+  $('sp1').innerHTML='<h3 style="font-size:16px">Problem 1: the trefoil, T(3,2)</h3>'+
+   '<p><b>Given:</b> p = 3, q = 2.</p><p><b>Find:</b> the number of loops, the genus and the crossing number.</p>'+
+   '<div class="law">gcd(3, 2) = <b>'+a.loops+'</b> loop (one knot)</div>'+
+   '<div class="law">g = (3 &minus; 1)(2 &minus; 1) / 2 = <b>'+F(a.genus)+'</b></div>'+
+   '<div class="law">c = p (q &minus; 1) = 3 &times; 1 = <b>'+a.cross+'</b> crossings</div>'+
+   '<p>The simplest real knot has 3 crossings and genus 1. The program draws '+counts(3,2).top+' crossings in the top view and finds '+window.KNOT_CROSS(3,2)+'.</p><div class="row"><button class="pill" id="sp1go">Show it</button></div>';
+  $('sp2').innerHTML='<h3 style="font-size:16px">Problem 2: T(5,3), and a case that is not a knot</h3>'+
+   '<p><b>Given:</b> p = 5, q = 3. Also p = 4, q = 2. A doughnut with R = 2 and r = 0.6 for the area.</p><p><b>Find:</b> genus and crossings of T(5,3), the loops of T(4,2), and the doughnut area.</p>'+
+   '<div class="law">g = (5 &minus; 1)(3 &minus; 1) / 2 = <b>'+F(b.genus)+'</b>; c = 5 &times; 2 = <b>'+b.cross+'</b></div>'+
+   '<div class="law">gcd(4, 2) = <b>'+d.loops+'</b>: two separate loops, not one knot</div>'+
+   '<div class="law">A = 4&pi;&sup2; R r = 4&pi;&sup2; &times; 2 &times; 0.6 = <b>'+F(A)+'</b> square units; V = 2&pi;&sup2; R r&sup2; = <b>'+F(V)+'</b> cubic units</div>'+
+   '<p>The program draws '+counts(5,3).top+' crossings for T(5,3) in the top view and counts '+window.KNOT_CROSS(5,3)+'.</p><div class="row"><button class="pill" id="sp2go">Show T(5,3)</button></div>';
+  $('sp1go').onclick=()=>{Object.assign(s,{p:3,q:2});sync();document.querySelector('[data-pane=p1]').click();};
+  $('sp2go').onclick=()=>{Object.assign(s,{p:5,q:3});sync();document.querySelector('[data-pane=p1]').click();};
+}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+  if(b.dataset.pane==='p1')start();if(b.dataset.pane==='p2')solved();if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.KNOT_EQS);}
+});
+const open=()=>{$('lab').classList.add('open');start();};
+$('btnLearn').onclick=open;$('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__LAB={solved,counts,open,s,sync};
+})();
+</script>
+<a id="colablink" href="https://colab.research.google.com/drive/1yZE6BEeoLpE8LkSbqWHhClfVDkS0k-17" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

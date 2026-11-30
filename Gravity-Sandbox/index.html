@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GRAVITY — N-body sandbox, Newton gravity lab and solver · Amer Karim</title>
+<meta name="description" content="A 3D gravity sandbox: real N-body integration with a figure-eight three-body orbit, binary stars, a disk galaxy and collisions. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#04050a; --panel:rgba(12,15,26,.86); --line:rgba(255,255,255,.10);
+    --ink:#eef2ff; --muted:#96a0bd; --accent:#a78bfa; --accent2:#38bdf8;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eef0f8; --panel:rgba(255,255,255,.9); --line:rgba(10,15,35,.12);
+    --ink:#0c1222; --muted:#5a6480; --accent:#6d28d9; --accent2:#0369a1;
+    --shadow:0 18px 44px rgba(20,30,60,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0}
+  body{font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  #stage{position:fixed; inset:0; display:block}
+  header{position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:14px; padding:16px 22px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#04070d; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:14px; letter-spacing:.16em; font-weight:800}
+  .brand span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s, transform .12s}
+  .chip:hover{border-color:var(--accent)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  #hud{position:fixed; z-index:20; inset-inline-start:22px; inset-block-end:22px; width:min(360px, calc(100vw - 44px)); background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 130px); overflow:auto}
+  #hud h2{margin:0 0 2px; font-size:15px}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  .presets{display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-bottom:12px}
+  .preset{padding:9px 8px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit; transition:.16s; text-align:start}
+  .preset:hover{color:var(--ink); border-color:var(--accent)}
+  .preset[aria-pressed="true"]{background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#04070d; font-weight:700; border-color:transparent}
+  label.field{display:block; margin-bottom:10px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:6px}
+  .row{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:9px 11px}
+  html[data-theme="light"] .stat{background:rgba(10,20,50,.04)}
+  .stat b{display:block; font-size:14px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; z-index:25; inset:0; display:none; place-items:center; padding:24px; background:rgba(4,6,12,.75); backdrop-filter:blur(6px)}
+  #about.open{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#0a0e19; color:#eef2ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0c1222}
+  .sheet h3{margin:0 0 10px; font-size:20px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; display:none; place-items:center; text-align:center; padding:30px; z-index:30; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback div{max-width:460px}
+  #fallback h1{font-size:22px; margin:0 0 10px}
+  #fallback p{color:var(--muted); font-size:14px; line-height:1.7}
+  .toast{position:fixed; z-index:40; inset-inline:0; top:74px; margin:auto; width:max-content; background:var(--panel); border:1px solid var(--accent); padding:9px 16px; border-radius:999px; font-size:12.5px; opacity:0; transform:translateY(-8px); transition:.25s; pointer-events:none}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D N-body gravity simulation"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">GRAVITY</b><span data-i18n="tagline">N-body sandbox · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: gravity lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The physics</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">System</h2>
+  <p class="sub" data-i18n="panelSub">Every body pulls on every other body. Drag to orbit, scroll to zoom, and change the preset to start a different system.</p>
+  <div class="presets" id="presets" role="group" aria-label="Presets">
+    <button class="preset" data-preset="figure8" aria-pressed="true" data-i18n="pFigure8">Figure-eight three-body</button>
+    <button class="preset" data-preset="binary" aria-pressed="false" data-i18n="pBinary">Binary stars + planets</button>
+    <button class="preset" data-preset="disk" aria-pressed="false" data-i18n="pDisk">Disk galaxy</button>
+    <button class="preset" data-preset="collide" aria-pressed="false" data-i18n="pCollide">Two galaxies colliding</button>
+    <button class="preset" data-preset="cluster" aria-pressed="false" data-i18n="pCluster">Star cluster</button>
+    <button class="preset" data-preset="solar" aria-pressed="false" data-i18n="pSolar">Sun and planets</button>
+  </div>
+  <label class="field"><span data-i18n="bodies">Bodies</span><output id="outBodies">3</output>
+    <input id="rngBodies" type="range" min="20" max="220" step="10" value="60" />
+  </label>
+  <label class="field"><span data-i18n="speed">Time scale</span><output id="outSpeed">1.0×</output>
+    <input id="rngSpeed" type="range" min="0" max="3" step="0.1" value="1" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnPause" aria-pressed="false" data-i18n="pause">Pause</button>
+    <button class="pill" id="btnTrails" aria-pressed="true" data-i18n="trails">Trails</button>
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stBodies">3</b><span data-i18n="statBodies">bodies</span></div>
+    <div class="stat"><b id="stTime">0.0</b><span data-i18n="statTime">time</span></div>
+    <div class="stat"><b id="stEnergy">0.000</b><span data-i18n="statEnergy">total energy</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">What is being integrated</h3>
+    <p data-i18n="aboutP1">Each body accelerates toward every other body with a = G·m·r̂/r², softened at short range so two bodies passing close do not produce an infinite kick. Positions and velocities are advanced with the velocity Verlet integrator, which keeps the total energy of an orbit from drifting away over time the way a simple Euler step does.</p>
+    <p data-i18n="aboutP2">The figure-eight preset is a real periodic solution of the three-body problem, found by Chenciner and Montgomery in 2000: three equal masses chasing each other around one figure-eight curve. It is unstable, so any error in the numbers you see would tear it apart within a few orbits.</p>
+    <p data-i18n="aboutP3">The energy readout is kinetic plus potential, summed over every pair. Watch it while a preset runs: it should stay close to its starting value, and the amount it drifts is a fair measure of how well the integration is doing at the current time scale.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Gravity lab">
+ <div class="box">
+  <h3>Gravity lab: Newton's law of universal gravitation</h3>
+  <p>Three short experiments. Each one uses the real equations and real constants (G = 6.6743&times;10<sup>-11</sup> N&middot;m&sup2;/kg&sup2;, Earth GM = 3.986004&times;10<sup>14</sup> m&sup3;/s&sup2;, Earth radius 6371 km). Change a slider and watch the numbers and the picture follow the law.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. The force law</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Orbits and speed</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. g and weight</button>
+   <button class="tab" data-pane="p4" aria-pressed="false">4. Two solved problems</button>
+   <button class="tab" data-pane="p5" aria-pressed="false">5. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">F = G &middot; m&#8321; &middot; m&#8322; / r&sup2;</div>
+    <p>Every two masses attract each other with equal and opposite forces (Newton's third law). The force grows with the product of the masses and falls with the <b>square</b> of the distance between their centres. This is an inverse-square law: double the distance and the force becomes one quarter.</p>
+    <p>G is tiny, so gravity only becomes noticeable when at least one mass is as large as a planet.</p>
+    <div class="row" id="l1pre"><button class="pill" data-p="em">Earth &ndash; Moon</button><button class="pill" data-p="es">Earth &ndash; Sun</button><button class="pill" data-p="pp">Two people, 1 m apart</button></div>
+    <label class="field"><span>Mass m&#8321;</span><output id="o1m1"></output><input id="s1m1" type="range" min="0" max="31" step="0.01"></label>
+    <label class="field"><span>Mass m&#8322;</span><output id="o1m2"></output><input id="s1m2" type="range" min="0" max="31" step="0.01"></label>
+    <label class="field"><span>Distance r</span><output id="o1r"></output><input id="s1r" type="range" min="-1" max="12" step="0.01"></label>
+  </div><div>
+    <canvas id="c1" width="520" height="320"></canvas>
+    <div class="out"><div>Force F<b id="o1F"></b></div><div>Acceleration of m&#8321; (F/m&#8321;)<b id="o1a1"></b></div><div>If r is doubled, F becomes<b id="o1F2"></b></div><div>If m&#8321; is doubled, F becomes<b id="o1F3"></b></div></div>
+    <p class="note">The curve shows F against r for the masses you chose. The dot is your current distance. The curve falls as 1/r&sup2;, so it drops steeply at first and then flattens.</p>
+  </div></div></div>
+
+  <div class="pane" id="p2"><div class="cols"><div>
+    <div class="law">v<sub>c</sub> = &radic;(GM / r) &nbsp;&nbsp; v<sub>esc</sub> = &radic;(2GM / r) = &radic;2 &middot; v<sub>c</sub></div>
+    <p>A satellite is a body that keeps falling toward the Earth while moving sideways fast enough to keep missing it. Gravity supplies the centripetal force: GMm/r&sup2; = mv&sup2;/r, which gives the circular-orbit speed v<sub>c</sub>.</p>
+    <p>Launch sideways from the chosen height. At exactly v<sub>c</sub> the path is a circle. Slower and the orbit becomes an ellipse that may hit the ground. Faster gives a longer ellipse. At &radic;2 &middot; v<sub>c</sub> or more the body never returns.</p>
+    <p>Kepler's third law follows: T = 2&pi;&radic;(a&sup3;/GM), so T&sup2; is proportional to a&sup3;.</p>
+    <label class="field"><span>Launch height above ground</span><output id="o2h"></output><input id="s2h" type="range" min="200" max="40000" step="50" value="400"></label>
+    <label class="field"><span>Launch speed / circular speed</span><output id="o2k"></output><input id="s2k" type="range" min="0.5" max="1.6" step="0.01" value="1"></label>
+    <div class="row"><button class="pill" id="b2c">Circular</button><button class="pill" id="b2e">Ellipse (1.2)</button><button class="pill" id="b2x">Escape (&radic;2)</button><button class="pill" id="b2r">Restart</button></div>
+  </div><div>
+    <canvas id="c2" width="520" height="420"></canvas>
+    <div class="out"><div>Circular speed v<sub>c</sub><b id="o2vc"></b></div><div>Escape speed<b id="o2ve"></b></div><div>Circular period<b id="o2T"></b></div><div>Orbit type<b id="o2type"></b></div><div>Eccentricity e<b id="o2e"></b></div><div>Energy per kg (&frac12;v&sup2; &minus; GM/r)<b id="o2E"></b></div></div>
+    <p class="note" id="o2note"></p>
+  </div></div></div>
+
+  <div class="pane" id="p3"><div class="cols"><div>
+    <div class="law">g = GM / (R + h)&sup2; &nbsp;&nbsp; W = m &middot; g</div>
+    <p>The acceleration of gravity is not a fixed number. It is the field strength at your distance from the centre of the Earth. At the surface (h = 0) it is about 9.82 m/s&sup2; with these constants, and it falls as the inverse square of the distance from the centre.</p>
+    <p>Mass is the amount of matter and does not change. Weight is the gravitational force on that mass, so it does change with height.</p>
+    <p>Astronauts on the space station are not beyond gravity: g there is almost 89% of its surface value. They float because they and the station are in free fall together.</p>
+    <label class="field"><span>Height above the surface</span><output id="o3h"></output><input id="s3h" type="range" min="0" max="40000" step="10" value="400"></label>
+    <label class="field"><span>Your mass</span><output id="o3m"></output><input id="s3m" type="range" min="1" max="150" step="1" value="60"></label>
+  </div><div>
+    <canvas id="c3" width="520" height="320"></canvas>
+    <div class="out"><div>g at this height<b id="o3g"></b></div><div>As a share of surface g<b id="o3p"></b></div><div>Weight W = m&middot;g<b id="o3w"></b></div><div>Weight at the surface<b id="o3w0"></b></div></div>
+  </div></div></div>
+  <div class="pane" id="p5"><p>Choose a law, choose what you want to find, type the numbers you know (scientific notation such as 5.972e24 works) and press Solve. You get the formula, the substitution and the result with units, then a simulation that uses your exact numbers.</p><div id="svbox"></div></div>
+  <div class="pane" id="p4"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------------- i18n ---------------- */
+const DICT = {
+  en:{
+    brand:'GRAVITY', tagline:'N-body sandbox · Amer Karim',
+    panelTitle:'System', panelSub:'Every body pulls on every other body. Drag to orbit, scroll to zoom, and change the preset to start a different system.',
+    pFigure8:'Figure-eight three-body', pBinary:'Binary stars + planets', pDisk:'Disk galaxy',
+    pCollide:'Two galaxies colliding', pCluster:'Star cluster', pSolar:'Sun and planets',
+    bodies:'Bodies', speed:'Time scale', pause:'Pause', resume:'Resume', trails:'Trails', autoRotate:'Auto-rotate', save:'Save image',
+    statBodies:'bodies', statTime:'time', statEnergy:'total energy', statFps:'fps',
+    aboutTitle:'What is being integrated',
+    aboutP1:'Each body accelerates toward every other body with a = G·m·r̂/r², softened at short range so two bodies passing close do not produce an infinite kick. Positions and velocities are advanced with the velocity Verlet integrator, which keeps the total energy of an orbit from drifting away over time the way a simple Euler step does.',
+    aboutP2:'The figure-eight preset is a real periodic solution of the three-body problem, found by Chenciner and Montgomery in 2000: three equal masses chasing each other around one figure-eight curve. It is unstable, so any error in the numbers you see would tear it apart within a few orbits.',
+    aboutP3:'The energy readout is kinetic plus potential, summed over every pair. Watch it while a preset runs: it should stay close to its starting value, and the amount it drifts is a fair measure of how well the integration is doing at the current time scale.',
+    math:'The physics', close:'Close', saved:'Image saved', preset:'System rebuilt',
+    fbTitle:'This needs WebGL', fbText:'Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.'
+  },
+  ar:{
+    brand:'جاذبية', tagline:'محاكي الأجسام المتعددة · عامر كريم',
+    panelTitle:'النظام', panelSub:'كل جسم بيشد كل جسم تاني. اسحب للدوران، وقرّب بعجلة الماوس، وغيّر النموذج عشان تبدأ نظام مختلف.',
+    pFigure8:'ثلاثة أجسام على شكل ٨', pBinary:'نجمتين وكواكب', pDisk:'مجرة قرصية',
+    pCollide:'مجريتين بتتصادما', pCluster:'عنقود نجوم', pSolar:'الشمس والكواكب',
+    bodies:'عدد الأجسام', speed:'مقياس الزمن', pause:'إيقاف', resume:'تشغيل', trails:'مسارات', autoRotate:'دوران تلقائي', save:'حفظ صورة',
+    statBodies:'جسم', statTime:'الزمن', statEnergy:'الطاقة الكلية', statFps:'إطار/ث',
+    aboutTitle:'إيه اللي بيتحسب',
+    aboutP1:'كل جسم بيتسارع ناحية كل جسم تاني بـ a = G·m·r̂/r²، مع تنعيم على المدى القصير عشان جسمين بيعدّوا جنب بعض ما يعملوش قفزة لا نهائية. المواقع والسرعات بتتقدم بمكامل فيرليه، اللي بيحافظ على الطاقة الكلية من الانحراف مع الوقت.',
+    aboutP2:'نموذج الثمانية حل دوري حقيقي لمسألة الأجسام الثلاثة، لقاه تشينسينر ومونتجمري سنة 2000: ثلاث كتل متساوية بتجري ورا بعض على منحنى على شكل ٨. الحل ده غير مستقر، فأي خطأ في الأرقام هيفككه في كام دورة.',
+    aboutP3:'قراءة الطاقة هي الحركية زائد الكامنة، مجمّعة على كل زوج. راقبها والنموذج شغال: المفروض تفضل قريبة من قيمتها الابتدائية، ومقدار انحرافها مقياس لكفاءة التكامل عند مقياس الزمن الحالي.',
+    math:'الفيزياء', close:'إغلاق', saved:'تم حفظ الصورة', preset:'تم بناء النظام',
+    fbTitle:'محتاج WebGL', fbText:'المتصفح مقدرش يبدأ سياق ثلاثي الأبعاد. جرّب كروم أو فايرفوكس أو سفاري حديث مع تشغيل تسريع الرسومات.'
+  }
+};
+let lang='en';
+const t = k => DICT[lang][k] ?? DICT.en[k];
+function applyLang(next){
+  lang = next;
+  const ar = lang==='ar';
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = DICT[lang][el.getAttribute('data-i18n')];
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.getElementById('btnLang').textContent = ar?'English':'العربية';
+  document.getElementById('btnPause').textContent = state.paused ? t('resume') : t('pause');
+  try{ localStorage.setItem('gravity.lang', lang); }catch(e){}
+}
+function applyTheme(next){
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('gravity.theme', next); }catch(e){}
+}
+
+/* ---------------- simulation ---------------- */
+const G = 1;
+const EPS2 = 0.0025;
+const state = { preset:'figure8', paused:false, trails:true, spin:true, speed:1, time:0, targetBodies:60 };
+
+const bodies = []; // {x,y,z,vx,vy,vz,m,r}
+
+function clearBodies(){ bodies.length = 0; }
+function addBody(x,y,z,vx,vy,vz,m,r){
+  bodies.push({x,y,z,vx,vy,vz,m,r:r ?? Math.cbrt(m)*0.06});
+}
+
+function rnd(){ return Math.random()*2-1; }
+
+function buildPreset(name){
+  clearBodies();
+  state.time = 0;
+  if(name==='figure8'){
+    const px=0.97000436, py=-0.24308753;
+    const vx=-0.93240737, vy=-0.86473146;
+    addBody(px, py, 0, -vx/2, -vy/2, 0, 1, 0.075);
+    addBody(-px, -py, 0, -vx/2, -vy/2, 0, 1, 0.075);
+    addBody(0, 0, 0, vx, vy, 0, 1, 0.075);
+    state.targetBodies = 3;
+  } else if(name==='binary'){
+    addBody(0.6,0,0, 0,0.62,0.05, 12, 0.22);
+    addBody(-0.6,0,0, 0,-0.62,-0.05, 12, 0.22);
+    for(let i=0;i<6;i++){
+      const r = 2.2 + i*0.42;
+      const th = Math.random()*Math.PI*2;
+      const v = Math.sqrt(G*24/r)*0.94;
+      addBody(Math.cos(th)*r, Math.sin(th)*r*0.35, Math.sin(th)*r*0.9,
+              -Math.sin(th)*v, 0, Math.cos(th)*v, 0.05, 0.03);
+    }
+    state.targetBodies = 8;
+  } else if(name==='disk' || name==='collide'){
+    const n = Math.max(80, Math.min(220, state.targetBodies));
+    const arms = 2;
+    for(let k=0;k<n;k++){
+      const galaxy = name==='collide' ? (k%2) : 0;
+      const centre = galaxy===0 ? {x:-1.6,y:0,z:0} : {x:1.6,y:0,z:0};
+      const bulk = galaxy===0 ? {x:0.05,y:0,z:0.25} : {x:-0.05,y:0,z:-0.25};
+      const r = 0.25 + Math.pow(Math.random(),0.7)*1.5;
+      const arm = Math.floor(Math.random()*arms)*(Math.PI*2/arms);
+      const th = arm + r*2.2 + (Math.random()-0.5)*0.5;
+      const v = Math.sqrt(G*2.2/r);
+      addBody(
+        centre.x + Math.cos(th)*r,
+        (Math.random()-0.5)*0.12,
+        centre.z + Math.sin(th)*r,
+        bulk.x - Math.sin(th)*v, (Math.random()-0.5)*0.02, bulk.z + Math.cos(th)*v,
+        0.02 + Math.random()*0.02, 0.016
+      );
+    }
+    state.targetBodies = n;
+  } else if(name==='cluster'){
+    const n = Math.max(30, Math.min(220, state.targetBodies));
+    for(let k=0;k<n;k++){
+      const r = Math.pow(Math.random(),0.6)*1.8;
+      const u = rnd(), th = Math.random()*Math.PI*2;
+      const s = Math.sqrt(1-u*u);
+      const x = r*s*Math.cos(th), y = r*u*0.5, z = r*s*Math.sin(th);
+      const v = Math.sqrt(G*3/Math.max(0.3,r))*0.5;
+      addBody(x,y,z, -Math.sin(th)*v*0.6, (Math.random()-0.5)*0.1, Math.cos(th)*v*0.6, 0.03, 0.02);
+    }
+    state.targetBodies = n;
+  } else { // solar
+    addBody(0,0,0, 0,0,0, 400, 0.3);
+    const radii = [0.5,0.8,1.15,1.6,2.1,2.7];
+    for(let i=0;i<radii.length;i++){
+      const r = radii[i];
+      const v = Math.sqrt(G*400/r);
+      const th = Math.random()*Math.PI*2;
+      addBody(Math.cos(th)*r, (Math.random()-0.5)*0.04, Math.sin(th)*r,
+              -Math.sin(th)*v, 0, Math.cos(th)*v, 0.2, 0.045);
+    }
+    state.targetBodies = 7;
+  }
+  rebuildMeshes();
+  document.getElementById('outBodies').textContent = bodies.length;
+  document.getElementById('stBodies').textContent = bodies.length;
+}
+
+function accelerations(){
+  const n = bodies.length;
+  const ax = new Float64Array(n), ay = new Float64Array(n), az = new Float64Array(n);
+  for(let i=0;i<n;i++){
+    const bi = bodies[i];
+    for(let j=i+1;j<n;j++){
+      const bj = bodies[j];
+      const dx = bj.x-bi.x, dy = bj.y-bi.y, dz = bj.z-bi.z;
+      const d2 = dx*dx+dy*dy+dz*dz+EPS2;
+      const inv = 1/(d2*Math.sqrt(d2));
+      ax[i] += G*bj.m*dx*inv; ay[i] += G*bj.m*dy*inv; az[i] += G*bj.m*dz*inv;
+      ax[j] -= G*bi.m*dx*inv; ay[j] -= G*bi.m*dy*inv; az[j] -= G*bi.m*dz*inv;
+    }
+  }
+  return {ax,ay,az};
+}
+
+let acc = null;
+function step(dt){
+  const n = bodies.length;
+  if(!acc) acc = accelerations();
+  for(let i=0;i<n;i++){
+    const b = bodies[i];
+    b.vx += 0.5*acc.ax[i]*dt; b.vy += 0.5*acc.ay[i]*dt; b.vz += 0.5*acc.az[i]*dt;
+    b.x += b.vx*dt; b.y += b.vy*dt; b.z += b.vz*dt;
+  }
+  const next = accelerations();
+  for(let i=0;i<n;i++){
+    const b = bodies[i];
+    b.vx += 0.5*next.ax[i]*dt; b.vy += 0.5*next.ay[i]*dt; b.vz += 0.5*next.az[i]*dt;
+  }
+  acc = next;
+  state.time += dt;
+}
+
+function energy(){
+  let kin = 0, pot = 0;
+  const n = bodies.length;
+  for(let i=0;i<n;i++){
+    const b = bodies[i];
+    kin += 0.5*b.m*(b.vx*b.vx+b.vy*b.vy+b.vz*b.vz);
+    for(let j=i+1;j<n;j++){
+      const o = bodies[j];
+      const d = Math.sqrt((o.x-b.x)**2+(o.y-b.y)**2+(o.z-b.z)**2+EPS2);
+      pot -= G*b.m*o.m/d;
+    }
+  }
+  return kin+pot;
+}
+
+/* ---------------- scene ---------------- */
+const canvas = document.getElementById('stage');
+let renderer;
+try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'}); }
+catch(e){ document.getElementById('fallback').classList.add('on'); }
+
+let rebuildMeshes = ()=>{};
+
+if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.setClearColor(0x04050a,1);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.01, 200);
+  camera.position.set(0, 2.4, 5.2);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = .08;
+  controls.minDistance = 0.8; controls.maxDistance = 24;
+  controls.autoRotate = true; controls.autoRotateSpeed = .35;
+
+  scene.add(new THREE.AmbientLight(0xffffff, .9));
+
+  const bodyGroup = new THREE.Group();
+  const trailGroup = new THREE.Group();
+  scene.add(bodyGroup); scene.add(trailGroup);
+
+  const sphereGeo = new THREE.SphereGeometry(1, 14, 10);
+  const meshes = [];
+  const trails = [];
+  const TRAIL_LEN = 140;
+
+  rebuildMeshes = ()=>{
+    // clear
+    while(bodyGroup.children.length){ bodyGroup.remove(bodyGroup.children[0]); }
+    while(trailGroup.children.length){ trailGroup.remove(trailGroup.children[0]); }
+    meshes.length = 0; trails.length = 0;
+    for(const b of bodies){
+      const col = new THREE.Color().setHSL(0.55 + Math.min(0.35, b.m/20), 0.75, 0.62);
+      const mesh = new THREE.Mesh(sphereGeo, new THREE.MeshBasicMaterial({color:col}));
+      mesh.position.set(b.x,b.y,b.z);
+      mesh.scale.setScalar(Math.max(0.02, b.r));
+      bodyGroup.add(mesh);
+      meshes.push(mesh);
+
+      const g = new THREE.BufferGeometry();
+      const arr = new Float32Array(TRAIL_LEN*3);
+      g.setAttribute('position', new THREE.BufferAttribute(arr,3));
+      g.setDrawRange(0,0);
+      const line = new THREE.Line(g, new THREE.LineBasicMaterial({color:col, transparent:true, opacity:.42}));
+      trailGroup.add(line);
+      trails.push({line, arr, head:0, count:0});
+    }
+    acc = null;
+    document.getElementById('stEnergy').textContent = energy().toFixed(3);
+  };
+
+  function pushTrails(){
+    for(let i=0;i<bodies.length;i++){
+      const b = bodies[i], tr = trails[i];
+      tr.arr[tr.head*3] = b.x; tr.arr[tr.head*3+1] = b.y; tr.arr[tr.head*3+2] = b.z;
+      tr.head = (tr.head+1)%TRAIL_LEN;
+      tr.count = Math.min(TRAIL_LEN, tr.count+1);
+      tr.line.geometry.setDrawRange(0, tr.count);
+      tr.line.geometry.attributes.position.needsUpdate = true;
+    }
+  }
+
+  function syncMeshes(){
+    for(let i=0;i<bodies.length;i++){
+      const b = bodies[i], m = meshes[i];
+      m.position.set(b.x,b.y,b.z);
+    }
+  }
+
+  /* ---------------- ui wiring ---------------- */
+  const elBodies = document.getElementById('rngBodies');
+  const elSpeed = document.getElementById('rngSpeed');
+  elBodies.addEventListener('input', ()=>{
+    state.targetBodies = +elBodies.value;
+    document.getElementById('outBodies').textContent = state.targetBodies;
+  });
+  elBodies.addEventListener('change', ()=>{
+    if(['disk','collide','cluster'].includes(state.preset)) buildPreset(state.preset);
+  });
+  elSpeed.addEventListener('input', ()=>{
+    state.speed = +elSpeed.value;
+    document.getElementById('outSpeed').textContent = state.speed.toFixed(1)+'×';
+  });
+  document.querySelectorAll('[data-preset]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-preset]').forEach(x=>x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true');
+      state.preset = b.dataset.preset;
+      buildPreset(state.preset);
+      toast(t('preset'));
+    });
+  });
+  const btnPause = document.getElementById('btnPause');
+  btnPause.addEventListener('click', ()=>{
+    state.paused = !state.paused;
+    btnPause.setAttribute('aria-pressed', String(state.paused));
+    btnPause.textContent = state.paused ? t('resume') : t('pause');
+  });
+  const btnTrails = document.getElementById('btnTrails');
+  btnTrails.addEventListener('click', ()=>{
+    state.trails = !state.trails;
+    btnTrails.setAttribute('aria-pressed', String(state.trails));
+    trailGroup.visible = state.trails;
+  });
+  const btnSpin = document.getElementById('btnSpin');
+  btnSpin.addEventListener('click', ()=>{
+    state.spin = !state.spin; controls.autoRotate = state.spin;
+    btnSpin.setAttribute('aria-pressed', String(state.spin));
+  });
+  document.getElementById('btnShot').addEventListener('click', ()=>{
+    renderer.render(scene, camera);
+    const a = document.createElement('a');
+    a.href = renderer.domElement.toDataURL('image/png');
+    a.download = `gravity-${state.preset}.png`; a.click();
+    toast(t('saved'));
+  });
+  canvas.addEventListener('dblclick', ()=>{ camera.position.set(0,2.4,5.2); controls.target.set(0,0,0); controls.update(); });
+
+  /* ---------------- loop ---------------- */
+  const SUB = 4;
+  let frames=0, last=performance.now();
+  const fpsEl = document.getElementById('stFps'), timeEl = document.getElementById('stTime'), energyEl = document.getElementById('stEnergy');
+  function tick(now){
+    requestAnimationFrame(tick);
+    if(!state.paused){
+      const base = 0.0016*state.speed;
+      for(let s=0;s<SUB;s++) step(base);
+      syncMeshes();
+      if(state.trails) pushTrails();
+    }
+    controls.update();
+    renderer.render(scene, camera);
+    frames++;
+    if(now-last>500){
+      fpsEl.textContent = Math.round(frames*1000/(now-last));
+      timeEl.textContent = state.time.toFixed(1);
+      energyEl.textContent = energy().toFixed(3);
+      frames=0; last=now;
+    }
+  }
+  requestAnimationFrame(tick);
+
+  addEventListener('resize', ()=>{
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  });
+  const onTheme = ()=>{
+    const light = document.documentElement.getAttribute('data-theme')==='light';
+    renderer.setClearColor(light?0xeef0f8:0x04050a,1);
+  };
+  new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  onTheme();
+
+  buildPreset(state.preset);
+}
+
+let toastTimer;
+function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1600); }
+
+document.getElementById('btnLang').addEventListener('click', ()=>applyLang(lang==='en'?'ar':'en'));
+document.getElementById('btnTheme').addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+});
+const about = document.getElementById('about');
+document.getElementById('btnAbout').addEventListener('click', ()=>about.classList.add('open'));
+document.getElementById('btnCloseAbout').addEventListener('click', ()=>about.classList.remove('open'));
+about.addEventListener('click', e=>{ if(e.target===about) about.classList.remove('open'); });
+addEventListener('keydown', e=>{ if(e.key==='Escape') about.classList.remove('open'); });
+
+let sl='en', st='dark';
+try{ sl = localStorage.getItem('gravity.lang')||'en'; st = localStorage.getItem('gravity.theme')||'dark'; }catch(e){}
+applyTheme(st); applyLang(sl);
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){ const G=6.6743e-11, VIS=window.SOLVER.VIS;
+window.GRAV_EQS=[
+ {name:'Newton gravitation: F = G·m1·m2 / r²',law:'F = G*m1*m2/r^2',consts:{G},constUnits:{G:'N·m²/kg²'},
+  vars:{F:{label:'Force',unit:'N'},m1:{label:'Mass 1',unit:'kg'},m2:{label:'Mass 2',unit:'kg'},r:{label:'Distance between centres',unit:'m'}},
+  forms:{F:'G*m1*m2/r^2',m1:'F*r^2/(G*m2)',m2:'F*r^2/(G*m1)',r:'sqrt(G*m1*m2/F)'},
+  ex:{unknown:'F',vals:{m1:5.972e24,m2:7.342e22,r:3.844e8}},vis:VIS.pair},
+ {name:'Field strength: g = G·M / r²',law:'g = G*M/r^2',consts:{G},constUnits:{G:'N·m²/kg²'},
+  vars:{g:{label:'Gravitational acceleration',unit:'m/s²'},M:{label:'Mass of the body',unit:'kg'},r:{label:'Distance from the centre',unit:'m'}},
+  forms:{g:'G*M/r^2',M:'g*r^2/G',r:'sqrt(G*M/g)'},ex:{unknown:'g',vals:{M:5.972e24,r:6.371e6}},vis:VIS.drop},
+ {name:'Weight: W = m·g',law:'W = m*g',vars:{W:{label:'Weight',unit:'N'},m:{label:'Mass',unit:'kg'},g:{label:'Gravitational acceleration',unit:'m/s²'}},
+  forms:{W:'m*g',m:'W/g',g:'W/m'},ex:{unknown:'W',vals:{m:60,g:3.71}},vis:(c,W,H,t,V,st)=>{V.__bars=[['On this body',V.W,'#fbbf24','N'],['Same mass, Earth (g=9.82)',V.m*9.82,'#38bdf8','N']];VIS.bars(c,W,H,t,V,st);}},
+ {name:'Circular orbit speed: v = √(G·M / r)',law:'v = sqrt(G*M/r)',consts:{G},constUnits:{G:'N·m²/kg²'},
+  vars:{v:{label:'Orbital speed',unit:'m/s'},M:{label:'Mass of the central body',unit:'kg'},r:{label:'Orbit radius (from the centre)',unit:'m'}},
+  forms:{v:'sqrt(G*M/r)',M:'v^2*r/G',r:'G*M/v^2'},ex:{unknown:'v',vals:{M:5.972e24,r:6.771e6}},note:'r is measured from the centre of the Earth: r = R + height.',prep:V=>{V.T=2*Math.PI*V.r/V.v;},vis:VIS.orbit},
+ {name:'Escape speed: v = √(2·G·M / r)',law:'v = sqrt(2*G*M/r)',consts:{G},constUnits:{G:'N·m²/kg²'},
+  vars:{v:{label:'Escape speed',unit:'m/s'},M:{label:'Mass of the body',unit:'kg'},r:{label:'Distance from the centre',unit:'m'}},
+  forms:{v:'sqrt(2*G*M/r)',M:'v^2*r/(2*G)',r:'2*G*M/v^2'},ex:{unknown:'v',vals:{M:5.972e24,r:6.371e6}},vis:VIS.escape},
+ {name:'Orbital period (Kepler III): T = 2π·√(a³ / (G·M))',law:'T = 2*pi*sqrt(a^3/(G*M))',consts:{G},constUnits:{G:'N·m²/kg²'},
+  vars:{T:{label:'Period',unit:'s'},a:{label:'Semi-major axis',unit:'m'},M:{label:'Mass of the central body',unit:'kg'}},
+  forms:{T:'2*pi*sqrt(a^3/(G*M))',a:'(G*M*T^2/(4*pi^2))^(1/3)',M:'4*pi^2*a^3/(G*T^2)'},ex:{unknown:'T',vals:{a:6.771e6,M:5.972e24}},prep:V=>{V.r=V.a;V.v=2*Math.PI*V.a/V.T;},vis:VIS.orbit}
+];})();
+</script>
+<script>(function(){
+const G=6.6743e-11, GM=3.986004418e14, R=6371e3;
+const $=id=>document.getElementById(id);
+const sci=(x,u)=>{ if(x===0) return '0 '+u; const e=Math.floor(Math.log10(Math.abs(x))); const m=x/Math.pow(10,e); return (e>=-2&&e<=4)? (+x.toPrecision(4))+' '+u : m.toFixed(3)+' × 10^'+e+' '+u; };
+const F=(m1,m2,r)=>G*m1*m2/(r*r);
+/* ---- tab 1 ---- */
+const s1={m1:5.972e24,m2:7.342e22,r:3.844e8};
+const lg=Math.log10;
+function sync1(){ $('s1m1').value=lg(s1.m1); $('s1m2').value=lg(s1.m2); $('s1r').value=lg(s1.r); draw1(); }
+function draw1(){
+  $('o1m1').textContent=sci(s1.m1,'kg'); $('o1m2').textContent=sci(s1.m2,'kg'); $('o1r').textContent=sci(s1.r,'m');
+  const f=F(s1.m1,s1.m2,s1.r);
+  $('o1F').textContent=sci(f,'N'); $('o1a1').textContent=sci(f/s1.m1,'m/s²');
+  $('o1F2').textContent=sci(F(s1.m1,s1.m2,2*s1.r),'N (÷4)'); $('o1F3').textContent=sci(F(2*s1.m1,s1.m2,s1.r),'N (×2)');
+  const c=$('c1'),x=c.getContext('2d'),W=c.width,H=c.height; x.clearRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.15)'; x.lineWidth=1; x.beginPath(); x.moveTo(40,10); x.lineTo(40,H-30); x.lineTo(W-10,H-30); x.stroke();
+  const rmin=s1.r*0.3, rmax=s1.r*4, fmax=F(s1.m1,s1.m2,rmin);
+  const px=r=>40+(r-rmin)/(rmax-rmin)*(W-60), py=v=>(H-30)-v/fmax*(H-50);
+  x.strokeStyle='#38bdf8'; x.lineWidth=2.5; x.beginPath();
+  for(let i=0;i<=200;i++){ const r=rmin+(rmax-rmin)*i/200; const X=px(r),Y=py(F(s1.m1,s1.m2,r)); i?x.lineTo(X,Y):x.moveTo(X,Y);} x.stroke();
+  x.fillStyle='#fbbf24'; x.beginPath(); x.arc(px(s1.r),py(f),7,0,7); x.fill();
+  x.fillStyle='#96a0bd'; x.font='12px sans-serif'; x.fillText('distance r →',W-90,H-10); x.save(); x.translate(14,H/2); x.rotate(-Math.PI/2); x.fillText('force F →',-25,0); x.restore();
+}
+$('s1m1').oninput=e=>{s1.m1=Math.pow(10,+e.target.value);draw1()};
+$('s1m2').oninput=e=>{s1.m2=Math.pow(10,+e.target.value);draw1()};
+$('s1r').oninput=e=>{s1.r=Math.pow(10,+e.target.value);draw1()};
+const PRE={em:[5.972e24,7.342e22,3.844e8],es:[5.972e24,1.989e30,1.496e11],pp:[70,70,1]};
+document.querySelectorAll('#l1pre .pill').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];s1.m1=p[0];s1.m2=p[1];s1.r=p[2];sync1();});
+/* ---- tab 2 ---- */
+const o={x:0,y:0,vx:0,vy:0,trail:[],t:0,dead:false,E0:0,h:400e3,k:1};
+function info(){
+  const r0=R+o.h*1, vc=Math.sqrt(GM/r0), ve=Math.sqrt(2*GM/r0), v0=o.k*vc;
+  const E=v0*v0/2-GM/r0, L=r0*v0, e=Math.sqrt(Math.max(0,1+2*E*L*L/(GM*GM)));
+  const a=E<0?-GM/(2*E):Infinity;
+  return {r0,vc,ve,v0,E,L,e,a,T:2*Math.PI*Math.sqrt(r0*r0*r0/GM),Tell:E<0?2*Math.PI*Math.sqrt(a*a*a/GM):Infinity,peri:L*L/GM/(1+e),apo:E<0?a*(1+e):Infinity};
+}
+function restart(){ const I=info(); o.x=I.r0; o.y=0; o.vx=0; o.vy=I.v0; o.trail=[]; o.t=0; o.dead=false; o.E0=I.E; o.I=I; drawInfo(); }
+function drawInfo(){
+  const I=o.I; $('o2h').textContent=(o.h/1000).toFixed(0)+' km'; $('o2k').textContent='×'+o.k.toFixed(2);
+  $('o2vc').textContent=(I.vc/1000).toFixed(3)+' km/s'; $('o2ve').textContent=(I.ve/1000).toFixed(3)+' km/s';
+  $('o2T').textContent=(I.T/60).toFixed(1)+' min ('+(I.T/3600).toFixed(2)+' h)';
+  const k=o.k; let type = k>=Math.SQRT2-1e-9?'Escape (open path)': Math.abs(k-1)<0.005?'Circle':'Ellipse';
+  if(k<1-1e-9 && I.peri<R) type='Ellipse that hits the ground';
+  $('o2type').textContent=type; $('o2e').textContent=I.e.toFixed(3);
+  $('o2E').textContent=(I.E/1e6).toFixed(3)+' MJ/kg';
+  $('o2note').textContent= I.E<0 ? 'Bound orbit. Semi-major axis a = '+(I.a/1000).toFixed(0)+' km, period T = 2π√(a³/GM) = '+(I.Tell/60).toFixed(1)+' min. Perigee '+((I.peri-R)/1000).toFixed(0)+' km, apogee '+((I.apo-R)/1000).toFixed(0)+' km above the ground.' : 'Energy per kg is zero or positive, so the body does not come back. At exactly √2 × v_c the path is a parabola; faster is a hyperbola.';
+}
+function step(dt){
+  const ax=(x,y)=>{const r2=x*x+y*y,r=Math.sqrt(r2);return [-GM*x/(r2*r),-GM*y/(r2*r)]};
+  let a=ax(o.x,o.y);
+  o.vx+=a[0]*dt/2; o.vy+=a[1]*dt/2; o.x+=o.vx*dt; o.y+=o.vy*dt; a=ax(o.x,o.y); o.vx+=a[0]*dt/2; o.vy+=a[1]*dt/2; o.t+=dt;
+  if(Math.hypot(o.x,o.y)<R){o.dead=true;}
+}
+function energyNow(){return (o.vx*o.vx+o.vy*o.vy)/2-GM/Math.hypot(o.x,o.y)}
+function draw2(){
+  const c=$('c2'),x=c.getContext('2d'),W=c.width,H=c.height; x.clearRect(0,0,W,H);
+  const I=o.I, rmax=I.E<0?I.apo:I.r0*6; const sc=Math.min(W,H)*0.46/Math.max(rmax,I.r0*1.15);
+  const cx=W/2,cy=H/2; x.fillStyle='#1d4ed8'; x.beginPath(); x.arc(cx,cy,R*sc,0,7); x.fill();
+  x.fillStyle='#22c55e'; x.beginPath(); x.arc(cx-R*sc*.2,cy-R*sc*.15,R*sc*.45,0,7); x.fill();
+  x.strokeStyle='rgba(255,255,255,.12)'; x.beginPath(); x.arc(cx,cy,I.r0*sc,0,7); x.stroke();
+  x.strokeStyle='#fbbf24'; x.lineWidth=1.8; x.beginPath(); o.trail.forEach((p,i)=>{const X=cx+p[0]*sc,Y=cy-p[1]*sc;i?x.lineTo(X,Y):x.moveTo(X,Y)}); x.stroke();
+  x.fillStyle=o.dead?'#ef4444':'#fff'; x.beginPath(); x.arc(cx+o.x*sc,cy-o.y*sc,5,0,7); x.fill();
+  if(o.dead){x.fillStyle='#ef4444';x.font='bold 15px sans-serif';x.fillText('Hit the ground',14,24);}
+  x.fillStyle='#96a0bd';x.font='12px sans-serif';x.fillText('speed '+(Math.hypot(o.vx,o.vy)/1000).toFixed(2)+' km/s   distance from centre '+(Math.hypot(o.x,o.y)/1000).toFixed(0)+' km',14,H-12);
+}
+let raf=0;
+function loop(){
+  if(!$('lab').classList.contains('open')||!$('p2').classList.contains('on')){raf=0;return;}
+  if(!o.dead){ const dt=o.I.T/2000; for(let i=0;i<8;i++){ if(!o.dead) step(dt);} if(o.trail.length>3000)o.trail.shift(); o.trail.push([o.x,o.y]); }
+  draw2(); raf=requestAnimationFrame(loop);
+}
+function startLoop(){ if(!raf) raf=requestAnimationFrame(loop); }
+$('s2h').oninput=e=>{o.h=+e.target.value*1000;restart()};
+$('s2k').oninput=e=>{o.k=+e.target.value;restart()};
+const setK=k=>{o.k=k;$('s2k').value=k;restart()};
+$('b2c').onclick=()=>setK(1); $('b2e').onclick=()=>setK(1.2); $('b2x').onclick=()=>setK(Math.SQRT2); $('b2r').onclick=restart;
+/* ---- tab 3 ---- */
+function draw3(){
+  const h=+$('s3h').value*1000, m=+$('s3m').value, g=GM/((R+h)*(R+h)), g0=GM/(R*R);
+  $('o3h').textContent=(h/1000).toFixed(0)+' km'; $('o3m').textContent=m+' kg';
+  $('o3g').textContent=g.toFixed(3)+' m/s²'; $('o3p').textContent=(g/g0*100).toFixed(1)+' %';
+  $('o3w').textContent=(m*g).toFixed(1)+' N'; $('o3w0').textContent=(m*g0).toFixed(1)+' N';
+  const c=$('c3'),x=c.getContext('2d'),W=c.width,H=c.height; x.clearRect(0,0,W,H);
+  x.strokeStyle='rgba(255,255,255,.15)'; x.beginPath(); x.moveTo(40,10); x.lineTo(40,H-30); x.lineTo(W-10,H-30); x.stroke();
+  const px=hh=>40+hh/40000e3*(W-60), py=gg=>(H-30)-gg/g0*(H-50);
+  x.strokeStyle='#a78bfa'; x.lineWidth=2.5; x.beginPath(); for(let i=0;i<=200;i++){const hh=40000e3*i/200;const X=px(hh),Y=py(GM/((R+hh)*(R+hh)));i?x.lineTo(X,Y):x.moveTo(X,Y)} x.stroke();
+  x.fillStyle='#fbbf24'; x.beginPath(); x.arc(px(h),py(g),7,0,7); x.fill();
+  x.fillStyle='#96a0bd'; x.font='12px sans-serif'; x.fillText('height h (0 to 40,000 km) →',W-190,H-10); x.fillText('g',20,22);
+}
+$('s3h').oninput=draw3; $('s3m').oninput=draw3;
+
+/* ---- tab 4: solved problems, numbers computed live ---- */
+function solved(){
+  const f=(x,d)=>x.toExponential(d||3).replace('e+','×10^').replace('e-','×10^-');
+  const mE=5.972e24,mM=7.342e22,d=3.844e8;
+  const F1=G*mE*mM/(d*d), aM=F1/mM;
+  $('sp1').innerHTML='<h3 style="font-size:16px">Problem 1: the pull between the Earth and the Moon</h3>'+
+   '<p><b>Given:</b> m<sub>E</sub> = 5.972×10^24 kg, m<sub>M</sub> = 7.342×10^22 kg, r = 3.844×10^8 m, G = 6.6743×10^-11.</p>'+
+   '<p><b>Find:</b> the gravitational force, and the Moon\'s acceleration toward the Earth.</p>'+
+   '<div class="law">F = G·mE·mM / r²<br>= ('+f(G)+') × ('+f(mE)+') × ('+f(mM)+') / ('+f(d)+')²<br>= <b>'+f(F1)+' N</b></div>'+
+   '<div class="law">a = F / mM = '+f(F1)+' / '+f(mM)+' = <b>'+aM.toFixed(5)+' m/s²</b></div>'+
+   '<p>Check: a circular orbit needs a = 4π²r/T². With T = 27.32 days = 2.3606×10^6 s that gives '+(4*Math.PI*Math.PI*d/Math.pow(27.32*86400,2)).toFixed(5)+' m/s², the same value to within 1%. So the same law that makes an apple fall also holds the Moon in orbit.</p>'+
+   '<div class="row"><button class="pill" id="sp1go">Open in the force-law lab</button></div>';
+  const h=400e3,r=R+h,v=Math.sqrt(GM/r),T=2*Math.PI*r/v;
+  $('sp2').innerHTML='<h3 style="font-size:16px">Problem 2: speed and period of a satellite 400 km up</h3>'+
+   '<p><b>Given:</b> height h = 400 km, Earth radius R = 6371 km, GM = 3.986004×10^14 m³/s².</p>'+
+   '<p><b>Find:</b> the orbital speed and the time for one orbit.</p>'+
+   '<div class="law">r = R + h = 6371 + 400 = <b>6771 km</b> = '+f(r)+' m</div>'+
+   '<div class="law">v = √(GM / r) = √('+f(GM)+' / '+f(r)+') = <b>'+(v/1000).toFixed(3)+' km/s</b></div>'+
+   '<div class="law">T = 2πr / v = 2π × '+f(r)+' / '+v.toFixed(1)+' = '+T.toFixed(0)+' s = <b>'+(T/60).toFixed(1)+' min</b></div>'+
+   '<p>The satellite circles the Earth about '+(86400/T).toFixed(1)+' times a day. This is the orbit of the International Space Station.</p>'+
+   '<div class="row"><button class="pill" id="sp2go">Open in the orbit lab</button></div>';
+  $('sp1go').onclick=()=>{s1.m1=mE;s1.m2=mM;s1.r=d;document.querySelector('[data-pane=p1]').click();};
+  $('sp2go').onclick=()=>{o.h=400e3;o.k=1;$('s2h').value=400;$('s2k').value=1;document.querySelector('[data-pane=p2]').click();};
+}
+/* ---- shell ---- */
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+  if(b.dataset.pane==='p2'){restart();startLoop();} if(b.dataset.pane==='p3')draw3(); if(b.dataset.pane==='p4')solved(); if(b.dataset.pane==='p5'&&!window.__sv){window.__sv=SOLVER.mount(document.getElementById('svbox'),window.GRAV_EQS);} if(b.dataset.pane==='p1')sync1();
+});
+const open=()=>{$('lab').classList.add('open');sync1();};
+$('btnLearn').onclick=open; $('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__LAB={solved,F,info:()=>info(),o,restart,step,energyNow,open,G,GM,R};
+})();
+</script>
+<a id="colablink" href="https://colab.research.google.com/drive/1pqc5-3amhYimFsdS6Szeg8XK8foVPJXL" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

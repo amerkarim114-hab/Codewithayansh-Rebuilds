@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BODY LAB — skeleton, organs and body numbers · Amer Karim</title>
+<meta name="description" content="A 3D human body lab: male and female skeleton with organs, click any part to learn it, two solved physiology problems, a step-by-step solver and a heartbeat and breathing simulation. Built by Amer Karim.">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+  :root{
+    --bg:#070a12; --panel:rgba(13,17,28,.88); --line:rgba(255,255,255,.12);
+    --ink:#eef2ff; --muted:#96a0bd; --accent:#5eead4; --accent2:#a78bfa;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#e9eef6; --panel:rgba(255,255,255,.92); --line:rgba(10,15,35,.14);
+    --ink:#0c1222; --muted:#55607c; --accent:#0f766e; --accent2:#6d28d9;
+    --shadow:0 18px 44px rgba(20,30,60,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:var(--font);background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0;display:block;width:100vw;height:100vh}
+  header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:14px;padding:16px 22px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,var(--accent),var(--accent2));color:#04070d;font-weight:800;font-size:14px}
+  .brand b{display:block;font-size:14px;letter-spacing:.16em;font-weight:800}
+  .brand span span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:0;font-weight:400}
+  .spacer{flex:1}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:12.5px;cursor:pointer;font-family:inherit;backdrop-filter:blur(14px)}
+  .chip:hover{border-color:var(--accent)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+  #hud{position:fixed;z-index:20;inset-inline-start:22px;inset-block-end:22px;width:min(372px,calc(100vw - 44px));max-height:calc(100vh - 104px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+  #hud h2{margin:0 0 2px;font-size:15px}
+  #hud .sub{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.5}
+  .field{display:block;margin:7px 0}
+  .field span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .field output{float:right;font-size:12px;font-weight:700}
+  [dir=rtl] .field output{float:left}
+  .field input[type=range]{width:100%;accent-color:var(--accent)}
+  select{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:inherit;font:inherit;font-size:13px;margin:3px 0 6px}
+  select option{color:#000}
+  .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+  .btns button{padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:inherit;font:inherit;font-size:12.5px;cursor:pointer}
+  .btns button:hover{border-color:var(--accent)}
+  .btns button.on{border-color:var(--accent);color:var(--accent)}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+  .stats div{border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:11px;color:var(--muted)}
+  .stats b{display:block;font-size:15px;color:var(--ink);margin-top:2px}
+  #curve{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.18);display:block}
+  #meter{position:fixed;z-index:20;inset-inline-end:22px;top:78px;min-width:170px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;backdrop-filter:blur(14px);box-shadow:var(--shadow);text-align:center}
+  #meter small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  #meter b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:38px;line-height:1.15;color:var(--accent)}
+  #meter em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+  #about{position:fixed;z-index:30;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.8);backdrop-filter:blur(6px)}
+  #about.open{display:grid}
+  #about .box{width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+  #about h3{margin:0 0 8px}
+  #about p{color:var(--muted);line-height:1.65;font-size:14px}
+  #fallback{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:25}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;background:var(--panel);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.show{opacity:1}
+  @media(max-width:700px){#meter{top:70px;inset-inline-end:10px;min-width:120px}#meter b{font-size:28px}}
+
+  #info{position:fixed;z-index:20;inset-inline-end:22px;top:78px;width:min(300px,calc(100vw - 44px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+  #info small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  #info b{display:block;font-size:19px;color:var(--accent);margin:2px 0}
+  #info em{display:block;font-style:normal;font-size:13px;color:var(--ink);direction:rtl;text-align:right;margin-bottom:4px}
+  #info p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .btns.two{grid-template-columns:repeat(2,1fr)}.btns.three{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:700px){#info{inset-inline-end:10px;top:64px;width:200px}}
+
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D human body"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b>BODY LAB</b><span>Skeleton and organs &middot; Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">&#9680;</button>
+  <button class="chip" id="btnLearn">Learn: body numbers and solver</button>
+  <button class="chip" id="btnAbout">About</button>
+</header>
+<div id="info"><small>Selected part</small><b id="iName">Click any bone or organ</b><em id="iAr"></em><p id="iText">Drag to turn the body, scroll to zoom. Switch layers on the left.</p></div>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Body numbers lab">
+ <div class="box">
+  <h3>Body lab: bones, heart, lungs and the numbers</h3>
+  <p>Anatomy gives the parts, physiology gives the numbers. The heart pumps blood at a rate set by the heart rate and the stroke volume. The lungs move air at a rate set by the tidal volume and the breathing rate. The same numbers drive the beating heart and breathing lungs on the 3D body.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your body in numbers</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">CO = HR &times; SV &nbsp; VE = VT &times; RR &nbsp; VA = (VT &minus; VD) &times; RR</div>
+    <p id="p1note"></p>
+    <div id="p1body"></div>
+  </div><div><h3 style="font-size:16px">The 206 adult bones, counted</h3><div id="p1bones"></div></div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2>Body bench</h2>
+  <p class="sub">A simplified 3D model of an adult. Bone counts are the real adult counts; sizes are drawn for clarity, not measured.</p>
+  <div class="btns two"><button id="bMale" class="on">Male</button><button id="bFemale">Female</button></div>
+  <div class="btns three"><button id="lSkel" class="on">Skeleton</button><button id="lOrg" class="on">Organs</button><button id="lOut" class="on">Outline</button></div>
+  <label class="field"><span>Heart rate (beats/min)</span><output id="oHR"></output><input id="rHR" type="range" min="40" max="180" step="1" value="72"></label>
+  <label class="field"><span>Stroke volume (mL per beat)</span><output id="oSV"></output><input id="rSV" type="range" min="40" max="140" step="1" value="70"></label>
+  <label class="field"><span>Tidal volume (mL per breath)</span><output id="oVT"></output><input id="rVT" type="range" min="300" max="1000" step="10" value="500"></label>
+  <label class="field"><span>Breathing rate (breaths/min)</span><output id="oRR"></output><input id="rRR" type="range" min="8" max="40" step="1" value="12"></label>
+  <div class="stats"><div><span>Cardiac output</span><b id="sCO">5.04 L/min</b></div><div><span>Minute ventilation</span><b id="sVE">6.00 L/min</b></div><div><span>Alveolar ventilation</span><b id="sVA">4.20 L/min</b></div><div><span>Adult bones</span><b id="sBn">206</b></div></div>
+  <div class="btns two"><button id="bSpin" class="on">Auto-turn</button><button id="bPulse" class="on">Heart and lungs move</button></div>
+</aside>
+<div id="about" role="dialog" aria-modal="true"><div class="box">
+  <h3>What you are looking at</h3>
+  <p>An adult human body built from simple 3D shapes. The skeleton has the standard adult count of 206 bones (80 axial, 126 appendicular); the model draws the main bones and the hands and feet in simplified form.</p>
+  <p>Male and female differ most clearly in the pelvis: the female pelvis is wider with a wider pubic arch, and the male skeleton is on average larger and heavier. The model shows this with a different pelvis width and body size. It is an illustration of typical differences, not of every person.</p>
+  <p>Heart and lungs move using your numbers: the heart beats at the heart rate and swells with the stroke volume, the lungs fill with the tidal volume at the breathing rate. Cardiac output = heart rate x stroke volume. Anatomical dead space is taken as 150 mL (standard textbook value).</p>
+  <button class="chip" id="btnCloseAbout">Close</button>
+</div></div>
+<div id="fallback"><div><h2>This needs WebGL</h2><p>Your browser could not start a 3D context.</p></div></div>
+<div id="toast"></div>
+<script>(function(root){
+/* Adult human bone counts (standard anatomy textbooks). Every total below is computed from the parts. */
+const BONES=[
+ {grp:'Axial',name:'Skull: cranial bones',n:8},{grp:'Axial',name:'Skull: facial bones',n:14},{grp:'Axial',name:'Ear ossicles (3 per ear)',n:6},{grp:'Axial',name:'Hyoid',n:1},
+ {grp:'Axial',name:'Vertebrae (7 cervical, 12 thoracic, 5 lumbar)',n:24},{grp:'Axial',name:'Sacrum',n:1},{grp:'Axial',name:'Coccyx',n:1},
+ {grp:'Axial',name:'Ribs (12 pairs)',n:24},{grp:'Axial',name:'Sternum',n:1},
+ {grp:'Appendicular',name:'Clavicles',n:2},{grp:'Appendicular',name:'Scapulae',n:2},
+ {grp:'Appendicular',name:'Humerus',n:2},{grp:'Appendicular',name:'Radius',n:2},{grp:'Appendicular',name:'Ulna',n:2},
+ {grp:'Appendicular',name:'Carpals (8 per wrist)',n:16},{grp:'Appendicular',name:'Metacarpals',n:10},{grp:'Appendicular',name:'Finger phalanges',n:28},
+ {grp:'Appendicular',name:'Hip bones',n:2},{grp:'Appendicular',name:'Femur',n:2},{grp:'Appendicular',name:'Patella',n:2},
+ {grp:'Appendicular',name:'Tibia',n:2},{grp:'Appendicular',name:'Fibula',n:2},
+ {grp:'Appendicular',name:'Tarsals (7 per ankle)',n:14},{grp:'Appendicular',name:'Metatarsals',n:10},{grp:'Appendicular',name:'Toe phalanges',n:28}
+];
+const sum=g=>BONES.filter(b=>!g||b.grp===g).reduce((a,b)=>a+b.n,0);
+const DEAD=150; /* anatomical dead space, mL (standard textbook value) */
+const CO=(hr,sv)=>hr*sv/1000;           /* L/min */
+const VE=(vt,rr)=>vt*rr/1000;           /* L/min */
+const VA=(vt,rr,vd=DEAD)=>(vt-vd)*rr/1000;
+const BMI=(m,h)=>m/(h*h);
+root.BIOM={BONES,sum,DEAD,CO,VE,VA,BMI};
+})(typeof window!=='undefined'?window:globalThis);
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){ const VIS=window.SOLVER.VIS;
+const bars=(items)=>(cv,W,H,t,V,st)=>{V.__bars=items(V);VIS.bars(cv,W,H,t,V,st);};
+window.BIO_EQS=[
+ {name:'Cardiac output: CO = HR × SV',law:'CO = HR*SV/1000',vars:{CO:{label:'Cardiac output',unit:'L/min'},HR:{label:'Heart rate',unit:'beats/min'},SV:{label:'Stroke volume',unit:'mL/beat'}},forms:{CO:'HR*SV/1000',HR:'CO*1000/SV',SV:'CO*1000/HR'},ex:{unknown:'CO',vals:{HR:72,SV:70}},note:'Blood pumped by the heart each minute. The 1000 turns mL into litres. Resting adults have a cardiac output of about 5 L/min.',vis:bars(V=>[['Heart rate (beats/min)',V.HR,'#f87171','/min'],['Stroke volume (mL)',V.SV,'#fb923c','mL'],['Cardiac output (L/min)',V.CO,'#a78bfa','L/min']])},
+ {name:'Stroke volume: SV = EDV − ESV',law:'SV = EDV - ESV',vars:{SV:{label:'Stroke volume',unit:'mL'},EDV:{label:'End-diastolic volume (heart full)',unit:'mL'},ESV:{label:'End-systolic volume (left after the beat)',unit:'mL'}},forms:{SV:'EDV-ESV',EDV:'SV+ESV',ESV:'EDV-SV'},ex:{unknown:'SV',vals:{EDV:120,ESV:50}},note:'The ventricle holds EDV before the beat and still holds ESV after it. The difference leaves as one stroke.',vis:bars(V=>[['EDV (full)',V.EDV,'#60a5fa','mL'],['ESV (left)',V.ESV,'#94a3b8','mL'],['SV (ejected)',V.SV,'#f87171','mL']])},
+ {name:'Ejection fraction: EF = SV / EDV × 100',law:'EF = SV/EDV*100',vars:{EF:{label:'Ejection fraction',unit:'%'},SV:{label:'Stroke volume',unit:'mL'},EDV:{label:'End-diastolic volume',unit:'mL'}},forms:{EF:'SV/EDV*100',SV:'EF*EDV/100',EDV:'SV*100/EF'},ex:{unknown:'EF',vals:{SV:70,EDV:120}},note:'The share of the blood in the full ventricle that is pushed out in one beat.',vis:bars(V=>[['EDV (mL)',V.EDV,'#60a5fa','mL'],['SV (mL)',V.SV,'#f87171','mL'],['EF (%)',V.EF,'#34d399','%']])},
+ {name:'Minute ventilation: VE = VT × RR',law:'VE = VT*RR/1000',vars:{VE:{label:'Minute ventilation',unit:'L/min'},VT:{label:'Tidal volume',unit:'mL/breath'},RR:{label:'Breathing rate',unit:'breaths/min'}},forms:{VE:'VT*RR/1000',VT:'VE*1000/RR',RR:'VE*1000/VT'},ex:{unknown:'VE',vals:{VT:500,RR:12}},note:'Air moved in and out of the lungs each minute. Part of it stays in the airways and takes no part in gas exchange.',vis:bars(V=>[['Tidal volume (mL)',V.VT,'#38bdf8','mL'],['Breathing rate (/min)',V.RR,'#34d399','/min'],['Minute ventilation (L/min)',V.VE,'#a78bfa','L/min']])},
+ {name:'Alveolar ventilation: VA = (VT − VD) × RR',law:'VA = (VT-VD)*RR/1000',vars:{VA:{label:'Alveolar ventilation',unit:'L/min'},VT:{label:'Tidal volume',unit:'mL'},VD:{label:'Dead space',unit:'mL'},RR:{label:'Breathing rate',unit:'breaths/min'}},forms:{VA:'(VT-VD)*RR/1000',VT:'VA*1000/RR+VD',VD:'VT-VA*1000/RR',RR:'VA*1000/(VT-VD)'},ex:{unknown:'VA',vals:{VT:500,VD:150,RR:12}},note:'Only the fresh air that reaches the alveoli counts. The anatomical dead space is about 150 mL in a resting adult (standard textbook value).',vis:bars(V=>[['Tidal volume (mL)',V.VT,'#38bdf8','mL'],['Dead space (mL)',V.VD,'#94a3b8','mL'],['Alveolar ventilation (L/min)',V.VA,'#34d399','L/min']])},
+ {name:'Body mass index: BMI = m / h²',law:'BMI = m/h^2',vars:{BMI:{label:'Body mass index',unit:'kg/m²'},m:{label:'Mass',unit:'kg'},h:{label:'Height',unit:'m'}},forms:{BMI:'m/h^2',m:'BMI*h^2',h:'sqrt(m/BMI)'},ex:{unknown:'BMI',vals:{m:70,h:1.75}},note:'A screening number, not a diagnosis: it does not tell muscle from fat.',vis:bars(V=>[['Mass (kg)',V.m,'#60a5fa','kg'],['Height (m)',V.h,'#fb923c','m'],['BMI (kg/m²)',V.BMI,'#a78bfa','']])}
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);const M=window.BIOM;const F=x=>(+x.toPrecision(5)).toString();
+const B=()=>window.BIO;
+function table(){
+  const b=B();if(!b)return;const S=b.S,s=b.stats();
+  $('p1note').innerHTML='<b>Current settings on the 3D body ('+(S.sex==='f'?'female':'male')+').</b> Heart rate '+S.HR+' beats/min and stroke volume '+S.SV+' mL give a cardiac output of '+s.CO.toFixed(2)+' L/min. Tidal volume '+S.VT+' mL at '+S.RR+' breaths/min gives a minute ventilation of '+s.VE.toFixed(2)+' L/min, and only '+s.VA.toFixed(2)+' L/min of it reaches the alveoli because '+M.DEAD+' mL of every breath stays in the airways.';
+  const hr='<table style="width:100%;border-collapse:collapse;font-size:13px">';
+  $('p1body').innerHTML=hr+'<tr><td>Blood pumped in 1 hour</td><td><b>'+F(s.CO*60)+' L</b></td></tr><tr><td>Heart beats in 1 hour</td><td><b>'+F(S.HR*60)+'</b></td></tr><tr><td>Breaths in 1 hour</td><td><b>'+F(S.RR*60)+'</b></td></tr><tr><td>Share of each breath that reaches the alveoli</td><td><b>'+F(100*(S.VT-M.DEAD)/S.VT)+' %</b></td></tr></table>';
+  let h=hr,g='';for(const r of M.BONES){if(r.grp!==g){g=r.grp;h+='<tr><td colspan="2" style="padding-top:8px;color:var(--accent)"><b>'+g+' skeleton: '+M.sum(g)+'</b></td></tr>';}h+='<tr><td>'+r.name+'</td><td><b>'+r.n+'</b></td></tr>';}
+  h+='<tr><td style="padding-top:8px"><b>Total</b></td><td style="padding-top:8px"><b>'+M.sum()+'</b></td></tr></table>';$('p1bones').innerHTML=h;
+}
+function solved(){
+  const co=M.CO(72,70),cx=M.CO(150,100),ve=M.VE(500,12),va=M.VA(500,12),dsp=500-M.VA(500,12)*1000/12;
+  $('sp1').innerHTML='<h3 style="font-size:16px">Problem 1: cardiac output</h3>'+
+   '<p><b>Given:</b> at rest a heart beats 72 times a minute and ejects 70 mL each beat. During hard exercise it beats 150 times a minute and ejects 100 mL each beat.</p><p><b>Find:</b> the cardiac output at rest and in exercise, and how many times larger it becomes.</p>'+
+   '<div class="law">rest: CO = HR &times; SV = 72 &times; 70 = '+F(72*70)+' mL/min = <b>'+F(co)+' L/min</b></div>'+
+   '<div class="law">exercise: CO = 150 &times; 100 = '+F(150*100)+' mL/min = <b>'+F(cx)+' L/min</b></div>'+
+   '<div class="law">ratio = '+F(cx)+' / '+F(co)+' = <b>'+F(cx/co)+'</b> times</div>'+
+   '<p>The heart pumps about '+F(cx/co)+' times more blood. Both a faster rate and a bigger stroke contribute.</p><div class="row"><button class="pill" id="sp1go">Show it on the body</button></div>';
+  $('sp2').innerHTML='<h3 style="font-size:16px">Problem 2: ventilation</h3>'+
+   '<p><b>Given:</b> a resting adult breathes 500 mL per breath, 12 breaths a minute. The anatomical dead space is 150 mL.</p><p><b>Find:</b> the minute ventilation, the alveolar ventilation and the share of fresh air that reaches the alveoli.</p>'+
+   '<div class="law">VE = VT &times; RR = 500 &times; 12 = '+F(500*12)+' mL/min = <b>'+F(ve)+' L/min</b></div>'+
+   '<div class="law">VA = (VT &minus; VD) &times; RR = (500 &minus; 150) &times; 12 = '+F(350*12)+' mL/min = <b>'+F(va)+' L/min</b></div>'+
+   '<div class="law">share = 350 / 500 = <b>'+F(100*350/500)+' %</b></div>'+
+   '<p>If the same person breathes faster and shallower (250 mL at 24 breaths/min) the minute ventilation is the same '+F(M.VE(250,24))+' L/min, but VA is only '+F(M.VA(250,24))+' L/min. Deep breaths ventilate the alveoli better.</p><div class="row"><button class="pill" id="sp2go">Show it on the body</button></div>';
+  const go=(hr,sv,vt,rr)=>{const b=B();b.S.HR=hr;b.S.SV=sv;b.S.VT=vt;b.S.RR=rr;b.refresh();$('lab').classList.remove('open');};
+  $('sp1go').onclick=()=>go(150,100,500,12);$('sp2go').onclick=()=>go(72,70,250,24);
+}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+  if(b.dataset.pane==='p1')table();if(b.dataset.pane==='p2')solved();if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.BIO_EQS);}
+});
+const open=()=>{$('lab').classList.add('open');table();};
+$('btnLearn').onclick=open;$('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__LAB={refreshTable:()=>{if($('lab').classList.contains('open')&&$('p1').classList.contains('on'))table();},solved,table};
+})();
+</script>
+<script type="module">import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const M=window.BIOM;
+const $=id=>document.getElementById(id);
+const S={sex:'m',HR:72,SV:70,VT:500,RR:12,spin:true,pulse:true,skel:true,org:true,out:true};
+const Y=new THREE.Vector3(0,1,0);
+let renderer=null,scene,camera,controls,body=null,heart=null,lungL=null,lungR=null,pick=[],selected=null,beatT=0,breathT=0;
+try{renderer=new THREE.WebGLRenderer({canvas:$('stage'),antialias:true,alpha:false,preserveDrawingBuffer:true});}catch(e){$('fallback').style.display='grid';}
+const BONEC=0xe9e2d0;
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.55,metalness:0.04},o));
+const bmat=()=>mat(BONEC,{roughness:0.7});
+const INFO={
+ skull:['Skull','الجمجمة','22 bones: 8 cranial bones protect the brain and 14 facial bones shape the face. The lower jaw (mandible) is the only bone of the skull that moves.'],
+ spine:['Vertebral column','العمود الفقري','24 separate vertebrae (7 cervical, 12 thoracic, 5 lumbar) plus the sacrum and the coccyx. It protects the spinal cord and holds the body upright.'],
+ ribs:['Ribs','الأضلاع','12 pairs. They protect the heart and lungs and move when you breathe. The top 7 pairs join the sternum directly.'],
+ sternum:['Sternum','عظمة القص','The breastbone, in the middle of the chest. The ribs attach to it at the front.'],
+ clav:['Clavicle','الترقوة','The collarbone. It links the shoulder to the sternum.'],
+ scap:['Scapula','لوح الكتف','The shoulder blade, at the back of the shoulder. The humerus fits into it.'],
+ humerus:['Humerus','عظمة العضد','The upper-arm bone. One in each arm.'],
+ radius:['Radius','عظمة الكعبرة','One of the two forearm bones, on the thumb side.'],
+ ulna:['Ulna','عظمة الزند','The other forearm bone, on the little-finger side.'],
+ hand:['Hand','اليد','Each hand has 27 bones: 8 carpals, 5 metacarpals and 14 phalanges.'],
+ pelvis:['Pelvis (hip bones, sacrum)','الحوض','Supports the body weight and protects the organs below the waist. In females it is wider, which suits childbirth.'],
+ femur:['Femur','عظمة الفخذ','The thigh bone, the longest and strongest bone in the body.'],
+ patella:['Patella','الرضفة','The kneecap, a small bone in front of the knee joint.'],
+ tibia:['Tibia','عظمة الساق (القصبة)','The shin bone. It carries most of the weight of the lower leg.'],
+ fibula:['Fibula','الشظية','The thinner bone beside the tibia.'],
+ foot:['Foot','القدم','Each foot has 26 bones: 7 tarsals, 5 metatarsals and 14 phalanges.'],
+ brain:['Brain','الدماغ','The control centre of the nervous system: thinking, memory, senses and movement.'],
+ trachea:['Trachea','القصبة الهوائية','The windpipe. It carries air from the throat to the lungs.'],
+ lung:['Lungs','الرئتان','Gas exchange: oxygen goes into the blood and carbon dioxide leaves. The right lung has 3 lobes and the left lung 2.'],
+ heart:['Heart','القلب','A muscular pump with 4 chambers. It pushes blood round the body. Cardiac output = heart rate x stroke volume.'],
+ liver:['Liver','الكبد','The largest internal organ. It makes bile and processes nutrients from the blood.'],
+ stomach:['Stomach','المعدة','Digests food with acid and enzymes.'],
+ spleen:['Spleen','الطحال','Filters the blood, removes old red blood cells and helps the immune system.'],
+ pancreas:['Pancreas','البنكرياس','Makes digestive enzymes and the hormones insulin and glucagon.'],
+ kidney:['Kidneys','الكليتان','Filter the blood, make urine and balance water and salts.'],
+ small:['Small intestine','الأمعاء الدقيقة','Digests food and absorbs most nutrients.'],
+ large:['Large intestine','الأمعاء الغليظة','Absorbs water and forms the faeces.'],
+ bladder:['Urinary bladder','المثانة البولية','Stores urine until it is passed out.'],
+ uterus:['Uterus','الرحم','The organ where a baby develops during pregnancy.'],
+ ovary:['Ovaries','المبيضان','Make egg cells and the hormones oestrogen and progesterone.'],
+ prostate:['Prostate gland','غدة البروستاتا','Makes part of the fluid of semen.']
+};
+function add(g,mesh,key,sel=true){mesh.userData.key=key;if(sel&&mesh.material&&mesh.material.clone)mesh.material=mesh.material.clone();g.add(mesh);if(sel)pick.push(mesh);return mesh;}
+function limb(g,a,b,r0,r1,m,key){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const d=B.clone().sub(A),L=d.length();
+ const c=new THREE.Mesh(new THREE.CylinderGeometry(r1,r0,L,14),m);c.position.copy(A).addScaledVector(d,0.5);c.quaternion.setFromUnitVectors(Y,d.normalize());return add(g,c,key);}
+function ball(g,p,r,m,key,sc,rot,sel=true){const s=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m);s.position.set(...p);if(sc)s.scale.set(...sc);if(rot)s.rotation.set(...rot);return add(g,s,key,sel);}
+function box(g,p,sz,m,key,rot){const b=new THREE.Mesh(new THREE.BoxGeometry(...sz),m);b.position.set(...p);if(rot)b.rotation.set(...rot);return add(g,b,key);}
+function cap(g,a,b,r,m){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const d=B.clone().sub(A),L=d.length();
+ const c=new THREE.Mesh(new THREE.CapsuleGeometry(r,L,6,16),m);c.position.copy(A).addScaledVector(d,0.5);c.quaternion.setFromUnitVectors(Y,d.normalize());g.add(c);return c;}
+
+function buildBody(sex){
+ pick=[];selected=null;
+ if(body){scene.remove(body);body.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+ const F=sex==='f';const k=F?0.93:1,shW=F?0.88:1,hipW=F?1.16:1,hx=0.95*hipW,sw=1.95*shW;
+ body=new THREE.Group();const skel=new THREE.Group(),org=new THREE.Group(),out=new THREE.Group();body.add(skel,org,out);body.userData={skel,org,out};
+ const bm=bmat();
+ /* skull */
+ ball(skel,[0,16.5,0],0.85,bm,'skull',[0.85,1,1.0]);box(skel,[0,15.75,0.38],[0.78,0.32,0.62],bm,'skull');box(skel,[0,16.1,0.62],[0.6,0.45,0.25],bm,'skull');
+ for(const sg of[-1,1])ball(skel,[sg*0.3,16.45,0.8],0.16,mat(0x2a2a30),'skull',null,null,false);
+ /* spine */
+ for(let i=0;i<24;i++){const y=15.2-i*(6.0/23),z=-0.5+0.14*Math.cos(i/23*Math.PI*2.2);const r=i<7?0.16+i*0.004:i<19?0.2+(i-7)*0.006:0.28+(i-19)*0.01;
+  const v=new THREE.Mesh(new THREE.CylinderGeometry(r,r*1.05,0.2,12),bm);v.position.set(0,y,z);add(skel,v,'spine');}
+ const sac=new THREE.Mesh(new THREE.ConeGeometry(0.42,1.1,12),bm);sac.rotation.x=Math.PI;sac.position.set(0,8.55,-0.55);add(skel,sac,'pelvis');
+ const cox=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.4,8),bm);cox.rotation.x=Math.PI;cox.position.set(0,7.85,-0.5);add(skel,cox,'pelvis');
+ /* ribs + sternum */
+ const W=[0.9,1.1,1.25,1.35,1.4,1.4,1.38,1.3,1.2,1.1,0.95,0.8];
+ for(let i=0;i<12;i++)for(const sg of[-1,1]){const y0=13.9-i*0.38,w=W[i]*shW;
+  const P=[[sg*0.2,y0,-0.55],[sg*w*0.85,y0-0.1,-0.35],[sg*w,y0-0.25,0.15],[sg*w*0.8,y0-0.5,0.55],[sg*(i<7?0.15:w*0.55),y0-0.7+(i<7?0:0.12),i<10?0.72:0.3]].map(p=>new THREE.Vector3(...p));
+  const t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),24,0.05,6),bm);add(skel,t,'ribs');}
+ box(skel,[0,12.75,0.78],[0.36,2.3,0.12],bm,'sternum');
+ /* shoulder girdle and arms */
+ for(const sg of[-1,1]){
+  limb(skel,[sg*0.15,13.9,0.65],[sg*sw,14.0,0.25],0.07,0.07,bm,'clav');
+  ball(skel,[sg*1.3*shW,13.2,-0.75],0.5,bm,'scap',[0.55,0.78,0.13],[0,0,sg*0.15]);
+  const S0=[sg*sw,14.0,0.1],E=[sg*(sw+0.3),11.0,0.1],Wr=[sg*(sw+0.45),8.6,0.25];
+  ball(skel,S0,0.2,bm,'humerus');limb(skel,S0,E,0.11,0.1,bm,'humerus');ball(skel,E,0.14,bm,'humerus');
+  limb(skel,E,[Wr[0]-sg*0.05,Wr[1],Wr[2]-0.08],0.07,0.055,bm,'ulna');limb(skel,E,[Wr[0]+sg*0.08,Wr[1],Wr[2]+0.08],0.06,0.05,bm,'radius');
+  box(skel,[Wr[0],Wr[1]-0.32,Wr[2]],[0.5,0.62,0.13],bm,'hand');
+  for(let f=0;f<5;f++){const dx=(f-2)*0.1;limb(skel,[Wr[0]+dx*1.1,Wr[1]-0.62,Wr[2]],[Wr[0]+dx*1.6,Wr[1]-(f===2?1.25:f===0||f===4?0.95:1.15),Wr[2]],0.035,0.028,bm,'hand');}
+ }
+ /* pelvis and legs */
+ for(const sg of[-1,1]){
+  ball(skel,[sg*hx*0.85,9.0,-0.05],1,bm,'pelvis',[0.62*hipW,0.55,0.26],[0,0,sg*0.35]);
+  ball(skel,[sg*0.28*hipW,8.1,0.5],1,bm,'pelvis',[0.2,0.4,0.14],[0,0,sg*(F?0.5:0.25)]);
+  const H=[sg*hx,8.1,0.05],K=[sg*(hx-0.1),4.5,0.15],A=[sg*(hx-0.1),0.9,0.1];
+  ball(skel,H,0.22,bm,'femur');limb(skel,H,K,0.17,0.15,bm,'femur');ball(skel,K,0.2,bm,'femur');
+  ball(skel,[K[0],K[1]-0.05,0.42],0.17,bm,'patella');
+  limb(skel,K,A,0.13,0.1,bm,'tibia');limb(skel,[K[0]+sg*0.22,K[1]-0.2,K[2]],[A[0]+sg*0.2,A[1],A[2]],0.055,0.05,bm,'fibula');
+  box(skel,[A[0],0.4,0.55],[0.5,0.2,1.1],bm,'foot');
+  for(let f=0;f<5;f++)limb(skel,[A[0]+(f-2)*0.1,0.38,1.05],[A[0]+(f-2)*0.12,0.3,1.35],0.04,0.03,bm,'foot');
+ }
+ /* organs */
+ const om=(c,o)=>mat(c,Object.assign({transparent:true,opacity:0.92,roughness:0.5},o||{}));
+ ball(org,[0,16.55,0.02],0.7,om(0xf2a7b8),'brain',[0.85,0.85,0.95]);
+ limb(org,[0,15.2,-0.05],[0,13.3,0.0],0.12,0.12,om(0xbfd6e8),'trachea');
+ lungL=ball(org,[0.78*shW,12.5,0.0],1,om(0xf7b7c5),'lung',[0.62,1.3,0.7]);lungR=ball(org,[-0.78*shW,12.5,0.0],1,om(0xf7b7c5),'lung',[0.62,1.3,0.7]);
+ lungL.userData.base=lungL.scale.clone();lungR.userData.base=lungR.scale.clone();
+ heart=ball(org,[0.28,12.1,0.28],1,om(0xc8202f),'heart',[0.42,0.55,0.4],[0,0,-0.35]);heart.userData.base=heart.scale.clone();
+ ball(org,[-0.7,10.7,0.25],1,om(0x7a3a2a),'liver',[1.15,0.5,0.62],[0,0,0.12]);
+ ball(org,[0.62,10.6,0.28],1,om(0xe39a8a),'stomach',[0.58,0.45,0.4],[0,0,-0.5]);
+ ball(org,[1.12,10.9,-0.2],1,om(0x7b3f78),'spleen',[0.25,0.45,0.2]);
+ ball(org,[0,10.15,0.0],1,om(0xe8c86a),'pancreas',[0.95,0.17,0.2]);
+ for(const sg of[-1,1])ball(org,[sg*0.68,10.0,-0.5],1,om(0x8c2f2a),'kidney',[0.2,0.38,0.2]);
+ /* small intestine: zig-zag tube; large intestine: frame */
+ {const P=[];for(let r=0;r<6;r++){const y=9.6-r*0.22;const xs=r%2?[0.6,-0.6]:[-0.6,0.6];P.push(new THREE.Vector3(xs[0],y,0.25),new THREE.Vector3(xs[1],y,0.25));}
+  add(org,new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P,false,'catmullrom',0.4),120,0.11,8),om(0xf0a08a)),'small');
+  const Q=[[-1.0,8.9,0.2],[-1.0,9.8,0.2],[-0.9,10.3,0.25],[0,10.35,0.3],[0.9,10.3,0.25],[1.0,9.8,0.2],[1.0,8.9,0.2]].map(p=>new THREE.Vector3(...p));
+  add(org,new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Q),60,0.15,8),om(0xc89a6a)),'large');}
+ ball(org,[0,7.95,0.35],0.32,om(0xe3d36a),'bladder');
+ if(F){const u=new THREE.Mesh(new THREE.ConeGeometry(0.34,0.7,16),om(0xd9707f));u.rotation.x=Math.PI;u.position.set(0,8.4,0.2);add(org,u,'uterus');
+  for(const sg of[-1,1])ball(org,[sg*0.6,8.5,0.15],0.12,om(0xf4c6a0),'ovary');}
+ else{ball(org,[0,7.55,0.3],0.16,om(0xd9a7a0),'prostate');}
+ /* outline */
+ const ou=new THREE.MeshStandardMaterial({color:0x7fb4ff,transparent:true,opacity:0.1,roughness:0.3,depthWrite:false});
+ ball(out,[0,16.4,0],1.05,ou,'',[0.95,1.15,1.05],null,false);cap(out,[0,14.6,0],[0,15.4,0],0.42,ou);
+ {const t=cap(out,[0,10.6,0],[0,12.6,0],1.5*shW,ou);t.scale.set(1,1,0.62);}
+ {const p=cap(out,[0,8.4,0],[0,8.8,0],(hx+0.65),ou);p.scale.set(1,1,0.66);}
+ for(const sg of[-1,1]){cap(out,[sg*sw,13.9,0.1],[sg*(sw+0.3),11.0,0.1],0.38,ou);cap(out,[sg*(sw+0.3),10.8,0.1],[sg*(sw+0.45),8.5,0.2],0.3,ou);
+  cap(out,[sg*hx,8.0,0.05],[sg*(hx-0.1),4.7,0.15],0.62,ou);cap(out,[sg*(hx-0.1),4.3,0.15],[sg*(hx-0.1),1.0,0.1],0.42,ou);}
+ body.scale.setScalar(k);body.position.y=0;scene.add(body);
+ applyLayers();
+}
+function applyLayers(){if(!body)return;body.userData.skel.visible=S.skel;body.userData.org.visible=S.org;body.userData.out.visible=S.out;}
+function select(m){
+ if(selected&&selected.material&&selected.material.emissive)selected.material.emissive.setHex(selected.userData.em||0);
+ selected=m;if(!m)return;const k=m.userData.key,I=INFO[k];if(!I)return;
+ $('iName').textContent=I[0];$('iAr').textContent=I[1];$('iText').textContent=I[2];
+ /* highlight every mesh of the same part */
+ body.traverse(o=>{if(o.isMesh&&o.userData.key===k&&o.material&&o.material.emissive){o.userData.em=0;}});
+ m.material.emissive.setHex(0x335577);
+}
+const FKEY={};
+function highlightKey(k){body.traverse(o=>{if(o.isMesh&&o.userData.key&&o.material&&o.material.emissive)o.material.emissive.setHex(o.userData.key===k?0x2a4a6a:0);});}
+if(renderer){
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(40,1,0.1,200);camera.position.set(0,9.2,30);
+ controls=new OrbitControls(camera,$('stage'));controls.target.set(0,8.8,0);controls.enableDamping=true;controls.minDistance=6;controls.maxDistance=50;controls.maxPolarAngle=Math.PI*0.62;controls.autoRotate=true;controls.autoRotateSpeed=1.6;
+ scene.add(new THREE.HemisphereLight(0xdfeaff,0x202838,1.0));
+ const d1=new THREE.DirectionalLight(0xffffff,1.6);d1.position.set(6,14,16);scene.add(d1);const d2=new THREE.DirectionalLight(0x88aaff,0.7);d2.position.set(-10,6,-12);scene.add(d2);
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(7,64),new THREE.MeshStandardMaterial({color:0x1b2233,roughness:0.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-0.02;scene.add(floor);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(6.6,6.75,96),new THREE.MeshBasicMaterial({color:0x5eead4,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=0;scene.add(ring);
+ buildBody(S.sex);
+ const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
+ $('stage').addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+ $('stage').addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+  const r=$('stage').getBoundingClientRect();mv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,camera);
+  const vis=pick.filter(m=>{let o=m;while(o){if(!o.visible)return false;o=o.parent;}return true;});
+  const h=ray.intersectObjects(vis,false)[0];if(h){showKey(h.object.userData.key);}});
+ function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<760?58:40;camera.updateProjectionMatrix();}
+ addEventListener('resize',resize);resize();
+ const clock=new THREE.Clock();
+ function frame(){const dt=Math.min(0.05,clock.getDelta());controls.autoRotate=S.spin;
+  if(S.pulse){beatT+=dt*S.HR/60;breathT+=dt*S.RR/60;}
+  const b=Math.pow(Math.max(0,Math.sin(beatT*2*Math.PI)),3);const br=0.5-0.5*Math.cos(breathT*2*Math.PI);
+  if(heart){const f=1+0.16*(S.SV/70)*b;heart.scale.set(heart.userData.base.x*f,heart.userData.base.y*f,heart.userData.base.z*f);}
+  if(lungL){const f=1+0.1*(S.VT/500)*br,g=1+0.05*(S.VT/500)*br;for(const L of[lungL,lungR])L.scale.set(L.userData.base.x*f,L.userData.base.y*g,L.userData.base.z*f);}
+  controls.update();renderer.render(scene,camera);requestAnimationFrame(frame);}
+ window.__scene={scene,camera,controls,renderer};frame();
+}
+function showKey(k){const I=INFO[k];if(!I)return;$('iName').textContent=I[0];$('iAr').textContent=I[1];$('iText').textContent=I[2];if(body)highlightKey(k);}
+function stats(){return{CO:M.CO(S.HR,S.SV),VE:M.VE(S.VT,S.RR),VA:M.VA(S.VT,S.RR),bones:M.sum()};}
+function refresh(){const s=stats();$('oHR').textContent=S.HR;$('oSV').textContent=S.SV+' mL';$('oVT').textContent=S.VT+' mL';$('oRR').textContent=S.RR;
+ $('rHR').value=S.HR;$('rSV').value=S.SV;$('rVT').value=S.VT;$('rRR').value=S.RR;
+ $('sCO').textContent=s.CO.toFixed(2)+' L/min';$('sVE').textContent=s.VE.toFixed(2)+' L/min';$('sVA').textContent=s.VA.toFixed(2)+' L/min';$('sBn').textContent=s.bones;
+ $('bMale').classList.toggle('on',S.sex==='m');$('bFemale').classList.toggle('on',S.sex==='f');
+ $('lSkel').classList.toggle('on',S.skel);$('lOrg').classList.toggle('on',S.org);$('lOut').classList.toggle('on',S.out);$('bSpin').classList.toggle('on',S.spin);$('bPulse').classList.toggle('on',S.pulse);
+ if(window.__LAB)window.__LAB.refreshTable();}
+function setSex(x){S.sex=x;if(renderer)buildBody(x);refresh();}
+$('bMale').onclick=()=>setSex('m');$('bFemale').onclick=()=>setSex('f');
+$('lSkel').onclick=()=>{S.skel=!S.skel;applyLayers();refresh();};$('lOrg').onclick=()=>{S.org=!S.org;applyLayers();refresh();};$('lOut').onclick=()=>{S.out=!S.out;applyLayers();refresh();};
+$('bSpin').onclick=()=>{S.spin=!S.spin;refresh();};$('bPulse').onclick=()=>{S.pulse=!S.pulse;refresh();};
+for(const [id,key] of [['rHR','HR'],['rSV','SV'],['rVT','VT'],['rRR','RR']])$(id).oninput=e=>{S[key]=+e.target.value;refresh();};
+$('btnTheme').onclick=()=>document.documentElement.setAttribute('data-theme',document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');
+const about=$('about');$('btnAbout').onclick=()=>about.classList.add('open');$('btnCloseAbout').onclick=()=>about.classList.remove('open');about.onclick=e=>{if(e.target===about)about.classList.remove('open');};
+addEventListener('keydown',e=>{if(e.key==='Escape')about.classList.remove('open');});
+window.BIO={S,stats,refresh,setSex,showKey,INFO};
+refresh();
+</script>
+<a id="colablink" href="https://colab.research.google.com/drive/1nn6DrYJp7g8lR4KUqRIn-_MH72DCy6Uc" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

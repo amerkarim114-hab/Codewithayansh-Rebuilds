@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loader Lab | AMER KARIM</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,Segoe UI,Arial,sans-serif;overflow:hidden}
+.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px}
+.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;opacity:.75}
+button{border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}body{background:#f4f6ff;color:#1f2347;overflow:auto}.brand{color:#1f2347}
+header{padding:50px 30px 10px}h1{margin:0;font-size:34px}p.s{margin:4px 0 0;color:#5b6090}
+.bar{display:flex;gap:18px;flex-wrap:wrap;padding:14px 30px;position:sticky;top:0;background:#f4f6ffee;z-index:5;backdrop-filter:blur(6px)}
+.bar label{font-size:13px;color:#5b6090;font-weight:600}.bar input[type=range]{width:140px;display:block;accent-color:#6c5ce7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:10px 30px 60px}
+.c{background:#fff;border-radius:18px;height:200px;box-shadow:0 6px 20px #6c5ce722;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 10px 10px;cursor:pointer;border:2px solid transparent}.c:hover{border-color:#6c5ce7}
+.c .st{flex:1;display:flex;align-items:center;justify-content:center;width:100%;position:relative}.c b{font-size:13px}.c small{color:#8a8fb5}
+:root{--c:#6c5ce7;--s:46px;--t:1.2s}
+.l1{width:var(--s);height:var(--s);border:calc(var(--s)/9) solid #0001;border-top-color:var(--c);border-radius:50%;animation:rot var(--t) linear infinite}
+.l2{display:flex;gap:calc(var(--s)/6)}.l2 i{width:calc(var(--s)/4);height:calc(var(--s)/4);border-radius:50%;background:var(--c);animation:bnc var(--t) infinite ease-in-out}.l2 i:nth-child(2){animation-delay:.15s}.l2 i:nth-child(3){animation-delay:.3s}
+.l3{display:flex;gap:calc(var(--s)/9);align-items:center;height:var(--s)}.l3 i{width:calc(var(--s)/7);height:100%;background:var(--c);border-radius:4px;animation:bar var(--t) infinite ease-in-out}.l3 i:nth-child(2){animation-delay:.1s}.l3 i:nth-child(3){animation-delay:.2s}.l3 i:nth-child(4){animation-delay:.3s}.l3 i:nth-child(5){animation-delay:.4s}
+.l4{width:var(--s);height:var(--s);border-radius:50%;background:var(--c);animation:pul var(--t) infinite ease-out}
+.l5{width:var(--s);height:var(--s);position:relative}.l5 i{position:absolute;inset:0;border:3px solid var(--c);border-radius:50%;animation:rip calc(var(--t)*1.6) infinite ease-out}.l5 i:nth-child(2){animation-delay:calc(var(--t)*.5)}
+.l6{width:var(--s);height:var(--s);background:var(--c);border-radius:6px;animation:flp var(--t) infinite}
+.l7{width:calc(var(--s)*2.4);height:8px;border-radius:8px;background:#0001;overflow:hidden}.l7 i{display:block;width:40%;height:100%;background:var(--c);border-radius:8px;animation:slide var(--t) infinite ease-in-out}
+.l8{width:var(--s);height:var(--s);position:relative;animation:rot calc(var(--t)*2) linear infinite}.l8 i{position:absolute;width:20%;height:20%;background:var(--c);border-radius:50%;left:40%;top:0;transform-origin:50% calc(var(--s)/2);opacity:calc(1 - var(--k)*.1)}
+.l9{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:var(--s);height:var(--s)}.l9 i{background:var(--c);border-radius:3px;animation:gr var(--t) infinite ease-in-out}
+.l10{width:calc(var(--s)*2);display:flex;flex-direction:column;gap:8px}.l10 i{height:12px;border-radius:6px;background:linear-gradient(90deg,#0000000d 25%,#0000001f 50%,#0000000d 75%);background-size:200% 100%;animation:sk calc(var(--t)*1.2) infinite linear}.l10 i:nth-child(2){width:75%}.l10 i:nth-child(3){width:50%}
+.l11{width:var(--s);height:var(--s);position:relative}.l11:before,.l11:after{content:"";position:absolute;width:60%;height:60%;border-radius:50%;background:var(--c);animation:orb var(--t) infinite ease-in-out}.l11:after{background:#ff7aa8;animation-delay:calc(var(--t)/-2)}
+.l12{font-size:calc(var(--s)*.8);animation:hb var(--t) infinite ease-in-out;color:#ff4f8b;line-height:1}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes bnc{0%,80%,100%{transform:scale(.4)}40%{transform:scale(1)}}@keyframes bar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes pul{0%{transform:scale(.2);opacity:1}100%{transform:scale(1);opacity:0}}@keyframes rip{0%{transform:scale(.1);opacity:1}100%{transform:scale(1);opacity:0}}
+@keyframes flp{0%{transform:perspective(100px) rotateX(0) rotateY(0)}50%{transform:perspective(100px) rotateY(180deg)}100%{transform:perspective(100px) rotateY(180deg) rotateX(180deg)}}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}@keyframes gr{0%,70%,100%{transform:scale(1)}35%{transform:scale(.2)}}@keyframes sk{to{background-position:-200% 0}}
+@keyframes orb{0%,100%{transform:translate(0,0)}25%{transform:translate(80%,0)}50%{transform:translate(80%,80%)}75%{transform:translate(0,80%)}}@keyframes hb{0%,100%{transform:scale(.8)}20%{transform:scale(1.15)}40%{transform:scale(.9)}60%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:4s!important}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2347;color:#fff;padding:8px 18px;border-radius:20px;opacity:0;transition:.3s;z-index:9}#toast.on{opacity:1}</style></head><body>
+<div class="brand">AMER KARIM</div><div class="credit">Idea: CodeWithAyansh (ByteKit CSS Loaders). Code written by Amer Karim.</div>
+<header><h1>Loader Lab</h1><p class="s">12 pure CSS loaders. Change color, size and speed, then click a card to copy its CSS.</p></header>
+<div class="bar"><label>Color <input id="col" type="color" value="#6c5ce7"></label><label>Size <span id="a"></span><input id="sz" type="range" min="24" max="80" value="46"></label><label>Speed <span id="b"></span><input id="sp" type="range" min="4" max="30" value="12"></label></div>
+<div class="grid" id="g"></div><div id="toast">CSS copied</div>
+<script>
+const names=['Spinner','Bounce dots','Equalizer','Pulse','Ripple','Flip square','Progress bar','Orbit dots','Grid fade','Skeleton','Chase orbs','Heartbeat'];
+const inner=[ '', '<i></i><i></i><i></i>','<i></i><i></i><i></i><i></i><i></i>','','<i></i><i></i>','','<i></i>',[...Array(8)].map((_,k)=>`<i style="transform:rotate(${k*45}deg);--k:${k}"></i>`).join(''),[...Array(9)].map((_,k)=>`<i style="animation-delay:${(k%3+(k/3|0))*.12}s"></i>`).join(''),'<i></i><i></i><i></i>','','\u2764'];
+const g=document.getElementById('g');
+names.forEach((n,k)=>{const c=document.createElement('div');c.className='c';c.innerHTML=`<div class="st"><div class="l${k+1}">${inner[k]}</div></div><b>${n}</b><small>click to copy CSS</small>`;
+ c.onclick=()=>{const el=c.querySelector('.st>div');const css=`/* ${n} by Amer Karim */\n:root{--c:${col.value};--s:${sz.value}px;--t:${(sp.value/10).toFixed(1)}s}\n.${el.className}{...}\n<div class="${el.className}">${el.innerHTML.replace(/ style="[^"]*"/g,'')}</div>`;
+  navigator.clipboard&&navigator.clipboard.writeText(css).catch(()=>{});const t=document.getElementById('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1200)};g.appendChild(c)});
+const root=document.documentElement;function up(){root.style.setProperty('--c',col.value);root.style.setProperty('--s',sz.value+'px');root.style.setProperty('--t',(sp.value/10)+'s');a.textContent=sz.value+'px';b.textContent=(sp.value/10).toFixed(1)+'s'}
+[col,sz,sp].forEach(e=>e.oninput=up);up();
+</script></body></html>

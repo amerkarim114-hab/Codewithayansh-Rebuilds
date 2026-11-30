@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SPECTRA LAB — hydrogen levels and spectral lines in 3D · Amer Karim</title>
+<meta name="description" content="A 3D hydrogen atom lab in the Bohr model: electron jumps between levels, the photon emitted, the Lyman, Balmer and Paschen series, the Rydberg formula, a step-by-step solver and a simulation. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#070b10; --panel:rgba(12,18,26,.86); --line:rgba(255,255,255,.10);
+    --ink:#eef6ff; --muted:#93a4b8; --accent:#fbbf24; --accent2:#22d3ee;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eef3f8; --panel:rgba(255,255,255,.92); --line:rgba(10,25,40,.12);
+    --ink:#0b1a26; --muted:#54677a; --accent:#b45309; --accent2:#0e7490;
+    --shadow:0 18px 44px rgba(10,30,50,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(251,191,36,.13), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.14), transparent 62%),
+      linear-gradient(180deg,#070b10 0%,#08111a 60%,#0a1620 100%);
+  }
+  html[data-theme="light"] body::before{
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(251,191,36,.26), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.26), transparent 62%),
+      linear-gradient(180deg,#f7fbfd 0%,#eef4f9 60%,#f2f8fa 100%);
+  }
+  #stage{position:fixed; inset:0; z-index:1; display:block; width:100%; height:100%; touch-action:none}
+  header{position:fixed; z-index:4; inset-block-start:0; inset-inline:0; display:flex; align-items:center; gap:10px; padding:16px 20px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#0a1a08; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:13px; letter-spacing:.16em}
+  .brand span span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s}
+  .chip:hover{border-color:var(--accent)}
+  #hud{position:fixed; z-index:4; inset-inline-start:20px; inset-block-end:20px; width:300px; padding:16px; border-radius:18px; background:var(--panel); border:1px solid var(--line); backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 96px); overflow:auto}
+  #hud h2{margin:0 0 4px; font-size:13px; letter-spacing:.14em; text-transform:uppercase}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  label.field{display:block; margin-bottom:9px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:5px}
+  .row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+  .stat b{display:block; font-size:16px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; inset:0; z-index:9; display:none; place-items:center; padding:20px; background:rgba(3,7,12,.66); backdrop-filter:blur(6px)}
+  #about.on{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#08121a; color:#eef6ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0b1a26}
+  .sheet h3{margin:0 0 12px; font-size:18px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; z-index:12; display:none; place-items:center; padding:24px; text-align:center; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback p{color:var(--muted); max-width:420px; margin:10px auto 0; line-height:1.7}
+  #scope{position:fixed;z-index:4;inset-inline-end:20px;inset-block-end:20px;width:420px;height:150px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+  @media (max-width:720px){#scope{display:none}}
+  .toast{position:fixed; z-index:11; inset-block-end:22px; inset-inline-end:22px; padding:11px 16px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; opacity:0; transform:translateY(8px); transition:.25s; pointer-events:none; box-shadow:var(--shadow)}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+
+#lab .row{display:block}</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D hydrogen atom"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>SPECTRA LAB</b><span>hydrogen levels · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">Bohr atom</h2>
+  <p class="sub" id="hSub"></p>
+  <div class="row"><button class="pill" id="bAt" aria-pressed="true">Bohr atom</button><button class="pill" id="bSe" aria-pressed="false">Energy levels</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field"><span>Starting level ni</span><output id="oI">3</output><input id="rI" type="range" min="2" max="6" step="1" value="3" /></label>
+  <label class="field"><span>Final level nf</span><output id="oF">2</output><input id="rF" type="range" min="1" max="5" step="1" value="2" /></label>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">wavelength (nm)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">photon energy (eV)</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">series</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Spectrum of the series"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Hydrogen spectra mathematics lab">
+ <div class="box">
+  <h3>Hydrogen levels and spectral lines (Bohr model)</h3>
+  <p>In the Bohr model the electron in hydrogen can only have certain energies. When it drops from a higher level to a lower one the atom sends out one photon whose energy is the difference. The page computes each number two ways and checks that they agree. Constants are the 2018 CODATA values from NIST (physics.nist.gov/cuu/Constants). Wavelengths are in vacuum.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your jump, checked</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">2. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">E<sub>n</sub> = &minus;13.598 / n&sup2; eV &nbsp; &Delta;E = E<sub>ni</sub> &minus; E<sub>nf</sub> = h c / &lambda;<br>1/&lambda; = R<sub>H</sub> (1/nf&sup2; &minus; 1/ni&sup2;) &nbsp; r<sub>n</sub> = n&sup2; a<sub>0</sub></div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers. Energies in eV, wavelengths in nm unless the label says metres.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script>/* Hydrogen atom in the Bohr model, dependency free, SI units. Constants (CODATA 2018, NIST):
+   Rydberg constant for infinite nuclear mass Rinf = 10973731.568160 1/m, electron mass me = 9.1093837015e-31 kg,
+   proton mass mp = 1.67262192369e-27 kg, h, e, c exact, Bohr radius a0 = 5.29177210903e-11 m, fine structure alpha = 7.2973525693e-3.
+   Hydrogen (finite nuclear mass): RH = Rinf / (1 + me/mp).  Wavelengths are in vacuum.
+   Levels: E_n = - h c RH / n^2.  Line: 1/lambda = RH (1/nf^2 - 1/ni^2). Orbit: r_n = n^2 a0, v_n = alpha c / n (infinite mass values). */
+window.SP=(function(){
+ const h=6.62607015e-34,e=1.602176634e-19,c=299792458,me=9.1093837015e-31,mp=1.67262192369e-27,Rinf=10973731.568160,a0=5.29177210903e-11,alpha=7.2973525693e-3;
+ const RH=Rinf/(1+me/mp),EH=h*c*RH/e; /* eV, ground state binding energy of hydrogen */
+ const En=n=>-EH/(n*n);
+ const lamNm=(ni,nf)=>1e9/(RH*(1/(nf*nf)-1/(ni*ni)));
+ const dE=(ni,nf)=>En(ni)-En(nf);
+ const rn=n=>n*n*a0, vn=n=>alpha*c/n;
+ const name=nf=>({1:'Lyman (ultraviolet)',2:'Balmer (mostly visible)',3:'Paschen (infrared)',4:'Brackett (infrared)',5:'Pfund (infrared)'}[nf]||'series of nf = '+nf);
+ const limit=nf=>1e9*nf*nf/RH;
+ const lines=n=>n*(n-1)/2;
+ /* independent check: energy from the difference of the two levels vs h c / lambda */
+ const dE2=(ni,nf)=>h*c/(lamNm(ni,nf)*1e-9)/e;
+ /* independent check of the series limit: the line from a very high level approaches it */
+ const nearLimit=nf=>lamNm(100000,nf);
+ /* Bohr quantisation check: the orbit holds exactly n de Broglie wavelengths, 2 pi r = n h / (me v) (infinite mass values) */
+ const dbCheck=n=>2*Math.PI*rn(n)/(h/(me*vn(n)));
+ const hue=l=>{const Q=[[380,275],[440,240],[490,185],[510,130],[580,60],[645,0],[780,0]];for(let i=1;i<Q.length;i++)if(l<=Q[i][0]){const a=Q[i-1],b=Q[i];return a[1]+(b[1]-a[1])*(l-a[0])/(b[0]-a[0]);}return 0;};
+ const colorHex=l=>{if(l<380)return '#c4b5fd';if(l>780)return '#f87171';return 'hsl('+hue(l)+',100%,'+(l>700?'45%':'55%')+')';};
+ return {colorHex,h,e,c,me,mp,Rinf,RH,EH,a0,alpha,En,lamNm,dE,dE2,rn,vn,name,limit,lines,nearLimit,dbCheck};
+})();
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){
+const F=x=>(+x.toPrecision(5)).toString();
+const P=window.SP;window.CE={F};
+const A=(c,W,H)=>{c.fillStyle='#05070f';c.fillRect(0,0,W,H);};
+const T=(c,s,x,y,col)=>{c.fillStyle=col||'#9fb0cf';c.font='13px sans-serif';c.textAlign='left';c.fillText(s,x,y);};
+const colour=l=>P.colorHex(l);
+/* energy level diagram with one transition */
+const levels=(c,W,H,t,ni,nf,lam)=>{A(c,W,H);const x0=60,x1=W-60,y0=H-30,y1=30,N=6,Y=n=>y0-(y0-y1)*(P.En(n)-P.En(1))/(0-P.En(1));
+ for(let n=1;n<=N;n++){c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;c.beginPath();c.moveTo(x0,Y(n));c.lineTo(x1,Y(n));c.stroke();T(c,'n = '+n+'  ('+F(P.En(n))+' eV)',x1-150,Y(n)+16,'#9fb0cf');}
+ c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.moveTo(x0,Y(1000));c.lineTo(x1,Y(1000));c.stroke();T(c,'free electron, 0 eV',x1-150,Y(1000)+16,'#9fb0cf');
+ if(ni&&nf&&ni>nf){const ph=Math.min(1,(t%4)/1.5),xm=(x0+x1)/2;c.strokeStyle=colour(lam);c.lineWidth=4;c.beginPath();c.moveTo(xm,Y(ni));c.lineTo(xm,Y(ni)+(Y(nf)-Y(ni))*ph);c.stroke();
+  c.fillStyle='#e8eefc';c.beginPath();c.arc(xm,Y(ni)+(Y(nf)-Y(ni))*ph,6,0,7);c.fill();T(c,'n = '+ni+' to n = '+nf+': photon of '+F(lam)+' nm, '+F(P.dE(ni,nf))+' eV',12,18,colour(lam));}};
+const vLine=(c,W,H,t,V)=>{const ni=V.ni||3,nf=V.nf||2;levels(c,W,H,t,ni,nf,P.lamNm(ni,nf));};
+const vE=(c,W,H,t,V)=>{const ni=V.ni||3,nf=V.nf||2;levels(c,W,H,t,ni,nf,P.lamNm(ni,nf));};
+const vLev=(c,W,H,t,V)=>{const n=V.n||V.nf||2;levels(c,W,H,t,null,null,500);T(c,'energy of level n = '+n+' is '+F(P.En(n))+' eV',12,18,'#fbbf24');
+ const x0=60,x1=W-60,y0=H-30,y1=30,Y=m=>y0-(y0-y1)*(P.En(m)-P.En(1))/(0-P.En(1));c.fillStyle='#f87171';c.beginPath();c.arc((x0+x1)/2,Y(n),7,0,7);c.fill();};
+/* spectrum strip */
+const vSeries=(c,W,H,t,V)=>{A(c,W,H);const nf=V.nf||2,lo=Math.log(80),hi=Math.log(2200),X=l=>30+(W-60)*(Math.log(l)-lo)/(hi-lo);
+ c.fillStyle='rgba(255,255,255,.06)';c.fillRect(X(380),40,X(780)-X(380),H-110);T(c,'visible',X(520),H-52);
+ for(let ni=nf+1;ni<=nf+12;ni++){const l=P.lamNm(ni,nf);c.strokeStyle=colour(l);c.lineWidth=3;c.beginPath();c.moveTo(X(l),40);c.lineTo(X(l),H-70);c.stroke();if(ni<=nf+4)T(c,F(l),X(l)-14,H-86-((ni-nf)%2)*14,colour(l));}
+ c.setLineDash([5,5]);c.strokeStyle='#fbbf24';c.beginPath();c.moveTo(X(P.limit(nf)),40);c.lineTo(X(P.limit(nf)),H-70);c.stroke();c.setLineDash([]);
+ T(c,P.name(nf)+', lines in vacuum (nm); dashed = series limit '+F(P.limit(nf))+' nm',12,22,'#fbbf24');T(c,'wavelength, logarithmic scale 80 to 2200 nm',12,H-14);};
+const vOrb=(c,W,H,t,V)=>{A(c,W,H);const n=V.n||1,cx=W/2,cy=H/2,sc=(H/2-30)/Math.max(n*n,4);c.fillStyle='#f87171';c.beginPath();c.arc(cx,cy,6,0,7);c.fill();
+ for(let m=1;m<=Math.max(n,2);m++){c.strokeStyle=m===n?'#4ade80':'rgba(255,255,255,.2)';c.beginPath();c.arc(cx,cy,m*m*sc,0,7);c.stroke();}
+ const a=t*3/(n*n*n);c.fillStyle='#38bdf8';c.beginPath();c.arc(cx+n*n*sc*Math.cos(a),cy+n*n*sc*Math.sin(a),6,0,7);c.fill();
+ T(c,'orbit n = '+n+(V.r!==undefined?': radius '+F(V.r*1e9)+' nm':'')+(V.v!==undefined?', speed '+F(V.v/1e6)+' x 10^6 m/s':''),12,20,'#4ade80');T(c,'radius grows as n squared; drawn to scale',12,H-10);};
+const vCount=(c,W,H,t,V)=>{A(c,W,H);const n=Math.max(2,Math.round(V.n||V.N&&(1+Math.sqrt(1+8*V.N))/2||3)),x0=60,x1=W-60,Y=m=>H-30-(H-60)*(m-1)/Math.max(n-1,1);
+ for(let m=1;m<=n;m++){c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.moveTo(x0,Y(m));c.lineTo(x1,Y(m));c.stroke();T(c,'n = '+m,10,Y(m)-4);}
+ let k=0;for(let i=n;i>1;i--)for(let f=i-1;f>=1;f--){const x=x0+30+(x1-x0-60)*k/Math.max(P.lines(n)-1,1);c.strokeStyle='hsl('+(k*47)%360+',90%,60%)';c.beginPath();c.moveTo(x,Y(i));c.lineTo(x,Y(f));c.stroke();k++;}
+ T(c,'an atom starting at n = '+n+' can emit '+P.lines(n)+' different lines (every pair of levels)',12,20,'#fbbf24');};
+const eq=(name,law,vars,forms,ex,note,vis,extra)=>Object.assign({name,law,vars,forms,ex,note,vis},extra||{});
+const K={EH:P.EH},KR={RH:P.RH};
+window.SP_EQS=[
+ eq('Energy of a hydrogen level: E = −13.598 / n² (eV)','E = -EH/n^2',{E:{label:'Energy of the level',unit:'eV'},n:{label:'Level number n',unit:''}},{E:'-EH/n^2',n:'sqrt(-EH/E)'},{unknown:'E',vals:{n:2}},'In the Bohr model the electron can only have these energies. The negative sign means it is bound: you must add 13.598 eV to free an electron from n = 1. EH = h c RH / e, using the Rydberg constant for hydrogen.',vLev,{consts:{EH:P.EH},constUnits:{EH:'eV'}}),
+ eq('Energy of the photon emitted: ΔE = EH (1/nf² − 1/ni²)','E = EH*(1/nf^2-1/ni^2)',{E:{label:'Photon energy',unit:'eV'},ni:{label:'Starting level (higher)',unit:''},nf:{label:'Final level (lower)',unit:''}},{E:'EH*(1/nf^2-1/ni^2)',ni:'1/sqrt(1/nf^2-E/EH)',nf:'1/sqrt(1/ni^2+E/EH)'},{unknown:'E',vals:{ni:3,nf:2}},'The electron drops from ni to nf and the atom sends out one photon carrying the difference of the two level energies. Example: n = 3 to n = 2 gives 1.889 eV, the red line of hydrogen.',vE,{consts:{EH:P.EH},constUnits:{EH:'eV'}}),
+ eq('Rydberg formula: λ (nm) = 10^9 / (RH (1/nf² − 1/ni²))','lam = 1e9/(RH*(1/nf^2-1/ni^2))',{lam:{label:'Wavelength of the line (vacuum)',unit:'nm'},ni:{label:'Starting level (higher)',unit:''},nf:{label:'Final level (lower)',unit:''}},{lam:'1e9/(RH*(1/nf^2-1/ni^2))',ni:'1/sqrt(1/nf^2-1e9/(RH*lam))',nf:'1/sqrt(1/ni^2+1e9/(RH*lam))'},{unknown:'lam',vals:{ni:3,nf:2}},'RH = 1.0967758 x 10^7 per metre for hydrogen. Wavelengths are in vacuum; in air they are about 0.03 % shorter, so the red Balmer line is 656.47 nm in vacuum and 656.28 nm in air.',vLine,{consts:{RH:P.RH},constUnits:{RH:'1/m'}}),
+ eq('Series limit: λ∞ (nm) = 10^9 nf² / RH','lam = 1e9*nf^2/RH',{lam:{label:'Series limit wavelength',unit:'nm'},nf:{label:'Final level of the series',unit:''}},{lam:'1e9*nf^2/RH',nf:'sqrt(lam*RH/1e9)'},{unknown:'lam',vals:{nf:2}},'The lines of a series crowd together towards a limit, the shortest wavelength of the series (the electron coming from far away). The Balmer limit is 364.7 nm.',vSeries,{consts:{RH:P.RH},constUnits:{RH:'1/m'}}),
+ eq('Ionisation energy from level n: E = EH / n²','E = EH/n^2',{E:{label:'Energy needed to free the electron',unit:'eV'},n:{label:'Level number n',unit:''}},{E:'EH/n^2',n:'sqrt(EH/E)'},{unknown:'E',vals:{n:1}},'The ionisation energy of hydrogen in its ground state is 13.598 eV. From n = 2 it is only a quarter of that.',vLev,{consts:{EH:P.EH},constUnits:{EH:'eV'}}),
+ eq('Radius of the nth orbit: r = n² a0','r = n^2*a0',{r:{label:'Orbit radius',unit:'m'},n:{label:'Level number n',unit:''}},{r:'n^2*a0',n:'sqrt(r/a0)'},{unknown:'r',vals:{n:2}},'a0 = 5.29177 x 10^-11 m is the Bohr radius (infinite nuclear mass value). The radius grows as n squared.',(c,W,H,t,V)=>vOrb(c,W,H,t,{n:V.n,r:V.r}),{consts:{a0:P.a0},constUnits:{a0:'m'}}),
+ eq('Speed in the nth orbit: v = α c / n','v = alpha*c/n',{v:{label:'Orbital speed',unit:'m/s'},n:{label:'Level number n',unit:''}},{v:'alpha*c/n',n:'alpha*c/v'},{unknown:'v',vals:{n:1}},'alpha = 1/137.036 is the fine-structure constant. In n = 1 the electron moves at about 0.73 % of the speed of light, so the non-relativistic Bohr model is a fair first approximation.',(c,W,H,t,V)=>vOrb(c,W,H,t,{n:V.n,v:V.v}),{consts:{alpha:P.alpha,c:P.c},constUnits:{alpha:'',c:'m/s'}}),
+ eq('Number of lines from level n: N = n (n − 1) / 2','N = n*(n-1)/2',{N:{label:'Number of different lines',unit:''},n:{label:'Starting level n',unit:''}},{N:'n*(n-1)/2',n:'(1+sqrt(1+8*N))/2'},{unknown:'N',vals:{n:4}},'An atom excited to level n can fall to any lower level, directly or by steps, so there are n (n - 1) / 2 possible different photons (pairs of levels).',vCount),
+ eq('Photon energy from wavelength: E (eV) = 1239.84 / λ (nm)','E = hc/lam',{E:{label:'Photon energy',unit:'eV'},lam:{label:'Wavelength',unit:'nm'}},{E:'hc/lam',lam:'hc/E'},{unknown:'E',vals:{lam:656.47}},'hc = 1239.84 eV nm. A 656.47 nm photon carries 1.889 eV, the same as the n = 3 to n = 2 drop.',(c,W,H,t,V)=>{levels(c,W,H,t,3,2,V.lam);},{consts:{hc:P.h*P.c/P.e*1e9},constUnits:{hc:'eV·nm'}})
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);const F=window.CE.F,P=window.SP;
+function table(){const b=window.SPLAB;if(!b)return;const S=b.S,ni=S.ni,nf=S.nf,l=P.lamNm(ni,nf),E=P.dE(ni,nf);
+ const tb=(rows)=>'<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><td><b>quantity</b></td><td><b>formula</b></td><td><b>independent</b></td></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td></tr>').join('')+'</table>';
+ $('p1note').innerHTML='<b>On screen: the electron drops from n = '+ni+' to n = '+nf+'.</b> The levels are E<sub>'+ni+'</sub> = '+F(P.En(ni))+' eV and E<sub>'+nf+'</sub> = '+F(P.En(nf))+' eV, so the photon carries '+F(E)+' eV. Its wavelength is &lambda; = h c / &Delta;E = '+F(l)+' nm, in the '+P.name(nf)+' series'+(l>=380&&l<=780?' (this one is visible).':(l<380?' (ultraviolet, invisible to the eye).':' (infrared, invisible to the eye).'))+' The orbit radius goes from '+F(P.rn(ni)*1e9)+' nm to '+F(P.rn(nf)*1e9)+' nm. Idealisations: the Bohr model uses fixed circular orbits and ignores fine structure; the finite proton mass is included in the Rydberg constant RH but the orbit radius and speed use the infinite-mass values.';
+ $('p1tab').innerHTML=tb([['&lambda; (nm), Rydberg formula vs h c / &Delta;E',l,1e9*P.h*P.c/(E*P.e)],['photon energy (eV), level difference vs h c / &lambda;',E,P.dE2(ni,nf)],['series limit (nm), formula vs line from n = 100000',P.limit(nf),P.nearLimit(nf)],['Bohr rule: circumference / de Broglie wavelength at n = '+ni,P.dbCheck(ni),ni]])+'<p>The last row is Bohr\'s quantisation rule seen as a wave: the orbit holds exactly n de Broglie wavelengths. For '+ni+' levels the atom has '+P.lines(ni)+' possible different lines.</p>';}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+ if(b.dataset.pane==='p1')table();if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.SP_EQS);}});
+$('btnLearn').onclick=()=>{$('lab').classList.add('open');table();};$('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__lab={refreshTable:()=>{if($('lab').classList.contains('open')&&$('p1').classList.contains('on'))table();}};
+})();
+</script>
+<script type="module">import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id);
+const canvas=$('stage');let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){$('fallback').classList.add('on');}
+const S={ni:3,nf:2,mode:'at',spin:true};
+const P=window.SP;
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);renderer.setClearColor(0x05080c,1);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.1,300);camera.position.set(0,6,10);
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=.5;
+scene.add(new THREE.AmbientLight(0xffffff,.8));const k=new THREE.DirectionalLight(0xffffff,1.2);k.position.set(6,10,10);scene.add(k);
+const group=new THREE.Group();scene.add(group);
+function label(txt,col,w){const ls=txt.split('\n'),cw=Math.max(300,Math.max(...ls.map(t=>t.length))*13+30);const c=document.createElement('canvas');c.width=cw;c.height=96;const g=c.getContext('2d');g.fillStyle='rgba(5,8,14,.8)';g.fillRect(0,0,cw,96);g.strokeStyle=col;g.strokeRect(1,1,cw-2,94);g.fillStyle='#eef6ff';g.font='bold 22px sans-serif';g.textAlign='center';ls.forEach((t,i)=>g.fillText(t,cw/2,38+i*34));
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));const ww=(w||2.6)*cw/300;sp.scale.set(ww,ww*96/cw,1);sp.renderOrder=9;return sp;}
+const colorOf=l=>new THREE.Color(P.colorHex(l));
+const RS=0.13;/* units per a0 */
+let el=null,photon=null,C={},t0=0,tr=0,cyc=0,phase='orbit',pt=0,curN=3,curR=0,ang=0;
+function clear(){while(group.children.length){const o=group.children[0];group.remove(o);o.traverse&&o.traverse(q=>{if(q.geometry)q.geometry.dispose();});}el=null;photon=null;}
+function buildAt(){
+ const nuc=new THREE.Mesh(new THREE.SphereGeometry(.18,16,16),new THREE.MeshStandardMaterial({color:0xef4444,emissive:0x7f1d1d}));group.add(nuc);
+ for(let n=1;n<=6;n++){const r=n*n*RS*2.0/1.0;const ring=new THREE.Mesh(new THREE.TorusGeometry(P.rn(n)/P.a0*RS,.012,6,128),new THREE.MeshBasicMaterial({color:n===S.ni||n===S.nf?0x4ade80:0x3b4a5c}));ring.rotation.x=Math.PI/2;group.add(ring);
+  const lb=label('n = '+n,'#475569',1.1);lb.position.set(P.rn(n)/P.a0*RS+.1,.25,0);group.add(lb);}
+ el=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),new THREE.MeshStandardMaterial({color:0x38bdf8,emissive:0x0369a1,emissiveIntensity:.6}));group.add(el);
+ curN=S.ni;curR=curN*curN*RS;phase='orbit';pt=0;cyc=0;
+ const l1=label('hydrogen: 1 proton, 1 electron','#94a3b8',3.2);l1.position.set(0,-3.2,0);group.add(l1);
+ camera.position.set(0,7.5,9);controls.target.set(0,0,0);
+}
+function buildSe(){
+ const N=6,H=3.6,Y=n=>-H+2*H*(P.En(n)-P.En(1))/(0-P.En(1));const lines=[];
+ for(let n=1;n<=N;n++){const b=new THREE.Mesh(new THREE.BoxGeometry(8,.05,.5),new THREE.MeshStandardMaterial({color:0xcbd5e1}));b.position.set(0,Y(n),0);group.add(b);const lb=label('n = '+n+'\n'+P.En(n).toFixed(2)+' eV','#94a3b8',1.9);lb.position.set(-5.4,Y(n),0);group.add(lb);}
+ const fr=new THREE.Mesh(new THREE.BoxGeometry(8,.05,.5),new THREE.MeshStandardMaterial({color:0x64748b}));fr.position.set(0,Y(1e6),0);group.add(fr);const fl=label('free electron 0 eV','#64748b',2.2);fl.position.set(-5.4,Y(1e6),0);group.add(fl);
+ const nf=S.nf;let i=0;for(let ni=nf+1;ni<=N;ni++){const l=P.lamNm(ni,nf),x=-3+i*1.4;i++;const col=colorOf(l);const len=Y(ni)-Y(nf);const ar=new THREE.ArrowHelper(new THREE.Vector3(0,-1,0),new THREE.Vector3(x,Y(ni),0),Math.abs(len),col.getHex(),.35,.2);group.add(ar);const lb=label(l.toFixed(1)+' nm',  '#'+col.getHexString(),1.5);lb.position.set(x,(Y(ni)+Y(nf))/2,.3);group.add(lb);}
+ const l2=label(P.name(nf)+'\nlines down to n = '+nf,'#fbbf24',3.4);l2.position.set(2.2,Y(1)+1.2+(nf>1?3:0),0);group.add(l2);
+ camera.position.set(0,0,15);controls.target.set(0,0,0);
+}
+function build(){clear();C={};S.mode==='at'?buildAt():buildSe();t0=performance.now()/1000;refresh();}
+function refresh(){const l=P.lamNm(S.ni,S.nf);$('stA').textContent=l.toFixed(1);$('stB').textContent=P.dE(S.ni,S.nf).toFixed(3);$('stC').textContent=['','Lyman','Balmer','Paschen','Brackett','Pfund'][S.nf]||S.nf;
+ window.__lab&&window.__lab.refreshTable&&window.__lab.refreshTable();}
+const sc=$('scope'),sx=sc.getContext('2d');
+function drawScope(){const W=sc.width,H=sc.height,nf=S.nf,lo=Math.log(80),hi=Math.log(2200),X=l=>20+(W-40)*(Math.log(l)-lo)/(hi-lo);sx.fillStyle='#05070f';sx.fillRect(0,0,W,H);
+ sx.fillStyle='rgba(255,255,255,.07)';sx.fillRect(X(380),20,X(780)-X(380),H-50);
+ for(let ni=nf+1;ni<=nf+14;ni++){const l=P.lamNm(ni,nf);sx.strokeStyle=ni===S.ni?'#fff':'#'+colorOf(l).getHexString();sx.lineWidth=ni===S.ni?4:2;sx.beginPath();sx.moveTo(X(l),22);sx.lineTo(X(l),H-30);sx.stroke();}
+ sx.fillStyle='#fbbf24';sx.font='11px sans-serif';sx.fillText(P.name(nf)+' (white line = your jump)',8,14);sx.fillStyle='#9fb0cf';sx.fillText('80 nm',16,H-10);sx.fillText('2200 nm',W-52,H-10);sx.fillText('visible',X(500),H-10);}
+let last=performance.now(),fa=0,fn=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000-t0;
+ if(S.mode==='at'&&el){pt+=dt;
+  if(phase==='orbit'){ang+=dt*6/(curN*curN*curN)*3;if(pt>3.5){phase='jump';pt=0;}}
+  else if(phase==='jump'){ang+=dt*6/(curN*curN*curN)*3;const f=Math.min(1,pt/1.2);curR=(S.ni*S.ni+(S.nf*S.nf-S.ni*S.ni)*f)*RS;if(f>=1){phase='emit';pt=0;curN=S.nf;
+    const l=P.lamNm(S.ni,S.nf);photon=new THREE.Mesh(new THREE.SphereGeometry(.2,12,12),new THREE.MeshBasicMaterial({color:colorOf(l)}));photon.position.copy(el.position);photon.userData={d:new THREE.Vector3(Math.cos(ang),0.25,Math.sin(ang)).normalize()};group.add(photon);}}
+  else if(phase==='emit'){ang+=dt*6/(curN*curN*curN)*3;if(photon){photon.position.addScaledVector(photon.userData.d,dt*5);photon.scale.setScalar(1+.5*Math.sin(pt*14));}if(pt>2.5){if(photon){group.remove(photon);photon=null;}phase='up';pt=0;}}
+  else if(phase==='up'){ang+=dt*6/(curN*curN*curN)*3;const f=Math.min(1,pt/1.0);curR=(S.nf*S.nf+(S.ni*S.ni-S.nf*S.nf)*f)*RS;if(f>=1){phase='orbit';pt=0;curN=S.ni;}}
+  el.position.set(curR*Math.cos(ang),0,curR*Math.sin(ang));}
+ if(++tr%2===0)drawScope();
+ controls.update();renderer.render(scene,camera);fa+=dt;fn++;if(fa>.4){$('stFps').textContent=Math.round(fn/fa);fa=0;fn=0;}requestAnimationFrame(frame);}
+function clampN(){if(S.nf>=S.ni){S.nf=S.ni-1;$('rF').value=S.nf;$('oF').textContent=S.nf;}}
+$('rI').addEventListener('input',()=>{S.ni=+$('rI').value;$('oI').textContent=S.ni;clampN();build();});
+$('rF').addEventListener('input',()=>{S.nf=+$('rF').value;if(S.nf>=S.ni){S.ni=S.nf+1;$('rI').value=S.ni;$('oI').textContent=S.ni;}$('oF').textContent=S.nf;build();});
+const SUB={at:'A hydrogen atom in the Bohr model: the electron (blue) orbits the proton (red) on one of the allowed circles, which grow as n squared (drawn to scale). It is lifted to the starting level, then drops to the final level and sends out one photon (the coloured ball) whose colour and wavelength come from the energy difference. The photon is invisible to the eye if it is ultraviolet or infrared (shown in violet or red).',se:'The energy levels of hydrogen, E = -13.598 / n^2 eV, with the lines of one series drawn as arrows from each higher level down to the final level nf. The arrows are coloured by wavelength; the lines of a series crowd together towards a limit. Change nf to see Lyman (1), Balmer (2) or Paschen (3).'};
+function setMode(m){S.mode=m;$('bAt').setAttribute('aria-pressed',String(m==='at'));$('bSe').setAttribute('aria-pressed',String(m==='se'));$('hTitle').textContent=m==='at'?'Bohr atom':'Energy levels';$('hSub').textContent=SUB[m];build();}
+$('bAt').onclick=()=>setMode('at');$('bSe').onclick=()=>setMode('se');
+$('btnSpin').onclick=e=>{S.spin=!S.spin;controls.autoRotate=S.spin;e.currentTarget.setAttribute('aria-pressed',String(S.spin));};
+$('btnTheme').onclick=()=>{const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);});
+window.SPLAB={S,build,refresh,setMode};
+setMode('at');requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* Ambient sound: synthesized with Web Audio, no samples. Starts on first click. */
+(function(){
+  var P = {"vol": 0.45, "lfo": 0.09, "tones": [{"f": 110, "g": 0.14}, {"f": 165, "g": 0.1}, {"f": 220, "g": 0.06}], "noise": {"f": 1200, "g": 0.06, "sweep": 0.05}};
+  var ctx=null, master=null, on=false, nodes=[];
+  var btn=document.createElement('button');
+  btn.id='ambBtn'; btn.type='button'; btn.setAttribute('aria-pressed','false');
+  btn.textContent='Sound off';
+  btn.style.cssText='position:fixed;z-index:20;inset-inline-end:18px;inset-block-end:18px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,24,.72);color:#dfe6f5;font:600 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)';
+  document.body.appendChild(btn);
+  function build(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    P.tones.forEach(function(t,i){
+      var o=ctx.createOscillator(); o.type=t.type||'sine'; o.frequency.value=t.f;
+      var g=ctx.createGain(); g.gain.value=t.g;
+      var l=ctx.createOscillator(); l.frequency.value=(P.lfo||0.07)*(1+i*0.37);
+      var lg=ctx.createGain(); lg.gain.value=t.g*0.45; l.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(); l.start();
+    });
+    if(P.noise){
+      var len=ctx.sampleRate*3, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0), last=0;
+      for(var k=0;k<len;k++){var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[k]=last*3.5;}
+      var n=ctx.createBufferSource(); n.buffer=b; n.loop=true;
+      var f=ctx.createBiquadFilter(); f.type=P.noise.type||'lowpass'; f.frequency.value=P.noise.f; f.Q.value=P.noise.q||0.7;
+      var ng=ctx.createGain(); ng.gain.value=P.noise.g;
+      var sw=ctx.createOscillator(); sw.frequency.value=P.noise.sweep||0.05;
+      var sg=ctx.createGain(); sg.gain.value=P.noise.f*0.5; sw.connect(sg); sg.connect(f.frequency);
+      n.connect(f); f.connect(ng); ng.connect(master); n.start(); sw.start();
+    }
+    if(P.tick){
+      (function tick(){
+        if(!ctx) return;
+        if(on){
+          var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+          o.frequency.value=P.tick.f; g.gain.setValueAtTime(P.tick.g,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t+0.08);
+        }
+        setTimeout(tick,P.tick.every);
+      })();
+    }
+    return true;
+  }
+  btn.addEventListener('click',function(){
+    if(!ctx && !build()) return;
+    on=!on;
+    if(ctx.state==='suspended') ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(on?P.vol:0,ctx.currentTime+1.2);
+    btn.textContent=on?'Sound on':'Sound off';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+})();
+</script>
+
+<a id="colablink" href="https://colab.research.google.com/drive/15AVLmQDfXWBRuyEF66zE6FDhfw6gZdZK" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

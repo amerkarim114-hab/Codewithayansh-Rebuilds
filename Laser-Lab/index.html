@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LASER LAB — population inversion, cavity and beam in 3D · Amer Karim</title>
+<meta name="description" content="A 3D laser lab: pumped atoms, stimulated emission, the mirror cavity, the beam spreading with distance, a step-by-step solver and a simulation. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#070b10; --panel:rgba(12,18,26,.86); --line:rgba(255,255,255,.10);
+    --ink:#eef6ff; --muted:#93a4b8; --accent:#fbbf24; --accent2:#22d3ee;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eef3f8; --panel:rgba(255,255,255,.92); --line:rgba(10,25,40,.12);
+    --ink:#0b1a26; --muted:#54677a; --accent:#b45309; --accent2:#0e7490;
+    --shadow:0 18px 44px rgba(10,30,50,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(251,191,36,.13), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.14), transparent 62%),
+      linear-gradient(180deg,#070b10 0%,#08111a 60%,#0a1620 100%);
+  }
+  html[data-theme="light"] body::before{
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(251,191,36,.26), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.26), transparent 62%),
+      linear-gradient(180deg,#f7fbfd 0%,#eef4f9 60%,#f2f8fa 100%);
+  }
+  #stage{position:fixed; inset:0; z-index:1; display:block; width:100%; height:100%; touch-action:none}
+  header{position:fixed; z-index:4; inset-block-start:0; inset-inline:0; display:flex; align-items:center; gap:10px; padding:16px 20px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#0a1a08; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:13px; letter-spacing:.16em}
+  .brand span span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s}
+  .chip:hover{border-color:var(--accent)}
+  #hud{position:fixed; z-index:4; inset-inline-start:20px; inset-block-end:20px; width:300px; padding:16px; border-radius:18px; background:var(--panel); border:1px solid var(--line); backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 96px); overflow:auto}
+  #hud h2{margin:0 0 4px; font-size:13px; letter-spacing:.14em; text-transform:uppercase}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  label.field{display:block; margin-bottom:9px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:5px}
+  .row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+  .stat b{display:block; font-size:16px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; inset:0; z-index:9; display:none; place-items:center; padding:20px; background:rgba(3,7,12,.66); backdrop-filter:blur(6px)}
+  #about.on{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#08121a; color:#eef6ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0b1a26}
+  .sheet h3{margin:0 0 12px; font-size:18px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; z-index:12; display:none; place-items:center; padding:24px; text-align:center; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback p{color:var(--muted); max-width:420px; margin:10px auto 0; line-height:1.7}
+  #scope{position:fixed;z-index:4;inset-inline-end:20px;inset-block-end:20px;width:420px;height:150px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+  @media (max-width:720px){#scope{display:none}}
+  .toast{position:fixed; z-index:11; inset-block-end:22px; inset-inline-end:22px; padding:11px 16px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; opacity:0; transform:translateY(8px); transition:.25s; pointer-events:none; box-shadow:var(--shadow)}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+
+#lab .row{display:block}</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D laser"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>LASER LAB</b><span>light amplification · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">Laser cavity</h2>
+  <p class="sub" id="hSub"></p>
+  <div class="row"><button class="pill" id="bCv" aria-pressed="true">Cavity</button><button class="pill" id="bBm" aria-pressed="false">Beam</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field" data-m="cv"><span>Pump: atoms excited (%)</span><output id="oP">80</output><input id="rP" type="range" min="0" max="100" step="1" value="80" /></label>
+  <label class="field"><span>Wavelength (nm)</span><output id="oW">633</output><input id="rW" type="range" min="400" max="1100" step="1" value="633" /></label>
+  <label class="field" data-m="bm"><span>Beam waist radius (mm)</span><output id="oD">1</output><input id="rD" type="range" min="0.2" max="5" step="0.1" value="1" /></label>
+  <label class="field" data-m="bm"><span>Distance (m)</span><output id="oZ">100</output><input id="rZ" type="range" min="1" max="1000" step="1" value="100" /></label>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">photon energy (eV)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">N2 / N1</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">state</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Population or beam graph"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Laser mathematics lab">
+ <div class="box">
+  <h3>How a laser works, with numbers</h3>
+  <p>A laser has three parts: atoms with two energy levels, a pump that lifts atoms to the upper level so that more are up than down (population inversion), and two mirrors that make the light pass many times. Each passing photon makes an excited atom emit an identical photon (stimulated emission), so the light is amplified, has one wavelength and keeps its direction. The page computes each number two ways and checks that they agree. Constants: h, e and c are exact SI values, k = 1.380649e-23 J/K (NIST CODATA 2018). Idealisations: two levels, equal degeneracy, no losses, ideal Gaussian beam.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your jump, checked</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">2. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">E = E<sub>2</sub> &minus; E<sub>1</sub> = h c / &lambda; &nbsp; N<sub>2</sub>/N<sub>1</sub> = e<sup>&minus;&Delta;E/kT</sup><br>L = m &lambda; / 2 &nbsp; &theta; = &lambda; / (&pi; w<sub>0</sub>)</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers. Energies in eV, wavelengths in nm unless the label says metres.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script>/* Laser physics core, dependency free, SI units unless named. Constants: h, e, c exact (SI 2019), kB = 1.380649e-23 J/K exact (NIST CODATA 2018).
+   Idealisations: two-level counting of atoms, equal degeneracy, ideal Gaussian beam (TEM00) in vacuum, no losses. */
+window.LA=(function(){
+ const h=6.62607015e-34,e=1.602176634e-19,c=299792458,kB=1.380649e-23,kBeV=kB/e;
+ const hcEVnm=h*c/e*1e9;                      /* 1239.84198 eV nm */
+ const Eev=lamNm=>hcEVnm/lamNm;               /* photon energy, eV */
+ const Ejoule=lamNm=>h*c/(lamNm*1e-9);
+ const ratio=(dEev,T)=>Math.exp(-dEev/(kBeV*T));   /* N2/N1 in thermal equilibrium */
+ const photonsPerSec=(P,lamNm)=>P/Ejoule(lamNm);
+ const theta=(lamNm,w0mm)=>lamNm*1e-9/(Math.PI*w0mm*1e-3);          /* half-angle divergence, rad */
+ const zR=(lamNm,w0mm)=>Math.PI*Math.pow(w0mm*1e-3,2)/(lamNm*1e-9);  /* Rayleigh range, m */
+ const wz=(lamNm,w0mm,z)=>w0mm*1e-3*Math.sqrt(1+Math.pow(z/zR(lamNm,w0mm),2)); /* beam radius at distance z, m */
+ const wzFar=(lamNm,w0mm,z)=>theta(lamNm,w0mm)*z;                   /* far-field straight-cone value */
+ const intensity=(P,w)=>P/(Math.PI*w*w);                            /* mean over the circle of radius w, W/m2 */
+ const modeNo=(Lm,lamNm)=>2*Lm/(lamNm*1e-9);
+ const modeSpacing=Lm=>c/(2*Lm);
+ const peak=(Ej,tau)=>Ej/tau;
+ const hue=l=>{const P=[[380,275],[440,240],[490,185],[510,130],[580,60],[645,0],[780,0]];for(let i=1;i<P.length;i++)if(l<=P[i][0]){const a=P[i-1],b=P[i];return a[1]+(b[1]-a[1])*(l-a[0])/(b[0]-a[0]);}return 0;};
+ const colorHex=l=>{if(l<380)return '#c4b5fd';if(l>780)return '#f87171';return 'hsl('+hue(l)+',100%,'+(l>700?'45%':'55%')+')';};
+ return {h,e,c,kB,kBeV,hcEVnm,Eev,Ejoule,ratio,photonsPerSec,theta,zR,wz,wzFar,intensity,modeNo,modeSpacing,peak,colorHex};
+})();
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){
+const F=x=>(+x.toPrecision(5)).toString();window.CE={F};
+const L=window.LA;
+const A=(c,W,H)=>{c.fillStyle='#05070f';c.fillRect(0,0,W,H);};
+const T=(c,s,x,y,col)=>{c.fillStyle=col||'#9fb0cf';c.font='13px sans-serif';c.textAlign='left';c.fillText(s,x,y);};
+const bars=(c,W,H,t,n1,n2,title,col)=>{A(c,W,H);const tot=n1+n2,b=(W-120)/2;[[n1,'ground state N1','#64748b'],[n2,'excited state N2',col||'#f59e0b']].forEach((q,i)=>{const hh=(H-80)*q[0]/Math.max(tot,1e-300);c.fillStyle=q[2];c.fillRect(50+i*(b+20),H-40-hh,b,hh);T(c,q[1],50+i*(b+20),H-20,'#cbd5e1');});T(c,title,12,20,'#fbbf24');};
+const beam=(c,W,H,t,lam,w0,zmax,title)=>{A(c,W,H);const th=L.theta(lam,w0),zr=L.zR(lam,w0),X=z=>30+(W-60)*z/zmax,wmax=Math.max(L.wz(lam,w0,zmax),w0*1e-3)*1.1,Y=w=>H/2-(H/2-40)*w/wmax;
+ c.strokeStyle=L.colorHex(lam);c.lineWidth=2;[1,-1].forEach(s=>{c.beginPath();for(let i=0;i<=100;i++){const z=zmax*i/100,w=L.wz(lam,w0,z);const y=H/2+s*(H/2-40)*w/wmax;i?c.lineTo(X(z),y):c.moveTo(X(z),y);}c.stroke();});
+ c.setLineDash([4,4]);c.strokeStyle='#fbbf24';c.beginPath();c.moveTo(X(0),H/2);c.lineTo(X(zmax),H/2-(H/2-40)*th*zmax/wmax);c.stroke();c.setLineDash([]);
+ T(c,title,12,18,'#fbbf24');T(c,'0 m',26,H-8);T(c,F(zmax)+' m',W-70,H-8);T(c,'divergence half-angle '+F(th*1e3)+' mrad, Rayleigh range '+F(zr)+' m',12,H-24,'#cbd5e1');};
+const vE=(c,W,H,t,V)=>{const lam=V.lam||633;A(c,W,H);const x0=80,x1=W-80,y2=50,y1=H-40;
+ c.strokeStyle='#cbd5e1';c.lineWidth=2;[y1,y2].forEach(y=>{c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();});T(c,'E1 (lower level)',x0,y1+16);T(c,'E2 (upper level)',x0,y2-8);
+ const ph=(t%3)/3,col=L.colorHex(lam);c.strokeStyle=col;c.lineWidth=3;c.beginPath();const xm=(x0+x1)/2;for(let i=0;i<=40;i++){const yy=y2+(y1-y2)*i/40;const x=xm+10*Math.sin(i/2+t*8);i?c.lineTo(x,yy):c.moveTo(x,yy);}c.stroke();
+ c.fillStyle='#e8eefc';c.beginPath();c.arc(xm-60,y2+(y1-y2)*ph,6,0,7);c.fill();T(c,'photon of '+F(lam)+' nm carries '+F(L.Eev(lam))+' eV = E2 - E1',12,18,col);};
+const vN=(c,W,H,t,V)=>{const T0=V.T||300,dE=V.dE||1.96,r=L.ratio(dE,T0);bars(c,W,H,t,1,Math.max(r,1e-300),'thermal equilibrium: N2 / N1 = '+r.toExponential(2),'#f59e0b');};
+const vInv=(c,W,H,t,V)=>{bars(c,W,H,t,0.3,0.7,'laser needs population inversion: N2 greater than N1','#f59e0b');};
+const vM=(c,W,H,t,V)=>{A(c,W,H);const Lm=V.L||0.3,lam=V.lam||633,m=2*Lm*1e9/lam,x0=40,x1=W-40,col=L.colorHex(lam);c.fillStyle='#94a3b8';c.fillRect(x0-6,40,6,H-100);c.fillRect(x1,40,6,H-100);
+ c.strokeStyle=col;c.lineWidth=2;c.beginPath();for(let i=0;i<=400;i++){const x=x0+(x1-x0)*i/400,s=Math.sin(Math.PI*Math.min(m,24)*i/400)*Math.cos(t*4);const y=H/2+s*(H/2-70);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();
+ T(c,'standing wave between two mirrors: L = m lambda / 2'+(m>24?' (drawn with 24 loops, real m = '+F(m)+')':''),12,18,'#fbbf24');T(c,'mirror',x0-8,H-40);T(c,'mirror',x1-24,H-40);};
+const vB=(c,W,H,t,V)=>beam(c,W,H,t,V.lam||633,V.w0||1,V.z||100,'Gaussian laser beam: radius against distance (dashed: straight cone)');
+const vP=(c,W,H,t,V)=>{A(c,W,H);const P=V.P||0.005,w=V.w||0.5e-3,I=L.intensity(P,w);const r=Math.min(H/2-30,Math.max(6,Math.log10(Math.max(I,1))*12));const g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,r);g.addColorStop(0,'#fff');g.addColorStop(.4,'#f87171');g.addColorStop(1,'rgba(248,113,113,0)');c.fillStyle=g;c.beginPath();c.arc(W/2,H/2,r,0,7);c.fill();T(c,'power '+F(P)+' W over a spot of radius '+F(w*1e3)+' mm: '+I.toExponential(2)+' W/m2',12,18,'#fbbf24');};
+const eq=(name,law,vars,forms,ex,note,vis,extra)=>Object.assign({name,law,vars,forms,ex,note,vis},extra||{});
+window.LA_EQS=[
+ eq('Photon energy: E (eV) = hc / λ, hc = 1239.84 eV·nm','E = hc/lam',{E:{label:'Photon energy',unit:'eV'},lam:{label:'Wavelength',unit:'nm'}},{E:'hc/lam',lam:'hc/E'},{unknown:'E',vals:{lam:632.8}},'A laser photon carries the energy gap between the two levels, E = E2 - E1. A helium-neon laser (632.8 nm) gives 1.959 eV.',vE,{consts:{hc:L.hcEVnm},constUnits:{hc:'eV·nm'}}),
+ eq('Photons per second: N = P λ / (h c)','N = P*lam/(h*c)',{N:{label:'Photons per second',unit:'1/s'},P:{label:'Power',unit:'W'},lam:{label:'Wavelength',unit:'m'}},{N:'P*lam/(h*c)',P:'N*h*c/lam',lam:'N*h*c/P'},{unknown:'N',vals:{P:0.005,lam:632.8e-9}},'Power is energy per second, and each photon carries h c / λ. Here the wavelength is in metres. A 5 mW helium-neon beam sends about 1.6 × 10^16 photons every second.',vP,{consts:{h:L.h,c:L.c},constUnits:{h:'J·s',c:'m/s'}}),
+ eq('Thermal population ratio: N2 / N1 = e^(−ΔE / kT)','R = eu^(-dE/(kB*T))',{R:{label:'Ratio N2 / N1',unit:''},dE:{label:'Energy gap E2 − E1',unit:'eV'},T:{label:'Temperature',unit:'K'}},{R:'eu^(-dE/(kB*T))',dE:'-kB*T*ln(R)',T:'-dE/(kB*ln(R))'},{unknown:'R',vals:{dE:1.96,T:300}},'In thermal equilibrium nearly all atoms sit in the lower level, so light is absorbed, not amplified. A laser needs a pump to push N2 above N1 (population inversion). Equal degeneracy of the two levels is assumed.',vN,{consts:{eu:Math.E,kB:L.kBeV},constUnits:{eu:'',kB:'eV/K'}}),
+ eq('Cavity resonance: L = m λ / 2 (m whole number of half waves)','m = 2*L/lam',{m:{label:'Number of half waves m',unit:''},L:{label:'Mirror separation',unit:'m'},lam:{label:'Wavelength',unit:'m'}},{m:'2*L/lam',L:'m*lam/2',lam:'2*L/m'},{unknown:'m',vals:{L:0.3,lam:632.8e-9}},'Only light that forms a standing wave between the two mirrors keeps building up. A 30 cm cavity holds about 948 000 half waves of 632.8 nm light.',vM),
+ eq('Spacing of cavity frequencies: Δf = c / (2L)','df = c/(2*L)',{df:{label:'Frequency spacing',unit:'Hz'},L:{label:'Mirror separation',unit:'m'}},{df:'c/(2*L)',L:'c/(2*df)'},{unknown:'df',vals:{L:0.3}},'Neighbouring standing waves differ in frequency by c / 2L. For L = 0.3 m this is 500 MHz.',vM,{consts:{c:L.c},constUnits:{c:'m/s'}}),
+ eq('Divergence (ideal Gaussian beam): θ = λ / (π w0)','th = lam/(pi*w0)',{th:{label:'Half-angle divergence',unit:'rad'},lam:{label:'Wavelength',unit:'m'},w0:{label:'Beam waist radius',unit:'m'}},{th:'lam/(pi*w0)',w0:'lam/(pi*th)',lam:'th*pi*w0'},{unknown:'th',vals:{lam:632.8e-9,w0:0.5e-3}},'A wider beam spreads less. This is the diffraction limit of an ideal beam; real lasers have a somewhat larger value.',vB),
+ eq('Beam radius at distance z: w = w0 √(1 + (zλ / (π w0²))²)','w = w0*sqrt(1+(z*lam/(pi*w0^2))^2)',{w:{label:'Beam radius at distance z',unit:'m'},w0:{label:'Waist radius',unit:'m'},z:{label:'Distance',unit:'m'},lam:{label:'Wavelength',unit:'m'}},{w:'w0*sqrt(1+(z*lam/(pi*w0^2))^2)'},{unknown:'w',vals:{w0:0.5e-3,z:100,lam:632.8e-9}},'Close to the laser the radius stays near w0; far away it grows in a straight cone of angle λ / (π w0). A 0.5 mm waist grows to about 4 cm after 100 m. Only the radius can be found with this form.',vB),
+ eq('Intensity: I = P / (π w²)','I = P/(pi*w^2)',{I:{label:'Intensity',unit:'W/m²'},P:{label:'Power',unit:'W'},w:{label:'Beam radius',unit:'m'}},{I:'P/(pi*w^2)',P:'I*pi*w^2',w:'sqrt(P/(pi*I))'},{unknown:'I',vals:{P:0.005,w:0.5e-3}},'Mean intensity over the circle of radius w. A narrow beam concentrates power: 5 mW in a 0.5 mm radius spot is about 6400 W/m², more than the sunlight on the ground.',vP),
+ eq('Peak power of a pulse: P = E / τ','P = E/tau',{P:{label:'Peak power',unit:'W'},E:{label:'Pulse energy',unit:'J'},tau:{label:'Pulse duration',unit:'s'}},{P:'E/tau',E:'P*tau',tau:'E/P'},{unknown:'P',vals:{E:0.1,tau:10e-9}},'A pulsed laser stores energy and releases it in a very short time. 0.1 J in 10 ns is 10 MW.',vP)
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);const F=window.CE.F,P=window.LA;
+function table(){const b=window.LALAB;if(!b)return;const S=b.S,lam=S.lam,L=window.LA;const E=L.Eev(lam),Ea=L.h*(L.c/(lam*1e-9))/L.e,R=L.ratio(E,300),Eb=-L.kBeV*300*Math.log(R),w=L.wz(lam,S.w0,S.z),wf=L.wzFar(lam,S.w0,S.z),m=L.modeNo(0.3,lam),Lb=Math.round(m)*lam*1e-9/2;
+ const tb=(rows)=>'<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><td><b>quantity</b></td><td><b>formula</b></td><td><b>independent</b></td></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td></tr>').join('')+'</table>';
+ const pp=S.p/100;
+ $('p1note').innerHTML='<b>On screen: wavelength '+F(lam)+' nm, '+S.p+' % of the atoms excited.</b> Each photon carries E = hc/&lambda; = '+F(E)+' eV. The atoms are '+(S.p>50?'inverted (more up than down), so light passing through is amplified.':'not inverted (N2 is not above N1), so light passing through is absorbed more than it is made.')+' In thermal equilibrium at 300 K the ratio N2/N1 would be only '+R.toExponential(2)+', which is why a pump is needed. The beam of waist '+F(S.w0)+' mm has half-angle divergence '+F(L.theta(lam,S.w0)*1e3)+' mrad and radius '+F(w*1e3)+' mm after '+S.z+' m.';
+ $('p1tab').innerHTML=tb([['photon energy (eV): hc/&lambda; vs h f / e',E,Ea],['energy gap (eV): direct vs from the 300 K ratio, &minus;kT ln(N2/N1)',E,Eb],['beam radius at '+S.z+' m (mm): exact vs straight cone &theta; z',w*1e3,wf*1e3],['half waves in a 0.3 m cavity: 2L/&lambda; vs the nearest whole number',m,Math.round(m)],['cavity length (m) from that whole number: m &lambda; / 2',0.3,Lb]])+'<p>The cone value only agrees with the exact radius when the distance is much larger than the Rayleigh range ('+F(L.zR(lam,S.w0))+' m here). The last row differs from 0.3 m by less than half a wavelength because m must be a whole number, which is why a real cavity is tuned to a resonance.</p>';}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+ if(b.dataset.pane==='p1')table();if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.LA_EQS);}});
+$('btnLearn').onclick=()=>{$('lab').classList.add('open');table();};$('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__lab={refreshTable:()=>{if($('lab').classList.contains('open')&&$('p1').classList.contains('on'))table();}};
+})();
+</script>
+<script type="module">import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id);
+const canvas=$('stage');let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){$('fallback').classList.add('on');}
+const L=window.LA;
+const S={mode:'cv',p:80,lam:633,w0:1,z:100,spin:true};
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);renderer.setClearColor(0x05080c,1);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.1,400);camera.position.set(0,5,14);
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.autoRotate=true;controls.autoRotateSpeed=.5;
+scene.add(new THREE.AmbientLight(0xffffff,.8));const k=new THREE.DirectionalLight(0xffffff,1.2);k.position.set(6,10,10);scene.add(k);
+const group=new THREE.Group();scene.add(group);
+function label(txt,col,w){const ls=txt.split('\n'),cw=Math.max(300,Math.max(...ls.map(t=>t.length))*13+30);const c=document.createElement('canvas');c.width=cw;c.height=96;const g=c.getContext('2d');g.fillStyle='rgba(5,8,14,.8)';g.fillRect(0,0,cw,96);g.strokeStyle=col;g.strokeRect(1,1,cw-2,94);g.fillStyle='#eef6ff';g.font='bold 22px sans-serif';g.textAlign='center';ls.forEach((t,i)=>g.fillText(t,cw/2,38+i*34));
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));const ww=(w||2.6)*cw/300;sp.scale.set(ww,ww*96/cw*(ls.length>1?1:1)*(ls.length>1?1:1),1);sp.renderOrder=9;return sp;}
+const colorOf=l=>new THREE.Color(L.colorHex(l));
+function clear(){while(group.children.length){const o=group.children[0];group.remove(o);o.traverse(q=>{if(q.geometry)q.geometry.dispose();});}}
+let atoms=[],photons=[],beamMesh=null,spot=null,cone=null,tr=0,tt=0,emitT=0,out=null;
+const LEN=10; /* cavity length in scene units, along x */
+function buildCv(){
+ atoms=[];photons=[];
+ const tube=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,LEN,32,1,true),new THREE.MeshStandardMaterial({color:0x5b7fa6,transparent:true,opacity:.15,side:THREE.DoubleSide}));tube.rotation.z=Math.PI/2;group.add(tube);
+ const m1=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.25,32),new THREE.MeshStandardMaterial({color:0xcbd5e1,metalness:.9,roughness:.15}));m1.rotation.z=Math.PI/2;m1.position.x=-LEN/2-.15;group.add(m1);
+ const m2=m1.clone();m2.material=new THREE.MeshStandardMaterial({color:0x93c5fd,metalness:.9,roughness:.15,transparent:true,opacity:.7});m2.position.x=LEN/2+.15;group.add(m2);
+ const l1=label('mirror (100 %)','#cbd5e1',2.2);l1.position.set(-LEN/2,2.6,0);group.add(l1);const l2=label('partial mirror','#93c5fd',2.2);l2.position.set(LEN/2,2.6,0);group.add(l2);
+ const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+ for(let i=0;i<80;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.17,12,12),new THREE.MeshStandardMaterial({color:0x64748b}));
+  const r=1.15*Math.sqrt(rnd()),a=rnd()*6.283;m.position.set((rnd()-.5)*(LEN-.8),r*Math.cos(a),r*Math.sin(a));m.userData={u:rnd()};group.add(m);atoms.push(m);}
+ const lb=label('pump lifts atoms up (orange), photons make them emit','#fbbf24',4.2);lb.position.set(0,-2.7,0);group.add(lb);
+ out=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,6,16),new THREE.MeshBasicMaterial({color:colorOf(S.lam),transparent:true,opacity:.7}));out.rotation.z=Math.PI/2;out.position.x=LEN/2+3.3;group.add(out);
+ camera.position.set(2,5,15);controls.target.set(3,0,0);
+}
+function setAtoms(){const col=colorOf(S.lam);atoms.forEach(a=>{const up=a.userData.u<S.p/100;a.material.color.set(up?0xf59e0b:0x64748b);a.material.emissive.set(up?0x7c3a00:0x000000);a.scale.setScalar(up?1.25:1);});
+ if(out){out.material.color.copy(colorOf(S.lam));out.material.opacity=Math.max(0,Math.min(.9,(S.p-50)/50*.9));out.visible=S.p>50;}}
+const GEO=new THREE.SphereGeometry(.12,8,8);
+function spawn(x,dir){const m=new THREE.Mesh(GEO,new THREE.MeshBasicMaterial({color:colorOf(S.lam)}));m.position.set(x,(Math.random()-.5)*1.4,(Math.random()-.5)*1.4);m.userData={d:dir,life:0};group.add(m);photons.push(m);}
+function buildBm(){
+ /* scene: 1 unit = 10 m of beam length is too small to see growth; draw radius with exaggeration, stated in the label */
+ const zmax=S.z,w0=S.w0,lam=S.lam,col=colorOf(lam),N=60;const pts=[];const wr=z=>L.wz(lam,w0,z)*1e3; /* mm */
+ const wEnd=wr(zmax),ex=Math.max(.15,Math.min(3,1.5/Math.max(wEnd,w0)));const scx=14/zmax;
+ for(let i=0;i<=N;i++){const z=zmax*i/N;pts.push(new THREE.Vector2(Math.max(.02,wr(z)*ex),z*scx));}
+ const lathe=new THREE.Mesh(new THREE.LatheGeometry(pts,40),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.5,transparent:true,opacity:.55,side:THREE.DoubleSide}));lathe.rotation.z=-Math.PI/2;lathe.position.x=-7;group.add(lathe);
+ const src=new THREE.Mesh(new THREE.BoxGeometry(.6,1.2,1.2),new THREE.MeshStandardMaterial({color:0x94a3b8}));src.position.x=-7.4;group.add(src);
+ const tg=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,.1,48),new THREE.MeshStandardMaterial({color:0x1e293b}));tg.rotation.z=Math.PI/2;tg.position.x=7.1;group.add(tg);
+ const sr=Math.min(2.3,wEnd*ex);const sp=new THREE.Mesh(new THREE.CircleGeometry(Math.max(sr,.03),48),new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));sp.rotation.y=Math.PI/2;sp.position.x=7.06;group.add(sp);
+ /* flashlight comparison: a 5 degree half-angle cone has no waist, drawn thin */
+ const l1=label('laser '+S.lam+' nm','#fbbf24',2.4);l1.position.set(-7.4,1.8,0);group.add(l1);
+ const l2=label('spot radius '+wEnd.toFixed(wEnd<10?2:1)+' mm\nat '+zmax+' m','#fbbf24',2.6);l2.position.set(7,3.4,0);group.add(l2);
+ const l3=label('radius drawn x'+ex.toFixed(1)+', length compressed','#94a3b8',3.6);l3.position.set(0,-3.2,0);group.add(l3);
+ camera.position.set(0,4,17);controls.target.set(0,0,0);
+}
+function build(){clear();S.mode==='cv'?buildCv():buildBm();refresh();if(S.mode==='cv')setAtoms();}
+const sc=$('scope'),sx=sc.getContext('2d');
+function refresh(){const E=L.Eev(S.lam),p=S.p/100,R=p/Math.max(1-p,1e-9);$('stA').textContent=E.toFixed(3);
+ if(S.mode==='cv'){$('sB').textContent='N2 / N1';$('stB').textContent=S.p>=100?'inf':R.toFixed(2);$('stC').textContent=S.p>50?'inverted':'not inverted';$('sC').textContent='state';}
+ else{const th=L.theta(S.lam,S.w0);$('sB').textContent='divergence (mrad)';$('stB').textContent=(th*1e3).toFixed(3);const w=L.wz(S.lam,S.w0,S.z)*1e3;$('stC').textContent=w.toFixed(w<10?2:1);$('sC').textContent='radius at z (mm)';}
+ window.__lab&&window.__lab.refreshTable&&window.__lab.refreshTable();}
+function drawScope(t){const W=sc.width,H=sc.height;sx.fillStyle='#05070f';sx.fillRect(0,0,W,H);
+ if(S.mode==='cv'){const n2=S.p/100,n1=1-n2,col='#'+colorOf(S.lam).getHexString();[[n1,'N1 ground','#64748b'],[n2,'N2 excited',col]].forEach((q,i)=>{const hh=(H-50)*q[0];sx.fillStyle=q[2];sx.fillRect(40+i*180,H-24-hh,120,hh);sx.fillStyle='#cbd5e1';sx.font='12px sans-serif';sx.fillText(q[1],40+i*180,H-8);});sx.fillStyle='#fbbf24';sx.fillText(S.p>50?'N2 above N1: light is amplified':'N2 not above N1: light is absorbed',10,14);}
+ else{const w=L.wz(S.lam,S.w0,S.z),w0=S.w0*1e-3,col='#'+colorOf(S.lam).getHexString();[[w0,'#64748b','at the laser'],[w,col,'at '+S.z+' m']].forEach((q,i)=>{sx.strokeStyle=q[1];sx.lineWidth=2;sx.beginPath();for(let x=0;x<=200;x++){const r=(x-100)/100*3*Math.max(w,w0)*1;const I=Math.exp(-2*r*r/(q[0]*q[0]))*(w0*w0)/(q[0]*q[0]);const y=H-24-(H-50)*I;x?sx.lineTo(10+x*2,y):sx.moveTo(10+x*2,y);}sx.stroke();});sx.fillStyle='#fbbf24';sx.font='12px sans-serif';sx.fillText('beam profile: grey at the laser, coloured at '+S.z+' m (same power, area grows)',10,14);}}
+let last=performance.now(),fa=0,fn=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(S.mode==='cv'){emitT+=dt;const rate=S.p>50?(S.p-50)/50*14:0;
+  if(S.p>50&&emitT>1/Math.max(rate,1)){emitT=0;spawn(-LEN/2+.3,1);}
+  if(S.p<=50&&Math.random()<dt*4)spawn((Math.random()-.5)*LEN,Math.random()<.5?1:-1);
+  for(let i=photons.length-1;i>=0;i--){const p=photons[i];p.position.x+=p.userData.d*dt*7;p.userData.life+=dt;
+   if(S.p>50){if(p.position.x>LEN/2){p.userData.d=-1;} if(p.position.x<-LEN/2){p.userData.d=1;} if(Math.random()<dt*1.5*(S.p-50)/50&&photons.length<90){spawn(p.position.x,p.userData.d);} if(p.userData.life>5){group.remove(p);photons.splice(i,1);}}
+   else{p.material.opacity=1;if(p.userData.life>1.2||Math.abs(p.position.x)>LEN/2){group.remove(p);photons.splice(i,1);}}}
+ }
+ if(++tr%2===0)drawScope(now/1000);
+ controls.update();renderer.render(scene,camera);fa+=dt;fn++;if(fa>.4){$('stFps').textContent=Math.round(fn/fa);fa=0;fn=0;}requestAnimationFrame(frame);}
+const SUB={cv:'A laser cavity: atoms (grey = ground state, orange = excited) between a full mirror on the left and a partial mirror on the right. Raise the pump above 50 % and more atoms are excited than not (population inversion): each photon (small ball) triggers more identical photons, they bounce between the mirrors and part of the light leaves as the beam on the right. Below 50 % the photons are absorbed and no beam appears.',bm:'The beam leaving the laser, drawn from the waist (grey box) to a target at your chosen distance. The radius follows w = w0 sqrt(1 + (z lambda / (pi w0^2))^2): a narrow waist spreads faster. The radius is exaggerated and the length compressed so you can see it; the numbers (spot radius, divergence) are exact.'};
+function sync(){document.querySelectorAll('#hud label[data-m]').forEach(l=>{l.style.display=l.dataset.m===S.mode?'':'none';});}
+function setMode(m){S.mode=m;$('bCv').setAttribute('aria-pressed',String(m==='cv'));$('bBm').setAttribute('aria-pressed',String(m==='bm'));$('hTitle').textContent=m==='cv'?'Laser cavity':'Laser beam';$('hSub').textContent=SUB[m];sync();build();}
+const bind=(id,out,key,fmt)=>$(id).addEventListener('input',()=>{S[key]=+$(id).value;$(out).textContent=fmt?fmt(S[key]):S[key];if(S.mode==='cv'&&key==='p'){setAtoms();refresh();}else build();});
+bind('rP','oP','p');bind('rW','oW','lam');bind('rD','oD','w0');bind('rZ','oZ','z');
+$('bCv').onclick=()=>setMode('cv');$('bBm').onclick=()=>setMode('bm');
+$('btnSpin').onclick=e=>{S.spin=!S.spin;controls.autoRotate=S.spin;e.currentTarget.setAttribute('aria-pressed',String(S.spin));};
+$('btnTheme').onclick=()=>{const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);});
+window.LALAB={S,build,refresh,setMode};
+setMode('cv');requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* Ambient sound: synthesized with Web Audio, no samples. Starts on first click. */
+(function(){
+  var P = {"vol": 0.45, "lfo": 0.09, "tones": [{"f": 110, "g": 0.14}, {"f": 165, "g": 0.1}, {"f": 220, "g": 0.06}], "noise": {"f": 1200, "g": 0.06, "sweep": 0.05}};
+  var ctx=null, master=null, on=false, nodes=[];
+  var btn=document.createElement('button');
+  btn.id='ambBtn'; btn.type='button'; btn.setAttribute('aria-pressed','false');
+  btn.textContent='Sound off';
+  btn.style.cssText='position:fixed;z-index:20;inset-inline-end:18px;inset-block-end:18px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,24,.72);color:#dfe6f5;font:600 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)';
+  document.body.appendChild(btn);
+  function build(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    P.tones.forEach(function(t,i){
+      var o=ctx.createOscillator(); o.type=t.type||'sine'; o.frequency.value=t.f;
+      var g=ctx.createGain(); g.gain.value=t.g;
+      var l=ctx.createOscillator(); l.frequency.value=(P.lfo||0.07)*(1+i*0.37);
+      var lg=ctx.createGain(); lg.gain.value=t.g*0.45; l.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(); l.start();
+    });
+    if(P.noise){
+      var len=ctx.sampleRate*3, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0), last=0;
+      for(var k=0;k<len;k++){var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[k]=last*3.5;}
+      var n=ctx.createBufferSource(); n.buffer=b; n.loop=true;
+      var f=ctx.createBiquadFilter(); f.type=P.noise.type||'lowpass'; f.frequency.value=P.noise.f; f.Q.value=P.noise.q||0.7;
+      var ng=ctx.createGain(); ng.gain.value=P.noise.g;
+      var sw=ctx.createOscillator(); sw.frequency.value=P.noise.sweep||0.05;
+      var sg=ctx.createGain(); sg.gain.value=P.noise.f*0.5; sw.connect(sg); sg.connect(f.frequency);
+      n.connect(f); f.connect(ng); ng.connect(master); n.start(); sw.start();
+    }
+    if(P.tick){
+      (function tick(){
+        if(!ctx) return;
+        if(on){
+          var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+          o.frequency.value=P.tick.f; g.gain.setValueAtTime(P.tick.g,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t+0.08);
+        }
+        setTimeout(tick,P.tick.every);
+      })();
+    }
+    return true;
+  }
+  btn.addEventListener('click',function(){
+    if(!ctx && !build()) return;
+    on=!on;
+    if(ctx.state==='suspended') ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(on?P.vol:0,ctx.currentTime+1.2);
+    btn.textContent=on?'Sound on':'Sound off';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+})();
+</script>
+
+<a id="colablink" href="https://colab.research.google.com/drive/1a282_-5368cFydKplP2yoq09tXMD35B4" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

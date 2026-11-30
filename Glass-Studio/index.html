@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glass Studio | AMER KARIM</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,Segoe UI,Arial,sans-serif;overflow:hidden}
+.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px}
+.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;opacity:.75}
+button{border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}body{background:#1b1038;color:#fff}.brand{color:#fff}
+.bg{position:fixed;inset:0;overflow:hidden;background:linear-gradient(135deg,#ff6ec4,#7873f5 50%,#4ade80)}
+.bl{position:absolute;border-radius:50%;filter:blur(2px);animation:fl 14s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate(160px,-120px) scale(1.25)}}
+#card{position:absolute;left:50%;top:50%;width:360px;height:220px;transform:translate(-50%,-50%) rotateX(var(--rx,0)) rotateY(var(--ry,0));border-radius:24px;padding:26px;cursor:grab;touch-action:none;transition:transform .08s}
+#card h2{margin:0 0 6px}#card p{margin:0;opacity:.85}
+.panel{position:fixed;right:16px;top:12px;z-index:9;background:#0008;border:1px solid #fff4;border-radius:16px;padding:12px;width:290px;font-size:13px;backdrop-filter:blur(10px)}
+.panel label{display:block;margin:7px 0 2px;color:#cfc}.panel input[type=range]{width:100%;accent-color:#ff6ec4}
+pre{background:#000a;border-radius:10px;padding:8px;font-size:11px;margin:8px 0 0;white-space:pre-wrap;color:#8ff}.panel button{background:#ff6ec4;color:#fff;margin-top:6px}</style></head><body>
+<div class="brand">AMER KARIM</div><div class="credit">Idea: CodeWithAyansh (ByteKit Glassmorphism generator). Code written by Amer Karim.</div>
+<div class="bg" id="bg"></div><div id="card"><h2>Glass Studio</h2><p>Drag me. Tilt follows your pointer. Change the glass on the right.</p></div>
+<div class="panel"><b>Glass settings</b>
+<label>Blur: <span id="v1"></span>px</label><input id="blur" type="range" min="0" max="40" value="16">
+<label>Glass opacity: <span id="v2"></span></label><input id="op" type="range" min="0" max="100" value="18">
+<label>Border opacity: <span id="v3"></span></label><input id="bo" type="range" min="0" max="100" value="35">
+<label>Radius: <span id="v4"></span>px</label><input id="rd" type="range" min="0" max="60" value="24">
+<label>Saturation: <span id="v5"></span>%</label><input id="sa" type="range" min="50" max="250" value="160">
+<label>Tint</label><input id="tc" type="color" value="#ffffff" style="width:100%"><button id="cp">Copy CSS</button><pre id="css"></pre></div>
+<script>
+const $=id=>document.getElementById(id),card=$('card'),bg=$('bg');
+const cols=['#ffd166','#06d6a0','#ef476f','#118ab2','#ffffff'];
+for(let i=0;i<7;i++){const b=document.createElement('div');b.className='bl';const s=120+Math.random()*180;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*90}%;top:${Math.random()*90}%;background:${cols[i%5]};animation-delay:${-i*2}s;animation-duration:${10+i*2}s`;bg.appendChild(b)}
+function hex(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+function up(){const b=$('blur').value,o=$('op').value/100,bo=$('bo').value/100,r=$('rd').value,s=$('sa').value,t=$('tc').value;
+ const css=`background: ${hex(t,o)};\nbackdrop-filter: blur(${b}px) saturate(${s}%);\nborder: 1px solid ${hex(t,bo)};\nborder-radius: ${r}px;\nbox-shadow: 0 8px 32px rgba(0,0,0,.25);`;
+ card.style.cssText+=';'+css.replace(/\n/g,'');card.style.webkitBackdropFilter=`blur(${b}px) saturate(${s}%)`;$('css').textContent=css;
+ [['v1',b],['v2',o],['v3',bo],['v4',r],['v5',s]].forEach(([i,v])=>$(i).textContent=v)}
+['blur','op','bo','rd','sa','tc'].forEach(i=>$(i).oninput=up);up();
+$('cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('css').textContent);
+let drag=false,ox=0,oy=0,cx=innerWidth/2-90,cy=innerHeight/2;card.style.left=cx+'px';card.style.top=cy+'px';
+card.onpointerdown=e=>{drag=true;ox=e.clientX-cx;oy=e.clientY-cy;card.setPointerCapture(e.pointerId);card.style.cursor='grabbing'};
+card.onpointerup=()=>{drag=false;card.style.cursor='grab'};
+addEventListener('pointermove',e=>{if(drag){cx=e.clientX-ox;cy=e.clientY-oy;card.style.left=cx+'px';card.style.top=cy+'px'}
+ const dx=(e.clientX-cx)/innerWidth,dy=(e.clientY-cy)/innerHeight;card.style.setProperty('--ry',(dx*20)+'deg');card.style.setProperty('--rx',(-dy*20)+'deg')});
+</script></body></html>

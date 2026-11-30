@@ -1,0 +1,10 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; color: #e8e8f0; font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.brand { position: fixed; top: 16px; left: 20px; font-weight: 700; letter-spacing: .12em; font-size: 14px; z-index: 2; }
+#form { position: fixed; left: 50%; bottom: 8vh; transform: translateX(-50%); display: flex; gap: 0; width: min(440px, 88vw);
+  background: #14141c; border: 1px solid #2a2a3a; border-radius: 10px; overflow: hidden; z-index: 2; }
+#text { flex: 1; background: transparent; border: 0; color: #fff; padding: 14px 16px; font-size: 15px; outline: none; }
+button { background: #5b46e5; color: #fff; border: 0; padding: 0 22px; font-weight: 600; cursor: pointer; }
+button:hover { background: #6d5af0; }
+.credit { position: fixed; bottom: 12px; width: 100%; text-align: center; font-size: 12px; color: #77778a; z-index: 2; }

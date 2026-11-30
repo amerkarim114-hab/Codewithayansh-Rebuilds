@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim | Kasper Template</title>
+<meta name="description" content="Kasper template rebuilt by Amer Karim: a responsive one-page agency site built with HTML, CSS and JavaScript.">
+<meta name="author" content="Amer Karim">
+<meta name="theme-color" content="#19c8fa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amer Karim | Kasper Template">
+<meta property="og:description" content="Responsive one-page agency template built with HTML, CSS and JavaScript.">
+<meta property="og:image" content="landing.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2319c8fa'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%23000' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="Amer Karim, back to top">
+      <span class="logo-mark" aria-hidden="true">AK</span>
+      <span class="logo-text">Amer<span>Karim</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Open menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="nav-list" id="navList">
+        <li><a href="#top" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-search">
+        <button class="search-toggle" id="searchToggle" aria-expanded="false" aria-controls="searchField" aria-label="Search the portfolio">
+          <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+        <form class="search-field" id="searchField" role="search" hidden>
+          <label class="visually-hidden" for="siteSearch">Search the portfolio</label>
+          <input type="search" id="siteSearch" name="q" placeholder="Search work…" autocomplete="off">
+        </form>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="landing" id="home" aria-label="Introduction">
+    <div class="landing-slides" aria-hidden="true">
+      <div class="slide is-active" style="background-image:url('landing.jpg')"></div>
+      <div class="slide" style="background-image:url('subscribe.jpg')"></div>
+      <div class="slide" style="background-image:url('quote.jpg')"></div>
+    </div>
+    <div class="overlay" aria-hidden="true"></div>
+
+    <div class="landing-text">
+      <div class="content">
+        <h1>Hello World!<br>We Are Amer Karim. We Make Art.</h1>
+        <p>A responsive one-page template built with HTML, CSS and JavaScript: services, a filterable portfolio, pricing and a contact form, all in one file tree with no framework.</p>
+      </div>
+    </div>
+
+    <button class="change-background prev" id="slidePrev" aria-label="Previous background">
+      <i class="fas fa-angle-left fa-2x" aria-hidden="true"></i>
+    </button>
+    <button class="change-background next" id="slideNext" aria-label="Next background">
+      <i class="fas fa-angle-right fa-2x" aria-hidden="true"></i>
+    </button>
+
+    <ul class="bullets" id="slideBullets" aria-label="Choose background">
+      <li><button class="is-active" aria-label="Background 1"></button></li>
+      <li><button aria-label="Background 2"></button></li>
+      <li><button aria-label="Background 3"></button></li>
+    </ul>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="main-heading">
+        <h2>Services</h2>
+        <p>What we can build for you, from layout to final polish.</p>
+      </div>
+
+      <div class="serv-container">
+        <article class="serv-box reveal">
+          <i class="fas fa-desktop fa-3x" aria-hidden="true"></i>
+          <div class="text">
+            <h3>Web Design</h3>
+            <p>Responsive layouts that look good on phones, tablets and desktops.</p>
+          </div>
+        </article>
+        <article class="serv-box reveal">
+          <i class="fas fa-cog fa-3x" aria-hidden="true"></i>
+          <div class="text">
+            <h3>Development</h3>
+            <p>Clean, readable code with features that work on any device.</p>
+          </div>
+        </article>
+        <article class="serv-box reveal">
+          <i class="fas fa-pencil-ruler fa-3x" aria-hidden="true"></i>
+          <div class="text">
+            <h3>UI &amp; Brand Design</h3>
+            <p>Clear visual design for buttons, icons and brand details.</p>
+          </div>
+        </article>
+        <article class="serv-box reveal">
+          <i class="fas fa-camera fa-3x" aria-hidden="true"></i>
+          <div class="text">
+            <h3>Photography</h3>
+            <p>Photos that are cropped, balanced and ready for the web.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="design" aria-label="What our design includes">
+    <div class="image">
+      <img src="mobile.png" alt="Mobile preview of the layout" loading="lazy" decoding="async">
+    </div>
+    <div class="text">
+      <h2>Our Design Comes With…</h2>
+      <ul>
+        <li>Responsive Design</li>
+        <li>Modern And Clean Design</li>
+        <li>Clean Code</li>
+        <li>Browser Friendly</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="main-heading">
+        <h2>Portfolio</h2>
+        <p>A selection of sample layouts and visual styles from our practice work.</p>
+      </div>
+
+      <ul class="shuffle" id="shuffle">
+        <li><button class="is-active" data-filter="all">All</button></li>
+        <li><button data-filter="app">App</button></li>
+        <li><button data-filter="photography">Photography</button></li>
+        <li><button data-filter="web">Web</button></li>
+        <li><button data-filter="print">Print</button></li>
+      </ul>
+
+      <div class="photos" id="photos">
+        <figure class="photo" data-cat="photography">
+          <img src="shuffle-01.jpg" alt="Photography sample one" loading="lazy" decoding="async">
+          <figcaption class="cap"><h4>Awesome Image</h4><p>Photography</p></figcaption>
+        </figure>
+        <figure class="photo" data-cat="app">
+          <img src="shuffle-02.jpg" alt="App sample one" loading="lazy" decoding="async">
+          <figcaption class="cap"><h4>Awesome Image</h4><p>App</p></figcaption>
+        </figure>
+        <figure class="photo" data-cat="photography">
+          <img src="shuffle-03.jpg" alt="Photography sample two" loading="lazy" decoding="async">
+          <figcaption class="cap"><h4>Awesome Image</h4><p>Photography</p></figcaption>
+        </figure>
+        <figure class="photo" data-cat="web">
+          <img src="shuffle-04.jpg" alt="Web sample one" loading="lazy" decoding="async">
+          <figcaption class="cap"><h4>Awesome Image</h4><p>Web</p></figcaption>
+        </figure>
+        <figure class="photo" data-cat="app">
+          <img src="shuffle-05.jpg" alt="App sample two" loading="lazy" decoding="async">
+          <figcaption class="cap"><h4>Awesome Image</h4><p>App</p></figcaption>
+        </figure>
+        <figure class="photo" data-cat="web">
+          <img src="shuffle-06.jpg" alt="Web sample two" loading="lazy" decoding="async">
+          <figcaption class="cap"><h4>Awesome Image</h4><p>Web</p></figcaption>
+        </figure>
+        <figure class="photo" data-cat="print">
+          <img src="shuffle-07.jpg" alt="Print sample one" loading="lazy" decoding="async">
+          <figcaption class="cap"><h4>Awesome Image</h4><p>Print</p></figcaption>
+        </figure>
+        <figure class="photo" data-cat="print">
+          <img src="shuffle-08.jpg" alt="Print sample two" loading="lazy" decoding="async">
+          <figcaption class="cap"><h4>Awesome Image</h4><p>Print</p></figcaption>
+        </figure>
+      </div>
+
+      <p class="photos-empty" id="photosEmpty" hidden>No work matches that search.</p>
+      <a href="#portfolio" class="more" id="moreWork">More</a>
+    </div>
+  </section>
+
+  <section class="video" aria-label="Showreel">
+    <video src="awesome-video.mp4" poster="design-features.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="text">
+      <h2>Super Awesome Video Here</h2>
+      <p>It's all you need</p>
+      <button type="button" class="btn-dark">See More</button>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="main-heading">
+        <h2>About Us</h2>
+        <p>We are a small team that builds clean, responsive websites.</p>
+      </div>
+      <img src="about.png" alt="Illustration of the team at work" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Studio numbers">
+    <div class="container">
+      <div class="box reveal">
+        <i class="fas fa-mug-hot" aria-hidden="true"></i>
+        <div class="number" data-count="1236">0</div>
+        <p>Coffee Drinks</p>
+      </div>
+      <div class="box reveal">
+        <i class="far fa-folder" aria-hidden="true"></i>
+        <div class="number" data-count="256">0</div>
+        <p>Completed Projects</p>
+      </div>
+      <div class="box reveal">
+        <i class="far fa-envelope" aria-hidden="true"></i>
+        <div class="number" data-count="1743">0</div>
+        <p>Mail Sent</p>
+      </div>
+      <div class="box reveal">
+        <i class="fas fa-trophy" aria-hidden="true"></i>
+        <div class="number" data-count="17">0</div>
+        <p>Awards Received</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="our-skills">
+    <div class="container">
+      <div class="testimonials">
+        <h3>Testimonials</h3>
+        <p>Kind words from people who have used our templates.</p>
+        <div class="content">
+          <img src="skills-01.jpg" alt="" loading="lazy" decoding="async">
+          <div class="text">
+            Clear structure and tidy code made the whole site easy to update.
+            <p>Client, brand launch</p>
+          </div>
+        </div>
+        <div class="content">
+          <img src="skills-02.jpg" alt="" loading="lazy" decoding="async">
+          <div class="text">
+            A clean layout that is easy to use and easy to read.
+            <p>Client, product site</p>
+          </div>
+        </div>
+        <ul class="bullets" aria-hidden="true">
+          <li></li>
+          <li class="active"></li>
+          <li></li>
+        </ul>
+      </div>
+
+      <div class="skills">
+        <h3>Skills</h3>
+        <p>A mix of design and front-end skills behind every page.</p>
+        <div class="prog-holder">
+          <h4>Adobe</h4>
+          <div class="prog"><span data-progress="90%"></span></div>
+        </div>
+        <div class="prog-holder">
+          <h4>HTML &amp; CSS</h4>
+          <div class="prog"><span data-progress="85%"></span></div>
+        </div>
+        <div class="prog-holder">
+          <h4>JavaScript</h4>
+          <div class="prog"><span data-progress="80%"></span></div>
+        </div>
+        <div class="prog-holder">
+          <h4>PHP</h4>
+          <div class="prog"><span data-progress="90%"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="container">
+      <q>Good design is about clarity as much as style.</q>
+      <span>Amer Karim</span>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="main-heading">
+        <h2>Pricing</h2>
+        <p>Simple plans for every stage of your project.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <div class="head"><h3>Basic</h3><span>19</span></div>
+          <ul><li>Feature No 1</li><li>Extra Feature</li><li>Extra Feature No 2</li><li>Feature</li></ul>
+          <div class="foot"><a href="#contact">Buy Now</a></div>
+        </article>
+        <article class="plan reveal">
+          <div class="head"><h3>Premium</h3><span>29</span></div>
+          <ul><li>Feature No 1</li><li>Extra Feature</li><li>Extra Feature No 2</li><li>Feature</li></ul>
+          <div class="foot"><a href="#contact">Buy Now</a></div>
+        </article>
+        <article class="plan reveal">
+          <div class="head"><h3>Pro</h3><span>39</span></div>
+          <ul><li>Feature No 1</li><li>Extra Feature</li><li>Extra Feature No 2</li><li>Feature</li></ul>
+          <div class="foot"><a href="#contact">Buy Now</a></div>
+        </article>
+        <article class="plan reveal">
+          <div class="head"><h3>Platinum</h3><span>49</span></div>
+          <ul><li>Feature No 1</li><li>Extra Feature</li><li>Extra Feature No 2</li><li>Feature</li></ul>
+          <div class="foot"><a href="#contact">Buy Now</a></div>
+        </article>
+      </div>
+
+      <p class="contact-text">Contact us if you have a special request</p>
+      <a href="#contact" class="contact-link">Contact Us</a>
+    </div>
+  </section>
+
+  <section class="subscribe" aria-label="Newsletter">
+    <div class="container">
+      <form id="subscribeForm" novalidate>
+        <i class="far fa-envelope fa-lg" aria-hidden="true"></i>
+        <label class="visually-hidden" for="subEmail">Your email</label>
+        <input type="email" id="subEmail" name="mail" placeholder="Your Email" autocomplete="email" required>
+        <input type="submit" value="Subscribe">
+      </form>
+      <p>Get news about new templates and design tips by email.</p>
+      <p class="form-status" id="subStatus" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="main-heading">
+        <h2>Contact Us</h2>
+        <p>Questions or a project in mind? Tell me what you are building.</p>
+      </div>
+
+      <div class="contact-inner">
+        <form id="contactForm" novalidate>
+          <label class="visually-hidden" for="cName">Your name</label>
+          <input class="main-input" type="text" id="cName" name="name" placeholder="Your Name" autocomplete="name" required>
+
+          <label class="visually-hidden" for="cMail">Your email</label>
+          <input class="main-input" type="email" id="cMail" name="mail" placeholder="Your Email" autocomplete="email" required>
+
+          <label class="visually-hidden" for="cMessage">Your message</label>
+          <textarea class="main-input" id="cMessage" name="message" placeholder="Your Message" required></textarea>
+
+          <input type="submit" value="Send Message">
+          <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="info">
+          <h4>Get In Touch</h4>
+          <span class="phone">Cairo, Egypt</span>
+
+          <h4>Where We Are</h4>
+          <address>
+            Cairo<br>
+            Egypt<br>
+            Working remotely, worldwide
+          </address>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <a class="logo footer-logo" href="#top" aria-label="Amer Karim, back to top">
+      <span class="logo-mark" aria-hidden="true">AK</span>
+      <span class="logo-text">Amer<span>Karim</span></span>
+    </a>
+    <p class="copyright">&copy; <span id="year">2026</span> <span>Amer Karim</span>. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <i class="fas fa-angle-up" aria-hidden="true"></i>
+</button>
+
+<script src="main.js"></script>
+</body>
+</html>

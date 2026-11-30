@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AC LAB — RLC circuits, reactance and resonance in 3D · Amer Karim</title>
+<meta name="description" content="A 3D alternating current lab: a series R-L-C circuit with a rotating phasor diagram, live voltage and current waves, a resonance curve, a step-by-step solver and a simulation. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#070b10; --panel:rgba(12,18,26,.86); --line:rgba(255,255,255,.10);
+    --ink:#eef6ff; --muted:#93a4b8; --accent:#fbbf24; --accent2:#22d3ee;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eef3f8; --panel:rgba(255,255,255,.92); --line:rgba(10,25,40,.12);
+    --ink:#0b1a26; --muted:#54677a; --accent:#b45309; --accent2:#0e7490;
+    --shadow:0 18px 44px rgba(10,30,50,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(251,191,36,.13), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.14), transparent 62%),
+      linear-gradient(180deg,#070b10 0%,#08111a 60%,#0a1620 100%);
+  }
+  html[data-theme="light"] body::before{
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(251,191,36,.26), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.26), transparent 62%),
+      linear-gradient(180deg,#f7fbfd 0%,#eef4f9 60%,#f2f8fa 100%);
+  }
+  #stage{position:fixed; inset:0; z-index:1; display:block; width:100%; height:100%; touch-action:none}
+  header{position:fixed; z-index:4; inset-block-start:0; inset-inline:0; display:flex; align-items:center; gap:10px; padding:16px 20px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#0a1a08; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:13px; letter-spacing:.16em}
+  .brand span span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s}
+  .chip:hover{border-color:var(--accent)}
+  #hud{position:fixed; z-index:4; inset-inline-start:20px; inset-block-end:20px; width:300px; padding:16px; border-radius:18px; background:var(--panel); border:1px solid var(--line); backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 96px); overflow:auto}
+  #hud h2{margin:0 0 4px; font-size:13px; letter-spacing:.14em; text-transform:uppercase}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  label.field{display:block; margin-bottom:9px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:5px}
+  .row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+  .stat b{display:block; font-size:16px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; inset:0; z-index:9; display:none; place-items:center; padding:20px; background:rgba(3,7,12,.66); backdrop-filter:blur(6px)}
+  #about.on{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#08121a; color:#eef6ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0b1a26}
+  .sheet h3{margin:0 0 12px; font-size:18px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; z-index:12; display:none; place-items:center; padding:24px; text-align:center; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback p{color:var(--muted); max-width:420px; margin:10px auto 0; line-height:1.7}
+  #scope{position:fixed;z-index:4;inset-inline-end:20px;inset-block-end:20px;width:420px;height:150px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+  @media (max-width:720px){#scope{display:none}}
+  .toast{position:fixed; z-index:11; inset-block-end:22px; inset-inline-end:22px; padding:11px 16px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; opacity:0; transform:translateY(8px); transition:.25s; pointer-events:none; box-shadow:var(--shadow)}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+
+#lab .row{display:block}</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D AC circuit"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>AC LAB</b><span>RLC circuits · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">Series R-L-C circuit</h2>
+  <p class="sub" id="hSub"></p>
+  <div class="row"><button class="pill" id="bSer" aria-pressed="true">Phasors and waves</button><button class="pill" id="bRes" aria-pressed="false">Resonance</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field"><span>Frequency f (hertz)</span><output id="oF">30</output><input id="rF" type="range" min="10" max="150" step="5" value="30" /></label>
+  <label class="field"><span>Resistance R (ohm)</span><output id="oR">10</output><input id="rR" type="range" min="5" max="50" step="5" value="10" /></label>
+  <label class="field"><span>Inductance L (henry)</span><output id="oL">0.1</output><input id="rL" type="range" min="0.05" max="0.2" step="0.01" value="0.1" /></label>
+  <label class="field"><span>Capacitance C (microfarad)</span><output id="oC">100</output><input id="rC" type="range" min="50" max="200" step="10" value="100" /></label>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">impedance Z (ohm)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">current I rms (A)</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">phase angle (deg)</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Voltage and current traces"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="AC circuits mathematics lab">
+ <div class="box">
+  <h3>Alternating current: reactance, impedance and resonance</h3>
+  <p>A series circuit with a resistor R, a coil L and a capacitor C is driven by a sine source. The coil and the capacitor oppose the current in opposite ways, so they partly cancel. The page computes every number two ways and checks they agree.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your circuit, checked</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">2. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">XL = 2&pi;fL &nbsp; XC = 1/(2&pi;fC) &nbsp; Z = &radic;(R&sup2; + (XL &minus; XC)&sup2;)<br>I = V/Z &nbsp; cos&phi; = R/Z &nbsp; P = V I cos&phi; = I&sup2;R &nbsp; f0 = 1/(2&pi;&radic;(LC))</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers. Use SI units (henry, farad, ohm, hertz).</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script>/* AC circuit maths, dependency free, SI units. Series R-L-C circuit driven by a sine source of rms voltage Vr and frequency f.
+   XL = w L, XC = 1/(w C), Z = sqrt(R^2 + (XL-XC)^2), I = V/Z (rms), tan(phi) = (XL-XC)/R, P = V I cos(phi) = I^2 R,
+   f0 = 1/(2 pi sqrt(L C)), Q = w0 L / R. Phasors: VR = I R, VL = I XL, VC = I XC. */
+window.AC=(function(){
+ const tau=2*Math.PI;
+ const XL=(f,L)=>tau*f*L, XC=(f,C)=>1/(tau*f*C);
+ const Z=(R,L,C,f)=>Math.hypot(R,XL(f,L)-XC(f,C));
+ const f0=(L,C)=>1/(tau*Math.sqrt(L*C));
+ const sol=(P)=>{const x=XL(P.f,P.L),c=XC(P.f,P.C),z=Math.hypot(P.R,x-c),I=P.V/z,phi=Math.atan2(x-c,P.R);
+  return {XL:x,XC:c,Z:z,I,phi,deg:phi*180/Math.PI,VR:I*P.R,VL:I*x,VC:I*c,P:P.V*I*Math.cos(phi),Pr:I*I*P.R,pf:Math.cos(phi),f0:f0(P.L,P.C),Q:tau*f0(P.L,P.C)*P.L/P.R};};
+ /* independent check: complex impedance Z = R + j(wL - 1/(wC)) done with real and imaginary parts, current phasor I = V/Z */
+ const cplx=(P)=>{const w=tau*P.f,re=P.R,im=w*P.L-1/(w*P.C),d=re*re+im*im,Ir=P.V*re/d,Ii=-P.V*im/d;return {I:Math.hypot(Ir,Ii),phi:-Math.atan2(Ii,Ir)};};
+ /* independent check of the resonant frequency: scan I(f) for its maximum */
+ function scanPeak(P){let best=0,bf=0;for(let f=1;f<=400;f+=0.01){const I=P.V/Z(P.R,P.L,P.C,f);if(I>best){best=I;bf=f;}}return bf;}
+ const curve=(P,fa,fb,n)=>{const o=[];for(let i=0;i<=n;i++){const f=fa+(fb-fa)*i/n;o.push([f,P.V/Z(P.R,P.L,P.C,f)]);}return o;};
+ return {tau,XL,XC,Z,f0,sol,cplx,scanPeak,curve};
+})();
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){
+const F=x=>(+x.toPrecision(5)).toString();
+window.CE={F};
+const A=(c,W,H)=>{c.fillStyle='#05070f';c.fillRect(0,0,W,H);};
+const T=(c,s,x,y,col)=>{c.fillStyle=col||'#9fb0cf';c.font='13px sans-serif';c.textAlign='left';c.fillText(s,x,y);};
+const axes=(c,W,H)=>{c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=1;c.beginPath();c.moveTo(20,H/2+10);c.lineTo(W-20,H/2+10);c.stroke();};
+const plot=(c,W,H,fn,col,k)=>{c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=300;i++){const a=i/300*4*Math.PI,x=20+(W-40)*i/300,y=H/2+10-fn(a)*(H/2-50)*(k||1);i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();};
+const cursor=(c,W,H,t)=>{const x=20+(W-40)*((t*.25)%1);c.strokeStyle='rgba(248,113,113,.7)';c.beginPath();c.moveTo(x,30);c.lineTo(x,H-12);c.stroke();};
+/* voltage and current waves, current lags the voltage by phi (phi negative: current leads) */
+const waves=(c,W,H,t,phi,l1,l2,extra)=>{A(c,W,H);axes(c,W,H);plot(c,W,H,a=>Math.sin(a),'#fbbf24');plot(c,W,H,a=>Math.sin(a-phi),'#38bdf8');if(extra)extra();cursor(c,W,H,t);
+ T(c,l1,12,18,'#fbbf24');T(c,l2,12,H-10,'#38bdf8');};
+const lagTxt=p=>Math.abs(p)<1e-9?'in phase':(p>0?'current lags the voltage by '+F(p*180/Math.PI)+' deg':'current leads the voltage by '+F(-p*180/Math.PI)+' deg');
+const vXL=(c,W,H,t,V)=>waves(c,W,H,t,Math.PI/2,'amber: voltage across the coil, XL = '+F(V.XL)+' ohm','blue: current lags the voltage by 90 deg (ideal coil)');
+const vXC=(c,W,H,t,V)=>waves(c,W,H,t,-Math.PI/2,'amber: voltage across the capacitor, XC = '+F(V.XC)+' ohm','blue: current leads the voltage by 90 deg (ideal capacitor)');
+const tri=(c,W,H,t,V,R,X,Zv)=>{A(c,W,H);const k=Math.min((W-120)/Math.max(R,1e-9),(H-120)/Math.max(Math.abs(X),1e-9),1e9),x0=60,y0=H/2+((X>=0)?60:-60),ph=Math.min(1,(t%5)/1.5);
+ const x1=x0+R*k,y1=y0-X*k*ph;c.lineWidth=3;c.strokeStyle='#4ade80';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.stroke();c.strokeStyle='#f87171';c.beginPath();c.moveTo(x1,y0);c.lineTo(x1,y1);c.stroke();c.strokeStyle='#fbbf24';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();
+ T(c,'R = '+F(R)+' ohm (green)',x0,y0+(X>=0?22:-12),'#4ade80');T(c,'X = XL - XC = '+F(X)+' ohm (red)',Math.min(x1+8,W-200),(y0+y1)/2,'#f87171');T(c,'Z = '+F(Zv)+' ohm (amber)',12,20,'#fbbf24');T(c,'phase angle = '+F(Math.atan2(X,R)*180/Math.PI)+' deg',12,40,'#9fb0cf');};
+const vZ=(c,W,H,t,V)=>tri(c,W,H,t,V,V.R,V.XL-V.XC,Math.hypot(V.R,V.XL-V.XC));
+const vPf=(c,W,H,t,V)=>{const phi=Math.acos(Math.min(1,V.pf||V.R/V.Z));tri(c,W,H,t,V,V.R||V.pf*V.Z,Math.sqrt(Math.max(0,(V.Z*V.Z)-(V.R*V.R))),V.Z);};
+const vI=(c,W,H,t,V)=>waves(c,W,H,t,0,'amber: source voltage, rms '+F(V.V)+' V','blue: current, rms '+F(V.I)+' A (same shape, scaled by 1/Z)');
+const vPow=(c,W,H,t,V)=>{const phi=Math.acos(Math.min(1,Math.max(-1,V.pf)));waves(c,W,H,t,phi,'amber: voltage','blue: current ('+lagTxt(phi)+')',()=>{plot(c,W,H,a=>Math.sin(a)*Math.sin(a-phi),'#4ade80',.7);});T(c,'green: power p = v i; average = V I cos(phi) = '+F(V.P)+' W',12,38,'#4ade80');};
+const vP2=(c,W,H,t,V)=>{A(c,W,H);axes(c,W,H);plot(c,W,H,a=>Math.sin(a)*Math.sin(a),'#4ade80',1);const y=H/2+10-.5*(H/2-50);c.setLineDash([6,5]);c.strokeStyle='#fbbf24';c.beginPath();c.moveTo(20,y);c.lineTo(W-20,y);c.stroke();c.setLineDash([]);cursor(c,W,H,t);
+ T(c,'green: p = Ipeak² R sin² over time. dashed: mean = I² R = '+F(V.P)+' W',12,18,'#4ade80');T(c,'a pure resistor: all the power is turned into heat',12,H-10);};
+const vRms=(c,W,H,t,V)=>{A(c,W,H);axes(c,W,H);const pk=V.V0,rm=V.Vr;plot(c,W,H,a=>Math.sin(a),'#fbbf24');const y=H/2+10-(rm/pk)*(H/2-50);c.setLineDash([6,5]);c.strokeStyle='#38bdf8';c.beginPath();c.moveTo(20,y);c.lineTo(W-20,y);c.stroke();c.setLineDash([]);cursor(c,W,H,t);
+ T(c,'peak '+F(pk)+' V (amber)   rms '+F(rm)+' V (dashed): a dc source of this size gives the same heating',12,18,'#fbbf24');};
+const res=(c,W,H,t,V)=>{A(c,W,H);const L=V.L,C=V.C,f0=V.f0||1/(2*Math.PI*Math.sqrt(L*C)),R=V.R||0.2*Math.sqrt(L/C),fa=f0*.3,fb=f0*1.7,n=240,pts=[];let mx=0;
+ for(let i=0;i<=n;i++){const f=fa+(fb-fa)*i/n,w=2*Math.PI*f,I=1/Math.hypot(R,w*L-1/(w*C));pts.push([f,I]);mx=Math.max(mx,I);}
+ const X=f=>30+(W-60)*(f-fa)/(fb-fa),Y=I=>H-45-(H-90)*I/mx;c.strokeStyle='#fbbf24';c.lineWidth=3;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke();
+ const fp=fa+(fb-fa)*((t%6)/6);const wp=2*Math.PI*fp,Ip=1/Math.hypot(R,wp*L-1/(wp*C));c.fillStyle='#f87171';c.beginPath();c.arc(X(fp),Y(Ip),6,0,7);c.fill();
+ c.setLineDash([5,5]);c.strokeStyle='#4ade80';c.beginPath();c.moveTo(X(f0),H-45);c.lineTo(X(f0),Y(mx));c.stroke();c.setLineDash([]);
+ T(c,'current against frequency for a 1 V source, peak at f0 = '+F(f0)+' Hz',12,18,'#fbbf24');T(c,'drawn with R = '+F(R)+' ohm'+(V.R?'':' (0.2 of sqrt(L/C), an assumption for the picture)'),12,38);T(c,'frequency',W-80,H-24);};
+const eq=(name,law,vars,forms,ex,note,vis,extra)=>Object.assign({name,law,vars,forms,ex,note,vis},extra||{});
+window.AC_EQS=[
+ eq('Inductive reactance: XL = 2π f L','XL = 2*pi*f*L',{XL:{label:'Inductive reactance',unit:'ohm'},f:{label:'Frequency',unit:'Hz'},L:{label:'Inductance',unit:'H'}},{XL:'2*pi*f*L',f:'XL/(2*pi*L)',L:'XL/(2*pi*f)'},{unknown:'XL',vals:{f:50,L:0.1}},'The coil opposes a changing current. Its opposition grows with frequency. In a coil the current lags the voltage by 90 degrees.',vXL),
+ eq('Capacitive reactance: XC = 1 / (2π f C)','XC = 1/(2*pi*f*C)',{XC:{label:'Capacitive reactance',unit:'ohm'},f:{label:'Frequency',unit:'Hz'},C:{label:'Capacitance',unit:'F'}},{XC:'1/(2*pi*f*C)',f:'1/(2*pi*C*XC)',C:'1/(2*pi*f*XC)'},{unknown:'XC',vals:{f:50,C:0.0001}},'A capacitor passes more current at higher frequency, so its opposition falls with frequency. Enter C in farads (100 microfarad = 0.0001 F). The current leads the voltage by 90 degrees.',vXC),
+ eq('Impedance of a series R-L-C circuit: Z = √(R² + (XL − XC)²)','Z = sqrt(R^2+(XL-XC)^2)',{Z:{label:'Impedance',unit:'ohm'},R:{label:'Resistance',unit:'ohm'},XL:{label:'Inductive reactance',unit:'ohm'},XC:{label:'Capacitive reactance',unit:'ohm'}},{Z:'sqrt(R^2+(XL-XC)^2)',R:'sqrt(Z^2-(XL-XC)^2)'},{unknown:'Z',vals:{R:10,XL:31.416,XC:31.831}},'Resistance and reactance add at right angles (they are 90 degrees apart), so Z is the hypotenuse of the impedance triangle. XL and XC point in opposite directions and partly cancel. For XL and XC as unknowns, find their difference first.',vZ),
+ eq('Ohm law for AC: I = V / Z (rms values)','I = V/Z',{I:{label:'Current (rms)',unit:'A'},V:{label:'Source voltage (rms)',unit:'V'},Z:{label:'Impedance',unit:'ohm'}},{I:'V/Z',V:'I*Z',Z:'V/I'},{unknown:'I',vals:{V:12,Z:10.009}},'Use rms values for both V and I, which is what meters read. Peak value = rms x √2.',vI),
+ eq('Power factor: cos φ = R / Z','pf = R/Z',{pf:{label:'Power factor (cos of the phase angle)',unit:''},R:{label:'Resistance',unit:'ohm'},Z:{label:'Impedance',unit:'ohm'}},{pf:'R/Z',R:'pf*Z',Z:'R/pf'},{unknown:'pf',vals:{R:10,Z:12.5}},'The cosine of the phase angle is the side next to the angle, R, over the hypotenuse, Z. A value of 1 means the circuit acts like a pure resistor. The angle is its arccos.',vPf),
+ eq('Average power: P = V I cos φ','P = V*I*pf',{P:{label:'Average power',unit:'W'},V:{label:'Source voltage (rms)',unit:'V'},I:{label:'Current (rms)',unit:'A'},pf:{label:'Power factor cos φ',unit:''}},{P:'V*I*pf',V:'P/(I*pf)',I:'P/(V*pf)',pf:'P/(V*I)'},{unknown:'P',vals:{V:12,I:1.2,pf:0.8}},'Only the part of the current in phase with the voltage delivers power on average. Coils and capacitors store energy and give it back, so they use no average power.',vPow),
+ eq('Power in the resistance: P = I² R','P = I^2*R',{P:{label:'Average power',unit:'W'},I:{label:'Current (rms)',unit:'A'},R:{label:'Resistance',unit:'ohm'}},{P:'I^2*R',I:'sqrt(P/R)',R:'P/I^2'},{unknown:'P',vals:{I:1.2,R:10}},'In a series R-L-C circuit all the average power is turned into heat in R, so this gives the same answer as V I cos φ.',vP2),
+ eq('Resonant frequency: f0 = 1 / (2π √(L C))','f0 = 1/(2*pi*sqrt(L*C))',{f0:{label:'Resonant frequency',unit:'Hz'},L:{label:'Inductance',unit:'H'},C:{label:'Capacitance',unit:'F'}},{f0:'1/(2*pi*sqrt(L*C))',L:'1/((2*pi*f0)^2*C)',C:'1/((2*pi*f0)^2*L)'},{unknown:'f0',vals:{L:0.1,C:0.0001}},'At f0, XL = XC, they cancel, Z = R is the smallest it can be and the current is the largest. This is how a radio tunes to a station. Enter C in farads.',res),
+ eq('Quality factor at resonance: Q = 2π f0 L / R','Q = 2*pi*f0*L/R',{Q:{label:'Quality factor',unit:''},f0:{label:'Resonant frequency',unit:'Hz'},L:{label:'Inductance',unit:'H'},R:{label:'Resistance',unit:'ohm'}},{Q:'2*pi*f0*L/R',f0:'Q*R/(2*pi*L)',L:'Q*R/(2*pi*f0)',R:'2*pi*f0*L/Q'},{unknown:'Q',vals:{f0:50.33,L:0.1,R:10}},'A large Q means a sharp resonance peak. At resonance the voltage across the coil (or the capacitor) is Q times the source voltage.',res),
+ eq('Peak and rms voltage: V0 = Vrms √2','V0 = Vr*sqrt(2)',{V0:{label:'Peak voltage',unit:'V'},Vr:{label:'rms voltage',unit:'V'}},{V0:'Vr*sqrt(2)',Vr:'V0/sqrt(2)'},{unknown:'V0',vals:{Vr:220}},'The rms value of a sine is its peak divided by √2. The mains 220 V is an rms value, so its peak is about 311 V.',vRms)
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);const F=window.CE.F,M=window.AC;
+function table(){const b=window.ACLAB;if(!b)return;const S=b.S,P={V:S.V,R:S.R,L:S.L,C:S.C,f:S.f},s=M.sol(P),cx=M.cplx(P),pk=M.scanPeak(P),tb=(rows)=>'<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><td><b>quantity</b></td><td><b>formula</b></td><td><b>independent</b></td></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td></tr>').join('')+'</table>';
+ $('p1note').innerHTML='<b>On screen: source '+F(S.V)+' V rms at '+S.f+' Hz, R = '+S.R+' ohm, L = '+S.L+' H, C = '+S.C*1e6+' microfarad.</b> XL = 2&pi;fL = '+F(s.XL)+' ohm and XC = 1/(2&pi;fC) = '+F(s.XC)+' ohm. Their difference is '+F(s.XL-s.XC)+' ohm, so the circuit is '+(Math.abs(s.XL-s.XC)<0.02*s.Z?'almost exactly at resonance: the coil and the capacitor cancel and Z is close to R.':(s.XL>s.XC?'inductive: the current lags the voltage.':'capacitive: the current leads the voltage.'))+' Z = '+F(s.Z)+' ohm, I = V/Z = '+F(s.I)+' A, phase angle '+F(s.deg)+' deg, power factor '+F(s.pf)+'. The voltages across the parts are VR = '+F(s.VR)+' V, VL = '+F(s.VL)+' V, VC = '+F(s.VC)+' V; they are not in phase, so they do not add up to V by simple addition (VL and VC can each be larger than V). The source is assumed ideal and the coil and capacitor ideal (no resistance of their own).';
+ $('p1tab').innerHTML=tb([['impedance Z (ohm), formula vs complex number',s.Z,P.V/cx.I],['current I (A), V/Z vs complex number',s.I,cx.I],['phase angle (deg), atan vs complex',s.deg,cx.phi*180/Math.PI],['VR&sup2; + (VL&minus;VC)&sup2; vs V&sup2; (V&sup2;)',s.VR*s.VR+Math.pow(s.VL-s.VC,2),P.V*P.V],['power V I cos&phi; vs I&sup2;R (W)',s.P,s.Pr],['resonant f0 (Hz), formula vs scan of I(f)',s.f0,pk]])+'<p>The complex-number check treats the circuit as Z = R + j(&omega;L &minus; 1/&omega;C). The scan looks for the frequency of largest current in steps of 0.01 Hz, so it agrees with the formula to that step.</p>';}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+ if(b.dataset.pane==='p1')table();if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.AC_EQS);}});
+$('btnLearn').onclick=()=>{$('lab').classList.add('open');table();};$('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__lab={refreshTable:()=>{if($('lab').classList.contains('open')&&$('p1').classList.contains('on'))table();}};
+})();
+</script>
+<script type="module">import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id);
+const canvas=$('stage');let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){$('fallback').classList.add('on');}
+const S={V:12,f:30,R:10,L:0.1,C:1e-4,mode:'ser',spin:true};
+const M=window.AC;
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);renderer.setClearColor(0x05080c,1);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.1,300);camera.position.set(2,2,11);
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.target.set(0,0,0);controls.autoRotate=true;controls.autoRotateSpeed=.5;
+scene.add(new THREE.AmbientLight(0xffffff,.8));const k=new THREE.DirectionalLight(0xffffff,1.2);k.position.set(6,10,10);scene.add(k);
+const group=new THREE.Group();scene.add(group);
+function label(txt,col,w){const c=document.createElement('canvas');c.width=300;c.height=96;const g=c.getContext('2d');g.fillStyle='rgba(5,8,14,.8)';g.fillRect(0,0,300,96);g.strokeStyle=col;g.strokeRect(1,1,298,94);g.fillStyle='#eef6ff';g.font='bold 24px sans-serif';g.textAlign='center';txt.split('\n').forEach((t,i)=>g.fillText(t,150,38+i*34));
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(w||1.6,(w||1.6)*.32,1);sp.renderOrder=9;return sp;}
+let SV={len:0,ang:0},pg=null,arr={},lab={},ball=null,mark=null,C={},t0=0,tr=0;
+const COL={R:0x4ade80,L:0xf87171,C:0x38bdf8,V:0xfbbf24};
+function clear(){while(group.children.length){const o=group.children[0];group.remove(o);o.traverse&&o.traverse(q=>{if(q.geometry)q.geometry.dispose();});}pg=null;arr={};lab={};ball=null;mark=null;}
+const P=()=>({V:S.V,R:S.R,L:S.L,C:S.C,f:S.f});
+function buildSer(){
+ const s=M.sol(P());C=s;const pk=Math.SQRT2, K=3.4/(Math.max(S.V,s.VR,s.VL,s.VC)*pk);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(K*S.V*pk,.02,8,128),new THREE.MeshBasicMaterial({color:0x3b4a5c}));group.add(ring);
+ pg=new THREE.Group();group.add(pg);
+ const a=-s.phi,d=(x)=>new THREE.Vector3(Math.cos(x),Math.sin(x),0);
+ const dR=d(a),dL=d(a+Math.PI/2),dC=d(a-Math.PI/2);
+ const pR=new THREE.Vector3(0,0,0),pL=dR.clone().multiplyScalar(K*s.VR*pk),pC=pL.clone().add(dL.clone().multiplyScalar(K*s.VL*pk)),pEnd=pC.clone().add(dC.clone().multiplyScalar(K*s.VC*pk));
+ let li=0;const mk=(key,from,dir,len,col,txt,off)=>{const l=Math.max(len,.05);const ar=new THREE.ArrowHelper(dir,from,l,col,Math.min(.35,l*.5),.18);pg.add(ar);arr[key]=ar;const sp=label(txt,'#'+col.toString(16).padStart(6,'0'),2.3);sp.position.set(4.2,1.3-li*.7,0);li++;group.add(sp);lab[key]=sp;};
+ mk('R',pR,dR,K*s.VR*pk,COL.R,'VR = '+(+s.VR.toFixed(2))+' V',new THREE.Vector3(0,-.6,0));
+ mk('L',pL,dL,K*s.VL*pk,COL.L,'VL = '+(+s.VL.toFixed(1))+' V',new THREE.Vector3(1.3,0,0));
+ mk('C',pC,dC,K*s.VC*pk,COL.C,'VC = '+(+s.VC.toFixed(1))+' V',new THREE.Vector3(-1.3,0,0));
+ SV={len:pEnd.length(),ang:Math.atan2(pEnd.y,pEnd.x)};const vd=pEnd.clone();const vl=Math.max(vd.length(),.05);vd.normalize();mk('V',new THREE.Vector3(0,0,0),vd,vl,COL.V,'source V = '+S.V+' V',new THREE.Vector3(0,.5,0));
+ ball=new THREE.Mesh(new THREE.SphereGeometry(.14,16,16),new THREE.MeshStandardMaterial({color:COL.V,emissive:0xfbbf24,emissiveIntensity:.6}));ball.position.x=-3.4;group.add(ball);
+ const ax=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,2*K*S.V*pk*1.0+.4,8),new THREE.MeshBasicMaterial({color:0x56657a}));ax.position.x=-3.4;group.add(ax);
+ {const vt=label('v(t): the shadow of V\non the vertical axis','#fbbf24',3);vt.position.set(-3.4,1.8,0);group.add(vt);}
+ const tag=label('I = '+(+s.I.toFixed(3))+' A (along VR)','#4ade80',2.6);tag.position.set(4.2,-1.5,0);group.add(tag);
+ camera.position.set(1.5,1.5,11);
+}
+function buildRes(){
+ const f0=M.f0(S.L,S.C),s=M.sol(P());C=s;const fa=10,fb=150,W=12,H=4;
+ const base=S.V/S.R;
+ const cur=(R,z,col)=>{const pts=[];for(let i=0;i<=200;i++){const f=fa+(fb-fa)*i/200,I=S.V/M.Z(R,S.L,S.C,f);pts.push(new THREE.Vector3(-W/2+W*(f-fa)/(fb-fa),H*I/base-1.6,z));}
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col})));
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),200,.05,6),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.3}));group.add(tube);return pts;};
+ cur(S.R*4,-2.6,0x38bdf8);cur(S.R*2,-1.3,0x4ade80);const main=cur(S.R,0,0xfbbf24);
+ const x0=-W/2+W*(f0-fa)/(fb-fa);const line=new THREE.Mesh(new THREE.BoxGeometry(.03,H+.2,.03),new THREE.MeshBasicMaterial({color:0xf87171}));line.position.set(x0,H/2-1.6,0);group.add(line);
+ const fl=new THREE.Mesh(new THREE.BoxGeometry(W,.05,.05),new THREE.MeshBasicMaterial({color:0x56657a}));fl.position.set(0,-1.6,0);group.add(fl);
+ mark=new THREE.Mesh(new THREE.SphereGeometry(.17,16,16),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.5}));group.add(mark);
+ const l1=label('resonance f0 = '+(+f0.toFixed(2))+' Hz','#f87171',3);l1.position.set(x0+2.2,H-1.4,0);group.add(l1);
+ const l2=label('current I against frequency\nfront R, middle 2R, back 4R','#fbbf24',3.6);l2.position.set(-W/2+1.9,H-.2,0);group.add(l2);
+ const l3=label('frequency 10 to 150 Hz','#9fb0cf',3);l3.position.set(W/2-1.5,-2.2,0);group.add(l3);
+ camera.position.set(2,3,13);
+}
+function build(){clear();group.position.x=S.mode==='ser'?2.2:1.2;S.mode==='ser'?buildSer():buildRes();t0=performance.now()/1000;refresh();}
+function refresh(){const s=M.sol(P());C=s;
+ if(S.mode==='ser'){$('stA').textContent=s.Z.toFixed(2);$('stB').textContent=s.I.toFixed(3);$('stC').textContent=s.deg.toFixed(1);$('sA').textContent='impedance Z (ohm)';$('sB').textContent='current I rms (A)';$('sC').textContent='phase angle (deg)';}
+ else{$('stA').textContent=s.f0.toFixed(2);$('stB').textContent=s.Q.toFixed(2);$('stC').textContent=(S.V/S.R).toFixed(3);$('sA').textContent='resonant f0 (Hz)';$('sB').textContent='quality factor Q';$('sC').textContent='current at f0 (A)';}
+ window.__lab&&window.__lab.refreshTable&&window.__lab.refreshTable();}
+const sc=$('scope'),sx=sc.getContext('2d');
+function drawScope(t){const W=sc.width,H=sc.height;sx.fillStyle='#05070f';sx.fillRect(0,0,W,H);sx.strokeStyle='rgba(255,255,255,.18)';sx.beginPath();sx.moveTo(0,H/2);sx.lineTo(W,H/2);sx.stroke();
+ if(S.mode==='ser'){const s=C;const line=(fn,col)=>{sx.strokeStyle=col;sx.lineWidth=2;sx.beginPath();for(let i=0;i<=200;i++){const a=i/200*4*Math.PI,x=i/200*W,y=H/2-fn(a)*(H/2-18);i?sx.lineTo(x,y):sx.moveTo(x,y);}sx.stroke();};
+  line(a=>Math.sin(a),'#fbbf24');line(a=>Math.sin(a-s.phi),'#38bdf8');const x=((t*.25)%1)*W;sx.strokeStyle='rgba(248,113,113,.8)';sx.beginPath();sx.moveTo(x,0);sx.lineTo(x,H);sx.stroke();
+  sx.font='11px sans-serif';sx.fillStyle='#fbbf24';sx.fillText('voltage',8,14);sx.fillStyle='#38bdf8';sx.fillText('current (shape only, '+(s.deg>0?'lags':'leads')+' by '+Math.abs(s.deg).toFixed(1)+' deg)',64,14);}
+ else{const pts=M.curve(P(),10,150,200),mx=S.V/S.R;sx.strokeStyle='#fbbf24';sx.lineWidth=2;sx.beginPath();pts.forEach((p,i)=>{const x=(p[0]-10)/140*W,y=H-14-(p[1]/mx)*(H-34);i?sx.lineTo(x,y):sx.moveTo(x,y);});sx.stroke();
+  const xf=(S.f-10)/140*W;sx.strokeStyle='rgba(248,113,113,.8)';sx.beginPath();sx.moveTo(xf,0);sx.lineTo(xf,H);sx.stroke();sx.fillStyle='#fbbf24';sx.font='11px sans-serif';sx.fillText('I against f (10 to 150 Hz), red line = your f',8,14);}}
+let last=performance.now(),fa=0,fn=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000-t0;
+ if(S.mode==='ser'&&pg){const th=Math.PI*2*.25*t;pg.rotation.z=th;ball.position.y=SV.len*Math.sin(th+SV.ang);}
+ else if(S.mode==='res'&&mark){const fx=10+140*((t%6)/6),I=S.V/M.Z(S.R,S.L,S.C,fx);mark.position.set(-6+12*(fx-10)/140,4*I/(S.V/S.R)-1.6,0);}
+ if(++tr%2===0)drawScope(t);
+ controls.update();renderer.render(scene,camera);fa+=dt;fn++;if(fa>.4){$('stFps').textContent=Math.round(fn/fa);fa=0;fn=0;}requestAnimationFrame(frame);}
+const bind=(id,out,key,sc)=>{$(id).addEventListener('input',()=>{S[key]=(+$(id).value)*(sc||1);$(out).textContent=$(id).value;build();});};
+bind('rF','oF','f');bind('rR','oR','R');bind('rL','oL','L');bind('rC','oC','C',1e-6);
+const SUB={ser:'A resistor, a coil and a capacitor in series on a sine source. The arrows are phasors: green is the voltage across R (it points along the current), red across the coil (90 degrees ahead), blue across the capacitor (90 degrees behind). Joined head to tail they add up to the source voltage (amber). The whole diagram turns and the amber ball is its shadow, the voltage at that instant.',res:'The current against the frequency for three resistances. The peak sits at f0 = 1 / (2 pi sqrt(L C)), where the coil and capacitor cancel. A smaller R gives a taller, sharper peak (a higher Q). The white ball sweeps the frequency.'};
+function setMode(m){S.mode=m;$('bSer').setAttribute('aria-pressed',String(m==='ser'));$('bRes').setAttribute('aria-pressed',String(m==='res'));$('hTitle').textContent=m==='ser'?'Phasors and waves':'Resonance curve';$('hSub').textContent=SUB[m];build();}
+$('bSer').onclick=()=>setMode('ser');$('bRes').onclick=()=>setMode('res');
+$('btnSpin').onclick=e=>{S.spin=!S.spin;controls.autoRotate=S.spin;e.currentTarget.setAttribute('aria-pressed',String(S.spin));};
+$('btnTheme').onclick=()=>{const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);});
+window.ACLAB={S,build,refresh,setMode,get C(){return C;}};
+setMode('ser');requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* Ambient sound: synthesized with Web Audio, no samples. Starts on first click. */
+(function(){
+  var P = {"vol": 0.45, "lfo": 0.09, "tones": [{"f": 110, "g": 0.14}, {"f": 165, "g": 0.1}, {"f": 220, "g": 0.06}], "noise": {"f": 1200, "g": 0.06, "sweep": 0.05}};
+  var ctx=null, master=null, on=false, nodes=[];
+  var btn=document.createElement('button');
+  btn.id='ambBtn'; btn.type='button'; btn.setAttribute('aria-pressed','false');
+  btn.textContent='Sound off';
+  btn.style.cssText='position:fixed;z-index:20;inset-inline-end:18px;inset-block-end:18px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,24,.72);color:#dfe6f5;font:600 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)';
+  document.body.appendChild(btn);
+  function build(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    P.tones.forEach(function(t,i){
+      var o=ctx.createOscillator(); o.type=t.type||'sine'; o.frequency.value=t.f;
+      var g=ctx.createGain(); g.gain.value=t.g;
+      var l=ctx.createOscillator(); l.frequency.value=(P.lfo||0.07)*(1+i*0.37);
+      var lg=ctx.createGain(); lg.gain.value=t.g*0.45; l.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(); l.start();
+    });
+    if(P.noise){
+      var len=ctx.sampleRate*3, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0), last=0;
+      for(var k=0;k<len;k++){var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[k]=last*3.5;}
+      var n=ctx.createBufferSource(); n.buffer=b; n.loop=true;
+      var f=ctx.createBiquadFilter(); f.type=P.noise.type||'lowpass'; f.frequency.value=P.noise.f; f.Q.value=P.noise.q||0.7;
+      var ng=ctx.createGain(); ng.gain.value=P.noise.g;
+      var sw=ctx.createOscillator(); sw.frequency.value=P.noise.sweep||0.05;
+      var sg=ctx.createGain(); sg.gain.value=P.noise.f*0.5; sw.connect(sg); sg.connect(f.frequency);
+      n.connect(f); f.connect(ng); ng.connect(master); n.start(); sw.start();
+    }
+    if(P.tick){
+      (function tick(){
+        if(!ctx) return;
+        if(on){
+          var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+          o.frequency.value=P.tick.f; g.gain.setValueAtTime(P.tick.g,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t+0.08);
+        }
+        setTimeout(tick,P.tick.every);
+      })();
+    }
+    return true;
+  }
+  btn.addEventListener('click',function(){
+    if(!ctx && !build()) return;
+    on=!on;
+    if(ctx.state==='suspended') ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(on?P.vol:0,ctx.currentTime+1.2);
+    btn.textContent=on?'Sound on':'Sound off';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+})();
+</script>
+
+<a id="colablink" href="https://colab.research.google.com/drive/1tHeLk8PnL324dFQ1rnovwkrtRE5pErb4" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

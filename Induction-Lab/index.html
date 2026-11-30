@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>INDUCTION LAB — Faraday, Lenz and motional emf in 3D · Amer Karim</title>
+<meta name="description" content="A 3D electromagnetic induction lab: a magnet moving through a coil and a rod on rails, Faraday's law and Lenz's law with live flux and emf traces, two solved problems, a step-by-step solver and a simulation. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#070b10; --panel:rgba(12,18,26,.86); --line:rgba(255,255,255,.10);
+    --ink:#eef6ff; --muted:#93a4b8; --accent:#fbbf24; --accent2:#22d3ee;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#eef3f8; --panel:rgba(255,255,255,.92); --line:rgba(10,25,40,.12);
+    --ink:#0b1a26; --muted:#54677a; --accent:#b45309; --accent2:#0e7490;
+    --shadow:0 18px 44px rgba(10,30,50,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(251,191,36,.13), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.14), transparent 62%),
+      linear-gradient(180deg,#070b10 0%,#08111a 60%,#0a1620 100%);
+  }
+  html[data-theme="light"] body::before{
+    background:
+      radial-gradient(900px 620px at 20% 8%, rgba(251,191,36,.26), transparent 62%),
+      radial-gradient(900px 620px at 84% 88%, rgba(34,211,238,.26), transparent 62%),
+      linear-gradient(180deg,#f7fbfd 0%,#eef4f9 60%,#f2f8fa 100%);
+  }
+  #stage{position:fixed; inset:0; z-index:1; display:block; width:100%; height:100%; touch-action:none}
+  header{position:fixed; z-index:4; inset-block-start:0; inset-inline:0; display:flex; align-items:center; gap:10px; padding:16px 20px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#0a1a08; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:13px; letter-spacing:.16em}
+  .brand span span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s}
+  .chip:hover{border-color:var(--accent)}
+  #hud{position:fixed; z-index:4; inset-inline-start:20px; inset-block-end:20px; width:300px; padding:16px; border-radius:18px; background:var(--panel); border:1px solid var(--line); backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 96px); overflow:auto}
+  #hud h2{margin:0 0 4px; font-size:13px; letter-spacing:.14em; text-transform:uppercase}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  label.field{display:block; margin-bottom:9px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:5px}
+  .row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 12px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{padding:9px 11px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+  .stat b{display:block; font-size:16px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; inset:0; z-index:9; display:none; place-items:center; padding:20px; background:rgba(3,7,12,.66); backdrop-filter:blur(6px)}
+  #about.on{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#08121a; color:#eef6ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0b1a26}
+  .sheet h3{margin:0 0 12px; font-size:18px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; z-index:12; display:none; place-items:center; padding:24px; text-align:center; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback p{color:var(--muted); max-width:420px; margin:10px auto 0; line-height:1.7}
+  #scope{position:fixed;z-index:4;inset-inline-end:20px;inset-block-end:20px;width:420px;height:150px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+  @media (max-width:720px){#scope{display:none}}
+  .toast{position:fixed; z-index:11; inset-block-end:22px; inset-inline-end:22px; padding:11px 16px; border-radius:12px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; opacity:0; transform:translateY(8px); transition:.25s; pointer-events:none; box-shadow:var(--shadow)}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:48vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+
+#lab .row{display:block}</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D induction"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>INDUCTION LAB</b><span>Faraday and Lenz · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">Magnet and coil</h2>
+  <p class="sub" id="hSub">A small magnet swings through a coil. The flux through the coil changes, so an emf appears: emf = -N dΦ/dt (Faraday). The blue trace is the flux, the amber trace is the emf. More turns or a faster magnet give a bigger emf.</p>
+  <div class="row"><button class="pill" id="bMag" aria-pressed="true">Magnet and coil</button><button class="pill" id="bRod" aria-pressed="false">Rod on rails</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <div id="gMag"><label class="field"><span>Turns N</span><output id="oN">100</output><input id="rN" type="range" min="10" max="200" step="10" value="100" /></label>
+  <label class="field"><span>Swing frequency f (hertz)</span><output id="oF">1</output><input id="rF" type="range" min="0.5" max="3" step="0.5" value="1" /></label></div>
+  <div id="gRod" style="display:none"><label class="field"><span>Rod speed v (m/s)</span><output id="oV">2</output><input id="rV" type="range" min="0.5" max="5" step="0.5" value="2" /></label>
+  <label class="field"><span>Magnetic field B (tesla)</span><output id="oB">0.5</output><input id="rB" type="range" min="0.1" max="1" step="0.1" value="0.5" /></label></div>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">peak emf (mV)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">emf now (mV)</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">peak flux (µWb)</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Flux and emf traces"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Induction mathematics lab">
+ <div class="box">
+  <h3>Electromagnetic induction: Faraday, Lenz and motional emf</h3>
+  <p>A changing magnetic flux through a circuit induces an emf. Faraday's law gives its size, Lenz's law gives its direction: the induced current opposes the change that makes it. The page computes the emf in two ways and checks that they agree, and checks that energy is conserved in the rod circuit.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your setup, checked</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">emf = &minus;N d&Phi;/dt &nbsp; &Phi; = B A &nbsp; emf = B l v &nbsp; I = emf / R<br>emf = &minus;L dI/dt &nbsp; Vs/Vp = Ns/Np</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script>/* Induction maths, dependency free, SI units. mu0 = 4 pi x 1e-7 T m/A.
+   Magnet model: a small magnet is treated as a point magnetic dipole of moment m on the axis of a circular coil of radius a.
+   Flux of the dipole through ONE turn (exact, from reciprocity with a current loop): Phi(z) = mu0 m a^2 / (2 (a^2 + z^2)^(3/2)). */
+window.IND=(function(){
+ const mu0=4*Math.PI*1e-7,a=0.03,mdip=1,A=0.12,lr=0.3,Rr=2;
+ const flux=z=>mu0*mdip*a*a/(2*Math.pow(a*a+z*z,1.5));
+ const dflux=z=>-3*mu0*mdip*a*a*z/(2*Math.pow(a*a+z*z,2.5));
+ const emfMag=(N,f,t)=>{const w=2*Math.PI*f,z=A*Math.sin(w*t),zd=A*w*Math.cos(w*t);return -N*dflux(z)*zd;};
+ const fluxT=(N,f,t)=>N*flux(A*Math.sin(2*Math.PI*f*t));
+ function peakMag(N,f){let m=0;for(let i=0;i<4000;i++){m=Math.max(m,Math.abs(emfMag(N,f,i/4000/f)));}return m;}
+ function peakMagNum(N,f){let m=0;const h=1e-6/f;for(let i=0;i<4000;i++){const t=i/4000/f;m=Math.max(m,Math.abs(-(fluxT(N,f,t+h)-fluxT(N,f,t-h))/(2*h)));}return m;}
+ /* flux through the disk found by adding B_z of the point dipole over the area (valid while the dipole is not in the plane of the coil) */
+ function fluxDisk(z,n){n=n||4000;let s=0;const dr=a/n;for(let i=0;i<n;i++){const r=(i+.5)*dr,R2=r*r+z*z,R5=Math.pow(R2,2.5);s+=mu0*mdip*(3*z*z-R2)/(4*Math.PI*R5)*2*Math.PI*r*dr;}return s;}
+ const rod=(B,v)=>{const e=B*lr*v,I=e/Rr,F=B*I*lr;return {emf:e,I,F,P:e*I,Pm:F*v};};
+ return {mu0,a,mdip,A,lr,Rr,flux,dflux,emfMag,fluxT,peakMag,peakMagNum,fluxDisk,rod};
+})();
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){
+const F=x=>(+x.toPrecision(5)).toString();
+const mu0=4*Math.PI*1e-7;
+window.CE={F};
+const A=(c,W,H)=>{c.fillStyle='#05070f';c.fillRect(0,0,W,H);};
+const T=(c,s,x,y,col)=>{c.fillStyle=col||'#9fb0cf';c.font='13px sans-serif';c.textAlign='left';c.fillText(s,x,y);};
+/* flux ramp: flux changes linearly over dt, the emf is a flat block while it changes */
+const ramp=(c,W,H,t,V,e,ph,dt,N)=>{A(c,W,H);const x0=40,x1=W-30,y0=H-60,y1=60,tt=(t%5)/5;
+ c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.stroke();
+ const xs=x0+(x1-x0)*0.2,xe=x0+(x1-x0)*0.7;c.strokeStyle='#38bdf8';c.lineWidth=3;c.beginPath();c.moveTo(x0,y0);c.lineTo(xs,y0);c.lineTo(xe,y1);c.lineTo(x1,y1);c.stroke();
+ c.strokeStyle='#fbbf24';c.beginPath();c.moveTo(x0,y0);c.lineTo(xs,y0);c.lineTo(xs,y0-(y0-y1)*.6);c.lineTo(xe,y0-(y0-y1)*.6);c.lineTo(xe,y0);c.lineTo(x1,y0);c.stroke();
+ const px=x0+(x1-x0)*tt;c.fillStyle='#f87171';c.beginPath();c.arc(px,y0+8,4,0,7);c.fill();
+ T(c,'blue: flux changes by '+F(ph)+' Wb in '+F(dt)+' s',12,18,'#38bdf8');T(c,'amber: emf = '+(N>1?N+' x ':'')+'change / time = '+F(e)+' V while it changes',12,38,'#fbbf24');T(c,'time',x1-30,y0+22);};
+const faraday=(c,W,H,t,V)=>ramp(c,W,H,t,V,V.emf,V.dPhi,V.dt,V.N);
+const flux=(c,W,H,t,V)=>{A(c,W,H);const cx=W/2,cy=H/2;c.strokeStyle='#d4a373';c.lineWidth=3;c.strokeRect(cx-70,cy-50,140,100);c.fillStyle='#60a5fa';for(let i=0;i<8;i++)for(let j=0;j<5;j++){c.fillText('×',cx-100+i*28,cy-40+j*22);}
+ T(c,'flux = B A = '+F(V.Phi)+' Wb (field at right angles to the loop)',12,20,'#38bdf8');T(c,'B = '+F(V.B)+' T, A = '+F(V.A)+' m²',12,H-12);};
+const rodE=(c,W,H,t,V)=>{A(c,W,H);const e=V.emf!==undefined?V.emf:V.I*V.R,I=V.I!==undefined?V.I:e/V.R;c.strokeStyle='#d4a373';c.lineWidth=4;c.beginPath();c.moveTo(50,H/2-44);c.lineTo(W-40,H/2-44);c.moveTo(50,H/2+44);c.lineTo(W-40,H/2+44);c.stroke();
+ const X=70+((t%4)/4)*(W-170);c.fillStyle='#e5e7eb';c.fillRect(X-5,H/2-48,10,96);c.fillStyle='#60a5fa';for(let i=0;i<6;i++)for(let j=0;j<3;j++)c.fillText('×',90+i*(W-140)/6,H/2-20+j*28);
+ c.fillStyle='#374151';c.fillRect(40,H/2-44,10,88);T(c,'emf = '+F(e)+' V, current = '+F(I)+' A',12,20,'#fbbf24');T(c,'the rod moves right; the current makes a force on the rod to the left (Lenz)',12,H-12);};
+const trans=(c,W,H,t,V)=>{A(c,W,H);const cx=W/2,cy=H/2;c.fillStyle='#374151';c.fillRect(cx-14,cy-70,28,140);
+ const coil=(x,n,col)=>{c.strokeStyle=col;c.lineWidth=3;for(let i=0;i<Math.min(14,Math.max(2,n/20));i++){const y=cy-55+i*110/Math.max(1,Math.min(13,n/20-1));c.beginPath();c.ellipse(x,y,22,6,0,0,7);c.stroke();}};coil(cx-14,V.Np,'#fbbf24');coil(cx+14,V.Ns,'#4ade80');
+ T(c,'primary: '+F(V.Vp)+' V, '+F(V.Np)+' turns',12,20,'#fbbf24');T(c,'secondary: '+F(V.Vs)+' V, '+F(V.Ns)+' turns',12,40,'#4ade80');T(c,'ratio Vs / Vp = Ns / Np = '+F(V.Ns/V.Np)+'  (ideal transformer, no losses)',12,H-12);};
+const sine=(c,W,H,t,V)=>{A(c,W,H);const x0=30,x1=W-30,y=H/2+20,amp=H/2-60;c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();
+ c.strokeStyle='#fbbf24';c.lineWidth=2;c.beginPath();for(let i=0;i<=240;i++){const a=i/240*4*Math.PI;const px=x0+(x1-x0)*i/240;i?c.lineTo(px,y-amp*Math.sin(a)):c.moveTo(px,y-amp*Math.sin(a));}c.stroke();
+ const ph=(t*0.5%1)*4*Math.PI;c.fillStyle='#f87171';c.beginPath();c.arc(x0+(x1-x0)*ph/(4*Math.PI),y-amp*Math.sin(ph),6,0,7);c.fill();
+ const w=Math.abs(Math.cos(ph));c.strokeStyle='#38bdf8';c.lineWidth=3;c.beginPath();c.ellipse(60,38,10+26*w,16,0,0,7);c.stroke();
+ T(c,'peak emf = N B A w = '+F(V.emf)+' V (a coil turning in a field)',12,H-12,'#fbbf24');T(c,'N = '+F(V.N)+', B = '+F(V.B)+' T, A = '+F(V.A)+' m², w = '+F(V.w)+' rad/s',100,24);};
+const coilVis=(c,W,H,t,V,mode)=>{A(c,W,H);const cx=W/2,cy=H/2;c.strokeStyle='#d4a373';c.lineWidth=3;for(let i=0;i<10;i++){c.beginPath();c.ellipse(cx-90+i*20,cy,10,36,0,0,7);c.stroke();}
+ const ph=(t%4)/4;c.fillStyle='#fbbf24';for(let j=0;j<8;j++){const x=((t*60+j*(W-60)/8)%(W-60))+30;c.beginPath();c.arc(x,cy+60,4,0,7);c.fill();}
+ if(mode==='L'){T(c,'L = mu0 N² A / length = '+F(V.L)+' H',12,20,'#fbbf24');T(c,'N = '+F(V.N)+', A = '+F(V.A)+' m², length = '+F(V.len)+' m (long coil, air core)',12,H-12);}
+ else{T(c,'energy stored U = ½ L I² = '+F(V.U)+' J',12,20,'#fbbf24');T(c,'L = '+F(V.L)+' H, I = '+F(V.I)+' A',12,H-12);}};
+const selfv=(c,W,H,t,V)=>ramp(c,W,H,t,V,V.emf,V.L*V.dI,V.dt,1);
+window.IND_EQS=[
+ {name:"Faraday's law: emf = N ΔΦ / Δt",law:'emf = N*dPhi/dt',vars:{emf:{label:'Induced emf (size)',unit:'V'},N:{label:'Number of turns',unit:''},dPhi:{label:'Change of flux',unit:'Wb'},dt:{label:'Time taken',unit:'s'}},forms:{emf:'N*dPhi/dt',N:'emf*dt/dPhi',dPhi:'emf*dt/N',dt:'N*dPhi/emf'},ex:{unknown:'emf',vals:{N:100,dPhi:0.02,dt:0.05}},note:'The emf is the rate of change of the flux linked with the coil. The minus sign of Lenz says the induced current opposes the change; this solver gives the size.',vis:faraday},
+ {name:'Magnetic flux: Φ = B A',law:'Phi = B*A',vars:{Phi:{label:'Magnetic flux',unit:'Wb'},B:{label:'Magnetic field',unit:'T'},A:{label:'Area of the loop',unit:'m²'}},forms:{Phi:'B*A',B:'Phi/A',A:'Phi/B'},ex:{unknown:'Phi',vals:{B:0.5,A:0.04}},note:'The field is at right angles to the loop. If it is tilted, only the part at right angles counts.',vis:flux},
+ {name:'Motional emf: emf = B l v',law:'emf = B*l*v',vars:{emf:{label:'Induced emf',unit:'V'},B:{label:'Magnetic field',unit:'T'},l:{label:'Length of the moving conductor',unit:'m'},v:{label:'Speed (at right angles to B and to the rod)',unit:'m/s'}},forms:{emf:'B*l*v',B:'emf/(l*v)',l:'emf/(B*v)',v:'emf/(B*l)'},ex:{unknown:'emf',vals:{B:0.5,l:0.3,v:2}},note:'In time dt the rod sweeps an area l v dt, so the flux changes by B l v dt.',vis:rodE},
+ {name:'Induced current: I = emf / R',law:'I = emf/R',vars:{I:{label:'Current',unit:'A'},emf:{label:'Induced emf',unit:'V'},R:{label:'Resistance of the circuit',unit:'ohm'}},forms:{I:'emf/R',emf:'I*R',R:'emf/I'},ex:{unknown:'I',vals:{emf:0.3,R:2}},note:'Ohm law applied to the circuit that carries the induced emf.',vis:rodE},
+ {name:'Self-induction: emf = L ΔI / Δt',law:'emf = L*dI/dt',vars:{emf:{label:'Self-induced emf (size)',unit:'V'},L:{label:'Inductance',unit:'H'},dI:{label:'Change of current',unit:'A'},dt:{label:'Time taken',unit:'s'}},forms:{emf:'L*dI/dt',L:'emf*dt/dI',dI:'emf*dt/L',dt:'L*dI/emf'},ex:{unknown:'emf',vals:{L:0.5,dI:2,dt:0.01}},note:'A coil opposes any change of its own current. The henry is one volt per ampere per second.',vis:selfv},
+ {name:'Inductance of a long solenoid: L = μ0 N² A / ℓ',law:'L = mu0*N^2*A/len',consts:{mu0},constUnits:{mu0:'T·m/A'},vars:{L:{label:'Inductance',unit:'H'},N:{label:'Number of turns',unit:''},A:{label:'Cross-section area',unit:'m²'},len:{label:'Length of the solenoid',unit:'m'}},forms:{L:'mu0*N^2*A/len',N:'sqrt(L*len/(mu0*A))',A:'L*len/(mu0*N^2)',len:'mu0*N^2*A/L'},ex:{unknown:'L',vals:{N:500,A:0.0004,len:0.25}},note:'Valid for a long coil with an air core. Doubling the turns makes four times the inductance.',vis:(c,W,H,t,V)=>coilVis(c,W,H,t,V,'L')},
+ {name:'Energy stored in an inductor: U = ½ L I²',law:'U = 0.5*L*I^2',vars:{U:{label:'Energy',unit:'J'},L:{label:'Inductance',unit:'H'},I:{label:'Current',unit:'A'}},forms:{U:'0.5*L*I^2',L:'2*U/I^2',I:'sqrt(2*U/L)'},ex:{unknown:'U',vals:{L:0.5,I:2}},note:'The energy is stored in the magnetic field of the coil.',vis:(c,W,H,t,V)=>coilVis(c,W,H,t,V,'U')},
+ {name:'Ideal transformer: Vs / Vp = Ns / Np',law:'Vs = Vp*Ns/Np',vars:{Vs:{label:'Secondary voltage',unit:'V'},Vp:{label:'Primary voltage',unit:'V'},Ns:{label:'Secondary turns',unit:''},Np:{label:'Primary turns',unit:''}},forms:{Vs:'Vp*Ns/Np',Vp:'Vs*Np/Ns',Ns:'Vs*Np/Vp',Np:'Vp*Ns/Vs'},ex:{unknown:'Vs',vals:{Vp:220,Ns:100,Np:1000}},note:'An ideal transformer has no losses. The same changing flux links both coils, so the voltages are in the ratio of the turns.',vis:trans},
+ {name:'Peak emf of a generator: emf = N B A ω',law:'emf = N*B*A*w',vars:{emf:{label:'Peak emf',unit:'V'},N:{label:'Number of turns',unit:''},B:{label:'Magnetic field',unit:'T'},A:{label:'Area of the coil',unit:'m²'},w:{label:'Angular speed',unit:'rad/s'}},forms:{emf:'N*B*A*w',N:'emf/(B*A*w)',B:'emf/(N*A*w)',A:'emf/(N*B*w)',w:'emf/(N*B*A)'},ex:{unknown:'emf',vals:{N:100,B:0.2,A:0.02,w:314.16}},note:'A coil turning in a field has flux N B A cos(w t), so the emf is N B A w sin(w t). Example: w = 314.16 rad/s is 50 turns per second.',vis:sine}
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);const F=window.CE.F,M=window.IND;
+function table(){const b=window.INDLAB;if(!b)return;const S=b.S;
+ if(S.mode==='mag'){const pk=M.peakMag(S.N,S.f),pn=M.peakMagNum(S.N,S.f),z=0.05,fa=M.flux(z),fd=M.fluxDisk(z);
+  $('p1note').innerHTML='<b>Magnet and coil on screen: N = '+S.N+' turns, coil radius 3 cm, magnet swinging &plusmn;12 cm along the axis at '+S.f+' Hz.</b> The magnet is treated as a point magnetic dipole of moment 1 A&middot;m&sup2; (about a 1 cm neodymium cube; this is an assumption of the model, and it is only good when the magnet is not far smaller than its distance to the coil). The flux through one turn is &Phi; = &mu;0 m a&sup2; / (2 (a&sup2; + z&sup2;)^(3/2)). The emf is &minus;N d&Phi;/dt, which is &minus;N (d&Phi;/dz)(dz/dt): large when the magnet moves fast through the region where the flux changes most, and zero when the magnet stops at the end of its swing or sits exactly at the centre.';
+  $('p1tab').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><td><b>check</b></td><td><b>formula</b></td><td><b>independent</b></td></tr><tr><td>peak emf (mV)</td><td>'+F(pk*1e3)+'</td><td>'+F(pn*1e3)+'</td></tr><tr><td>flux, one turn, z = 5 cm (nWb)</td><td>'+F(fa*1e9)+'</td><td>'+F(fd*1e9)+'</td></tr></table><p>Peak emf: analytic d&Phi;/dz against a numerical slope of the flux over time. Flux: the closed form against adding up the dipole field B<sub>z</sub> over the area of the coil. Both pairs agree to about six digits.</p>';}
+ else{const r=M.rod(S.B,S.v);
+  const dPhi=S.B*M.lr*S.v*1e-3,emfNum=dPhi/1e-3;
+  $('p1note').innerHTML='<b>Rod on rails: B = '+S.B+' T, rail spacing l = 0.30 m, speed v = '+S.v+' m/s, circuit resistance R = 2 ohm.</b> In a time dt the rod sweeps an area l v dt, so the flux grows by B l v dt and the emf is B l v = '+S.B+' &times; 0.30 &times; '+S.v+' = '+F(r.emf)+' V. The current is I = emf / R = '+F(r.I)+' A. The current in the rod feels the magnetic force F = B I l = '+F(r.F)+' N, pointing against the motion (Lenz). To keep the speed constant you must push with that same force.';
+  $('p1tab').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><td><b>quantity</b></td><td><b>value</b></td></tr><tr><td>emf from d&Phi;/dt (V)</td><td>'+F(emfNum)+'</td></tr><tr><td>emf from B l v (V)</td><td>'+F(r.emf)+'</td></tr><tr><td>electrical power emf &times; I (W)</td><td>'+F(r.P)+'</td></tr><tr><td>mechanical power F &times; v (W)</td><td>'+F(r.Pm)+'</td></tr></table><p>The work you do pushing the rod equals the electrical energy produced: '+(Math.abs(r.P-r.Pm)<1e-12?'the two powers are equal, so energy is conserved.':'MISMATCH')+'</p>';}}
+function solved(){const r=M.rod(0.5,2),f0=M.flux(0.06),f1=M.flux(0),N=100,dt=0.1,em=N*(f1-f0)/dt;
+ $('sp1').innerHTML='<h3 style="font-size:16px">Problem 1: rod on rails (motional emf)</h3><p><b>Given:</b> B = 0.5 T, rail spacing l = 0.30 m, rod speed v = 2 m/s, circuit resistance R = 2 ohm.</p><p><b>Find:</b> the emf, the current, the force that opposes the motion and the power.</p><div class="law">emf = B l v = 0.5 &times; 0.30 &times; 2 = <b>'+F(r.emf)+' V</b></div><div class="law">I = emf / R = '+F(r.emf)+' / 2 = <b>'+F(r.I)+' A</b></div><div class="law">F = B I l = 0.5 &times; '+F(r.I)+' &times; 0.30 = <b>'+F(r.F)+' N</b></div><div class="law">P = emf &times; I = <b>'+F(r.P)+' W</b> and F v = '+F(r.F)+' &times; 2 = <b>'+F(r.Pm)+' W</b></div><p>The two powers are equal: the push you give is turned entirely into electrical energy.</p><div class="row"><button class="pill" id="sp1go">Show it in 3D</button></div>';
+ $('sp2').innerHTML='<h3 style="font-size:16px">Problem 2: magnet moved towards a coil (Faraday)</h3><p><b>Given:</b> a coil of N = 100 turns and radius 3 cm. A magnet of dipole moment 1 A&middot;m&sup2; on the axis moves from 6 cm away to the centre of the coil in 0.10 s.</p><p><b>Find:</b> the flux through one turn before and after, and the average emf.</p><div class="law">&Phi;(z) = &mu;0 m a&sup2; / (2 (a&sup2; + z&sup2;)^(3/2))</div><div class="law">&Phi;(0.06 m) = <b>'+F(f0*1e6)+' &mu;Wb</b>, &Phi;(0) = <b>'+F(f1*1e6)+' &mu;Wb</b></div><div class="law">average emf = N &Delta;&Phi; / &Delta;t = 100 &times; '+F((f1-f0)*1e6)+' &mu;Wb / 0.10 s = <b>'+F(em*1e3)+' mV</b></div><p>The magnitude is N &Delta;&Phi; / &Delta;t. By Lenz&apos;s law the current makes a field that opposes the increase, so it repels the approaching magnet. The emf at one instant can be much larger than this average.</p><div class="row"><button class="pill" id="sp2go">Show it in 3D</button></div>';
+ const set=(id,o,v)=>{$(id).value=v;$(o).textContent=v;};
+ $('sp1go').onclick=()=>{const m=window.INDLAB;m.S.v=2;m.S.B=0.5;set('rV','oV',2);set('rB','oB',0.5);m.setMode('rod');$('lab').classList.remove('open');};
+ $('sp2go').onclick=()=>{const m=window.INDLAB;m.S.N=100;set('rN','oN',100);m.setMode('mag');$('lab').classList.remove('open');};}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+ if(b.dataset.pane==='p1')table();if(b.dataset.pane==='p2')solved();if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.IND_EQS);}});
+$('btnLearn').onclick=()=>{$('lab').classList.add('open');table();};$('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+window.__lab={refreshTable:()=>{if($('lab').classList.contains('open')&&$('p1').classList.contains('on'))table();}};
+})();
+</script>
+<script type="module">import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id);
+const canvas=$('stage');let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}catch(e){$('fallback').classList.add('on');}
+const S={N:100,f:1,v:2,B:0.5,mode:'mag',spin:true};
+const M=window.IND, SC=25, RS=M.a*SC, RSC=5, SLOW=0.5;
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);renderer.setClearColor(0x05080c,1);
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,0.1,300);camera.position.set(3,4,8);
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.target.set(0,0,0);controls.autoRotate=true;controls.autoRotateSpeed=.5;
+scene.add(new THREE.AmbientLight(0xffffff,.75));const k=new THREE.DirectionalLight(0xffffff,1.3);k.position.set(6,14,8);scene.add(k);
+const board=new THREE.Mesh(new THREE.BoxGeometry(26,.3,10),new THREE.MeshStandardMaterial({color:0x1b2430,roughness:.85}));board.position.y=-2.4;scene.add(board);
+const group=new THREE.Group();scene.add(group);
+function label(txt,x,y,z,col){const c=document.createElement('canvas');c.width=300;c.height=96;const g=c.getContext('2d');g.fillStyle='rgba(5,8,14,.78)';g.fillRect(0,0,300,96);g.strokeStyle=col||'#fbbf24';g.strokeRect(1,1,298,94);g.fillStyle='#eef6ff';g.font='bold 24px sans-serif';g.textAlign='center';txt.split('\n').forEach((t,i)=>g.fillText(t,150,38+i*34));
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(3,.96,1);sp.position.set(x,y,z);sp.renderOrder=9;return sp;}
+const copper=new THREE.MeshStandardMaterial({color:0xd4a373,metalness:.6,roughness:.35});
+let rings=[],magnet=null,rod=null,arrows={},C={},t0=0,rodX=0,tr=[],tq=0;
+function clear(){while(group.children.length){const o=group.children[0];group.remove(o);o.traverse&&o.traverse(q=>{if(q.geometry)q.geometry.dispose();});}rings=[];magnet=null;rod=null;arrows={};tr=[];}
+function buildMag(){
+ const n=Math.min(14,Math.max(2,Math.round(S.N/10))),len=0.04*SC;
+ for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(RS,.04,8,48),new THREE.MeshStandardMaterial({color:0xd4a373,metalness:.6,roughness:.35,emissive:0xff8800,emissiveIntensity:0}));m.rotation.y=Math.PI/2;m.position.x=-len/2+len*i/(n-1);group.add(m);rings.push(m);}
+ magnet=new THREE.Group();const h=0.015*SC;
+ const nb=new THREE.Mesh(new THREE.BoxGeometry(h,h*.9,h*.9),new THREE.MeshStandardMaterial({color:0xdc2626}));nb.position.x=h/2;const sb=new THREE.Mesh(new THREE.BoxGeometry(h,h*.9,h*.9),new THREE.MeshStandardMaterial({color:0x2563eb}));sb.position.x=-h/2;magnet.add(nb,sb);group.add(magnet);
+ group.add(label('coil N = '+S.N+', r = 3 cm',0,2.2,0,'#fbbf24'));group.add(label('magnet 1 A·m²',0,-1.6,0,'#f87171'));
+ camera.position.set(2.5,3,8.5);
+}
+function buildRod(){
+ const len=2*RSC,sep=M.lr*RSC;
+ [-1,1].forEach(s=>{const r=new THREE.Mesh(new THREE.BoxGeometry(len,.12,.14),copper);r.position.set(0,0,s*sep/2);group.add(r);});
+ const rs=new THREE.Mesh(new THREE.BoxGeometry(.4,.4,sep+.1),new THREE.MeshStandardMaterial({color:0x374151}));rs.position.set(-len/2,0,0);group.add(rs);
+ group.add(label('resistor 2 ohm',-len/2,1,0,'#a3e635'));
+ rod=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,sep+.4,16),new THREE.MeshStandardMaterial({color:0xe5e7eb,metalness:.7,roughness:.3,emissive:0xff8800,emissiveIntensity:0}));rod.rotation.x=Math.PI/2;group.add(rod);
+ for(let ix=-4;ix<=4;ix++)for(let iz=-1;iz<=1;iz++){group.add(new THREE.ArrowHelper(new THREE.Vector3(0,-1,0),new THREE.Vector3(ix*len/9,2.2,iz*sep/1.6),1.4,0x60a5fa,.26,.15));}
+ group.add(label('B into the board',-3,3.1,0,'#60a5fa'));
+ arrows.I=new THREE.ArrowHelper(new THREE.Vector3(0,0,-1),new THREE.Vector3(0,.6,sep/2),sep,0xfbbf24,.3,.2);group.add(arrows.I);
+ arrows.Fm=new THREE.ArrowHelper(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,.9,0),1.2,0xf87171,.3,.2);group.add(arrows.Fm);
+ arrows.Fa=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(0,1.3,0),1.2,0x4ade80,.3,.2);group.add(arrows.Fa);
+ group.add(label('green push, red drag',0,-1.5,0,'#a3e635'));
+ rod.userData={len,sep};rodX=-len/2+.4;camera.position.set(0,5,10);
+}
+function build(){clear();S.mode==='mag'?buildMag():buildRod();t0=performance.now()/1000;refresh();}
+function refresh(){
+ if(S.mode==='mag'){C={peak:M.peakMag(S.N,S.f),pflux:S.N*M.flux(0)};$('stA').textContent=(C.peak*1e3).toFixed(2);$('stC').textContent=(C.pflux*1e6).toFixed(1);
+  $('sA').textContent='peak emf (mV)';$('sB').textContent='emf now (mV)';$('sC').textContent='peak flux (µWb)';}
+ else{C=M.rod(S.B,S.v);$('stA').textContent=C.emf.toFixed(3);$('stB').textContent=C.I.toFixed(3);$('stC').textContent=C.F.toFixed(4);
+  $('sA').textContent='emf = B l v (V)';$('sB').textContent='current I (A)';$('sC').textContent='drag force (N)';}
+ window.__lab&&window.__lab.refreshTable&&window.__lab.refreshTable();}
+const sc=$('scope'),sx=sc.getContext('2d');
+function drawScope(){const W=sc.width,H=sc.height;sx.fillStyle='#05070f';sx.fillRect(0,0,W,H);sx.strokeStyle='rgba(255,255,255,.18)';sx.beginPath();sx.moveTo(0,H/2);sx.lineTo(W,H/2);sx.stroke();
+ const tn=tr.length?tr[tr.length-1][2]:0;const draw=(idx,col)=>{sx.strokeStyle=col;sx.lineWidth=2;sx.beginPath();tr.forEach((p,i)=>{const x=(p[2]-tn+4)/4*W,y=H/2-p[idx]*(H/2-12);i?sx.lineTo(x,y):sx.moveTo(x,y);});sx.stroke();};
+ draw(0,'#38bdf8');draw(1,'#fbbf24');sx.fillStyle='#38bdf8';sx.font='11px sans-serif';sx.fillText('flux',8,14);sx.fillStyle='#fbbf24';sx.fillText('emf',44,14);}
+let last=performance.now(),fa=0,fn=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000-t0;let ph=0,em=0;
+ if(S.mode==='mag'&&magnet){const w=2*Math.PI*S.f,z=M.A*Math.sin(w*t);magnet.position.x=z*SC;em=M.emfMag(S.N,S.f,t);ph=M.fluxT(S.N,S.f,t);
+  const k=Math.min(1,Math.abs(em)/(C.peak||1));rings.forEach(r=>r.material.emissiveIntensity=1.6*k);$('stB').textContent=(em*1e3).toFixed(2);
+  tr.push([ph/(C.pflux||1),em/(C.peak||1),t]);}
+ else if(rod){const len=rod.userData.len;rodX+=S.v*RSC*dt*SLOW;if(rodX>len/2-.3)rodX=-len/2+.4;rod.position.x=rodX;rod.material.emissiveIntensity=Math.min(1.5,C.emf*1.2);
+  arrows.I.position.set(rodX,.6,rod.userData.sep/2);arrows.Fm.position.set(rodX,.9,0);arrows.Fm.setLength(.4+Math.min(2,C.F*40),.3,.2);arrows.Fa.position.set(rodX-0.0,1.3,0);arrows.Fa.setLength(.4+Math.min(2,C.F*40),.3,.2);
+  const xr=(rodX+len/2-.4)/(len-.7);tr.push([xr*2-1,0.8,t]);}
+ while(tr.length&&t-tr[0][2]>4)tr.shift();if(++tq%2===0)drawScope();
+ controls.update();renderer.render(scene,camera);fa+=dt;fn++;if(fa>.4){$('stFps').textContent=Math.round(fn/fa);fa=0;fn=0;}requestAnimationFrame(frame);}
+const bind=(id,out,key)=>{$(id).addEventListener('input',()=>{S[key]=+$(id).value;$(out).textContent=S[key];build();});};
+bind('rN','oN','N');bind('rF','oF','f');bind('rV','oV','v');bind('rB','oB','B');
+function setMode(m){S.mode=m;$('bMag').setAttribute('aria-pressed',String(m==='mag'));$('bRod').setAttribute('aria-pressed',String(m==='rod'));$('gMag').style.display=m==='mag'?'block':'none';$('gRod').style.display=m==='rod'?'block':'none';
+ $('hTitle').textContent=m==='mag'?'Magnet and coil':'Rod on rails';
+ $('hSub').textContent=m==='mag'?'A small magnet swings through a coil. The flux through the coil changes, so an emf appears: emf = -N dΦ/dt (Faraday). The blue trace is the flux, the amber trace is the emf. More turns or a faster magnet give a bigger emf.':'A rod is pushed at constant speed along rails in a magnetic field, so the area of the circuit grows and flux changes: emf = B l v. The current makes a magnetic force that opposes the motion (Lenz). The blue trace is the flux growing, the amber line the steady emf. Runs at half speed.';
+ build();}
+$('bMag').onclick=()=>setMode('mag');$('bRod').onclick=()=>setMode('rod');
+$('btnSpin').onclick=e=>{S.spin=!S.spin;controls.autoRotate=S.spin;e.currentTarget.setAttribute('aria-pressed',String(S.spin));};
+$('btnTheme').onclick=()=>{const h=document.documentElement;h.setAttribute('data-theme',h.getAttribute('data-theme')==='light'?'dark':'light');};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);});
+window.INDLAB={S,build,refresh,setMode,get C(){return C;}};
+build();requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* Ambient sound: synthesized with Web Audio, no samples. Starts on first click. */
+(function(){
+  var P = {"vol": 0.45, "lfo": 0.09, "tones": [{"f": 110, "g": 0.14}, {"f": 165, "g": 0.1}, {"f": 220, "g": 0.06}], "noise": {"f": 1200, "g": 0.06, "sweep": 0.05}};
+  var ctx=null, master=null, on=false, nodes=[];
+  var btn=document.createElement('button');
+  btn.id='ambBtn'; btn.type='button'; btn.setAttribute('aria-pressed','false');
+  btn.textContent='Sound off';
+  btn.style.cssText='position:fixed;z-index:20;inset-inline-end:18px;inset-block-end:18px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,24,.72);color:#dfe6f5;font:600 12px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)';
+  document.body.appendChild(btn);
+  function build(){
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    P.tones.forEach(function(t,i){
+      var o=ctx.createOscillator(); o.type=t.type||'sine'; o.frequency.value=t.f;
+      var g=ctx.createGain(); g.gain.value=t.g;
+      var l=ctx.createOscillator(); l.frequency.value=(P.lfo||0.07)*(1+i*0.37);
+      var lg=ctx.createGain(); lg.gain.value=t.g*0.45; l.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(master); o.start(); l.start();
+    });
+    if(P.noise){
+      var len=ctx.sampleRate*3, b=ctx.createBuffer(1,len,ctx.sampleRate), d=b.getChannelData(0), last=0;
+      for(var k=0;k<len;k++){var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[k]=last*3.5;}
+      var n=ctx.createBufferSource(); n.buffer=b; n.loop=true;
+      var f=ctx.createBiquadFilter(); f.type=P.noise.type||'lowpass'; f.frequency.value=P.noise.f; f.Q.value=P.noise.q||0.7;
+      var ng=ctx.createGain(); ng.gain.value=P.noise.g;
+      var sw=ctx.createOscillator(); sw.frequency.value=P.noise.sweep||0.05;
+      var sg=ctx.createGain(); sg.gain.value=P.noise.f*0.5; sw.connect(sg); sg.connect(f.frequency);
+      n.connect(f); f.connect(ng); ng.connect(master); n.start(); sw.start();
+    }
+    if(P.tick){
+      (function tick(){
+        if(!ctx) return;
+        if(on){
+          var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime;
+          o.frequency.value=P.tick.f; g.gain.setValueAtTime(P.tick.g,t); g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);
+          o.connect(g); g.connect(master); o.start(t); o.stop(t+0.08);
+        }
+        setTimeout(tick,P.tick.every);
+      })();
+    }
+    return true;
+  }
+  btn.addEventListener('click',function(){
+    if(!ctx && !build()) return;
+    on=!on;
+    if(ctx.state==='suspended') ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(on?P.vol:0,ctx.currentTime+1.2);
+    btn.textContent=on?'Sound on':'Sound off';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+})();
+</script>
+
+<a id="colablink" href="https://colab.research.google.com/drive/1C0bY4lgQ0uJzcJgVeJp8FQ0NMsHsdf3g" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

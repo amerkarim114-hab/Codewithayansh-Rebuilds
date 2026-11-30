@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TESSERACT — n-cubes, 4D counts and solver · Amer Karim</title>
+<meta name="description" content="A 4D polytope viewer: tesseract, 5-cell and 16-cell rotated in four dimensions and projected into 3D, with live control of each rotation plane. Built by Amer Karim." />
+<style>
+  :root{
+    --bg:#05060c; --panel:rgba(13,16,28,.86); --line:rgba(255,255,255,.10);
+    --ink:#eef2ff; --muted:#96a0bd; --accent:#f0abfc; --accent2:#22d3ee;
+    --shadow:0 20px 60px rgba(0,0,0,.55);
+    --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  html[data-theme="light"]{
+    --bg:#f0f1f9; --panel:rgba(255,255,255,.9); --line:rgba(10,15,35,.12);
+    --ink:#0c1222; --muted:#5a6480; --accent:#a21caf; --accent2:#0e7490;
+    --shadow:0 18px 44px rgba(20,30,60,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%; margin:0}
+  body{font-family:var(--font); background:var(--bg); color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased}
+  #stage{position:fixed; inset:0; display:block}
+  header{position:fixed; top:0; left:0; right:0; z-index:20; display:flex; align-items:center; gap:14px; padding:16px 22px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .mark{width:38px;height:38px;border-radius:11px; display:grid;place-items:center; background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#04070d; font-weight:800; font-size:14px}
+  .brand b{display:block; font-size:14px; letter-spacing:.16em; font-weight:800}
+  .brand span{display:block; font-size:11.5px; color:var(--muted)}
+  .spacer{flex:1}
+  .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--line); color:var(--ink); font-size:12.5px; cursor:pointer; font-family:inherit; backdrop-filter:blur(14px); box-shadow:var(--shadow); transition:border-color .2s, transform .12s}
+  .chip:hover{border-color:var(--accent)}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  #hud{position:fixed; z-index:20; inset-inline-start:22px; inset-block-end:22px; width:min(360px, calc(100vw - 44px)); background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px; backdrop-filter:blur(18px); box-shadow:var(--shadow); max-height:calc(100vh - 130px); overflow:auto}
+  #hud h2{margin:0 0 2px; font-size:15px}
+  #hud .sub{margin:0 0 12px; font-size:12px; color:var(--muted); line-height:1.5}
+  .polys{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px}
+  .poly{padding:9px 4px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit; transition:.16s}
+  .poly:hover{color:var(--ink); border-color:var(--accent)}
+  .poly[aria-pressed="true"]{background:linear-gradient(140deg,var(--accent),var(--accent2)); color:#04070d; font-weight:800; border-color:transparent}
+  label.field{display:block; margin-bottom:9px; font-size:11px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase}
+  label.field output{float:inline-end; color:var(--accent); font-weight:700; letter-spacing:0}
+  input[type=range]{width:100%; accent-color:var(--accent); margin-top:5px}
+  .row{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px}
+  .pill{padding:7px 11px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:12px; cursor:pointer; font-family:inherit}
+  .pill:hover{color:var(--ink); border-color:var(--accent)}
+  .pill[aria-pressed="true"]{border-color:var(--accent); color:var(--accent)}
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .stat{background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px; padding:9px 11px}
+  html[data-theme="light"] .stat{background:rgba(10,20,50,.04)}
+  .stat b{display:block; font-size:14px; font-variant-numeric:tabular-nums}
+  .stat span{font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.07em}
+  #about{position:fixed; z-index:25; inset:0; display:none; place-items:center; padding:24px; background:rgba(4,6,12,.75); backdrop-filter:blur(6px)}
+  #about.open{display:grid}
+  .sheet{width:min(680px,100%); max-height:82vh; overflow:auto; background:#0a0e19; color:#eef2ff; border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow)}
+  html[data-theme="light"] .sheet{background:#fff; color:#0c1222}
+  .sheet h3{margin:0 0 10px; font-size:20px}
+  .sheet p{color:var(--muted); font-size:13.5px; line-height:1.75; margin:0 0 13px}
+  .sheet code{font-family:ui-monospace,Menlo,monospace; font-size:12.5px; color:var(--accent)}
+  #fallback{position:fixed; inset:0; display:none; place-items:center; text-align:center; padding:30px; z-index:30; background:var(--bg)}
+  #fallback.on{display:grid}
+  #fallback div{max-width:460px}
+  #fallback h1{font-size:22px; margin:0 0 10px}
+  #fallback p{color:var(--muted); font-size:14px; line-height:1.7}
+  .toast{position:fixed; z-index:40; inset-inline:0; top:74px; margin:auto; width:max-content; background:var(--panel); border:1px solid var(--accent); padding:9px 16px; border-radius:999px; font-size:12.5px; opacity:0; transform:translateY(-8px); transition:.25s; pointer-events:none}
+  .toast.show{opacity:1; transform:none}
+  @media (max-width:720px){
+    header{padding:12px 14px}
+    .brand span{display:none}
+    #hud{inset-inline:12px; inset-block-end:12px; width:auto; max-height:50vh; padding:13px}
+  }
+#lab{position:fixed;z-index:26;inset:0;display:none;place-items:center;padding:16px;background:rgba(4,6,12,.82);backdrop-filter:blur(6px)}
+#lab.open{display:grid}
+#lab .box{width:min(980px,100%);max-height:92vh;overflow:auto;background:#0a0e19;color:#eef2ff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
+#lab h3{margin:0 0 4px;font-size:20px}
+#lab .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#lab .tab{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit}
+#lab .tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#lab .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){#lab .cols{grid-template-columns:1fr}}
+#lab p,#lab li{color:var(--muted);font-size:13.5px;line-height:1.7;margin:0 0 10px}
+#lab .law{font-family:ui-monospace,Menlo,monospace;font-size:16px;color:var(--accent2);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+#lab canvas{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#05070f;display:block}
+#lab .out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+#lab .out div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+#lab .out b{display:block;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+#lab .pane{display:none}#lab .pane.on{display:block}
+#lab .note{border-inline-start:3px solid var(--accent);padding:2px 12px}
+
+#lab .pill{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;margin:0 6px 6px 0}
+#lab .row{margin:8px 0}
+#lab label.field{display:block;margin-bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+#lab label.field output{float:right;color:var(--ink);font-weight:700;text-transform:none}
+#lab label.field input{width:100%}
+.sv{margin-top:6px}
+.sv select,.sv input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;margin:3px 0 8px}
+.sv select option{color:#000}
+.sv .svg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv label{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.sv .svb{padding:9px 14px;border-radius:10px;border:1px solid #7fb2ff;background:rgba(127,178,255,.16);color:inherit;cursor:pointer;font:inherit;font-size:13px;margin-right:6px}
+.sv .svs{margin-top:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.sv .svs .st{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:8px}
+.sv .svs .ex{font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.7;word-break:break-word}
+.sv .svs .res{font-size:17px;font-weight:700;color:#ffd08a;margin-top:6px}
+.sv .err{color:#ff8a8a;font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="4D polytope projection"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">TESSERACT</b><span data-i18n="tagline">Four dimensions · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: hypercube lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The geometry</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Hypercube lab">
+ <div class="box">
+  <h3>Hypercube lab: counting the parts of a shape in n dimensions</h3>
+  <p>An n-cube is the square (n = 2), the cube (n = 3) and the tesseract (n = 4) carried on to more dimensions. Its corners are all the points whose coordinates are 0 or 1. Two corners are joined by an edge when they differ in exactly one coordinate. From that one rule you can count every part, and the program does count them on the drawing.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Count the parts</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">corners = 2<sup>n</sup> &nbsp; edges = n &middot; 2<sup>n&minus;1</sup> &nbsp; squares = C(n,2) &middot; 2<sup>n&minus;2</sup> &nbsp; cubes = C(n,3) &middot; 2<sup>n&minus;3</sup></div>
+    <p>A part with k free directions is fixed by choosing which k of the n coordinates may change, C(n,k) ways, and then fixing the other n &minus; k coordinates to 0 or 1, which is 2<sup>n&minus;k</sup> ways. So the number of k-dimensional parts is C(n,k) &middot; 2<sup>n&minus;k</sup>. The tesseract (n = 4) has 16 corners, 32 edges, 24 square faces and 8 cubic cells. The picture is a flat shadow of the n-cube turning in n dimensions.</p>
+    <label class="field"><span>Dimension n</span><output id="o1n"></output><input id="s1n" type="range" min="1" max="6" step="1" value="4"></label>
+    <div class="row"><button class="pill" data-kk="2">Square (2)</button><button class="pill" data-kk="3">Cube (3)</button><button class="pill" data-kk="4">Tesseract (4)</button><button class="pill" data-kk="5">5-cube (5)</button></div>
+  </div><div>
+    <canvas id="c1" width="520" height="420"></canvas>
+    <div class="out"><div>Corners (counted)<b id="o1v"></b></div><div>Edges (counted in the drawing)<b id="o1e"></b></div><div>Square faces (counted)<b id="o1f"></b></div><div>Cubic cells (counted)<b id="o1c"></b></div></div>
+    <p id="o1note"></p>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Polytope</h2>
+  <p class="sub" data-i18n="panelSub">Each shape is turning in four dimensions. What you see is its shadow in three, and the shadow changes shape as the fourth direction comes round.</p>
+  <div class="polys" id="polys" role="group" aria-label="Polytopes">
+    <button class="poly" data-poly="tesseract" aria-pressed="true">8-cell</button>
+    <button class="poly" data-poly="pentachoron" aria-pressed="false">5-cell</button>
+    <button class="poly" data-poly="cell16" aria-pressed="false">16-cell</button>
+  </div>
+  <label class="field"><span data-i18n="rxy">Rotation XY</span><output id="outXY">0.00</output>
+    <input id="rngXY" type="range" min="-1" max="1" step="0.05" value="0.35" />
+  </label>
+  <label class="field"><span data-i18n="rxw">Rotation XW</span><output id="outXW">0.00</output>
+    <input id="rngXW" type="range" min="-1" max="1" step="0.05" value="0.55" />
+  </label>
+  <label class="field"><span data-i18n="ryw">Rotation YW</span><output id="outYW">0.00</output>
+    <input id="rngYW" type="range" min="-1" max="1" step="0.05" value="0.25" />
+  </label>
+  <label class="field"><span data-i18n="rzw">Rotation ZW</span><output id="outZW">0.00</output>
+    <input id="rngZW" type="range" min="-1" max="1" step="0.05" value="0" />
+  </label>
+  <label class="field"><span data-i18n="dist">4D eye distance</span><output id="outDist">3.2</output>
+    <input id="rngDist" type="range" min="2" max="8" step="0.1" value="3.2" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnDots" aria-pressed="true" data-i18n="vertices">Vertices</button>
+    <button class="pill" id="btnReset" data-i18n="reset">Reset view</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stV">16</b><span data-i18n="statV">vertices</span></div>
+    <div class="stat"><b id="stE">32</b><span data-i18n="statE">edges</span></div>
+    <div class="stat"><b id="stC">8</b><span data-i18n="statC">cells</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Turning something you cannot see</h3>
+    <p data-i18n="aboutP1">A rotation in four dimensions happens in a plane, not around an axis. In three dimensions a plane has one line left over, so we call it the axis of rotation; in four dimensions a plane leaves two directions untouched, so there is no single axis to point at. That is why the sliders here are named by pairs: XY, XW, YW, ZW.</p>
+    <p data-i18n="aboutP2">The projection is a perspective divide in the fourth coordinate: <code>scale = d / (d − w)</code>, applied to x, y and z. A vertex with w near the eye distance is magnified, one on the far side is shrunk, and the whole shape appears to turn inside out as it rotates through the fourth direction.</p>
+    <p data-i18n="aboutP3">The three shapes are the regular polytopes with the smallest coordinates: the 8-cell or tesseract (16 vertices, 32 edges, 8 cubic cells), the 5-cell (5 vertices, 10 edges, 5 tetrahedral cells) and the 16-cell (8 vertices, 24 edges, 16 tetrahedral cells). Every edge is drawn between two vertices that differ in exactly one coordinate for the tesseract, or between any two non-antipodal vertices for the 16-cell.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------------- i18n ---------------- */
+const DICT = {
+  en:{
+    brand:'TESSERACT', tagline:'Four dimensions · Amer Karim',
+    panelTitle:'Polytope', panelSub:'Each shape is turning in four dimensions. What you see is its shadow in three, and the shadow changes shape as the fourth direction comes round.',
+    rxy:'Rotation XY', rxw:'Rotation XW', ryw:'Rotation YW', rzw:'Rotation ZW', dist:'4D eye distance',
+    autoRotate:'Auto-rotate', vertices:'Vertices', reset:'Reset view', save:'Save image',
+    statV:'vertices', statE:'edges', statC:'cells', statFps:'fps',
+    aboutTitle:'Turning something you cannot see',
+    aboutP1:'A rotation in four dimensions happens in a plane, not around an axis. In three dimensions a plane has one line left over, so we call it the axis of rotation; in four dimensions a plane leaves two directions untouched, so there is no single axis to point at. That is why the sliders here are named by pairs: XY, XW, YW, ZW.',
+    aboutP2:'The projection is a perspective divide in the fourth coordinate: scale = d / (d − w), applied to x, y and z. A vertex with w near the eye distance is magnified, one on the far side is shrunk, and the whole shape appears to turn inside out as it rotates through the fourth direction.',
+    aboutP3:'The three shapes are the regular polytopes with the smallest coordinates: the 8-cell or tesseract (16 vertices, 32 edges, 8 cubic cells), the 5-cell (5 vertices, 10 edges, 5 tetrahedral cells) and the 16-cell (8 vertices, 24 edges, 16 tetrahedral cells). Every edge is drawn between two vertices that differ in exactly one coordinate for the tesseract, or between any two non-antipodal vertices for the 16-cell.',
+    math:'The geometry', close:'Close', saved:'Image saved',
+    fbTitle:'This needs WebGL', fbText:'Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.'
+  },
+  ar:{
+    brand:'تسراكت', tagline:'البعد الرابع · عامر كريم',
+    panelTitle:'المجسم', panelSub:'كل شكل بيلف في أربعة أبعاد. اللي بتشوفه ظله في ثلاثة أبعاد، والظل بيتغير شكله مع دورة البعد الرابع.',
+    rxy:'دوران XY', rxw:'دوران XW', ryw:'دوران YW', rzw:'دوران ZW', dist:'مسافة العين في البعد الرابع',
+    autoRotate:'دوران تلقائي', vertices:'الرؤوس', reset:'إعادة العرض', save:'حفظ صورة',
+    statV:'رؤوس', statE:'أضلاع', statC:'خلايا', statFps:'إطار/ث',
+    aboutTitle:'إزاي تلف حاجة مش شايفها',
+    aboutP1:'الدوران في أربعة أبعاد بيحصل في مستوى، مش حول محور. في ثلاثة أبعاد المستوى بيسيب خط واحد، فبنسميه محور الدوران؛ في أربعة أبعاد المستوى بيسيب اتجاهين، فمفيش محور واحد تشاور عليه. عشان كده الشرائح هنا مسمّاة بأزواج: XY و XW و YW و ZW.',
+    aboutP2:'الإسقاط عبارة عن قسمة منظورية في الإحداثي الرابع: scale = d / (d − w) على x و y و z. الرأس اللي w بتاعته قريبة من مسافة العين بيتكبّر، واللي على الناحية البعيدة بيتصغّر، والشكل كله يبان بيقلب نفسه وهو بيلف في البعد الرابع.',
+    aboutP3:'الأشكال الثلاثة هي المجسمات المنتظمة بأصغر إحداثيات: 8-cell أو تسراكت (16 رأس، 32 ضلع، 8 خلايا مكعبة)، و5-cell (5 رؤوس، 10 أضلاع، 5 خلايا رباعية)، و16-cell (8 رؤوس، 24 ضلع، 16 خلية رباعية). كل ضلع بيوصل رأسين مختلفين في إحداثي واحد بس في التسراكت، أو أي رأسين غير متقابلين في 16-cell.',
+    math:'الهندسة', close:'إغلاق', saved:'تم حفظ الصورة',
+    fbTitle:'محتاج WebGL', fbText:'المتصفح مقدرش يبدأ سياق ثلاثي الأبعاد. جرّب كروم أو فايرفوكس أو سفاري حديث مع تشغيل تسريع الرسومات.'
+  }
+};
+let lang='en';
+const t = k => DICT[lang][k] ?? DICT.en[k];
+function applyLang(next){
+  lang = next;
+  const ar = lang==='ar';
+  document.documentElement.lang = ar?'ar':'en';
+  document.documentElement.dir = ar?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const v = DICT[lang][el.getAttribute('data-i18n')];
+    if (typeof v === 'string') el.textContent = v;
+  });
+  document.getElementById('btnLang').textContent = ar?'English':'العربية';
+  try{ localStorage.setItem('tess.lang', lang); }catch(e){}
+}
+function applyTheme(next){
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('tess.theme', next); }catch(e){}
+}
+
+/* ---------------- polytopes ---------------- */
+function normalise(p){
+  let maxR = 0;
+  for(const v of p.verts) maxR = Math.max(maxR, Math.hypot(v[0],v[1],v[2],v[3]));
+  if(maxR > 0){ const k = 2/maxR; p.verts = p.verts.map(v=>v.map(x=>x*k)); }
+  return p;
+}
+
+function buildPolytope(kind){
+  if(kind==='tesseract'){
+    const verts = [];
+    for(let i=0;i<16;i++){
+      verts.push([
+        (i&1)?1:-1, (i&2)?1:-1, (i&4)?1:-1, (i&8)?1:-1
+      ]);
+    }
+    const edges = [];
+    for(let i=0;i<16;i++) for(let b=0;b<4;b++){
+      const j = i ^ (1<<b);
+      if(j>i) edges.push([i,j]);
+    }
+    return normalise({ verts, edges, cells:8 });
+  }
+  if(kind==='pentachoron'){
+    // regular 5-cell: build a 4-simplex recursively so every pair of vertices is the same distance apart
+    let verts = [[]];
+    for(let d=1; d<=4; d++){
+      const R = Math.hypot(...verts[0]);
+      const h = Math.sqrt(Math.max(0, 1 - R*R));
+      const shift = -h/(d+1);
+      const out = verts.map(v=>{ const nv = v.slice(); nv.push(shift); return nv; });
+      const apex = new Array(d).fill(0);
+      apex[d-1] = h + shift;
+      out.push(apex);
+      verts = out;
+    }
+    verts = verts.map(v=>v.map(x=>x*2));   // edge length 2, like the tesseract
+    const edges = [];
+    for(let i=0;i<5;i++) for(let j=i+1;j<5;j++) edges.push([i,j]);
+    return normalise({ verts, edges, cells:5 });
+  }
+  // 16-cell
+  const verts = [];
+  for(let axis=0;axis<4;axis++) for(const s of [1,-1]){
+    const v = [0,0,0,0]; v[axis] = s; verts.push(v);
+  }
+  const edges = [];
+  for(let i=0;i<verts.length;i++) for(let j=i+1;j<verts.length;j++){
+    let antipodal = true;
+    for(let k=0;k<4;k++) if(verts[i][k] !== -verts[j][k]) { antipodal = false; break; }
+    if(!antipodal) edges.push([i,j]);
+  }
+  return normalise({ verts, edges, cells:16 });
+}
+
+/* ---------------- scene ---------------- */
+const state = { kind:'tesseract', spin:true, dots:true, dist:3.2,
+  speed:{xy:0.35, xw:0.55, yw:0.25, zw:0},
+  angle:{xy:0, xw:0, yw:0, zw:0} };
+
+const canvas = document.getElementById('stage');
+let renderer;
+try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'}); }
+catch(e){ document.getElementById('fallback').classList.add('on'); }
+
+if(renderer){
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.setClearColor(0x05060c,1);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, 0.01, 100);
+  camera.position.set(0, 0.6, 4.2);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = .08;
+  controls.minDistance = 1.5; controls.maxDistance = 12;
+
+  let poly = buildPolytope(state.kind);
+  let positions = null, colors = null;
+
+  const lineGeo = new THREE.BufferGeometry();
+  const lineMat = new THREE.LineBasicMaterial({vertexColors:true, transparent:true, opacity:.95});
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  scene.add(lines);
+
+  const dotGeo = new THREE.BufferGeometry();
+  const dotMat = new THREE.PointsMaterial({size:0.055, vertexColors:true, transparent:true, opacity:.95, sizeAttenuation:true});
+  const dots = new THREE.Points(dotGeo, dotMat);
+  scene.add(dots);
+
+  function rebuild(){
+    poly = buildPolytope(state.kind);
+    positions = new Float32Array(poly.verts.length*3);
+    colors = new Float32Array(poly.verts.length*3);
+    const lp = new Float32Array(poly.edges.length*2*3);
+    const lc = new Float32Array(poly.edges.length*2*3);
+    lineGeo.setAttribute('position', new THREE.BufferAttribute(lp,3));
+    lineGeo.setAttribute('color', new THREE.BufferAttribute(lc,3));
+    dotGeo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+    dotGeo.setAttribute('color', new THREE.BufferAttribute(colors,3));
+    document.getElementById('stV').textContent = poly.verts.length;
+    document.getElementById('stE').textContent = poly.edges.length;
+    document.getElementById('stC').textContent = poly.cells;
+  }
+
+  const cNear = new THREE.Color(0x22d3ee);
+  const cFar = new THREE.Color(0xf0abfc);
+
+  function project(v){
+    const [x,y,z,w] = v;
+    const d = state.dist;
+    const k = d / (d - w);
+    return [x*k, y*k, z*k, w];
+  }
+
+  function rotate(v){
+    let [x,y,z,w] = v;
+    const a = state.angle;
+    // XY
+    let c = Math.cos(a.xy), s = Math.sin(a.xy);
+    let nx = c*x - s*y, ny = s*x + c*y; x = nx; y = ny;
+    // XW
+    c = Math.cos(a.xw); s = Math.sin(a.xw);
+    nx = c*x - s*w; let nw = s*x + c*w; x = nx; w = nw;
+    // YW
+    c = Math.cos(a.yw); s = Math.sin(a.yw);
+    ny = c*y - s*w; nw = s*y + c*w; y = ny; w = nw;
+    // ZW
+    c = Math.cos(a.zw); s = Math.sin(a.zw);
+    let nz = c*z - s*w; nw = s*z + c*w; z = nz; w = nw;
+    return [x,y,z,w];
+  }
+
+  function update(){
+    const proj = poly.verts.map(v=>project(rotate(v)));
+    // vertices
+    for(let i=0;i<proj.length;i++){
+      const p = proj[i];
+      positions[i*3] = p[0]*0.55; positions[i*3+1] = p[1]*0.55; positions[i*3+2] = p[2]*0.55;
+      const wNorm = Math.max(0, Math.min(1, (p[3]+1.6)/3.2));
+      const col = cNear.clone().lerp(cFar, wNorm);
+      colors[i*3] = col.r; colors[i*3+1] = col.g; colors[i*3+2] = col.b;
+    }
+    dotGeo.attributes.position.needsUpdate = true;
+    dotGeo.attributes.color.needsUpdate = true;
+    // edges
+    const lp = lineGeo.attributes.position.array;
+    const lc = lineGeo.attributes.color.array;
+    let k = 0;
+    for(const [i,j] of poly.edges){
+      const a = proj[i], b = proj[j];
+      lp[k*3] = a[0]*0.55; lp[k*3+1] = a[1]*0.55; lp[k*3+2] = a[2]*0.55; k++;
+      lp[k*3] = b[0]*0.55; lp[k*3+1] = b[1]*0.55; lp[k*3+2] = b[2]*0.55; k++;
+    }
+    // colour edges by their own endpoints
+    k = 0;
+    for(const [i,j] of poly.edges){
+      lc[k*3] = colors[i*3]; lc[k*3+1] = colors[i*3+1]; lc[k*3+2] = colors[i*3+2]; k++;
+      lc[k*3] = colors[j*3]; lc[k*3+1] = colors[j*3+1]; lc[k*3+2] = colors[j*3+2]; k++;
+    }
+    lineGeo.attributes.position.needsUpdate = true;
+    lineGeo.attributes.color.needsUpdate = true;
+  }
+
+  rebuild(); update();
+
+  /* ---------------- ui ---------------- */
+  const bindSpeed = (id, outId, key)=>{
+    const el = document.getElementById(id), out = document.getElementById(outId);
+    el.addEventListener('input', ()=>{
+      state.speed[key] = +el.value;
+      out.textContent = (+el.value).toFixed(2);
+    });
+    out.textContent = (+el.value).toFixed(2);
+  };
+  bindSpeed('rngXY','outXY','xy');
+  bindSpeed('rngXW','outXW','xw');
+  bindSpeed('rngYW','outYW','yw');
+  bindSpeed('rngZW','outZW','zw');
+
+  const elDist = document.getElementById('rngDist');
+  elDist.addEventListener('input', ()=>{
+    state.dist = +elDist.value;
+    document.getElementById('outDist').textContent = state.dist.toFixed(1);
+  });
+
+  document.querySelectorAll('[data-poly]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('[data-poly]').forEach(x=>x.setAttribute('aria-pressed','false'));
+      b.setAttribute('aria-pressed','true');
+      state.kind = b.dataset.poly;
+      rebuild(); update();
+    });
+  });
+  const btnSpin = document.getElementById('btnSpin');
+  btnSpin.addEventListener('click', ()=>{
+    state.spin = !state.spin;
+    btnSpin.setAttribute('aria-pressed', String(state.spin));
+  });
+  const btnDots = document.getElementById('btnDots');
+  btnDots.addEventListener('click', ()=>{
+    state.dots = !state.dots;
+    btnDots.setAttribute('aria-pressed', String(state.dots));
+    dots.visible = state.dots;
+  });
+  document.getElementById('btnReset').addEventListener('click', ()=>{
+    state.angle = {xy:0,xw:0,yw:0,zw:0};
+    camera.position.set(0,0.6,4.2); controls.target.set(0,0,0); controls.update();
+    update();
+  });
+  document.getElementById('btnShot').addEventListener('click', ()=>{
+    renderer.render(scene, camera);
+    const a = document.createElement('a');
+    a.href = renderer.domElement.toDataURL('image/png');
+    a.download = `tesseract-${state.kind}.png`; a.click();
+    toast(t('saved'));
+  });
+  canvas.addEventListener('dblclick', ()=>{ camera.position.set(0,0.6,4.2); controls.target.set(0,0,0); controls.update(); });
+
+  let frames=0, last=performance.now(), prev=performance.now();
+  const fpsEl = document.getElementById('stFps');
+  function tick(now){
+    requestAnimationFrame(tick);
+    const dt = Math.min(0.05, (now-prev)/1000); prev = now;
+    if(state.spin){
+      for(const k of Object.keys(state.angle)) state.angle[k] += state.speed[k]*dt;
+      update();
+    }
+    controls.update();
+    renderer.render(scene, camera);
+    frames++;
+    if(now-last>500){ fpsEl.textContent = Math.round(frames*1000/(now-last)); frames=0; last=now; }
+  }
+  requestAnimationFrame(tick);
+
+  addEventListener('resize', ()=>{
+    camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  });
+  const onTheme = ()=>{
+    const light = document.documentElement.getAttribute('data-theme')==='light';
+    renderer.setClearColor(light?0xf0f1f9:0x05060c,1);
+    dotMat.opacity = light?0.95:0.95;
+  };
+  new MutationObserver(onTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  onTheme();
+}
+
+let toastTimer;
+function toast(m){ const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1600); }
+
+document.getElementById('btnLang').addEventListener('click', ()=>applyLang(lang==='en'?'ar':'en'));
+document.getElementById('btnTheme').addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+});
+const about = document.getElementById('about');
+document.getElementById('btnAbout').addEventListener('click', ()=>about.classList.add('open'));
+document.getElementById('btnCloseAbout').addEventListener('click', ()=>about.classList.remove('open'));
+about.addEventListener('click', e=>{ if(e.target===about) about.classList.remove('open'); });
+addEventListener('keydown', e=>{ if(e.key==='Escape') about.classList.remove('open'); });
+
+let sl='en', st='dark';
+try{ sl = localStorage.getItem('tess.lang')||'en'; st = localStorage.getItem('tess.theme')||'dark'; }catch(e){}
+applyTheme(st); applyLang(sl);
+</script>
+<script>/* Generic step-by-step solver. Each equation lists variables, one rearrangement per unknown, constants. */
+window.SOLVER=(function(){
+  function fmt(x){ if(!isFinite(x)) return String(x); if(x===0) return '0'; const a=Math.abs(x); if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a)); const m=x/Math.pow(10,e); return m.toPrecision(4).replace(/\.?0+$/,'')+'×10'+String(e).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);} return String(+x.toPrecision(5)); }
+  function pretty(s){ return s.replace(/\*/g,'·').replace(/sqrt\(/g,'√(').replace(/\^2(?![0-9])/g,'²').replace(/\^3(?![0-9])/g,'³').replace(/pi/g,'π'); }
+  function evalExpr(expr,vals){ const names=Object.keys(vals); const fn=new Function(...names,'Math','pi','return ('+expr.replace(/sqrt\(/g,'Math.sqrt(').replace(/\^/g,'**').replace(/\bln\(/g,'Math.log(')+');'); return fn(...names.map(n=>vals[n]),Math,Math.PI); }
+  function subst(expr,vals){ let s=expr; Object.keys(vals).sort((a,b)=>b.length-a.length).forEach(k=>{ s=s.replace(new RegExp('(?<![A-Za-z_])'+k+'(?![A-Za-z_0-9])','g'),'\u0001'+k+'\u0002'); }); Object.keys(vals).forEach(k=>{ s=s.split('\u0001'+k+'\u0002').join('('+fmt(vals[k])+')'); }); return pretty(s); }
+
+  /* ---------- visual simulations driven by the solved numbers ---------- */
+  const VIS={
+   bg(c,W,H){c.fillStyle='#05070f';c.fillRect(0,0,W,H);},
+   label(c,txt,x,y,col){c.fillStyle=col||'#9fb0cf';c.font='12px sans-serif';c.fillText(txt,x,y);},
+   /* two bodies released from rest, moving under their real mutual force (G from V.G) */
+   pair(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const G=V.G||6.6743e-11, m1=V.m1, m2=V.m2, r0=V.r;
+     if(!st.init){ st.init=1; st.x=0; st.v=0; const M=m1+m2; st.tff=Math.PI/2*Math.sqrt(r0*r0*r0/(8*G*M)); st.dt=st.tff/(60*6); st.sim=0; st.cycle=0;}
+     const cycle=7, ph=(t%cycle)/cycle; // rebuild when loop restarts
+     if(Math.floor(t/cycle)!==st.cycle){ st.cycle=Math.floor(t/cycle); st.x=0; st.v=0; st.sim=0; }
+     const target=Math.min(1.02,ph/0.85)*st.tff; let guard=0; while(st.sim<target&&guard++<4000){ const sep=Math.max(r0-st.x,r0*0.02); const a=G*(m1+m2)/(sep*sep); st.v+=a*st.dt; st.x+=st.v*st.dt; st.sim+=st.dt; if(r0-st.x<=r0*0.02){st.sim=target;break;} }
+     const sep=Math.max(r0-st.x,r0*0.02), mt=m1+m2, x1=(m2/mt)*(r0-sep), x2=-(m1/mt)*(r0-sep);
+     const pad=60, sc=(W-2*pad)/r0, cy=H/2, base=pad+ (m2/mt)*0; 
+     const p1=pad+(m1<m2? r0*sc*0:0); // body1 left
+     const X1=pad+ (x1*sc), X2=pad+r0*sc+(x2*sc);
+     const rad=m=>6+4*Math.max(0,Math.log10(Math.max(m,1))/5);
+     c.fillStyle='#38bdf8';c.beginPath();c.arc(X1,cy,rad(m1),0,7);c.fill();
+     c.fillStyle='#fbbf24';c.beginPath();c.arc(X2,cy,rad(m2),0,7);c.fill();
+     const F=V.F, al=Math.min(90,12+10*Math.max(0,Math.log10(Math.abs(F)+1e-30)+30)/3);
+     c.strokeStyle='#ff8a8a';c.lineWidth=3;c.beginPath();c.moveTo(X1+rad(m1)+2,cy);c.lineTo(X1+rad(m1)+2+al,cy);c.moveTo(X2-rad(m2)-2,cy);c.lineTo(X2-rad(m2)-2-al,cy);c.stroke();
+     VIS.label(c,'F = '+fmt(F)+' N on each body (equal and opposite)',14,22);
+     VIS.label(c,'separation '+fmt(sep)+' m   elapsed '+fmt(st.sim)+' s (real time, from rest)',14,H-14);
+   },
+   /* ball dropped with the solved g, real elapsed time */
+   drop(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const g=V.g, T=2.5, tt=(t%(T+1)), tc=Math.min(tt,T);
+     const hmax=0.5*g*T*T, sc=(H-50)/hmax, x0=W/2-40;
+     c.strokeStyle='rgba(255,255,255,.12)';c.beginPath();c.moveTo(x0-70,H-24);c.lineTo(x0+150,H-24);c.stroke();
+     for(let k=0;k<=T+1e-9;k+=0.25){ if(k<=tc){const y=20+0.5*g*k*k*sc; c.fillStyle='rgba(251,191,36,.35)';c.beginPath();c.arc(x0,y,5,0,7);c.fill();}}
+     const y=20+0.5*g*tc*tc*sc; c.fillStyle='#fbbf24';c.beginPath();c.arc(x0,y,9,0,7);c.fill();
+     const v=g*tc; c.strokeStyle='#7fb2ff';c.lineWidth=3;c.beginPath();c.moveTo(x0+16,y);c.lineTo(x0+16,y+Math.min(80,v*sc*0.4*1));c.stroke();
+     VIS.label(c,'g = '+fmt(g)+' m/s²',x0+40,40);VIS.label(c,'time '+tc.toFixed(2)+' s',x0+40,60);VIS.label(c,'fallen '+fmt(0.5*g*tc*tc)+' m',x0+40,80);VIS.label(c,'speed '+fmt(g*tc)+' m/s',x0+40,100);
+     VIS.label(c,'Each faint dot is a quarter second apart: the gaps grow because the speed grows.',14,H-8);
+   },
+   /* circular orbit with real radius, speed and period; 1 animation loop = 1 real period */
+   orbit(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const r=V.r, T=V.T, v=V.v, loop=9, ph=(t%loop)/loop, ang=2*Math.PI*ph;
+     const cx=W/2,cy=H/2,R=Math.min(W,H)*0.38;
+     c.strokeStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+     c.fillStyle='#ffd08a';c.beginPath();c.arc(cx,cy,12,0,7);c.fill();
+     const x=cx+R*Math.cos(ang), y=cy-R*Math.sin(ang);
+     c.strokeStyle='#38bdf8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,R,0,-ang,true);c.stroke();
+     c.fillStyle='#fff';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+     c.strokeStyle='#7fb2ff';c.beginPath();c.moveTo(x,y);c.lineTo(x+40*Math.sin(ang),y+40*Math.cos(ang));c.stroke();
+     if(V.__au){VIS.label(c,'semi-major axis a = '+fmt(r)+' AU',14,22);VIS.label(c,'period T = '+fmt(T)+' years   (one loop = one period)',14,40);VIS.label(c,'elapsed: '+fmt(T*ph)+' years = '+fmt(T*ph*365.25)+' days',14,H-14);}else{VIS.label(c,'radius r = '+fmt(r)+' m',14,22);VIS.label(c,'speed v = '+fmt(v)+' m/s (arrow)',14,40);VIS.label(c,'period T = '+fmt(T)+' s   (one loop = one period)',14,58);
+     VIS.label(c,'elapsed in orbit time: '+fmt(T*ph)+' s',14,H-14);}
+   },
+   /* three launches at 0.8, 1.0, 1.2 times the escape speed, integrated with the real numbers */
+   escape(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const GM=V.G*V.M, r0=V.r, ve=V.v;
+     if(!st.paths){ st.paths=[0.8,1.0,1.2].map(k=>{ let x=r0,y=0,vx=0,vy=k*ve,pts=[]; const T0=2*Math.PI*r0/Math.sqrt(GM/r0), dt=T0/2500; for(let i=0;i<9000;i++){ const rr=Math.hypot(x,y); if(rr<r0*0.98&&i>5)break; const ax=-GM*x/(rr*rr*rr),ay=-GM*y/(rr*rr*rr); vx+=ax*dt/2;vy+=ay*dt/2;x+=vx*dt;y+=vy*dt;const rr2=Math.hypot(x,y);const bx=-GM*x/(rr2*rr2*rr2),by=-GM*y/(rr2*rr2*rr2);vx+=bx*dt/2;vy+=by*dt/2; pts.push([x,y]); } return {k,pts}; }); }
+     const sc=Math.min(W,H)*0.12/r0, cx=W*0.3, cy=H*0.62; 
+     c.fillStyle='#1d4ed8';c.beginPath();c.arc(cx,cy,r0*sc,0,7);c.fill();
+     const cols=['#ef4444','#fbbf24','#34d399']; const prog=((t%8)/8);
+     st.paths.forEach((p,i)=>{ const n=Math.floor(p.pts.length*prog); c.strokeStyle=cols[i];c.lineWidth=2;c.beginPath(); for(let j=0;j<n;j++){const q=p.pts[j];const X=cx+q[0]*sc,Y=cy-q[1]*sc; if(X<0||X>W||Y<0||Y>H)break; j?c.lineTo(X,Y):c.moveTo(X,Y);} c.stroke(); if(n>0){const q=p.pts[n-1]; c.fillStyle=cols[i];c.beginPath();c.arc(cx+q[0]*sc,cy-q[1]*sc,4,0,7);c.fill();} });
+     VIS.label(c,'escape speed = '+fmt(ve)+' m/s',W-250,22);
+     VIS.label(c,'0.8 × v_esc: falls back',W-250,42,cols[0]);VIS.label(c,'1.0 × v_esc: just escapes (parabola)',W-250,60,cols[1]);VIS.label(c,'1.2 × v_esc: leaves with speed to spare',W-250,78,cols[2]);
+   },
+   /* bars comparing two quantities (weights etc.) */
+   bars(c,W,H,t,V,st){
+     VIS.bg(c,W,H); const items=V.__bars||[]; const n=Math.max(items.length,1); const mx=Math.max(...items.map(i=>i[1]),1e-30); const grow=Math.min(1,(t%6)/1.2);
+     const slot=(W-40)/n, bw=Math.min(110,slot*0.55), top=34, lab=62, ch=H-top-lab;
+     c.font='12px sans-serif';
+     items.forEach((it,i)=>{ const x=20+i*slot+(slot-bw)/2, h=ch*(it[1]/mx)*grow; c.fillStyle=it[2]||'#7fb2ff'; c.fillRect(x,top+ch-h,bw,h);
+       c.fillStyle='#e8eefc'; c.textAlign='center'; c.fillText(fmt(it[1])+' '+(it[3]||''),x+bw/2,Math.max(16,top+ch-h-8));
+       const words=String(it[0]).split(' '), maxc=Math.max(10,Math.floor(slot/6.6)); let lines=[],cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>maxc&&cur){lines.push(cur);cur=w;} else cur=(cur+' '+w).trim(); }); if(cur)lines.push(cur);
+       c.fillStyle='#9fb0cf'; lines.slice(0,3).forEach((l,k)=>c.fillText(l,x+bw/2,top+ch+18+k*15)); c.textAlign='left'; });
+     c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.moveTo(14,top+ch);c.lineTo(W-14,top+ch);c.stroke();
+   }
+  };
+  function solve(eq,unk,input){
+    const vals=Object.assign({},eq.consts||{});
+    for(const k of Object.keys(eq.vars)){ if(k===unk) continue; const raw=input[k]; if(raw===undefined||raw===''||isNaN(+raw)) throw new Error('Enter a number for '+eq.vars[k].label+' ('+k+').'); vals[k]=+raw; }
+    const need=eq.vars[unk]; const expr=eq.forms[unk];
+    const res=evalExpr(expr,vals);
+    if(!isFinite(res)||isNaN(res)) throw new Error('No real answer for these values (check zeros and negative numbers under a square root).');
+    return {vals,expr,res,unit:need.unit};
+  }
+  let token=0;
+  function mount(el,eqs,opts){
+    opts=opts||{};
+    el.classList.add('sv');
+    el.innerHTML='<label>Choose the law</label><select class="sv-eq"></select><label>Choose the unknown (what you want to find)</label><select class="sv-un"></select><div class="svg sv-in"></div><div><button class="svb sv-go">Solve step by step</button><button class="svb sv-ex">Fill an example</button></div><div class="sv-out"></div>';
+    const $=s=>el.querySelector(s), selE=$('.sv-eq'), selU=$('.sv-un'), inDiv=$('.sv-in'), out=$('.sv-out');
+    eqs.forEach((q,i)=>{const o=document.createElement('option');o.value=i;o.textContent=q.name;selE.appendChild(o);});
+    function build(){ const q=eqs[selE.value]; selU.innerHTML=''; Object.keys(q.vars).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=q.vars[k].label+' ('+k+')';selU.appendChild(o);}); inputs(); out.innerHTML=''; }
+    function inputs(){ const q=eqs[selE.value], u=selU.value; inDiv.innerHTML=''; Object.keys(q.vars).forEach(k=>{ if(k===u)return; const d=document.createElement('div'); d.innerHTML='<label>'+q.vars[k].label+' ('+k+'), '+q.vars[k].unit+'</label><input data-k="'+k+'" inputmode="decimal" placeholder="e.g. 5.972e24">'; inDiv.appendChild(d); }); }
+    selE.onchange=build; selU.onchange=()=>{inputs();out.innerHTML='';};
+    function read(){ const o={}; inDiv.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value.trim()); return o; }
+    $('.sv-go').onclick=()=>{
+      const q=eqs[selE.value], u=selU.value;
+      try{
+        const r=solve(q,u,read());
+        const known=Object.keys(r.vals).filter(k=>!(q.consts&&k in q.consts)).map(k=>k+' = '+fmt(r.vals[k])+' '+(q.vars[k]?q.vars[k].unit:'')).join(', ');
+        const cs=q.consts?Object.keys(q.consts).map(k=>k+' = '+fmt(q.consts[k])+' '+(q.constUnits&&q.constUnits[k]||'')).join(', '):'';
+        out.innerHTML='<div class="svs"><div class="st">Law</div><div class="ex">'+pretty(q.law)+'</div><div class="st">Given</div><div class="ex">'+known+(cs?'<br>Constants: '+cs:'')+'</div><div class="st">Find</div><div class="ex">'+q.vars[u].label+' ('+u+')</div><div class="st">Rearrange for '+u+'</div><div class="ex">'+u+' = '+pretty(r.expr)+'</div><div class="st">Substitute</div><div class="ex">'+u+' = '+subst(r.expr,r.vals)+'</div><div class="st">Result</div><div class="res">'+u+' = '+fmt(r.res)+' '+r.unit+'</div>'+(q.note?'<div class="st">Note</div><div class="ex" style="font-size:12.5px;font-family:inherit">'+q.note+'</div>':'')+'</div>';
+      if(q.vis){ const cv=document.createElement('canvas'); cv.width=620; cv.height=300; cv.style.cssText='width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);margin-top:10px;display:block'; out.appendChild(cv); setTimeout(()=>{try{cv.scrollIntoView({block:'end'})}catch(e){}},50); const V=Object.assign({},r.vals); V[u]=r.res; if(q.prep) q.prep(V); const tok=++token, c2=cv.getContext('2d'), st={}, t0=performance.now(); (function fr(){ if(tok!==token||!cv.isConnected) return; q.vis(c2,cv.width,cv.height,(performance.now()-t0)/1000,V,st); requestAnimationFrame(fr); })(); }
+      }catch(e){ out.innerHTML='<div class="err">'+e.message+'</div>'; }
+    };
+    $('.sv-ex').onclick=()=>{ const q=eqs[selE.value]; const ex=q.ex||{}; if(ex.unknown){selU.value=ex.unknown;inputs();} inDiv.querySelectorAll('input').forEach(i=>{ if(ex.vals&&ex.vals[i.dataset.k]!==undefined) i.value=ex.vals[i.dataset.k];}); $('.sv-go').click(); };
+    build();
+    return {solve:(i,u,inp)=>solve(eqs[i],u,inp),select:(i,u)=>{selE.value=i;build();if(u){selU.value=u;inputs();}},read,fmt};
+  }
+  return {mount,solve,fmt,evalExpr,VIS};
+})();
+</script>
+<script>(function(){ const VIS=window.SOLVER.VIS;
+const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);};
+/* real counting on the vertex set {0,1}^n: a k-face = choice of k free axes and a fixed value for every other axis */
+function counts(n){const f=[];for(let k=0;k<=n;k++){let c=0;const axes=[];(function pick(start,left,chosen){if(left===0){c+=Math.pow(2,n-k);return;}for(let a=start;a<n;a++)pick(a+1,left-1,chosen.concat(a));})(0,k,[]);f.push(c);}return f;}
+function edgesDrawn(n){let e=0;const N=1<<n;for(let a=0;a<N;a++)for(let i=0;i<n;i++){const b=a^(1<<i);if(b>a)e++;}return e;}
+function cube(cv,W,H,t,n,st,note){
+  VIS.bg(cv,W,H);const N=1<<n,S=Math.min(W,H)*(0.42/Math.max(1,Math.sqrt(n)*0.55+0.2));
+  const u=[];for(let i=0;i<n;i++){const a=Math.PI*i/n+0.6*Math.sin(t*0.5+i)*0.25+t*0.15;u.push([Math.cos(a),Math.sin(a)*0.9]);}
+  const P=[];for(let v=0;v<N;v++){let x=0,y=0;for(let i=0;i<n;i++){const b=(v>>i&1)-0.5;x+=b*u[i][0];y+=b*u[i][1];}P.push([W/2+x*S*1.2,H/2+y*S*1.2]);}
+  cv.lineWidth=1.6;let drawn=0;for(let v=0;v<N;v++)for(let i=0;i<n;i++){const w=v^(1<<i);if(w>v){drawn++;cv.strokeStyle='hsla('+(i*360/n)+',75%,62%,.85)';cv.beginPath();cv.moveTo(P[v][0],P[v][1]);cv.lineTo(P[w][0],P[w][1]);cv.stroke();}}
+  cv.fillStyle='#fff';for(const p of P){cv.beginPath();cv.arc(p[0],p[1],3,0,7);cv.fill();}
+  VIS.label(cv,n+'-cube: '+N+' corners, '+drawn+' edges drawn',14,22);if(note)VIS.label(cv,note,14,H-10);
+}
+/* tesseract (+-1)^4 turned in the XW plane, perspective scale s = d/(d-w), then drawn flat */
+function tess(cv,W,H,t,V){
+  VIS.bg(cv,W,H);const d=Math.max(2.2,V.d||3),SC=Math.min(W,H)*0.40/(1.75*(d/(d-Math.SQRT2))),th=(t*0.6)%(2*Math.PI),c=Math.cos(th),s=Math.sin(th),pts=[];
+  for(let v=0;v<16;v++){let x=(v&1?1:-1),y=(v&2?1:-1),z=(v&4?1:-1),w=(v&8?1:-1);const x2=x*c-w*s,w2=x*s+w*c;const k=d/(d-w2);const X=x2*k,Y=y*k,Z=z*k;const ca=Math.cos(0.7),sa=Math.sin(0.7);const X2=X*ca+Z*sa,Z2=-X*sa+Z*ca;pts.push([W/2+(X2+0.35*Y*0.0)*SC,H/2-(Y+Z2*0.35)*SC,k]);}
+  cv.lineWidth=1.6;for(let v=0;v<16;v++)for(let i=0;i<4;i++){const w=v^(1<<i);if(w>v){cv.strokeStyle='hsla('+(i*90)+',75%,62%,.85)';cv.beginPath();cv.moveTo(pts[v][0],pts[v][1]);cv.lineTo(pts[w][0],pts[w][1]);cv.stroke();}}
+  cv.fillStyle='#fff';for(const p of pts){cv.beginPath();cv.arc(p[0],p[1],2+p[2],0,7);cv.fill();}
+  const x0=Math.cos(th)-Math.sin(th),w0=Math.sin(th)+Math.cos(th);
+  VIS.label(cv,'eye distance d = '+V.d+'  turning angle '+(th*180/Math.PI).toFixed(0)+'°',14,22);
+  VIS.label(cv,'corner (1,1,1,1): w = '+w0.toFixed(3)+', scale d/(d−w) = '+(d/(d-w0)).toFixed(3),14,H-10);
+}
+const bars=(items)=>(cv,W,H,t,V,st)=>{V.__bars=items(V);VIS.bars(cv,W,H,t,V,st);};
+window.TESS={C,counts,edgesDrawn,cube};window.TESS_CUBE=cube;
+window.TESS_EQS=[
+ {name:'Corners of an n-cube: V = 2^n',law:'V = 2^n',vars:{V:{label:'Number of corners',unit:''},n:{label:'Dimension n',unit:''}},forms:{V:'2^n',n:'ln(V)/ln(2)'},ex:{unknown:'V',vals:{n:4}},note:'Each of the n coordinates is 0 or 1 independently. The tesseract has 16.',vis:(cv,W,H,t,V,st)=>cube(cv,W,H,t,Math.max(1,Math.min(7,Math.round(V.n||4))),st,'')},
+ {name:'Hypervolume of a tesseract: H = a⁴',law:'H = a^4',vars:{H:{label:'Hypervolume (4D volume)',unit:'units⁴'},a:{label:'Edge length',unit:'units'}},forms:{H:'a^4',a:'H^(1/4)'},ex:{unknown:'H',vals:{a:2}},note:'The 4D analogue of area a² and volume a³. A tesseract of edge 2 has hypervolume 16.',vis:bars(V=>[['Hypervolume a⁴',V.H,'#a78bfa','units⁴'],['Edge a',V.a,'#5eead4','units']])},
+ {name:'Boundary of a tesseract: B = 8a³',law:'B = 8*a^3',vars:{B:{label:'Total volume of its 8 cubic cells',unit:'units³'},a:{label:'Edge length',unit:'units'}},forms:{B:'8*a^3',a:'(B/8)^(1/3)'},ex:{unknown:'B',vals:{a:2}},note:'The 3D surface of a tesseract is 8 cubes, each of volume a³. Edge 2 gives 64.',vis:bars(V=>[['Boundary 8a³',V.B,'#fbbf24','units³'],['One cell a³',V.B/8,'#5eead4','units³']])},
+ {name:'Longest diagonal of an n-cube: D = a√n',law:'D = a*sqrt(n)',vars:{D:{label:'Corner-to-opposite-corner distance',unit:'units'},a:{label:'Edge length',unit:'units'},n:{label:'Dimension n',unit:''}},forms:{D:'a*sqrt(n)',a:'D/sqrt(n)',n:'(D/a)^2'},ex:{unknown:'D',vals:{a:2,n:4}},note:'Pythagoras in n dimensions. For n = 4 the diagonal is exactly 2a. For n = 3 it is the familiar a√3.',vis:(cv,W,H,t,V,st)=>cube(cv,W,H,t,Math.max(1,Math.min(7,Math.round(V.n||4))),st,'longest diagonal = a·√n = '+(V.D||0).toPrecision(4))},
+ {name:'Perspective in the fourth coordinate: s = d / (d − w)',law:'s = d/(d-w)',vars:{s:{label:'Scale of the shadow of a corner',unit:''},d:{label:'Eye distance (greater than 2 to see the whole tesseract)',unit:'units'},w:{label:'Fourth coordinate of the corner',unit:'units'}},forms:{s:'d/(d-w)',d:'s*w/(s-1)',w:'d*(1-1/s)'},ex:{unknown:'s',vals:{d:3,w:1}},note:'A corner nearer the eye in w is enlarged, one farther is shrunk. The picture turns the tesseract in the XW plane with your eye distance.',vis:(cv,W,H,t,V,st)=>tess(cv,W,H,t,{d:V.d})}
+];})();
+</script>
+<script>(function(){
+const $=id=>document.getElementById(id);
+const s={n:4};let raf=0,t0=performance.now();
+const F=x=>Math.abs(x)<1e-9?'0':(+x.toPrecision(5)).toString();
+function upd(){
+  const c=window.TESS.counts(s.n),C=window.TESS.C,n=s.n;
+  $('o1n').textContent='n = '+n;$('o1v').textContent=c[0];$('o1e').textContent=window.TESS.edgesDrawn(n);$('o1f').textContent=n>=2?c[2]:'none';$('o1c').textContent=n>=3?c[3]:'none';
+  const alt=c.slice(0,n).reduce((a,x,k)=>a+(k%2?-x:x),0),exp=1+(n%2?1:-1)*(-1)*(-1)*1;
+  const expected=1+Math.pow(-1,n-1);
+  const ok=c[1]===n*Math.pow(2,n-1)&&c[0]===Math.pow(2,n)&&c[2]===C(n,2)*Math.pow(2,Math.max(0,n-2));
+  $('o1note').textContent='Check: edges counted in the drawing = '+c[1]+' = n \u00b7 2^(n\u22121) = '+n+' \u00d7 '+Math.pow(2,n-1)+(ok?' (the formulas agree with the count).':' (MISMATCH)')+' Alternating sum of the parts (corners \u2212 edges + faces \u2212 ...) = '+alt+', expected '+expected+'.';
+}
+function loop(){if(!$('lab').classList.contains('open')||!$('p1').classList.contains('on')){raf=0;return;}const c=$('c1');window.TESS_CUBE(c.getContext('2d'),c.width,c.height,(performance.now()-t0)/1000,s.n,{},'');raf=requestAnimationFrame(loop);}
+function start(){upd();if(!raf)raf=requestAnimationFrame(loop);}
+$('s1n').oninput=e=>{s.n=+e.target.value;upd()};
+function sync(){$('s1n').value=s.n;}
+document.querySelectorAll('#p1 .pill').forEach(b=>b.onclick=()=>{s.n=+b.dataset.kk;sync();upd();});
+function solved(){
+  const c=window.TESS.counts(4),a=2,H=Math.pow(a,4),B=8*Math.pow(a,3),D=a*Math.sqrt(4);
+  const x=Math.cos(Math.PI/4)-Math.sin(Math.PI/4),w=Math.sin(Math.PI/4)+Math.cos(Math.PI/4),d=3,s0=d/(d-1),s1=d/(d-w);
+  $('sp1').innerHTML='<h3 style="font-size:16px">Problem 1: a tesseract of edge 2</h3>'+
+   '<p><b>Given:</b> n = 4, edge a = 2.</p><p><b>Find:</b> the parts, the hypervolume, the boundary volume and the longest diagonal.</p>'+
+   '<div class="law">corners 2<sup>4</sup> = <b>'+c[0]+'</b>; edges 4 &times; 2<sup>3</sup> = <b>'+c[1]+'</b>; squares C(4,2) &times; 2<sup>2</sup> = <b>'+c[2]+'</b>; cubes C(4,3) &times; 2 = <b>'+c[3]+'</b></div>'+
+   '<div class="law">H = a<sup>4</sup> = 2<sup>4</sup> = <b>'+H+'</b> units&#8308;; B = 8a<sup>3</sup> = 8 &times; 8 = <b>'+B+'</b> units&sup3;</div>'+
+   '<div class="law">D = a&radic;n = 2 &times; &radic;4 = <b>'+D+'</b> units</div>'+
+   '<p>Check: corners &minus; edges + faces &minus; cells = '+(c[0]-c[1]+c[2]-c[3])+', as it must be for the boundary of a 4D solid.</p><div class="row"><button class="pill" id="sp1go">Show it</button></div>';
+  $('sp2').innerHTML='<h3 style="font-size:16px">Problem 2: the shadow of one corner</h3>'+
+   '<p><b>Given:</b> the corner (1, 1, 1, 1), eye distance d = 3, then the shape turned 45&deg; in the XW plane.</p><p><b>Find:</b> the scale of the shadow before and after the turn.</p>'+
+   '<div class="law">before: w = 1, s = d/(d &minus; w) = 3/(3 &minus; 1) = <b>'+F(s0)+'</b></div>'+
+   '<div class="law">after: x&prime; = x cos&theta; &minus; w sin&theta; = <b>'+F(x)+'</b>; w&prime; = x sin&theta; + w cos&theta; = &radic;2 = <b>'+F(w)+'</b></div>'+
+   '<div class="law">s = 3/(3 &minus; '+F(w)+') = <b>'+F(s1)+'</b></div>'+
+   '<p>The corner came closer to the eye in the fourth direction, so its shadow grew from '+F(s0)+' to '+F(s1)+'. The distance from the origin stays 2 because a turn keeps lengths.</p><div class="row"><button class="pill" id="sp2go">Show the cube</button></div>';
+  $('sp1go').onclick=()=>{s.n=4;sync();document.querySelector('[data-pane=p1]').click();};
+  $('sp2go').onclick=()=>{s.n=4;sync();document.querySelector('[data-pane=p1]').click();};
+}
+document.querySelectorAll('#lab .tab[data-pane]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#lab .tab[data-pane]').forEach(t=>t.setAttribute('aria-pressed',t===b));
+  document.querySelectorAll('#lab .pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.pane));
+  if(b.dataset.pane==='p1')start();if(b.dataset.pane==='p2')solved();if(b.dataset.pane==='p3'&&!window.__sv){window.__sv=SOLVER.mount($('svbox'),window.TESS_EQS);}
+});
+const open=()=>{$('lab').classList.add('open');start();};
+$('btnLearn').onclick=open;$('labClose').onclick=()=>$('lab').classList.remove('open');
+$('lab').addEventListener('click',e=>{if(e.target.id==='lab')$('lab').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lab').classList.remove('open')});
+})();
+</script>
+<a id="colablink" href="https://colab.research.google.com/drive/1n89htFpJdLe22e8CZZw83FQfmm3ofnFD" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

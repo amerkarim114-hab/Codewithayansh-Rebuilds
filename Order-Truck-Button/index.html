@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animated Order Button | AMER KARIM</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0b1220;font-family:system-ui}
+.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}.hint{position:fixed;top:14px;width:100%;text-align:center;font-size:13px;color:#99a;z-index:5}
+</style></head><body><style>body{background:#0b1220;display:grid;place-items:center}.card{width:min(560px,92vw);height:340px;background:#fff;border-radius:24px;display:grid;place-items:center;margin-top:40px}
+h1{position:fixed;top:48px;width:100%;text-align:center;color:#fff;font-size:34px;margin:0}h1 b{color:#1fe03a}
+.order{position:relative;width:320px;height:80px;border:0;border-radius:40px;background:#111827;color:#fff;font-size:22px;font-weight:700;cursor:pointer;overflow:hidden;outline:0}
+.order .txt{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .3s,transform .3s}
+.order .box{position:absolute;left:14px;top:28px;width:24px;height:24px;background:#fbbf24;border-radius:4px;opacity:0}
+.road{position:absolute;left:0;right:0;top:39px;border-top:3px dashed #fff;opacity:0}
+.truck{position:absolute;left:-90px;top:20px;width:80px;height:40px;opacity:0}.truck i{position:absolute;left:0;top:0;width:56px;height:40px;background:#fff;border-radius:6px}.truck u{position:absolute;right:0;top:10px;width:26px;height:30px;background:#ef4444;border-radius:4px 10px 4px 4px}.truck s{position:absolute;bottom:-5px;width:14px;height:14px;background:#374151;border:3px solid #fff;border-radius:50%}
+.done{position:absolute;inset:0;display:grid;place-items:center;color:#1fe03a;font-size:22px;font-weight:700;opacity:0;transform:translateY(20px);transition:.4s}
+.order.go .txt{opacity:0;transform:translateY(-20px)}.order.go .box{animation:bx 1.2s forwards}.order.go .road{animation:rd 3.4s forwards}.order.go .truck{animation:tr 3.4s 1s cubic-bezier(.5,0,.5,1) forwards}.order.fin .done{opacity:1;transform:none}.order.fin .truck{opacity:0!important}@keyframes dn{0%,50%{opacity:0;transform:translateY(20px)}56%,92%{opacity:1;transform:none}100%{opacity:0}}
+.order.go .truck,.order.go .road{}
+@keyframes bx{0%{opacity:1;transform:translateX(0)}60%{opacity:1;transform:translateX(70px)}100%{opacity:0;transform:translateX(80px)}}
+@keyframes rd{0%{opacity:0}10%{opacity:1}90%{opacity:1}100%{opacity:0}}
+@keyframes tr{0%{opacity:1;left:-90px}90%{opacity:1;left:330px}100%{opacity:0;left:340px}}</style><div class="brand">AMER KARIM</div><div class="credit">Idea: Codewithayansh (Facebook reel). Code written by Amer Karim.</div><h1><b>Animated</b> Order Button</h1><div class="hint" style="top:100px">Click the button to place the order.</div><div class="card"><button class="order" id="b"><span class="txt">Place Order</span><span class="box"></span><span class="road"></span><span class="truck"><i></i><u></u><s style="left:8px"></s><s style="left:48px"></s></span><span class="done">Order placed &#10003;</span></button></div>
+<script>const b=document.getElementById('b');b.onclick=()=>{if(b.classList.contains('go'))return;b.classList.add('go');setTimeout(()=>b.classList.add('fin'),4500);setTimeout(()=>b.classList.remove('go','fin'),9000)};if(location.search.includes('go'))b.click();</script></body></html>

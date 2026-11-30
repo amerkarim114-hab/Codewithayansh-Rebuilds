@@ -14,4 +14,5 @@ var nav=document.getElementById('nav'),bg=document.getElementById('burger');
 bg.onclick=function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 nav.addEventListener('click',function(){nav.classList.remove('open')});
 render();
+var cp=document.getElementById('copy');if(cp)cp.onclick=function(){var t='amerkarimahmed114@gmail.com';var d=function(){cp.textContent='اتنسخ ✓';setTimeout(function(){cp.textContent='انسخ الإيميل'},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){prompt('انسخ الإيميل',t)})}else{prompt('انسخ الإيميل',t)}};
 })();

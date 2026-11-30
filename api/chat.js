@@ -2,13 +2,14 @@
 // Amer Bot backend. The API key lives only in the Vercel env var GROQ_API_KEY.
 const SITE = require('./_site.json');
 const ALLOWED = ['https://eng-amer-karim.vercel.app', 'https://amerkarim114-hab.github.io'];
-const MODELS = [process.env.GROQ_MODEL, 'llama-3.1-8b-instant', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile'].filter(Boolean);
+const MODELS = [process.env.GROQ_MODEL, 'llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant', 'qwen/qwen3-32b'].filter(Boolean);
+const dead = new Map(); // model -> time until which to skip it
 const hits = new Map(); // best-effort per-instance limiter
 function limited(ip) {
   const now = Date.now(), w = hits.get(ip) || [];
   const recent = w.filter(t => now - t < 3600e3);
   const lastMin = recent.filter(t => now - t < 60e3).length;
-  if (lastMin >= 8 || recent.length >= 60) { hits.set(ip, recent); return true; }
+  if (lastMin >= 20 || recent.length >= 300) { hits.set(ip, recent); return true; }
   recent.push(now); hits.set(ip, recent);
   if (hits.size > 5000) hits.clear();
   return false;
@@ -33,27 +34,38 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
   if (!body || typeof body !== 'object' || body.website) return send(res, 400, { error: 'bad' });
-  const m = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
-  if (!m.length || m.some(x => !x || (x.role !== 'user' && x.role !== 'assistant') || typeof x.content !== 'string' || !x.content.trim() || x.content.length > 600)) return send(res, 400, { error: 'bad' });
+  const m = Array.isArray(body.messages) ? body.messages.slice(-24) : [];
+  if (!m.length || m.some(x => !x || (x.role !== 'user' && x.role !== 'assistant') || typeof x.content !== 'string' || !x.content.trim() || x.content.length > 1500)) return send(res, 400, { error: 'bad' });
   if (m[m.length - 1].role !== 'user') return send(res, 400, { error: 'bad' });
   const msgs = [{ role: 'system', content: SITE.system }].concat(m.map(x => ({ role: x.role, content: x.content })));
   try {
-    let r;
-    for (const model of MODELS) {
-      r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-        body: JSON.stringify({ model, messages: msgs, temperature: 0.5, max_tokens: 500 }),
-        signal: AbortSignal.timeout(20000)
-      });
-      if (r.status !== 404 && r.status !== 400) break;
+    let r = null, lastStatus = 0;
+    const deadline = Date.now() + 24000;
+    const now = Date.now();
+    let order = MODELS.filter(x => !(dead.get(x) > now));
+    if (!order.length) order = MODELS.slice();
+    for (const model of order) {
+      const left = deadline - Date.now();
+      if (left < 2500) break;
+      try {
+        r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify({ model, messages: msgs, temperature: 0.5, max_tokens: 1000 }),
+          signal: AbortSignal.timeout(Math.min(12000, left))
+        });
+      } catch (e) { r = null; dead.set(model, Date.now() + 60e3); continue; }
+      lastStatus = r.status;
+      if (r.ok) {
+        const j0 = await r.json().catch(() => null);
+        const c0 = j0 && ((j0.choices || [])[0] || {}).message;
+        const t0 = c0 && typeof c0.content === 'string' ? c0.content.replace(/<think>[\s\S]*?<\/think>/g, '').trim() : '';
+        if (t0) return send(res, 200, { reply: t0.slice(0, 4000), model });
+        dead.set(model, Date.now() + 60e3); continue;
+      }
+      if (r.status === 401 || r.status === 403) return send(res, 502, { error: 'upstream', status: r.status });
+      dead.set(model, Date.now() + (r.status === 429 ? 45e3 : r.status === 404 || r.status === 400 ? 600e3 : 60e3));
     }
-    if (r.status === 429) return send(res, 503, { error: 'busy' });
-    if (!r.ok) return send(res, 502, { error: 'upstream', status: r.status });
-    const j = await r.json();
-    const text = (((j.choices || [])[0] || {}).message || {}).content;
-    const tx = typeof text === 'string' ? text.trim() : '';
-    if (!tx) return send(res, 502, { error: 'empty' });
-    return send(res, 200, { reply: tx.slice(0, 2000) });
+    return send(res, 503, { error: lastStatus === 429 || lastStatus === 0 ? 'busy' : 'upstream', status: lastStatus });
   } catch (e) { return send(res, 502, { error: 'upstream' }); }
 };

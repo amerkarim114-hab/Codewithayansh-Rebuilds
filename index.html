@@ -7,7 +7,7 @@
 <meta name="description" content="Eng. Amer Karim | بشمهندس عامر كريم: الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim). موقعي الشخصي. أنا، أهلي وصحابي وأحبابي، وعالمي، ومعاهم 500 مشروع كامل شغال: ألعاب وتجارب علمية وأدوات وتصميمات.">
 <meta name="author" content="Eng. Amer Karim">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://eng-amer-karim.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a1128">
 <meta name="color-scheme" content="dark">
@@ -31,6 +31,7 @@
 <meta name="twitter:image" content="https://eng-amer-karim.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Eng. Amer Karim","alternateName":["موقع بشمهندس عامر كريم","بشمهندس عامر كريم","Eng Amer Karim","Amer Karim","عامر كريم"],"url":"https://eng-amer-karim.vercel.app/","image":"https://eng-amer-karim.vercel.app/amer.jpg","inLanguage":"ar"},{"@type":"Person","name":"Eng. Amer Karim","alternateName":["بشمهندس عامر كريم","Eng Amer Karim","Eng. Amer Karim","Amer Karim","عامر كريم","م. عامر كريم","موقع بشمهندس عامر كريم"],"givenName":"Amer","familyName":"Karim","honorificPrefix":"Eng.","image":"https://eng-amer-karim.vercel.app/amer.jpg","mainEntityOfPage":"https://eng-amer-karim.vercel.app/","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://www.youtube.com/@Elfolazy","https://www.facebook.com/profile.php?id=61578585251102"],"description":"موقع شخصي لعامر كريم: مطوّر مشاريع ويب من مصر."}]}</script>
 </head>
@@ -38,13 +39,15 @@
 <a class="skip" href="#projects">تخطي إلى المشاريع</a>
 <header class="top" id="top">
 <a class="brand" href="#home" aria-label="Eng. Amer Karim"><span class="logo"><img src="amer.jpg" alt="Eng. Amer Karim" width="36" height="36"></span><span>Eng. Amer Karim</span></a>
+<button id="theme" type="button" aria-pressed="false" aria-label="تبديل الوضع الداكن والفاتح" title="الوضع الفاتح / الداكن">☀</button>
 <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
 <nav id="nav" aria-label="التنقل الرئيسي">
-<a href="#about">عني</a><a href="#people">ناسي</a><a href="#world">عالمي</a><a href="#projects">مشاريعي</a><a href="#contact">تواصل</a><a href="#words">كلمة</a>
+<a href="#about">عني</a><a href="#people">ناسي</a><a href="#world">عالمي</a><a href="#projects">مشاريعي</a><a href="#lab">المعمل</a><a href="#journey">رحلتي</a><a href="#contact">تواصل</a><a href="#words">كلمة</a>
 </nav>
 </header>
 <main>
 <section class="hero" id="home">
+<canvas id="bg3d" aria-hidden="true"></canvas>
 <div class="glow"></div>
 <p class="hello">أهلًا بيك في عالمي</p>
 <h1><span class="en">Eng. Amer Karim</span><small>موقع بشمهندس عامر كريم</small></h1>
@@ -52,8 +55,8 @@
 <div class="cta"><a class="btn pri" href="#projects">شوف مشاريعي</a><a class="btn" href="#about">اعرفني</a></div>
 <ul class="stats" aria-label="أرقام">
 <li><b data-n="500">500</b><span>مشروع شغال</span></li>
-<li><b>7</b><span>أنواع من التجارب</span></li>
-<li><b>100%</b><span>اتعمل بإيدي</span></li>
+<li><b data-n="7">7</b><span>أنواع من التجارب</span></li>
+<li><b data-n="113">113</b><span>تجربة علمية</span></li>
 </ul>
 </section>
 
@@ -112,13 +115,38 @@
 </section>
 
 
+<section class="sec" id="lab" aria-labelledby="lab-h">
+<h2 id="lab-h">معمل صغير</h2>
+<p class="sub">محاكاة حية بتشتغل قدامك: بندول مزدوج. حرّك الجاذبية وشوف الفوضى.</p>
+<div class="lab"><canvas id="pend" width="440" height="440" role="img" aria-label="محاكاة بندول مزدوج متحركة"></canvas>
+<div><div class="ctl"><button class="btn sm pri" id="pp" type="button" aria-pressed="false">وقّف</button><button class="btn sm" id="pr" type="button">إعادة</button></div>
+<div class="ctl"><label>الجاذبية <input id="pg" type="range" min="2" max="20" step="0.5" value="9.8"></label><label>الاحتكاك <input id="pd" type="range" min="0" max="0.05" step="0.005" value="0"></label></div>
+<p class="read" id="pread" aria-live="off"></p>
+<p><a class="btn sm" href="Double-Pendulum/">افتح المشروع الكامل ←</a></p></div></div>
+</section>
+
+<section class="sec alt" id="journey" aria-labelledby="jr-h">
+<h2 id="jr-h">رحلتي مع المشاريع</h2>
+<p class="sub">محطات حقيقية بس.</p>
+<ol class="tl">
+<li><b>قناة الفولازي على يوتيوب</b><p>قناتي: <a href="https://www.youtube.com/@Elfolazy" rel="noopener noreferrer" target="_blank">youtube.com/@Elfolazy</a></p></li>
+<li><b>500 مشروع ويب</b><p>ألعاب وتجارب علمية وأدوات وتصميمات وخوارزميات، كل واحد صفحة شغالة بذاتها.</p></li>
+<li><time datetime="2026-11-30">30 نوفمبر 2026</time><b>الموقع نزل بدومينه</b><p>كل المشاريع اتجمعت في مكان واحد على eng-amer-karim.vercel.app.</p></li>
+<li><time datetime="2026-11-30">30 نوفمبر 2026</time><b>الموقع اتسجل في جوجل</b><p>خريطة الموقع اتبعتت في Google Search Console.</p></li>
+<li><time datetime="2026-11-30">30 نوفمبر 2026</time><b>15 مشروع علمي ثلاثي الأبعاد اتطوّروا</b><p>سياسة أمان وتوثيق ووصف لكل واحد منهم.</p></li>
+</ol>
+</section>
+
+<section class="sec" id="qod" aria-labelledby="q-h"><h2 id="q-h">جملة هندسية النهارده</h2>
+<figure class="qd"><blockquote id="qtext"></blockquote><small id="qdate"></small></figure></section>
+
 <section class="sec alt" id="contact">
 <h2>تواصل معايا</h2>
 <p class="sub">أي فكرة أو سؤال أو مجرد سلام. أنا بقرأ كل رسالة.</p>
 <div class="contact">
 <a class="ccard yt" href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener me"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.4 3.1z"/></svg></span><span class="ct"><small>قناتي على يوتيوب</small><b>الفولازي</b><em class="en">@Elfolazy</em></span><span class="go" aria-hidden="true">←</span></a>
 <a class="ccard fb" href="https://www.facebook.com/profile.php?id=61578585251102" target="_blank" rel="noopener me"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></span><span class="ct"><small>صفحتي على فيسبوك</small><b>ÀMĘR ẞèñ KÂRìM</b><em>تابعني وكلمني</em></span><span class="go" aria-hidden="true">←</span></a>
-<div class="ccard ml"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="ct"><small>البريد الإلكتروني</small><b class="en mail">amerkarimahmed114@gmail.com</b><span class="act"><a class="btn pri sm" id="mailbtn" href="mailto:amerkarimahmed114@gmail.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%84%D9%80%20Eng.%20Amer%20Karim&amp;body=%D8%A7%D9%86%D8%A7%20%D8%B4%D9%88%D9%81%D8%AA%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%83%20%D9%88%D8%AD%D8%A8%D9%8A%D8%AA%D9%87%20%D8%AC%D8%AF%D8%A7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%AA%D8%B9%D8%B1%D9%81%20%D8%B9%D9%84%D9%8A%D9%83%20%D9%85%D9%86%20%D8%AE%D9%84%D8%A7%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%D9%86%D9%83%0A%0A">ابعتلي رسالة</a><button class="btn sm" id="copy" type="button">انسخ الإيميل</button></span></span></div>
+<div class="ccard ml"><span class="cic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></span><span class="ct"><small>البريد الإلكتروني</small><b class="en mail">amerkarimahmed114@gmail.com</b><span class="act"><a class="btn sm" href="Eng-Amer-Karim-CV.pdf" download>حمّل السيرة الذاتية (PDF)</a> <a class="btn pri sm" id="mailbtn" href="mailto:amerkarimahmed114@gmail.com?subject=%D8%B1%D8%B3%D8%A7%D9%84%D8%A9%20%D9%84%D9%80%20Eng.%20Amer%20Karim&amp;body=%D8%A7%D9%86%D8%A7%20%D8%B4%D9%88%D9%81%D8%AA%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A8%D8%AA%D8%A7%D8%B9%D9%83%20%D9%88%D8%AD%D8%A8%D9%8A%D8%AA%D9%87%20%D8%AC%D8%AF%D8%A7%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%AA%D8%B9%D8%B1%D9%81%20%D8%B9%D9%84%D9%8A%D9%83%20%D9%85%D9%86%20%D8%AE%D9%84%D8%A7%D9%84%20%D8%A7%D9%84%D9%84%D9%8A%D9%86%D9%83%0A%0A">ابعتلي رسالة</a><button class="btn sm" id="copy" type="button">انسخ الإيميل</button></span></span></div>
 </div>
 </section>
 

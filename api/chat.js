@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
   if (m[m.length - 1].role !== 'user') return send(res, 400, { error: 'bad' });
   const msgs = [{ role: 'system', content: SITE.system }].concat(m.map(x => ({ role: x.role, content: x.content })));
   try {
-    let r = null, lastStatus = 0;
+    let r = null, lastStatus = 0; const tried = [];
     const deadline = Date.now() + 24000;
     const now = Date.now();
     let order = MODELS.filter(x => !(dead.get(x) > now));
@@ -51,21 +51,21 @@ module.exports = async (req, res) => {
         r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-          body: JSON.stringify({ model, messages: msgs, temperature: 0.5, max_tokens: 1000 }),
+          body: JSON.stringify(Object.assign({ model, messages: msgs, temperature: 0.5, max_tokens: 1500 }, /gpt-oss/.test(model) ? { reasoning_effort: 'low' } : {}, /qwen/.test(model) ? { reasoning_effort: 'none' } : {})),
           signal: AbortSignal.timeout(Math.min(12000, left))
         });
       } catch (e) { r = null; dead.set(model, Date.now() + 60e3); continue; }
-      lastStatus = r.status;
+      lastStatus = r.status; tried.push(model.split('/').pop() + ':' + r.status);
       if (r.ok) {
         const j0 = await r.json().catch(() => null);
         const c0 = j0 && ((j0.choices || [])[0] || {}).message;
         const t0 = c0 && typeof c0.content === 'string' ? c0.content.replace(/<think>[\s\S]*?<\/think>/g, '').trim() : '';
         if (t0) return send(res, 200, { reply: t0.slice(0, 4000), model });
-        dead.set(model, Date.now() + 60e3); continue;
+        tried.push(model.split('/').pop() + ':empty'); continue;
       }
       if (r.status === 401 || r.status === 403) return send(res, 502, { error: 'upstream', status: r.status });
       dead.set(model, Date.now() + (r.status === 429 ? 45e3 : r.status === 404 || r.status === 400 ? 600e3 : 60e3));
     }
-    return send(res, 503, { error: lastStatus === 429 || lastStatus === 0 ? 'busy' : 'upstream', status: lastStatus });
+    return send(res, 503, { error: lastStatus === 429 || lastStatus === 0 ? 'busy' : 'upstream', status: lastStatus, tried });
   } catch (e) { return send(res, 502, { error: 'upstream' }); }
 };

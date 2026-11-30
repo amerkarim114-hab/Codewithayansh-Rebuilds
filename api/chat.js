@@ -1,8 +1,8 @@
 'use strict';
-// Amer Bot backend. The API key lives only in the Vercel env var GEMINI_API_KEY.
+// Amer Bot backend. The API key lives only in the Vercel env var GROQ_API_KEY.
 const SITE = require('./_site.json');
 const ALLOWED = ['https://eng-amer-karim.vercel.app', 'https://amerkarim114-hab.github.io'];
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
 const hits = new Map(); // best-effort per-instance limiter
 function limited(ip) {
   const now = Date.now(), w = hits.get(ip) || [];
@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return send(res, 405, { error: 'method' });
   const origin = req.headers.origin;
   if (!origin || !ALLOWED.includes(origin)) return send(res, 403, { error: 'origin' });
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.GROQ_API_KEY;
   if (!key) return send(res, 503, { error: 'not_configured' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
   if (limited(ip)) return send(res, 429, { error: 'rate' });
@@ -36,20 +36,20 @@ module.exports = async (req, res) => {
   const m = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
   if (!m.length || m.some(x => !x || (x.role !== 'user' && x.role !== 'assistant') || typeof x.content !== 'string' || !x.content.trim() || x.content.length > 600)) return send(res, 400, { error: 'bad' });
   if (m[m.length - 1].role !== 'user') return send(res, 400, { error: 'bad' });
-  const contents = m.map(x => ({ role: x.role === 'user' ? 'user' : 'model', parts: [{ text: x.content }] }));
+  const msgs = [{ role: 'system', content: SITE.system }].concat(m.map(x => ({ role: x.role, content: x.content })));
   try {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODEL) + ':generateContent', {
+    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SITE.system }] }, contents, generationConfig: { temperature: 0.5, maxOutputTokens: 500 } }),
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({ model: MODEL, messages: msgs, temperature: 0.5, max_tokens: 500 }),
       signal: AbortSignal.timeout(20000)
     });
     if (r.status === 429) return send(res, 503, { error: 'busy' });
     if (!r.ok) return send(res, 502, { error: 'upstream' });
     const j = await r.json();
-    const t = (((j.candidates || [])[0] || {}).content || {}).parts;
-    const text = t && t.map(p => p.text || '').join('').trim();
-    if (!text) return send(res, 502, { error: 'empty' });
-    return send(res, 200, { reply: text.slice(0, 2000) });
+    const text = (((j.choices || [])[0] || {}).message || {}).content;
+    const tx = typeof text === 'string' ? text.trim() : '';
+    if (!tx) return send(res, 502, { error: 'empty' });
+    return send(res, 200, { reply: tx.slice(0, 2000) });
   } catch (e) { return send(res, 502, { error: 'upstream' }); }
 };

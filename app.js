@@ -106,7 +106,7 @@ var qt=$('qtext');if(qt){var d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(
 
 /* Amer Bot widget (backend: /api/chat, key stays on the server) */
 (function(){
-var BOT_ON=false;if(!BOT_ON)return;
+var BOT_ON=true;if(!BOT_ON)return;
 var API=/vercel\.app$/.test(location.hostname)||location.hostname==='localhost'?'/api/chat':'https://eng-amer-karim.vercel.app/api/chat';
 var fab=document.createElement('button');fab.id='bot-fab';fab.type='button';fab.setAttribute('aria-haspopup','dialog');fab.innerHTML='<i aria-hidden="true">\u2726</i><span>Amer Bot</span>';
 var box=document.createElement('div');box.id='bot';box.setAttribute('role','dialog');box.setAttribute('aria-label','Amer Bot');

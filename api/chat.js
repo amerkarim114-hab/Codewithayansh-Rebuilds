@@ -2,7 +2,7 @@
 // Amer Bot backend. The API key lives only in the Vercel env var GROQ_API_KEY.
 const SITE = require('./_site.json');
 const ALLOWED = ['https://eng-amer-karim.vercel.app', 'https://amerkarim114-hab.github.io'];
-const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const MODELS = [process.env.GROQ_MODEL, 'llama-3.1-8b-instant', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile'].filter(Boolean);
 const hits = new Map(); // best-effort per-instance limiter
 function limited(ip) {
   const now = Date.now(), w = hits.get(ip) || [];
@@ -38,12 +38,16 @@ module.exports = async (req, res) => {
   if (m[m.length - 1].role !== 'user') return send(res, 400, { error: 'bad' });
   const msgs = [{ role: 'system', content: SITE.system }].concat(m.map(x => ({ role: x.role, content: x.content })));
   try {
-    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-      body: JSON.stringify({ model: MODEL, messages: msgs, temperature: 0.5, max_tokens: 500 }),
-      signal: AbortSignal.timeout(20000)
-    });
+    let r;
+    for (const model of MODELS) {
+      r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+        body: JSON.stringify({ model, messages: msgs, temperature: 0.5, max_tokens: 500 }),
+        signal: AbortSignal.timeout(20000)
+      });
+      if (r.status !== 404 && r.status !== 400) break;
+    }
     if (r.status === 429) return send(res, 503, { error: 'busy' });
     if (!r.ok) return send(res, 502, { error: 'upstream', status: r.status });
     const j = await r.json();

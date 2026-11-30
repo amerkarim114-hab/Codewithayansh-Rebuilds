@@ -98,3 +98,6 @@ a.ccard:hover{transform:translateY(-3px);border-color:var(--gold)}
 .trunc{color:var(--mut);letter-spacing:4px}
 mark{background:rgba(252,163,17,.35);color:inherit;border-radius:3px}
 .logo{border-radius:50%;overflow:hidden;padding:0}.logo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

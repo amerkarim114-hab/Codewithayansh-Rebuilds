@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head>
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TESSERACT — n-cubes, 4D counts and solver · Amer Karim</title>
@@ -106,7 +106,7 @@ html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
 .sv .err{color:#ff8a8a;font-size:13px}
 </style>
 </head>
-<body>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
 <canvas id="stage" aria-label="4D polytope projection"></canvas>
 
 <header>
@@ -137,7 +137,7 @@ html[data-theme="light"] #lab .box{background:#fff;color:#0c1222}
     <label class="field"><span>Dimension n</span><output id="o1n"></output><input id="s1n" type="range" min="1" max="6" step="1" value="4"></label>
     <div class="row"><button class="pill" data-kk="2">Square (2)</button><button class="pill" data-kk="3">Cube (3)</button><button class="pill" data-kk="4">Tesseract (4)</button><button class="pill" data-kk="5">5-cube (5)</button></div>
   </div><div>
-    <canvas id="c1" width="520" height="420"></canvas>
+    <canvas role="img" aria-label="عرض تفاعلي ثلاثي الأبعاد" id="c1" width="520" height="420"></canvas>
     <div class="out"><div>Corners (counted)<b id="o1v"></b></div><div>Edges (counted in the drawing)<b id="o1e"></b></div><div>Square faces (counted)<b id="o1f"></b></div><div>Cubic cells (counted)<b id="o1c"></b></div></div>
     <p id="o1note"></p>
   </div></div></div>

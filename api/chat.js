@@ -4,6 +4,22 @@ const SITE = require('./_site.json');
 const ALLOWED = ['https://eng-amer-karim.vercel.app', 'https://amerkarim114-hab.github.io'];
 const MODELS = [process.env.GROQ_MODEL, 'llama-3.3-70b-versatile', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant', 'qwen/qwen3-32b'].filter(Boolean);
 const dead = new Map(); // model -> time until which to skip it
+
+const CATW = { game: /game|play|لعب|العاب|ألعاب/i, sci: /scien|physic|chem|simulat|lab|علم|فيزياء|كيمياء|تجرب|محاكا/i, tool: /tool|calculator|convert|أدوات|اداة|أداة|حاسب/i, love: /love|heart|romantic|حب|قلب|رومانس/i, ui: /\bui\b|component|button|واجه|زرار/i, art: /\bart\b|visual|فن|رسم/i, algo: /algorithm|sort|search|خوارزم/i };
+function relevant(text) {
+  const words = (text.toLowerCase().match(/[a-z0-9]{3,}/g) || []);
+  const cats = Object.keys(CATW).filter(k => CATW[k].test(text));
+  const scored = [];
+  for (const it of SITE.items || []) {
+    const hay = (it[0] + ' ' + it[1]).toLowerCase();
+    let sc = 0;
+    for (const w of words) if (hay.includes(w)) sc += 2;
+    if (cats.includes(it[2])) sc += 1;
+    if (sc) scored.push([sc, it]);
+  }
+  scored.sort((a, b) => b[0] - a[0]);
+  return scored.slice(0, 40).map(x => x[1][1] + ' (' + x[1][0] + ', ' + x[1][2] + ')').join('; ');
+}
 const hits = new Map(); // best-effort per-instance limiter
 function limited(ip) {
   const now = Date.now(), w = hits.get(ip) || [];
@@ -37,7 +53,8 @@ module.exports = async (req, res) => {
   const m = Array.isArray(body.messages) ? body.messages.slice(-24) : [];
   if (!m.length || m.some(x => !x || (x.role !== 'user' && x.role !== 'assistant') || typeof x.content !== 'string' || !x.content.trim() || x.content.length > 1500)) return send(res, 400, { error: 'bad' });
   if (m[m.length - 1].role !== 'user') return send(res, 400, { error: 'bad' });
-  const msgs = [{ role: 'system', content: SITE.system }].concat(m.map(x => ({ role: x.role, content: x.content })));
+  const rel = relevant(m.filter(x => x.role === 'user').slice(-2).map(x => x.content).join(' '));
+  const msgs = [{ role: 'system', content: SITE.system + (rel ? '\nRelevant projects for this question: ' + rel + '.' : '') }].concat(m.map(x => ({ role: x.role, content: x.content })));
   try {
     let r = null, lastStatus = 0; const tried = [];
     const deadline = Date.now() + 24000;

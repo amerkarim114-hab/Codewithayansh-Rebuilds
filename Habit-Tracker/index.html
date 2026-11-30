@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Habit Tracker</title><style>*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#7c7c99}
+h1{font-size:24px;margin:0 0 4px}.sub{color:#5b5b80;font-size:14px;margin-bottom:14px;max-width:900px}
+.wrap{max-width:1100px;margin:0 auto}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 10px 30px #4f46e51f;border:1px solid #e5e7ff}
+label{display:block;font-size:12px;color:#64648a;margin:8px 0 3px;font-weight:600}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid #c7c9ee;border-radius:10px;font:inherit;background:#fff;color:#1e1b4b}textarea{resize:vertical;min-height:90px}input[type=range]{padding:0}input[type=color]{padding:2px;height:36px}
+button,.btn{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{background:#4338ca}button.alt{background:#e0e7ff;color:#3730a3}button.red{background:#e11d48}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row>button{flex:0 0 auto}
+canvas{display:block;max-width:100%;border-radius:12px;background:#0b1020}
+.big{font-size:30px;font-weight:800;color:#4f46e5;word-break:break-all}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}.muted{color:#6b6b90;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid #eceefc;text-align:left}th{color:#64648a;font-size:12px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:600}.ok{color:#059669}.bad{color:#e11d48}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Habit Tracker</h1><p class="sub">Track daily habits on a 28-day grid, see each streak and your completion rate. Click a square to mark a day.</p><div class="card row"><input id=h placeholder="New habit, for example: Read 20 pages" style="flex:3"><button id=add>Add habit</button></div><div class=card style="margin-top:14px;overflow:auto"><table id=T></table></div></div><div class="credit">Original idea. Code written by Amer Karim.</div><script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+let H=load('h',[{n:'Pray on time',d:{}},{n:'Study 2 hours',d:{}},{n:'Walk 20 minutes',d:{}}]);const N=28;const day=i=>{const d=new Date();d.setDate(d.getDate()-(N-1-i));return d.toISOString().slice(0,10)};
+function streak(h){let s=0;for(let i=N-1;i>=0;i--){if(h.d[day(i)])s++;else if(i<N-1||true){if(i==N-1)continue;break}}return s}
+function best(h){let b=0,c=0;for(let i=0;i<N;i++){if(h.d[day(i)]){c++;b=Math.max(b,c)}else c=0}return b}
+function draw(){let s='<tr><th>Habit</th>';for(let i=0;i<N;i++){s+='<th style="padding:2px;text-align:center;font-size:10px">'+day(i).slice(8)+'</th>'}s+='<th>Streak</th><th>Best</th><th>Rate</th><th></th></tr>';
+H.forEach((h,k)=>{s+='<tr><td style="white-space:nowrap"><b>'+esc(h.n)+'</b></td>';let c=0;for(let i=0;i<N;i++){const on=h.d[day(i)];if(on)c++;s+='<td style="padding:2px"><div data-k='+k+' data-i='+i+' style="width:16px;height:16px;border-radius:4px;cursor:pointer;background:'+(on?'#4f46e5':'#e5e7eb')+'"></div></td>'}
+s+='<td>'+streak(h)+' d</td><td>'+best(h)+' d</td><td>'+Math.round(100*c/N)+'%</td><td><button class=red style="padding:2px 8px" data-del='+k+'>x</button></td></tr>'});$('#T').innerHTML=s;
+$$('[data-i]').forEach(e=>e.onclick=()=>{const h=H[e.dataset.k],d=day(+e.dataset.i);h.d[d]=!h.d[d];save('h',H);draw()});$$('[data-del]').forEach(e=>e.onclick=()=>{H.splice(+e.dataset.del,1);save('h',H);draw()})}
+$('#add').onclick=()=>{const n=$('#h').value.trim();if(!n)return;H.push({n,d:{}});$('#h').value='';save('h',H);draw()};draw();</script></body></html>

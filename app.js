@@ -26,3 +26,23 @@ window.addEventListener('hashchange',openHash);openHash();
 if(rqi){rqi.addEventListener('input',function(){var q=rqi.value.trim().toLowerCase(),first=null;[].forEach.call(document.querySelectorAll('.rdoc'),function(d){var any=0;[].forEach.call(d.querySelectorAll('.rs'),function(s){var m=!q||s.textContent.toLowerCase().indexOf(q)>-1;s.hidden=!m;s.open=!!q&&m;if(m){any++;if(!first)first=d.dataset.doc}});d.querySelector('.rnone').hidden=any>0});if(q&&first){var cur=document.querySelector('.rdoc:not([hidden])');var has=cur&&cur.querySelector('.rs:not([hidden])');if(!has)showDoc(first)}})}
 var cp=document.getElementById('copy');if(cp)cp.onclick=function(){var t='amerkarimahmed114@gmail.com';var d=function(){cp.textContent='اتنسخ ✓';setTimeout(function(){cp.textContent='انسخ الإيميل'},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){prompt('انسخ الإيميل',t)})}else{prompt('انسخ الإيميل',t)}};
 })();
+
+/* mail button: open Gmail app / Gmail web with a prefilled message; plain mailto stays as the no-JS fallback */
+(function(root){
+var TO='amerkarimahmed114@gmail.com',SU='\u0631\u0633\u0627\u0644\u0629 \u0644\u0640 Eng. Amer Karim',BODY='\u0627\u0646\u0627 \u0634\u0648\u0641\u062a \u0627\u0644\u0645\u0648\u0642\u0639 \u0628\u062a\u0627\u0639\u0643 \u0648\u062d\u0628\u064a\u062a\u0647 \u062c\u062f\u0627 \u0648\u0639\u0627\u064a\u0632 \u0627\u062a\u0639\u0631\u0641 \u0639\u0644\u064a\u0643 \u0645\u0646 \u062e\u0644\u0627\u0644 \u0627\u0644\u0644\u064a\u0646\u0643\n\n';
+var e=encodeURIComponent;
+function web(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+e(TO)+'&su='+e(SU)+'&body='+e(BODY)}
+function ios(){return 'googlegmail://co?to='+e(TO)+'&subject='+e(SU)+'&body='+e(BODY)}
+function android(){return 'intent://'+TO+'#Intent;scheme=mailto;action=android.intent.action.SENDTO;package=com.google.android.gm;S.android.intent.extra.SUBJECT='+e(SU)+';S.android.intent.extra.TEXT='+e(BODY)+';S.browser_fallback_url='+e(web())+';end'}
+function kind(ua,tp){ua=ua||'';if(/android/i.test(ua))return 'android';if(/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&tp>1))return 'ios';return 'desktop'}
+root.AmerMail={web:web,ios:ios,android:android,kind:kind};
+if(typeof document==='undefined')return;
+var b=document.getElementById('mailbtn');if(!b)return;
+b.addEventListener('click',function(ev){
+ var k=kind(navigator.userAgent,navigator.maxTouchPoints);
+ ev.preventDefault();
+ if(k==='android'){location.href=android()}
+ else if(k==='ios'){var hidden=false,onv=function(){if(document.hidden)hidden=true};document.addEventListener('visibilitychange',onv);location.href=ios();setTimeout(function(){document.removeEventListener('visibilitychange',onv);if(!hidden&&!document.hidden)location.href=web()},1500)}
+ else{var w=window.open(web(),'_blank','noopener');if(!w)location.href=web()}
+});
+})(typeof window!=='undefined'?window:globalThis);

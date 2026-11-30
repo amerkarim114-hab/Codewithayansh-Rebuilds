@@ -97,3 +97,4 @@ a.ccard:hover{transform:translateY(-3px);border-color:var(--gold)}
 .rl{margin:6px 0;padding-inline-start:22px}.rl li{margin:2px 0}.rl.eco{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.rl.eco li a{color:var(--gold);border-bottom:1px dotted var(--gold)}
 .trunc{color:var(--mut);letter-spacing:4px}
 mark{background:rgba(252,163,17,.35);color:inherit;border-radius:3px}
+.logo{border-radius:50%;overflow:hidden;padding:0}.logo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}

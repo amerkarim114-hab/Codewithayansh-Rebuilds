@@ -14,5 +14,15 @@ var nav=document.getElementById('nav'),bg=document.getElementById('burger');
 bg.onclick=function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 nav.addEventListener('click',function(){nav.classList.remove('open')});
 render();
+var sd=document.getElementById('stepdata');if(sd){var S=JSON.parse(sd.textContent),st=document.getElementById('stxt');[].forEach.call(document.querySelectorAll('#stepper button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#stepper button'),function(x){x.setAttribute('aria-selected',x===b)});st.textContent=S[+b.dataset.i]}})}
+[].forEach.call(document.querySelectorAll('.ctabs button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.ctabs button'),function(x){x.setAttribute('aria-selected',x===b)});[].forEach.call(document.querySelectorAll('.cpanel'),function(p){p.hidden=p.dataset.p!==b.dataset.c})}});
+var g=document.getElementById('gate');if(g){var gr=document.getElementById('gres');g.addEventListener('change',function(){var c=g.querySelectorAll('input'),n=0;[].forEach.call(c,function(i){i.closest('li').classList.toggle('done',i.checked);if(i.checked)n++});gr.textContent=n===c.length?'كده المشروع جاهز. انشره.':(n?n+' من '+c.length:'')})}
+var rqi=document.getElementById('rq');
+function showDoc(d){[].forEach.call(document.querySelectorAll('.rtabs button'),function(x){x.setAttribute('aria-selected',x.dataset.d===d)});[].forEach.call(document.querySelectorAll('.rdoc'),function(p){p.hidden=p.dataset.doc!==d})}
+[].forEach.call(document.querySelectorAll('.rtabs button'),function(b){b.onclick=function(){showDoc(b.dataset.d)}});
+[].forEach.call(document.querySelectorAll('.ridx a'),function(a){a.addEventListener('click',function(){var t=document.querySelector(a.getAttribute('href'));if(t)t.open=true})});
+function openHash(){var h=location.hash;if(h.indexOf('#ref-')===0){var t=document.querySelector(h);if(t){showDoc(t.closest('.rdoc').dataset.doc);t.open=true;t.scrollIntoView()}}}
+window.addEventListener('hashchange',openHash);openHash();
+if(rqi){rqi.addEventListener('input',function(){var q=rqi.value.trim().toLowerCase(),first=null;[].forEach.call(document.querySelectorAll('.rdoc'),function(d){var any=0;[].forEach.call(d.querySelectorAll('.rs'),function(s){var m=!q||s.textContent.toLowerCase().indexOf(q)>-1;s.hidden=!m;s.open=!!q&&m;if(m){any++;if(!first)first=d.dataset.doc}});d.querySelector('.rnone').hidden=any>0});if(q&&first){var cur=document.querySelector('.rdoc:not([hidden])');var has=cur&&cur.querySelector('.rs:not([hidden])');if(!has)showDoc(first)}})}
 var cp=document.getElementById('copy');if(cp)cp.onclick=function(){var t='amerkarimahmed114@gmail.com';var d=function(){cp.textContent='اتنسخ ✓';setTimeout(function(){cp.textContent='انسخ الإيميل'},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(d,function(){prompt('انسخ الإيميل',t)})}else{prompt('انسخ الإيميل',t)}};
 })();

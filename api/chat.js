@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
       signal: AbortSignal.timeout(20000)
     });
     if (r.status === 429) return send(res, 503, { error: 'busy' });
-    if (!r.ok) return send(res, 502, { error: 'upstream' });
+    if (!r.ok) return send(res, 502, { error: 'upstream', status: r.status });
     const j = await r.json();
     const text = (((j.choices || [])[0] || {}).message || {}).content;
     const tx = typeof text === 'string' ? text.trim() : '';

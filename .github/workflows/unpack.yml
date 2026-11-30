@@ -1,0 +1,20 @@
+name: unpack
+on:
+  push:
+    paths:
+      - 'incoming/*.zip'
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack zips
+        run: |
+          for z in incoming/*.zip; do unzip -o "$z" -d .; git rm -q -f "$z"; done
+          git config user.name "amerkarim114-hab"
+          git config user.email "amerkarim114-hab@users.noreply.github.com"
+          git add -A
+          git commit -m "Add projects" || true
+          git push

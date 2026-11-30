@@ -52,7 +52,7 @@ footer{text-align:center;padding:34px 16px 44px;color:var(--mut);border-top:1px 
 .grid2,.cards3{grid-template-columns:1fr}.hero{padding-top:56px}.sec{padding:46px 16px}.projects{grid-template-columns:repeat(2,1fr);gap:10px}.projects a{padding:12px}.projects b{font-size:15px}
 }
 @media(max-width:380px){.projects{grid-template-columns:1fr}}
-.photo{margin:20px 0 0;display:flex;align-items:center;gap:16px}.photo .mono{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:2px solid var(--gold);color:var(--gold);font-size:46px;font-weight:700}.photo img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}.photo figcaption{font-family:Georgia,serif;font-size:22px;direction:ltr}
+.photo{margin:20px 0 0;display:flex;align-items:center;gap:16px}.photo .mono{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:2px solid var(--gold);color:var(--gold);font-size:46px;font-weight:700}.photo img{width:132px;height:132px;border-radius:14px;object-fit:contain;background:#f5f5f5;border:2px solid var(--gold)}.photo figcaption{font-family:Georgia,serif;font-size:22px;direction:ltr}
 
 .duo{margin:30px auto 0;max-width:420px;text-align:center}.duo img{width:100%;height:auto;border-radius:var(--r);border:2px solid var(--gold);display:block}.duo figcaption{color:var(--mut);margin-top:10px}
 .contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -97,7 +97,7 @@ a.ccard:hover{transform:translateY(-3px);border-color:var(--gold)}
 .rl{margin:6px 0;padding-inline-start:22px}.rl li{margin:2px 0}.rl.eco{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.rl.eco li a{color:var(--gold);border-bottom:1px dotted var(--gold)}
 .trunc{color:var(--mut);letter-spacing:4px}
 mark{background:rgba(252,163,17,.35);color:inherit;border-radius:3px}
-.logo{border-radius:50%;overflow:hidden;padding:0}.logo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.logo{border-radius:10px;overflow:hidden;padding:0}.logo img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#f5f5f5}
 
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -19,7 +19,7 @@ if(grid){get('eco/ecosystem.json').then(function(d){
       if(q&&p.repo.toLowerCase().indexOf(q)<0)return;
       n++;var li=el('li','eco-item');li.appendChild(el('h3',null,p.repo.replace(/-/g,' ')));
       var t=el('div');t.appendChild(el('span','tag',CAT[p.category]||p.category));t.appendChild(el('span','tag',LIFE[p.lifecycle]||p.lifecycle));li.appendChild(t);
-      li.appendChild(el('p','eco-meta',safe(p.deployUrl)?'البيئة: منشور على Vercel'+(p.vercelLink==='name-match-only'?' (الربط مبني على تطابق الاسم، مش مؤكد)':''):'البيئة: مفيش رابط نشر مسجل'));
+      var host='';try{host=new URL(p.deployUrl).host}catch(e){}var env=safe(p.deployUrl)?('البيئة: منشور على '+(host.indexOf('github.io')>-1?'GitHub Pages':host.indexOf('vercel.app')>-1?'Vercel':host)):'البيئة: مفيش رابط نشر مباشر — الريبو بس';li.appendChild(el('p','eco-meta',env));
       var l=el('div','links');if(safe(p.deployUrl))l.appendChild(link(p.deployUrl,'افتح الموقع','btn sm pri'));if(safe(p.repoUrl))l.appendChild(link(p.repoUrl,'الكود'));li.appendChild(l);grid.appendChild(li)});
     D.getElementById('eco-none').hidden=n>0;D.getElementById('eco-count').textContent=n;
   }

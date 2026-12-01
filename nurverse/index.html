@@ -1,9 +1,67 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMER NURVERSE — الوثائق الهندسية</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h2>AMER NURVERSE — الوثائق الهندسية</h2><p class="sub">الوثائق الهندسية الكاملة لمشروع AMER NURVERSE كما كتبها عامر.</p><ul><li><a href="doc-01.html">وثيقة التصور والتصميم والمواصفات الهندسية الشاملة</a></li>
-<li><a href="doc-02.html">الوثيقة الثالثة: خارطة التنفيذ وتتبع المتطلبات والتحقق والتسليم</a></li>
-<li><a href="doc-03.html">الوثيقة الرابعة: المرجع التقني التفصيلي وعقود الأنظمة وتدفقات البيانات</a></li>
-<li><a href="doc-04.html">الوثيقة الخامسة: التفعيل الشامل والإطلاق وتجربة المستخدم</a></li>
-<li><a href="doc-05.html">الوثيقة السادسة: الحساب الموحد وحفظ التقدم والتحقق عبر SMS</a></li>
-<li><a href="doc-06.html">الوثيقة السابعة: منظومة القرآن الكريم والقراءة التفاعلية والتفسير والورد اليومي</a></li>
-<li><a href="doc-07.html">الوثيقة الثامنة: سلامة النص القرآني واستخراج المصحف بالرسم العثماني</a></li>
-<li><a href="doc-08.html">الوثيقة التاسعة: واجهة الترحيب ورسالة الحنين والرومانسية الكلاسيكية</a></li>
-<li><a href="doc-09.html">الوثيقة التكميلية: بروتوكولات التنفيذ والتكامل والتشغيل</a></li></ul></section></main></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMER NURVERSE — عالم من النور والتأمل</title>
+<meta name="robots" content="noindex">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="world.css">
+</head>
+<body>
+<div id="sky" class="phase-night"></div>
+<div id="stars"></div>
+<div id="moon"><div class="m"></div><div class="shadow"></div></div>
+<div id="floor"></div>
+<div id="lamplight"></div>
+
+<nav id="hud">
+  <span class="brand">AMER NURVERSE</span>
+  <span class="date"></span>
+  <span class="rday"></span>
+  <span class="sp"></span>
+  <button class="hbtn" id="rotR">⟲</button>
+  <button class="hbtn" id="rotL">⟳</button>
+  <button class="hbtn" id="menuBtn">الغرف</button>
+  <button class="hbtn" id="settingsBtn">الإعدادات</button>
+  <a class="hbtn" href="../" style="text-decoration:none">Eng. Amer Karim</a>
+</nav>
+<div id="menu"></div>
+
+<div id="lanternWrap"><div id="lantern" title="اضغط لإضاءة الفانوس">
+  <div class="cord"></div><div class="cap"></div><div class="body"></div><div class="base"></div><div class="tip"></div>
+</div></div>
+<button id="cordBtn">إضاءة الفانوس</button>
+
+<div id="scene"><div id="ring"></div></div>
+
+<div id="intro">
+  <div class="st cres" id="iCres"></div>
+  <div class="st lamp" id="iLamp">🏮</div>
+  <h1 class="st" id="iTitle">AMER <b>NURVERSE</b></h1>
+  <p class="st" id="iSub">عالم من النور والتأمل</p>
+  <div class="st row" id="iBtns">
+    <button class="bigbtn" id="iEnter">ابدأ التجربة</button>
+    <button class="bigbtn ghost" id="iSkip">تخطي المقدمة</button>
+  </div>
+</div>
+
+<div id="letter">
+  <div class="paper">
+    <button class="close" title="إغلاق">✕</button>
+    <h2>رسالة من القلب… لحد غايب عن العين</h2>
+    <div class="photos">
+      <figure class="ph"><div class="fr">A</div><figcaption>Amer</figcaption></figure>
+      <figure class="ph"><div class="fr">ح</div><figcaption>حبيبة أحمد</figcaption></figure>
+    </div>
+    <div class="body hidden"></div>
+    <button class="read">اقرأ الرسالة</button>
+    <div class="sig"><b>Amer Karim</b><br>* A Lover in Absence *</div>
+    <p class="hint">تصميم مستوحى من رومانسية السينما المصرية القديمة — بلا موسيقى تلقائية.</p>
+  </div>
+</div>
+
+<div id="room"></div>
+<script src="world.js"></script>
+</body>
+</html>

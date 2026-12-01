@@ -1,0 +1,897 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMER NURVERSE — الوثيقة الرابعة: المرجع التقني التفصيلي وعقود الأنظمة وتدفقات البيانات</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}.doc table{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse}.doc img{max-width:100%;height:auto}.doc h1{font-size:clamp(22px,5vw,34px)}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h1 id="amer-nurverse">AMER NURVERSE</h1><p class="sub">أُخفيت المقتطفات البرمجية من العرض على هذه الصفحة بناءً على تعليمات عامر.</p>
+<h2 id="الوثيقة-الرابعة-المرجع-التقني-التفصيلي-وعقود-الأنظمة-وتدفقات-البيانات">الوثيقة الرابعة: المرجع التقني التفصيلي وعقود الأنظمة وتدفقات البيانات</h2>
+<h3 id="technical-reference-architecture-domain-contracts-data-flows">Technical Reference Architecture, Domain Contracts &amp; Data Flows</h3>
+<p><strong>نوع الوثيقة:</strong> مرجع تصميم تقني تفصيلي تابع للوثائق الثلاث السابقة<br />
+<strong>حالة الوثيقة:</strong> مواصفة مرجعية تُكيّف بعد فحص المستودع الفعلي<br />
+<strong>المبدأ:</strong> تعريف شكل التفاعل بين أجزاء النظام وبياناته، لا إعادة وصف المنتج أو طريقة إدارة المشروع.</p>
+<hr />
+<h1 id="موقع-الوثيقة-الرابعة-وحدودها">0. موقع الوثيقة الرابعة وحدودها</h1>
+<p>تُقرأ هذه الوثيقة مع الوثائق السابقة، ولا تستبدل أياً منها:</p>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الوثيقة</th>
+<th style="text-align: left;">مسؤوليتها</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">الأولى: المواصفات الهندسية الشاملة</td>
+<td style="text-align: left;">تعريف المنتج وتجربته وغرفه ومتطلباته</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">الثانية: بروتوكولات التنفيذ والتكامل والتشغيل</td>
+<td style="text-align: left;">قواعد تنفيذ التغييرات والتكامل والأمان والتشغيل</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">الثالثة: خارطة التنفيذ وتتبع المتطلبات</td>
+<td style="text-align: left;">ترتيب العمل والاعتماديات والاختبارات وبوابات القبول</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">الرابعة: المرجع التقني التفصيلي</td>
+<td style="text-align: left;">تعريف النماذج المنطقية والعقود وتدفقات البيانات والحالات</td>
+</tr>
+</tbody>
+</table>
+<p>هذه الوثيقة لا تفترض إطار عمل أو لغة برمجة أو قاعدة بيانات أو مزود استضافة بعينه. كل نموذج أدناه <strong>منطقي ومحايد تقنياً</strong>، ويُحوّل إلى الصيغة المناسبة للتقنيات الموجودة بعد جردها.</p>
+<p>لا تُنشأ طبقة أو خدمة جديدة لمجرد ورودها هنا؛ المطلوب أولاً مطابقة ما هو موجود، ثم سد الفجوة بأقل تغيير ممكن.</p>
+<h1 id="خريطة-السياق-التقني">1. خريطة السياق التقني</h1>
+<h2 id="الأطراف-والأنظمة-المتفاعلة">1.1 الأطراف والأنظمة المتفاعلة</h2>
+<p>يُوثق النظام على أساس الأطراف التالية، سواء كانت وحدات داخل التطبيق أو خدمات خارجية:</p>
+<ul>
+<li><strong>واجهة التجربة:</strong> تعرض العالم والغرف وأدوات التحكم.</li>
+<li><strong>منسق التطبيق:</strong> يستقبل أوامر الواجهة ويوجهها إلى مالك الوظيفة.</li>
+<li><strong>وحدات المجال:</strong> تملك قواعد كل مجال وظيفي مثل الذكريات أو التقويم أو الأرشيف.</li>
+<li><strong>طبقة حفظ البيانات:</strong> تنفذ القراءة والكتابة وفق مصدر الحقيقة المعتمد.</li>
+<li><strong>خدمات التكامل:</strong> تتعامل مع مصادر الوقت أو المحتوى أو الوسائط الخارجية.</li>
+<li><strong>إدارة المحتوى:</strong> تنشر المواد التي تحتاج مراجعة واعتماداً.</li>
+<li><strong>مخزن الأصول:</strong> يحتفظ بملفات الصور والصوت والنماذج ثلاثية الأبعاد.</li>
+<li><strong>نظام المراقبة:</strong> يجمع أخطاء التشغيل ومؤشرات الأداء دون كشف محتوى المستخدم الخاص.</li>
+</ul>
+<h2 id="قاعدة-اتجاه-الاعتماد">1.2 قاعدة اتجاه الاعتماد</h2>
+<ul>
+<li>الواجهة تطلب وظيفة ولا تنفذ قواعد المجال بنفسها.</li>
+<li>وحدة المجال لا تعتمد على تفاصيل عرض الشاشة.</li>
+<li>موصل الخدمة الخارجية لا يصبح مالكاً لبيانات المستخدم.</li>
+<li>التخزين لا يقرر سياسة المجال؛ ينفذ عمليات الحفظ التي يطلبها مالك البيانات.</li>
+<li>لا تتبادل الوحدات الوصول المباشر إلى جداول أو مخازن وحدات أخرى دون عقد موثق.</li>
+<li>لا يُنشأ اعتماد دائري بين وحدتين.</li>
+</ul>
+<h2 id="خريطة-السياق-المطلوب-استكمالها">1.3 خريطة السياق المطلوب استكمالها</h2>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">المجال</th>
+<th style="text-align: left;">مالك المجال الفعلي</th>
+<th style="text-align: left;">واجهة الدخول</th>
+<th style="text-align: left;">البيانات التي يملكها</th>
+<th style="text-align: left;">الأنظمة المتصلة</th>
+<th style="text-align: left;">الحالة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">العالم والتنقل</td>
+<td style="text-align: left;">يُحدد بعد الجرد</td>
+<td style="text-align: left;">غير محسوم</td>
+<td style="text-align: left;">حالة التنقل اللازمة</td>
+<td style="text-align: left;">العرض ثلاثي الأبعاد</td>
+<td style="text-align: left;">يحتاج فحصاً</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">الحساب/المستخدم إن وجد</td>
+<td style="text-align: left;">يُحدد بعد الجرد</td>
+<td style="text-align: left;">غير محسوم</td>
+<td style="text-align: left;">إعدادات الهوية</td>
+<td style="text-align: left;">التخزين والصلاحيات</td>
+<td style="text-align: left;">يحتاج فحصاً</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">القرآن والمحتوى</td>
+<td style="text-align: left;">يُحدد بعد الجرد</td>
+<td style="text-align: left;">غير محسوم</td>
+<td style="text-align: left;">مراجع المحتوى المعتمد</td>
+<td style="text-align: left;">مصدر المحتوى</td>
+<td style="text-align: left;">يحتاج فحصاً</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">الذكريات</td>
+<td style="text-align: left;">يُحدد بعد الجرد</td>
+<td style="text-align: left;">غير محسوم</td>
+<td style="text-align: left;">سجلات الذكريات</td>
+<td style="text-align: left;">التخزين والوسائط</td>
+<td style="text-align: left;">يحتاج فحصاً</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">الوقت والتقويم</td>
+<td style="text-align: left;">يُحدد بعد الجرد</td>
+<td style="text-align: left;">غير محسوم</td>
+<td style="text-align: left;">إعدادات التقويم ونتائج الحساب</td>
+<td style="text-align: left;">مزود الوقت</td>
+<td style="text-align: left;">يحتاج فحصاً</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">الأرشيف والعيد</td>
+<td style="text-align: left;">يُحدد بعد الجرد</td>
+<td style="text-align: left;">غير محسوم</td>
+<td style="text-align: left;">روابط الأرشيف وحالة الانتقال</td>
+<td style="text-align: left;">المجالات المصدرية</td>
+<td style="text-align: left;">يحتاج فحصاً</td>
+</tr>
+</tbody>
+</table>
+<p>لا تُملأ خانة «مالك المجال» باسم فريق أو ملف تخميناً؛ يُحدد المالك من الكود الفعلي.</p>
+<h1 id="قاموس-المجال-الموحد">2. قاموس المجال الموحد</h1>
+<p>الغرض من القاموس منع اختلاف معنى المصطلح بين الواجهة والتخزين والخدمات.</p>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">المصطلح</th>
+<th style="text-align: left;">التعريف المنطقي</th>
+<th style="text-align: left;">ما لا يعنيه</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">المستخدم</td>
+<td style="text-align: left;">صاحب مساحة بيانات أو إعدادات، إذا كان النظام يدعم هوية مستخدم</td>
+<td style="text-align: left;">ليس بالضرورة حساباً مسجلاً</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مساحة محلية</td>
+<td style="text-align: left;">بيانات مرتبطة بمتصفح أو جهاز دون إثبات مزامنتها</td>
+<td style="text-align: left;">ليست نسخة احتياطية مضمونة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">الذكرى</td>
+<td style="text-align: left;">عنصر شخصي أنشأه المستخدم أو أضافه</td>
+<td style="text-align: left;">ليست مادة منشورة للعامة</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">الوسيط</td>
+<td style="text-align: left;">ملف أو مرجع ملف مرتبط بعنصر</td>
+<td style="text-align: left;">ليس بالضرورة مخزناً داخل قاعدة البيانات</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">المحتوى المعتمد</td>
+<td style="text-align: left;">مادة اجتازت مسار المراجعة المحدد</td>
+<td style="text-align: left;">لا يعني أن كل محتوى المستخدم خضع للمراجعة</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مرجع المصدر</td>
+<td style="text-align: left;">معلومات تمكّن من معرفة أصل مادة خارجية أو نصية</td>
+<td style="text-align: left;">ليس مجرد اسم ملف</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">يوم التجربة</td>
+<td style="text-align: left;">يوم ضمن تقويم التجربة المحدد للمستخدم</td>
+<td style="text-align: left;">لا يساوي دائماً التاريخ الميلادي</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">حدث المجال</td>
+<td style="text-align: left;">واقعة موثقة حدثت داخل مجال محدد</td>
+<td style="text-align: left;">ليس كل تحديث واجهة حدثاً</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">الأرشيف</td>
+<td style="text-align: left;">عرض منظم لعناصر سابقة مع الحفاظ على أصلها</td>
+<td style="text-align: left;">ليس نسخة مستقلة قابلة للتعارض</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">حالة الانتقال</td>
+<td style="text-align: left;">وضع التجربة بين رمضان والعيد أو بين مرحلتين</td>
+<td style="text-align: left;">لا تعني حذف بيانات المرحلة السابقة</td>
+</tr>
+</tbody>
+</table>
+<p>إذا تعارض هذا القاموس مع مصطلح مستقر في الكود، يوثق التعارض ويُختار مصطلح موحد دون تغيير سلوك قائم بصمت.</p>
+<h1 id="النماذج-المنطقية-للبيانات">3. النماذج المنطقية للبيانات</h1>
+<p>هذه نماذج مجال وليست مخطط قاعدة بيانات نهائياً. لا تُحوّل جميع الحقول إلى أعمدة قبل تحديد احتياجات التطبيق الفعلية.</p>
+<h2 id="حقول-مشتركة-مقترحة">3.1 حقول مشتركة مقترحة</h2>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الحقل المنطقي</th>
+<th style="text-align: left;">الغرض</th>
+<th style="text-align: left;">ملاحظة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">id</td>
+<td style="text-align: left;">معرف ثابت للسجل</td>
+<td style="text-align: left;">لا يعتمد على ترتيب العرض</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">created_at</td>
+<td style="text-align: left;">وقت الإنشاء</td>
+<td style="text-align: left;">بصيغة زمنية موحدة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">updated_at</td>
+<td style="text-align: left;">آخر تعديل</td>
+<td style="text-align: left;">لا يُستخدم وحده لحسم كل التعارضات</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">owner_scope</td>
+<td style="text-align: left;">نطاق الملكية</td>
+<td style="text-align: left;">مستخدم أو جهاز أو محتوى عام</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">schema_version</td>
+<td style="text-align: left;">إصدار بنية السجل عند الحاجة</td>
+<td style="text-align: left;">لدعم التحويل بين الإصدارات</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">deleted_at</td>
+<td style="text-align: left;">علامة حذف منطقية عند الحاجة</td>
+<td style="text-align: left;">لا تُستخدم بديلاً عن سياسة الحذف النهائية</td>
+</tr>
+</tbody>
+</table>
+<p>لا تُضاف حقول لا يحتاجها النظام. ولا تُسجل نصوص الذكريات أو إجابات التأمل داخل سجلات التشخيص.</p>
+<h2 id="الكيانات-المنطقية">3.2 الكيانات المنطقية</h2>
+<h3 id="a.-userpreferences">A. UserPreferences</h3>
+<p>يمثل تفضيلات العرض والتجربة، مثل اللغة ومستوى الجودة والصوت وطريقة التقويم المختارة.</p>
+<h3 id="b.-calendarprofile">B. CalendarProfile</h3>
+<p>يمثل إعدادات التقويم والمنطقة الزمنية وطريقة الحساب والجهة المرجعية التي اختارها المستخدم، إن وجدت.</p>
+<h3 id="c.-personalentry">C. PersonalEntry</h3>
+<p>يمثل عنصراً شخصياً مثل ذكرى أو إجابة تأمل أو ملاحظة. يجب أن يحمل نوعاً واضحاً، ومالكاً، وسياسة خصوصية، وتاريخاً، وحالة حفظ.</p>
+<h3 id="d.-mediaassetreference">D. MediaAssetReference</h3>
+<p>يمثل مرجعاً إلى ملف وسائط، ويحتوي على معرف الأصل ونوعه وحجمه ونوعه الإعلامي وبصمة تحقق عند توفرها وبيانات الترخيص أو المصدر عند انطباقها.</p>
+<h3 id="e.-contentrecord">E. ContentRecord</h3>
+<p>يمثل مادة عامة أو تحريرية، ويحتوي على اللغة والمصدر وحالة المراجعة وإصدار المحتوى وتاريخ النشر.</p>
+<h3 id="f.-archivecollection">F. ArchiveCollection</h3>
+<p>يمثل مجموعة عرض لعناصر اختار المستخدم الاحتفاظ بها. ينبغي أن يشير إلى العناصر الأصلية بدلاً من نسخ محتواها بلا داعٍ.</p>
+<h3 id="g.-useraction">G. UserAction</h3>
+<p>يمثل أمراً أو إجراءً طلبه المستخدم، ويستخدم عند الحاجة إلى سجل عمليات أو معالجة مؤجلة.</p>
+<h2 id="العلاقات-والقيود">3.3 العلاقات والقيود</h2>
+<ul>
+<li>قد يرتبط العنصر الشخصي بصفر أو أكثر من مراجع الوسائط.</li>
+<li>لا يجوز لمرجع وسيط أن يمنح صلاحية الوصول إلى ملف خاص بمفرده.</li>
+<li>الأرشيف يشير إلى العناصر الأصلية ويحترم صلاحياتها وحالة حذفها.</li>
+<li>المحتوى المعتمد منفصل عن المحتوى الشخصي.</li>
+<li>إعدادات التقويم لا تُكتب داخل كل عنصر شخصي إذا كان يمكن الرجوع إلى ملف التقويم المرتبط به مع حفظ لقطة مرجعية عند الحاجة التاريخية.</li>
+<li>لا يُفترض وجود حساب مستخدم؛ يجب دعم النطاق المحلي إذا كان هذا هو تصميم المنتج الفعلي.</li>
+</ul>
+<h1 id="عقود-الوحدات-وواجهات-المجال">4. عقود الوحدات وواجهات المجال</h1>
+<p>تُستخدم هذه القوالب لتوثيق الواجهات الفعلية، ولا تمثل أسماء دوال مفروضة.</p>
+<h2 id="عقد-الأمر-command">4.1 عقد الأمر Command</h2>
+<p>كل أمر يغير بيانات يجب أن يحدد:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الخاصية</th>
+<th style="text-align: left;">الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">command_name</td>
+<td style="text-align: left;">اسم الإجراء</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">actor_scope</td>
+<td style="text-align: left;">من يطلب الإجراء</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">target_id</td>
+<td style="text-align: left;">العنصر المستهدف إن وجد</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">input</td>
+<td style="text-align: left;">المدخلات المطلوبة والتحقق منها</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">preconditions</td>
+<td style="text-align: left;">الشروط السابقة للتنفيذ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">authorization</td>
+<td style="text-align: left;">صلاحية تنفيذ الأمر</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">idempotency_key</td>
+<td style="text-align: left;">مفتاح منع تكرار التنفيذ عند الحاجة</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">result</td>
+<td style="text-align: left;">النتيجة المعادة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">failure</td>
+<td style="text-align: left;">حالات الفشل المتوقعة</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">side_effects</td>
+<td style="text-align: left;">الآثار الجانبية المسموح بها</td>
+</tr>
+</tbody>
+</table>
+<h2 id="عقد-الاستعلام-query">4.2 عقد الاستعلام Query</h2>
+<p>كل استعلام يحدد:</p>
+<ul>
+<li>ما البيانات التي يعيدها.</li>
+<li>نطاق الملكية الذي يبحث داخله.</li>
+<li>قواعد الترتيب والترشيح.</li>
+<li>حدود عدد النتائج.</li>
+<li>طريقة التصفح بين الصفحات.</li>
+<li>سلوك عدم وجود نتائج.</li>
+<li>ما إذا كانت البيانات حديثة أو قد تكون مخبأة مؤقتاً.</li>
+</ul>
+<h2 id="عقد-نتيجة-موحد">4.3 عقد نتيجة موحد</h2>
+<p>يجب أن تميز النتيجة بين النجاح والفشل، وألا تخفي الفشل داخل قيمة فارغة.</p>
+<p>نموذج مفاهيمي:</p>
+
+<p>تُكيّف البنية مع معيار المشروع القائم، ولا يُنشأ غلاف جديد إذا كان هناك نمط موحد مستخدم بالفعل.</p>
+<h1 id="مصفوفة-الأوامر-والاستعلامات">5. مصفوفة الأوامر والاستعلامات</h1>
+<p>تُستكمل أسماء الواجهات بعد مطابقة الملفات الفعلية.</p>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">المجال</th>
+<th style="text-align: left;">أمر نموذجي</th>
+<th style="text-align: left;">استعلام نموذجي</th>
+<th style="text-align: left;">شرط أساسي</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">الذكريات</td>
+<td style="text-align: left;">إنشاء/تعديل/حذف ذكرى</td>
+<td style="text-align: left;">قائمة الذكريات بالتصفية</td>
+<td style="text-align: left;">تحقق الملكية</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">التأمل</td>
+<td style="text-align: left;">حفظ إجابة</td>
+<td style="text-align: left;">استرجاع إجابة يوم محدد</td>
+<td style="text-align: left;">خصوصية افتراضية</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">الوسائط</td>
+<td style="text-align: left;">ربط/فصل ملف</td>
+<td style="text-align: left;">جلب بيانات مرجع وسيط</td>
+<td style="text-align: left;">تحقق النوع والحجم والصلاحية</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">التقويم</td>
+<td style="text-align: left;">حفظ إعداد التقويم</td>
+<td style="text-align: left;">قراءة الملف المعتمد</td>
+<td style="text-align: left;">مصدر وطريقة حساب معلنان</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">الأرشيف</td>
+<td style="text-align: left;">إضافة عنصر مختار</td>
+<td style="text-align: left;">عرض عناصر الأرشيف</td>
+<td style="text-align: left;">لا نسخ متعارضة</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">المحتوى</td>
+<td style="text-align: left;">اعتماد/نشر مادة</td>
+<td style="text-align: left;">جلب المواد المنشورة</td>
+<td style="text-align: left;">صلاحية مراجعة ونشر</td>
+</tr>
+</tbody>
+</table>
+<p>لا تُنفذ الواجهة عمليات كتابة مباشرة إلى التخزين إذا كانت هناك طبقة مجال مسؤولة عن التحقق.</p>
+<h1 id="آلات-الحالات-الرسمية">6. آلات الحالات الرسمية</h1>
+<p>يجب تعريف الحالات المسموح بها والانتقالات، بدلاً من توزيع قيم نصية متفرقة في الواجهة.</p>
+<h2 id="حالة-عنصر-شخصي">6.1 حالة عنصر شخصي</h2>
+
+<p>هذه حالة توضيحية فقط. قد تختلف دورة الحياة حسب نوع العنصر، ويجب ألا يُسمح بالانتقال غير المعرف.</p>
+<h2 id="حالة-المحتوى-التحريري">6.2 حالة المحتوى التحريري</h2>
+
+<ul>
+<li>لا ينتقل المحتوى إلى <code>published</code> دون صلاحية نشر.</li>
+<li>تعديل مادة منشورة قد ينشئ إصداراً جديداً أو يعيدها للمراجعة وفق سياسة المشروع.</li>
+<li>يجب حفظ من اعتمد ومن نشر ومتى، دون تسجيل بيانات غير لازمة.</li>
+</ul>
+<h2 id="حالة-الوسيط">6.3 حالة الوسيط</h2>
+
+<p>لا يعني <code>detached</code> حذف الملف تلقائياً؛ سياسة حذف الملف تعتمد على ما إذا كانت هناك مراجع أخرى وعلى قواعد الاحتفاظ.</p>
+<h2 id="حالة-المزامنة-عند-وجودها">6.4 حالة المزامنة عند وجودها</h2>
+
+<p>لا تُنشأ مزامنة إذا لم تكن ضمن بنية المنتج الحالية. وإذا وجدت، فيجب أن تكون حالات التعارض مرئية وقابلة للمعالجة.</p>
+<h1 id="تدفقات-البيانات-الأساسية">7. تدفقات البيانات الأساسية</h1>
+<h2 id="حفظ-ذكرى">7.1 حفظ ذكرى</h2>
+<ol type="1">
+<li>يطلب المستخدم إنشاء ذكرى.</li>
+<li>تتحقق الواجهة من المدخلات الأولية فقط.</li>
+<li>يستقبل مالك مجال الذكريات الأمر.</li>
+<li>يتحقق من النطاق والملكية والحدود.</li>
+<li>يحفظ السجل في مصدر الحقيقة.</li>
+<li>يعيد معرفاً وحالة حفظ مؤكدة.</li>
+<li>تعرض الواجهة النجاح بعد تأكيد الحفظ، لا بمجرد النقر.</li>
+<li>عند الفشل، تبقى المدخلات متاحة للمستخدم وفق سياسة آمنة.</li>
+</ol>
+<h2 id="ربط-صورة-أو-ملف">7.2 ربط صورة أو ملف</h2>
+<ol type="1">
+<li>اختيار الملف.</li>
+<li>التحقق من النوع والحجم المسموحين.</li>
+<li>فحص الملف وفق إمكانات البيئة.</li>
+<li>تخزينه في مخزن الأصول المعتمد.</li>
+<li>إنشاء مرجع وسيط.</li>
+<li>ربط المرجع بالعنصر بعد التحقق من الملكية.</li>
+<li>إظهار حالة الرفع أو الفشل.</li>
+<li>إزالة الملفات المؤقتة غير المكتملة وفق سياسة التنظيف.</li>
+</ol>
+<h2 id="عرض-مواقيت-أو-بيانات-زمنية">7.3 عرض مواقيت أو بيانات زمنية</h2>
+<ol type="1">
+<li>قراءة إعدادات المنطقة الزمنية والتقويم.</li>
+<li>تحديد مصدر البيانات وطريقة الحساب.</li>
+<li>جلب النتيجة أو حسابها وفق المصدر المعتمد.</li>
+<li>التحقق من حداثة النتيجة وصلاحيتها.</li>
+<li>إرفاق المصدر ووقت التحديث.</li>
+<li>عرض البيانات مع تمييز القيم غير المتاحة أو التقريبية.</li>
+<li>عدم استبدال قيمة موثوقة بقيمة تخمينية عند فشل المصدر.</li>
+</ol>
+<h2 id="بناء-حصاد-رمضان">7.4 بناء حصاد رمضان</h2>
+<ol type="1">
+<li>جلب العناصر التي اختار المستخدم تضمينها فقط.</li>
+<li>التحقق من استمرار وجودها وإمكانية الوصول إليها.</li>
+<li>ترتيبها وفق قواعد معلنة.</li>
+<li>إنشاء عرض تجميعي يشير إلى العناصر الأصلية.</li>
+<li>حفظ إعدادات الحصاد عند الحاجة.</li>
+<li>السماح بإزالة عنصر من الحصاد دون حذف الأصل.</li>
+<li>اختبار دعم 29 و30 يوماً.</li>
+</ol>
+<h2 id="الانتقال-إلى-عالم-العيد">7.5 الانتقال إلى عالم العيد</h2>
+<ol type="1">
+<li>قراءة حالة التجربة الحالية.</li>
+<li>تفعيل تجربة العيد وفق التاريخ/الإعداد المعتمد.</li>
+<li>الاحتفاظ ببيانات رمضان دون تعديل غير مطلوب.</li>
+<li>إتاحة مدخل الأرشيف.</li>
+<li>التحقق من صلاحية الروابط إلى العناصر السابقة.</li>
+<li>السماح بالعودة إلى الأرشيف دون تغيير بيانات المصدر.</li>
+</ol>
+<h1 id="قواعد-الاتساق-والتكرار">8. قواعد الاتساق والتكرار</h1>
+<ul>
+<li>كل نوع بيانات له مالك واحد واضح.</li>
+<li>لا تُنشأ نسختان قابلتان للتحرير من السجل نفسه دون سياسة مزامنة.</li>
+<li>إعادة إرسال الأمر لا ينبغي أن تنشئ سجلات مكررة إذا كان الأمر قابلاً للتكرار.</li>
+<li>التحديث الجزئي لا يمحو حقولاً لم يرسلها العميل.</li>
+<li>لا يُعتمد ترتيب وصول الأحداث وحده لحسم التعديل الأحدث.</li>
+<li>عند تعارض تعديلين، تطبق سياسة معلنة بحسب نوع البيانات، ولا يُختار «آخر تعديل وصل للخادم» بصورة عمياء.</li>
+<li>يجب التمييز بين وقت وقوع الحدث ووقت استلامه.</li>
+<li>عمليات الأرشفة لا تنقل ملكية السجل الأصلي.</li>
+<li>الحذف المنطقي لا يعني أن كل النسخ الاحتياطية حُذفت فوراً؛ تُوضح سياسة الاحتفاظ للمستخدم عند الحاجة.</li>
+</ul>
+<h1 id="تصنيف-الأخطاء-ورموزها">9. تصنيف الأخطاء ورموزها</h1>
+<p>يجب أن تكون الأخطاء قابلة للتعامل برمجياً، مع رسالة مفهومة للمستخدم.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الفئة</th>
+<th style="text-align: left;">مثال رمز</th>
+<th style="text-align: left;">سلوك الواجهة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">تحقق مدخلات</td>
+<td style="text-align: left;">VALIDATION_ERROR</td>
+<td style="text-align: left;">توضيح الحقل المطلوب</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">عدم تسجيل الدخول عند اشتراطه</td>
+<td style="text-align: left;">AUTH_REQUIRED</td>
+<td style="text-align: left;">طلب المصادقة المناسبة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">نقص الصلاحية</td>
+<td style="text-align: left;">FORBIDDEN</td>
+<td style="text-align: left;">رفض العملية دون كشف بيانات</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">سجل غير موجود</td>
+<td style="text-align: left;">NOT_FOUND</td>
+<td style="text-align: left;">عرض حالة عدم العثور</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">تعارض تحديث</td>
+<td style="text-align: left;">CONFLICT</td>
+<td style="text-align: left;">طلب إعادة تحميل أو حل التعارض</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">حد الاستخدام</td>
+<td style="text-align: left;">RATE_LIMITED</td>
+<td style="text-align: left;">توضيح إمكانية المحاولة لاحقاً</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">فشل اتصال</td>
+<td style="text-align: left;">NETWORK_ERROR</td>
+<td style="text-align: left;">إظهار حالة الاتصال وإتاحة إعادة المحاولة</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">فشل خدمة خارجية</td>
+<td style="text-align: left;">UPSTREAM_UNAVAILABLE</td>
+<td style="text-align: left;">إظهار أن المصدر غير متاح</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">فشل تخزين</td>
+<td style="text-align: left;">STORAGE_ERROR</td>
+<td style="text-align: left;">عدم الادعاء بنجاح الحفظ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">خطأ غير متوقع</td>
+<td style="text-align: left;">INTERNAL_ERROR</td>
+<td style="text-align: left;">رسالة آمنة ومعرف تتبع</td>
+</tr>
+</tbody>
+</table>
+<p>لا تُعرض للمستخدم تفاصيل الاستثناءات أو مسارات الملفات أو مفاتيح الخدمات أو آثار المكدس البرمجي.</p>
+<h1 id="نموذج-الصلاحيات-على-مستوى-المجال">10. نموذج الصلاحيات على مستوى المجال</h1>
+<p>هذا النموذج يحدد أسئلة التفويض المطلوبة، ولا يفترض وجود نظام أدوار بعينه.</p>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">العملية</th>
+<th style="text-align: right;">مستخدم/مالك العنصر</th>
+<th style="text-align: right;">محرر محتوى</th>
+<th style="text-align: right;">مدير النظام</th>
+<th style="text-align: right;">زائر</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">قراءة عنصر شخصي خاص</td>
+<td style="text-align: right;">نعم وفق الملكية</td>
+<td style="text-align: right;">لا افتراضياً</td>
+<td style="text-align: right;">لا افتراضيا</td>
+<td style="text-align: right;">ً لا</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تعديل عنصر شخصي</td>
+<td style="text-align: right;">نعم وفق الملكية</td>
+<td style="text-align: right;">لا</td>
+<td style="text-align: right;">لا افتراضياً</td>
+<td style="text-align: right;">لا</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">حذف عنصر شخصي</td>
+<td style="text-align: right;">نعم وفق السياسة</td>
+<td style="text-align: right;">لا</td>
+<td style="text-align: right;">لا افتراضياً</td>
+<td style="text-align: right;">لا</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">إنشاء مسودة محتوى</td>
+<td style="text-align: right;">حسب الدور</td>
+<td style="text-align: right;">نعم</td>
+<td style="text-align: right;">نعم</td>
+<td style="text-align: right;">لا</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">اعتماد محتوى</td>
+<td style="text-align: right;">لا</td>
+<td style="text-align: right;">حسب فصل الصلاحيات</td>
+<td style="text-align: right;">حسب السياسة</td>
+<td style="text-align: right;">لا</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">نشر محتوى</td>
+<td style="text-align: right;">لا</td>
+<td style="text-align: right;">حسب الصلاحية</td>
+<td style="text-align: right;">حسب الصلاحية</td>
+<td style="text-align: right;">لا</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">قراءة محتوى منشور</td>
+<td style="text-align: right;">نعم</td>
+<td style="text-align: right;">نعم</td>
+<td style="text-align: right;">نعم</td>
+<td style="text-align: right;">وفق سياسة النشر</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تغيير إعدادات النظام</td>
+<td style="text-align: right;">لا</td>
+<td style="text-align: right;">لا</td>
+<td style="text-align: right;">نعم</td>
+<td style="text-align: right;">لا</td>
+</tr>
+</tbody>
+</table>
+<p>قاعدة مهمة: امتلاك صلاحية إدارة النظام لا يمنح تلقائياً حق قراءة النصوص الشخصية أو إجابات التأمل.</p>
+<h1 id="مصدر-الحقيقة-والمراجع-الخارجية">11. مصدر الحقيقة والمراجع الخارجية</h1>
+<p>لكل معلومة خارجية متغيرة، يجب حفظ بيانات مصدرها عند انطباق ذلك:</p>
+<ul>
+<li>اسم المصدر أو الجهة.</li>
+<li>نوع المصدر.</li>
+<li>وقت الجلب.</li>
+<li>وقت صلاحية البيانات أو تاريخ مراجعتها.</li>
+<li>المنطقة أو النطاق الذي تنطبق عليه.</li>
+<li>طريقة الحساب أو إصدار المصدر.</li>
+<li>حالة التحقق.</li>
+<li>رابط مرجعي أو معرف مصدر، إن كان متاحاً.</li>
+</ul>
+<p>لا تُخلط المصادر التالية في حقل واحد: - النص القرآني. - التفسير أو الشرح. - مواقيت الصلاة. - التقويم الهجري. - الصوتيات. - الصور والمجسمات والمواد الفنية.</p>
+<p>لكل نوع قواعد تحقق وحقوق استخدام مختلفة. ويجب أن تكون هوية المصدر قابلة للعرض أو الفحص عند الحاجة.</p>
+<h1 id="الزمن-والتواريخ">12. الزمن والتواريخ</h1>
+<h2 id="قواعد-التمثيل">12.1 قواعد التمثيل</h2>
+<ul>
+<li>تخزن اللحظات الزمنية بصيغة معيارية موحدة مع الاحتفاظ بالمنطقة الزمنية اللازمة للعرض.</li>
+<li>لا يُخزن تاريخ اليوم كتوقيت لحظي إذا كان المقصود يوماً تقويمياً.</li>
+<li>لا يُفترض أن بداية اليوم الهجري تطابق منتصف الليل المحلي في جميع سياقات العرض.</li>
+<li>تُفصل قيمة التاريخ عن نص التاريخ المنسق للواجهة.</li>
+<li>تُحفظ طريقة التقويم والجهة المرجعية المختارة مع الإعدادات ذات الصلة.</li>
+</ul>
+<h2 id="حالات-يجب-اختبارها">12.2 حالات يجب اختبارها</h2>
+<ul>
+<li>تغيير المنطقة الزمنية.</li>
+<li>تغير التاريخ أثناء بقاء التطبيق مفتوحاً.</li>
+<li>الانتقال بين التوقيت الصيفي والشتوي حيث ينطبق.</li>
+<li>فشل مصدر الوقت.</li>
+<li>اختلاف تاريخ التقويم المختار عن تقويم آخر.</li>
+<li>رمضان من 29 يوماً.</li>
+<li>رمضان من 30 يوماً.</li>
+<li>إعادة فتح التطبيق بعد مرور يوم أو أكثر.</li>
+</ul>
+<h1 id="عقد-الأصول-ثلاثية-الأبعاد-والوسائط">13. عقد الأصول ثلاثية الأبعاد والوسائط</h1>
+<p>لكل أصل رقمي سجل وصفي مستقل عن طريقة عرضه.</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">الخاصية</th>
+<th style="text-align: left;">الغرض</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">asset_id</td>
+<td style="text-align: left;">معرف ثابت</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">asset_type</td>
+<td style="text-align: left;">نموذج/خامة/صورة/صوت/خط/ملف آخر</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">source</td>
+<td style="text-align: left;">مصدر الأصل</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">license_status</td>
+<td style="text-align: left;">حالة الترخيص</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">file_format</td>
+<td style="text-align: left;">صيغة الملف</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">file_size</td>
+<td style="text-align: left;">الحجم</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dimensions</td>
+<td style="text-align: left;">الأبعاد عند انطباقها</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">duration</td>
+<td style="text-align: left;">المدة للصوت/الفيديو عند انطباقها</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">checksum</td>
+<td style="text-align: left;">التحقق من سلامة الملف</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">variants</td>
+<td style="text-align: left;">نسخ أو مستويات جودة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">loading_policy</td>
+<td style="text-align: left;">متى وكيف يحمل الأصل</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fallback</td>
+<td style="text-align: left;">البديل عند الفشل</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">review_status</td>
+<td style="text-align: left;">حالة المراجعة</td>
+</tr>
+</tbody>
+</table>
+<h2 id="قواعد-التحميل">13.1 قواعد التحميل</h2>
+<ul>
+<li>لا تحمل جميع الغرف وأصولها الثقيلة عند بدء التجربة.</li>
+<li>تُحمّل الأصول حسب الحاجة ونطاق المشهد.</li>
+<li>يجب تحرير الموارد التي لم تعد مستخدمة وفق دورة حياة واضحة.</li>
+<li>لكل أصل ثقيل بديل مناسب أو حالة فشل مفهومة.</li>
+<li>لا تُحمّل خامة أو نموذجاً قبل التحقق من توافقه مع مسار العرض الفعلي.</li>
+<li>لا تُستخدم أصول مجهولة المصدر أو الترخيص في الإصدار المنشور.</li>
+</ul>
+<h2 id="ربط-الأصل-بالوظيفة">13.2 ربط الأصل بالوظيفة</h2>
+<p>يجب أن يوضح سجل الأصل: - الغرفة أو الوحدة التي تستخدمه. - هل هو مشترك أم خاص بوحدة. - هل يمكن تحميله مسبقاً. - هل يمكن استبداله دون تعديل المنطق. - ما النسخ المناسبة لمستويات الجودة المختلفة.</p>
+<h1 id="إعدادات-التشغيل-ومفاتيح-الميزات">14. إعدادات التشغيل ومفاتيح الميزات</h1>
+<p>يجب التمييز بين: - إعداد عام ثابت للإصدار. - إعداد بيئة تشغيل. - تفضيل يختاره المستخدم. - مفتاح تفعيل ميزة. - سر أو بيانات اعتماد.</p>
+<p>لا يوضع السر داخل حزمة العميل أو ملفات عامة. ولا تُستخدم مفاتيح الميزات لإخفاء وظائف غير مكتملة مع عرضها على أنها جاهزة.</p>
+<p>كل مفتاح ميزة يجب أن يحدد: - معرفاً واضحاً. - القيمة الافتراضية. - البيئات التي يعمل فيها. - مالك القرار. - أثر إيقافه. - تاريخ مراجعته أو إزالته.</p>
+<h1 id="متطلبات-القياس-التقني">15. متطلبات القياس التقني</h1>
+<p>لا تفرض هذه الوثيقة أرقام أداء قبل معرفة الأجهزة والتقنيات المستهدفة. لكن يجب تعريف القياسات التالية ووضع أهداف رقمية بعد خط الأساس:</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">القياس</th>
+<th style="text-align: left;">ما الذي يقيسه</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">زمن بدء التطبيق</td>
+<td style="text-align: left;">من بدء التحميل إلى قابلية الاستخدام</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">زمن فتح الغرفة</td>
+<td style="text-align: left;">من طلب الدخول إلى جاهزية التفاعل</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">زمن حفظ البيانات</td>
+<td style="text-align: left;">من إرسال الأمر إلى تأكيد الحفظ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">معدل فشل العمليات</td>
+<td style="text-align: left;">نسبة العمليات الفاشلة بحسب النوع</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">استهلاك الذاكرة</td>
+<td style="text-align: left;">أثناء العالم والتنقل بين الغرف</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">حجم الأصول المحملة</td>
+<td style="text-align: left;">لكل غرفة ولكل مستوى جودة</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">زمن استعادة الحالة</td>
+<td style="text-align: left;">بعد إعادة فتح التطبيق</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">أخطاء التكامل</td>
+<td style="text-align: left;">حسب المصدر الخارجي</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">أخطاء العرض</td>
+<td style="text-align: left;">فشل تحميل أو عرض المشهد</td>
+</tr>
+</tbody>
+</table>
+<p>تُجمع القياسات دون تسجيل نصوص المستخدم أو محتواه الشخصي. وتُحدد حدود القياس المقبولة بعد اختبار الأجهزة الفعلية، لا بالتخمين.</p>
+<h1 id="عقود-الأحداث-الداخلية">16. عقود الأحداث الداخلية</h1>
+<p>إذا كان المشروع يستخدم نظام أحداث، فيجب أن تكون الأحداث حقائق وقعت بالفعل، لا أوامر مقنعة بأسماء أحداث.</p>
+<p>صيغة مفاهيمية:</p>
+
+<p>قواعد الأحداث: - اسم الحدث بصيغة الماضي، مثل <code>MemorySaved</code>. - لا يحتوي الحدث على بيانات شخصية أكثر مما يحتاجه المستهلك. - لا يعاد استخدام اسم الحدث بمعنى مختلف. - يجب التعامل مع وصول الحدث أكثر من مرة. - لا يُفترض ترتيب عالمي للأحداث ما لم يضمنه النظام. - لا يؤدي مستهلك فاشل إلى إسقاط بيانات المصدر. - تُوثق الجهات المستهلكة لكل حدث. - لا تنشر الواجهة حدثاً يوحي بنجاح الحفظ قبل تأكيد مصدر الحقيقة.</p>
+<h1 id="قائمة-المطابقة-مع-المستودع">17. قائمة المطابقة مع المستودع</h1>
+<p>تُستخدم هذه القائمة عند تطبيق المرجع على الكود الحالي. لا تُعد نتائجها محسومة قبل الفحص.</p>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">بند المطابقة</th>
+<th style="text-align: left;">الدليل المطلوب</th>
+<th style="text-align: left;">الحالة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">تحديد مالك كل مجال</td>
+<td style="text-align: left;">مسارات الملفات ونقاط الدخول</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">تحديد مصدر الحقيقة لكل كيان</td>
+<td style="text-align: left;">طبقة التخزين والقراءة والكتابة</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">مطابقة النماذج المنطقية</td>
+<td style="text-align: left;">نماذج الكود ومخططات التخزين</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مطابقة عقود الواجهات</td>
+<td style="text-align: left;">تعريفات الدوال/الخدمات والأنواع</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">حصر انتقالات الحالات</td>
+<td style="text-align: left;">الأكواد والاختبارات</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">حصر مصادر البيانات الخارجية</td>
+<td style="text-align: left;">إعدادات التكامل والتوثيق</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">مطابقة الصلاحيات</td>
+<td style="text-align: left;">نقاط التفويض واختبارات الوصول</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مطابقة إدارة الأصول</td>
+<td style="text-align: left;">ملفات الأصول وسجل التراخيص</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">مطابقة التوقيت</td>
+<td style="text-align: left;">منطق المنطقة الزمنية والتقويم</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">مطابقة الأحداث</td>
+<td style="text-align: left;">الناشرون والمستهلكون</td>
+<td style="text-align: left;">غير مفحوص</td>
+</tr>
+</tbody>
+</table>
+<h1 id="مخرجات-اعتماد-الوثيقة-الرابعة">18. مخرجات اعتماد الوثيقة الرابعة</h1>
+<p>بعد فحص المستودع، يجب أن تنتج عملية المطابقة مخرجات تقنية محددة:</p>
+<ol type="1">
+<li>خريطة سياق فعلية بأسماء الوحدات الموجودة.</li>
+<li>قاموس مجال معتمد يطابق مصطلحات الكود.</li>
+<li>جدول ملكية الكيانات ومصادر الحقيقة.</li>
+<li>سجل النماذج الفعلية والفجوات عن النماذج المنطقية.</li>
+<li>كتالوج عقود الأوامر والاستعلامات الفعلية.</li>
+<li>مخططات حالات لكل كيان ذي دورة حياة.</li>
+<li>خرائط تدفق للعمليات الحرجة.</li>
+<li>جدول أخطاء موحد أو ربطه بالنمط الموجود.</li>
+<li>مصفوفة صلاحيات فعلية.</li>
+<li>سجل مصادر البيانات والأصول والتراخيص.</li>
+<li>قائمة اختبارات تغطي العقود والحالات والتدفقات.</li>
+<li>سجل استثناءات يوضح ما لم ينفذ وسبب ذلك.</li>
+</ol>
+<h1 id="ضوابط-التعديل-على-هذه-الوثيقة">19. ضوابط التعديل على هذه الوثيقة</h1>
+<ul>
+<li>لا تُعدّل النماذج المنطقية لتبرير كود متعارض دون توثيق سبب التعارض.</li>
+<li>لا تُفرض أسماء الكيانات أو الحقول على قاعدة البيانات الحالية دون تحليل أثر.</li>
+<li>لا يُكسر عقد مستخدم دون تحديد المستهلكين وخطة التوافق.</li>
+<li>لا يُعلن أن تدفقاً مكتمل لمجرد وجود شاشة له.</li>
+<li>لا تُعتبر أمثلة العقود أو الحالات أعلاه تنفيذاً فعلياً.</li>
+<li>كل قرار يحوّل النموذج المنطقي إلى تصميم تقني محدد يجب أن يرتبط بقرار هندسي موثق وفق بروتوكول الوثيقة الثانية.</li>
+<li>كل فجوة تنفيذية تُحوّل إلى مهمة مرتبطة بمعرف متطلب واختبار في الوثيقة الثالثة.</li>
+<li>عند تغير سلوك المنتج نفسه، تُراجع الوثيقة الأولى بدلاً من تعديل هذه الوثيقة وحدها.</li>
+</ul>
+<hr />
+<h2 id="الخلاصة">الخلاصة</h2>
+<p>الوثيقة الرابعة لا تضيف غرفاً أو أفكاراً جديدة إلى AMER NURVERSE. إنها تضبط ما بين هذه الوظائف: من يملك البيانات، وكيف تنتقل، وما العقود التي تربط الوحدات، وما الحالات المسموح بها، وكيف تُعرض الأخطاء، وكيف تبقى المصادر والأصول والتواريخ قابلة للتحقق.</p>
+<p><strong>قاعدة الاعتماد:</strong> لا يتحول أي نموذج في هذه الوثيقة إلى تنفيذ ملزم قبل مطابقته مع المستودع الحالي، ولا يُعد أي عقد مطبقاً قبل وجود كود واختبار ودليل.</p>
+<p><strong>نهاية الوثيقة الرابعة — المرجع التقني التفصيلي وعقود الأنظمة وتدفقات البيانات</strong></p></section></main></body></html>

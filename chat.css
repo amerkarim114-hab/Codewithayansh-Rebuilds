@@ -1,0 +1,11 @@
+.wa{display:flex;flex-direction:column;gap:5px;max-width:840px;margin:0 auto}
+.wa-msg{width:fit-content;max-width:78%;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--ln);align-self:flex-end}
+.wa-msg.me{align-self:flex-start;background:rgba(252,163,17,.14);border-color:rgba(252,163,17,.45)}
+.wa-sender{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+.wa-body{unicode-bidi:plaintext;text-align:start;display:block;overflow-wrap:anywhere;line-height:1.8}
+.wa-ts{display:block;font-size:11px;color:var(--mut);text-align:end;margin-top:2px;direction:ltr}
+.wa-date{align-self:center;background:var(--card);border:1px solid var(--ln);color:var(--mut);border-radius:999px;padding:4px 14px;font-size:13px;margin:14px 0 6px}
+.wa-time{align-self:center;color:var(--mut);font-size:12px;margin:8px 0 2px}
+.wa-note{align-self:center;max-width:85%;text-align:center;color:var(--mut);font-size:13px;background:rgba(255,255,255,.04);border-radius:10px;padding:6px 12px;margin:6px 0}
+.wa-sec{align-self:center;color:var(--gold);font-weight:700;font-size:15px;margin:16px 0 4px;text-align:center}
+@media(max-width:700px){.wa-msg{max-width:88%}}

@@ -1,13 +1,10 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>الملف الرابع: نظام الاستدعاء المركزي والهندسة الشاملة للمشروع</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h1 id="الملف-الرابع-نظام-الاستدعاء-المركزي-والهندسة-الشاملة-للمشروع">الملف الرابع: نظام الاستدعاء المركزي والهندسة الشاملة للمشروع</h1>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>الملف الرابع: نظام الاستدعاء المركزي والهندسة الشاملة للمشروع</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h1 id="الملف-الرابع-نظام-الاستدعاء-المركزي-والهندسة-الشاملة-للمشروع">الملف الرابع: نظام الاستدعاء المركزي والهندسة الشاملة للمشروع</h1><p class="sub">أُخفيت المقتطفات البرمجية من العرض على هذه الصفحة بناءً على تعليمات عامر.</p>
 <h2 id="geometric-particle-portrait-master-orchestrator-full-scene-engineering-spec">GEOMETRIC PARTICLE PORTRAIT — MASTER ORCHESTRATOR &amp; FULL-SCENE ENGINEERING SPEC</h2>
 <p><strong>هذا الملف هو ملف التنسيق الرئيسي الذي يربط الملفات الثلاثة السابقة ويقود المساعد البرمجي لتنفيذها وتحسينها. لا يستبدل أي ملف سابق ولا يكرر برومبتاته؛ بل يستدعيها ويحوّلها إلى خطة تنفيذ موحدة.</strong></p>
 <hr />
 <h1 id="أسماء-الملفات-المعتمدة-لا-تغيرها">0) أسماء الملفات المعتمدة — لا تغيّرها</h1>
 <p>ضع الملفات الأربعة في جذر مجلد المشروع بهذه الأسماء حرفيًا:</p>
-<pre class="text"><code>01_geometric_particle_portrait_master_prompt.md
-02_geometric_particle_portrait_3d_workflow.md
-03_geometric_particle_portrait_advanced_extensions.md
-04_geometric_particle_portrait_master_orchestrator.md</code></pre>
+
 <p>إذا كانت أسماء الملفات الموجودة لديك مختلفة قليلًا، لا تنشئ نسخًا مكررة تلقائيًا. افحص الملفات الموجودة أولًا، طابق محتواها مع الأسماء أعلاه، ثم اطلب توضيحًا إذا تعذر تحديد الملف الصحيح.</p>
 <h2 id="دور-كل-ملف">دور كل ملف</h2>
 <table>
@@ -86,16 +83,7 @@
 </blockquote>
 <h1 id="مخطط-هندسة-المشهد-الكامل">3) مخطط هندسة المشهد الكامل</h1>
 <p>قسّم الصورة إلى شبكة تخطيطية من تسع مناطق:</p>
-<pre class="text"><code>┌────────────────────┬────────────────────┬────────────────────┐
-│ A1 أعلى يسار       │ A2 أعلى وسط       │ A3 أعلى يمين       │
-│ إحداثيات/قياسات    │ عنوان/مؤشر حالة   │ إحداثيات/قياسات    │
-├────────────────────┼────────────────────┼────────────────────┤
-│ B1 وسط يسار        │ B2 المركز          │ B3 وسط يمين        │
-│ جسيمات/مسارات      │ الوجه الهندسي      │ جسيمات/مسارات      │
-├────────────────────┼────────────────────┼────────────────────┤
-│ C1 أسفل يسار       │ C2 أسفل وسط       │ C3 أسفل يمين       │
-│ بيانات تقنية       │ شريط زمني          │ أدوات/مؤشرات       │
-└────────────────────┴────────────────────┴────────────────────┘</code></pre>
+
 <h2 id="المركز-b2-منطقة-الوجه">المركز B2 — منطقة الوجه</h2>
 <ul>
 <li>الأولوية البصرية القصوى.</li>
@@ -204,53 +192,7 @@
 <p>اجعل الانتقال بين الحالات قابلًا للعكس وإعادة التشغيل.</p>
 <h1 id="معمارية-الملفات-المقترحة-بعد-الدمج">6) معمارية الملفات المقترحة بعد الدمج</h1>
 <p>ابدأ بفحص الملفات الحالية. إذا كانت البنية السابقة موجودة، طوّرها بدل إنشاء بنية موازية. يمكن أن تكون البنية المستهدفة:</p>
-<pre class="text"><code>geometric-particle-portrait/
-├── 01_geometric_particle_portrait_master_prompt.md
-├── 02_geometric_particle_portrait_3d_workflow.md
-├── 03_geometric_particle_portrait_advanced_extensions.md
-├── 04_geometric_particle_portrait_master_orchestrator.md
-├── assets/
-│   ├── input/
-│   │   └── portrait_reference.jpg
-│   ├── models/
-│   ├── textures/
-│   └── audio/
-├── src/
-│   ├── main.js
-│   ├── core/
-│   │   ├── scene.js
-│   │   ├── renderer.js
-│   │   ├── lifecycle.js
-│   │   └── state-machine.js
-│   ├── face/
-│   │   ├── face-mapping.js
-│   │   ├── landmark-provider.js
-│   │   └── depth-estimator.js
-│   ├── geometry/
-│   │   ├── particles.js
-│   │   ├── triangulation.js
-│   │   ├── electric-lines.js
-│   │   └── geometric-rings.js
-│   ├── camera/
-│   │   └── camera-controller.js
-│   ├── interface/
-│   │   ├── hud-layout.js
-│   │   ├── corner-panels.js
-│   │   └── controls.js
-│   ├── effects/
-│   │   ├── glow.js
-│   │   ├── scan-wave.js
-│   │   └── postprocessing.js
-│   └── utils/
-│       ├── quality-presets.js
-│       └── asset-loader.js
-├── tests/
-│   ├── asset-loading.test.js
-│   ├── state-machine.test.js
-│   └── scene-smoke.test.js
-├── renders/
-├── package.json
-└── README.md</code></pre>
+
 <h1 id="مسؤوليات-الاستدعاء-البرمجي">7) مسؤوليات الاستدعاء البرمجي</h1>
 <p>اجعل نقطة الدخول <code>src/main.js</code> مسؤولة عن التنسيق فقط:</p>
 <ol type="1">

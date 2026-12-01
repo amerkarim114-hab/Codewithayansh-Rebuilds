@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMER NURVERSE — الوثيقة التكميلية: بروتوكولات التنفيذ والتكامل والتشغيل</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h1 id="amer-nurverse">AMER NURVERSE</h1>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMER NURVERSE — الوثيقة التكميلية: بروتوكولات التنفيذ والتكامل والتشغيل</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h1 id="amer-nurverse">AMER NURVERSE</h1><p class="sub">أُخفيت المقتطفات البرمجية من العرض على هذه الصفحة بناءً على تعليمات عامر.</p>
 <h2 id="الوثيقة-الهندسية-التكميلية-بروتوكولات-التنفيذ-والتكامل-والتشغيل">الوثيقة الهندسية التكميلية: بروتوكولات التنفيذ والتكامل والتشغيل</h2>
 <h3 id="engineering-execution-integration-operations-protocols">Engineering Execution, Integration &amp; Operations Protocols</h3>
 <p><strong>الإصدار:</strong> 1.0<br />
@@ -220,16 +220,7 @@
 </ol>
 <h2 id="نموذج-نتيجة-موحد">3.3 نموذج نتيجة موحد</h2>
 <p>يمكن اعتماد نمط مفاهيمي مشابه للنموذج التالي، مع تكييفه للغة المشروع:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true"></a><span class="kw">type</span> OperationResult<span class="op">&lt;</span>T<span class="op">&gt;</span> <span class="op">=</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true"></a>  <span class="op">|</span> { ok<span class="op">:</span> true<span class="op">;</span> data<span class="op">:</span> T }</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true"></a>  <span class="op">|</span> {</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true"></a>      ok<span class="op">:</span> false<span class="op">;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true"></a>      error<span class="op">:</span> {</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true"></a>        code<span class="op">:</span> <span class="dt">string</span><span class="op">;</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true"></a>        messageKey<span class="op">:</span> <span class="dt">string</span><span class="op">;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true"></a>        retryable<span class="op">:</span> <span class="dt">boolean</span><span class="op">;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true"></a>      }<span class="op">;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true"></a>    }<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb1"></div>
 <p>لا ينبغي تسريب تفاصيل الخادم أو المسارات الداخلية أو الأسرار إلى الواجهة.</p>
 <h2 id="التوافق-مع-الإصدارات">3.4 التوافق مع الإصدارات</h2>
 <p>عند تغيير عقد مستخدم من أكثر من وحدة:</p>
@@ -837,20 +828,7 @@
 <p>تُراجع المخاطر عند كل إصدار رئيسي أو تغيير يمس البيانات أو الخدمات الخارجية.</p>
 <h2 id="سجل-القرارات-الهندسية-adr">15.2 سجل القرارات الهندسية ADR</h2>
 <p>كل قرار معماري مؤثر يوثق بالصيغة التالية:</p>
-<pre class="text"><code>ADR-XXX: عنوان القرار
 
-الحالة: مقترح / معتمد / مرفوض / مستبدل
-التاريخ:
-السياق:
-المشكلة:
-الخيارات المدروسة:
-القرار:
-الأسباب:
-المزايا:
-العيوب والمخاطر:
-الأثر على البيانات والتوافق:
-خطة الانتقال:
-المراجع:</code></pre>
 <p>أمثلة القرارات التي تستحق ADR:</p>
 <ul>
 <li>اختيار أو تغيير محرك العرض.</li>

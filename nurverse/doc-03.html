@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMER NURVERSE — الوثيقة الرابعة: المرجع التقني التفصيلي وعقود الأنظمة وتدفقات البيانات</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h1 id="amer-nurverse">AMER NURVERSE</h1>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AMER NURVERSE — الوثيقة الرابعة: المرجع التقني التفصيلي وعقود الأنظمة وتدفقات البيانات</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h1 id="amer-nurverse">AMER NURVERSE</h1><p class="sub">أُخفيت المقتطفات البرمجية من العرض على هذه الصفحة بناءً على تعليمات عامر.</p>
 <h2 id="الوثيقة-الرابعة-المرجع-التقني-التفصيلي-وعقود-الأنظمة-وتدفقات-البيانات">الوثيقة الرابعة: المرجع التقني التفصيلي وعقود الأنظمة وتدفقات البيانات</h2>
 <h3 id="technical-reference-architecture-domain-contracts-data-flows">Technical Reference Architecture, Domain Contracts &amp; Data Flows</h3>
 <p><strong>نوع الوثيقة:</strong> مرجع تصميم تقني تفصيلي تابع للوثائق الثلاث السابقة<br />
@@ -344,17 +344,7 @@
 <h2 id="عقد-نتيجة-موحد">4.3 عقد نتيجة موحد</h2>
 <p>يجب أن تميز النتيجة بين النجاح والفشل، وألا تخفي الفشل داخل قيمة فارغة.</p>
 <p>نموذج مفاهيمي:</p>
-<pre class="text"><code>OperationResult
-  status: success | failure
-  data: optional payload
-  error:
-    code
-    safe_message
-    retryable
-    correlation_id
-  metadata:
-    request_id
-    schema_version</code></pre>
+
 <p>تُكيّف البنية مع معيار المشروع القائم، ولا يُنشأ غلاف جديد إذا كان هناك نمط موحد مستخدم بالفعل.</p>
 <h1 id="مصفوفة-الأوامر-والاستعلامات">5. مصفوفة الأوامر والاستعلامات</h1>
 <p>تُستكمل أسماء الواجهات بعد مطابقة الملفات الفعلية.</p>
@@ -416,34 +406,20 @@
 <h1 id="آلات-الحالات-الرسمية">6. آلات الحالات الرسمية</h1>
 <p>يجب تعريف الحالات المسموح بها والانتقالات، بدلاً من توزيع قيم نصية متفرقة في الواجهة.</p>
 <h2 id="حالة-عنصر-شخصي">6.1 حالة عنصر شخصي</h2>
-<pre class="text"><code>draft -&gt; saved -&gt; archived
-  |        |          |
-  +------&gt; deleted &lt;---+</code></pre>
+
 <p>هذه حالة توضيحية فقط. قد تختلف دورة الحياة حسب نوع العنصر، ويجب ألا يُسمح بالانتقال غير المعرف.</p>
 <h2 id="حالة-المحتوى-التحريري">6.2 حالة المحتوى التحريري</h2>
-<pre class="text"><code>draft -&gt; in_review -&gt; approved -&gt; published
-             |           |
-             v           v
-          rejected     withdrawn</code></pre>
+
 <ul>
 <li>لا ينتقل المحتوى إلى <code>published</code> دون صلاحية نشر.</li>
 <li>تعديل مادة منشورة قد ينشئ إصداراً جديداً أو يعيدها للمراجعة وفق سياسة المشروع.</li>
 <li>يجب حفظ من اعتمد ومن نشر ومتى، دون تسجيل بيانات غير لازمة.</li>
 </ul>
 <h2 id="حالة-الوسيط">6.3 حالة الوسيط</h2>
-<pre class="text"><code>selected -&gt; validating -&gt; ready
-                 |
-                 v
-               failed
-ready -&gt; attached -&gt; detached</code></pre>
+
 <p>لا يعني <code>detached</code> حذف الملف تلقائياً؛ سياسة حذف الملف تعتمد على ما إذا كانت هناك مراجع أخرى وعلى قواعد الاحتفاظ.</p>
 <h2 id="حالة-المزامنة-عند-وجودها">6.4 حالة المزامنة عند وجودها</h2>
-<pre class="text"><code>local_only -&gt; pending -&gt; synced
-                  |
-                  v
-                conflict
-                  |
-             resolved</code></pre>
+
 <p>لا تُنشأ مزامنة إذا لم تكن ضمن بنية المنتج الحالية. وإذا وجدت، فيجب أن تكون حالات التعارض مرئية وقابلة للمعالجة.</p>
 <h1 id="تدفقات-البيانات-الأساسية">7. تدفقات البيانات الأساسية</h1>
 <h2 id="حفظ-ذكرى">7.1 حفظ ذكرى</h2>
@@ -817,15 +793,7 @@ ready -&gt; attached -&gt; detached</code></pre>
 <h1 id="عقود-الأحداث-الداخلية">16. عقود الأحداث الداخلية</h1>
 <p>إذا كان المشروع يستخدم نظام أحداث، فيجب أن تكون الأحداث حقائق وقعت بالفعل، لا أوامر مقنعة بأسماء أحداث.</p>
 <p>صيغة مفاهيمية:</p>
-<pre class="text"><code>DomainEvent
-  event_id
-  event_type
-  occurred_at
-  producer
-  aggregate_id
-  schema_version
-  correlation_id
-  payload</code></pre>
+
 <p>قواعد الأحداث: - اسم الحدث بصيغة الماضي، مثل <code>MemorySaved</code>. - لا يحتوي الحدث على بيانات شخصية أكثر مما يحتاجه المستهلك. - لا يعاد استخدام اسم الحدث بمعنى مختلف. - يجب التعامل مع وصول الحدث أكثر من مرة. - لا يُفترض ترتيب عالمي للأحداث ما لم يضمنه النظام. - لا يؤدي مستهلك فاشل إلى إسقاط بيانات المصدر. - تُوثق الجهات المستهلكة لكل حدث. - لا تنشر الواجهة حدثاً يوحي بنجاح الحفظ قبل تأكيد مصدر الحقيقة.</p>
 <h1 id="قائمة-المطابقة-مع-المستودع">17. قائمة المطابقة مع المستودع</h1>
 <p>تُستخدم هذه القائمة عند تطبيق المرجع على الكود الحالي. لا تُعد نتائجها محسومة قبل الفحص.</p>

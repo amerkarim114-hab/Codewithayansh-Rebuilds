@@ -1,0 +1,39 @@
+(function(){
+'use strict';
+var D=document;
+function el(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function safe(u){return typeof u==='string'&&/^https:\/\//.test(u)}
+function link(h,t,cls){var a=el('a',cls||'btn sm',t);a.href=h;if(/^https?:/.test(h)){a.target='_blank';a.rel='noopener noreferrer'}return a}
+var CAT={'Educational lab':'معمل تعليمي','Hub / portfolio / tool':'موقع رئيسي / أداة','Math / simulation tool':'رياضيات ومحاكاة','Template / rebuild':'قالب / إعادة بناء','UI experiment':'تجربة تصميم','Archive candidate':'مرشح للأرشفة'};
+var LIFE={curriculum:'تعليمي',unverified:'لسه متراجعش',Static:'ثابت',Experimental:'تجريبي'};
+function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+var grid=D.getElementById('eco-grid');
+if(grid){get('eco/ecosystem.json').then(function(d){
+  var all=d.projects,cat='all',q='';
+  D.getElementById('eco-meta').textContent='لقطة بتاريخ '+d.snapshotDate+'. الحالات تقديرية من مراجعة، مش تأكيد إنتاج.';
+  var f=D.getElementById('eco-filters'),cats=['all'].concat(Object.keys(CAT).filter(function(k){return all.some(function(p){return p.category===k})}));
+  function draw(){
+    grid.textContent='';var n=0;
+    all.forEach(function(p){
+      if(cat!=='all'&&p.category!==cat)return;
+      if(q&&p.repo.toLowerCase().indexOf(q)<0)return;
+      n++;var li=el('li','eco-item');li.appendChild(el('h3',null,p.repo.replace(/-/g,' ')));
+      var t=el('div');t.appendChild(el('span','tag',CAT[p.category]||p.category));t.appendChild(el('span','tag',LIFE[p.lifecycle]||p.lifecycle));li.appendChild(t);
+      li.appendChild(el('p','eco-meta',safe(p.deployUrl)?'البيئة: منشور على Vercel'+(p.vercelLink==='name-match-only'?' (الربط مبني على تطابق الاسم، مش مؤكد)':''):'البيئة: مفيش رابط نشر مسجل'));
+      var l=el('div','links');if(safe(p.deployUrl))l.appendChild(link(p.deployUrl,'افتح الموقع','btn sm pri'));if(safe(p.repoUrl))l.appendChild(link(p.repoUrl,'الكود'));li.appendChild(l);grid.appendChild(li)});
+    D.getElementById('eco-none').hidden=n>0;D.getElementById('eco-count').textContent=n;
+  }
+  cats.forEach(function(k,i){var b=el('button',null,k==='all'?'الكل':CAT[k]);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0?'true':'false');b.onclick=function(){cat=k;Array.prototype.forEach.call(f.children,function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');draw()};f.appendChild(b)});
+  D.getElementById('eco-q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();draw()});
+  draw();
+}).catch(function(){grid.appendChild(el('li',null,'تعذر تحميل القائمة.'))})}
+var dl=D.getElementById('dl-list');
+if(dl){get('downloads/releases.json').then(function(d){
+  dl.textContent='';
+  d.releases.forEach(function(r){var c=el('article','card');c.appendChild(el('h3',null,'أندرويد '+r.version+(r.channel==='debug'?' (نسخة تجريبية)':'')));
+    c.appendChild(el('p',null,r.notes+' التاريخ: '+r.date+'. النسخة التجريبية موقّعة بمفتاح تجريبي ولسه متجربتش على موبايل حقيقي.'));
+    var w=el('div','rel');w.appendChild(link(r.url,'نزّل الـ APK','btn pri'));w.appendChild(el('code',null,'SHA-256: '+r.sha256));c.appendChild(w);dl.appendChild(c)});
+}).catch(function(){})}
+var up=D.getElementById('up-list');
+if(up){get('eco/updates.json').then(function(d){d.updates.forEach(function(u){var li=el('li');li.appendChild(el('time',null,u.date));li.appendChild(el('b',null,u.title));li.appendChild(el('p','eco-meta',u.detail));up.appendChild(li)})}).catch(function(){})}
+})();

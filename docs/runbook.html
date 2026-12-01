@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>دليل التشغيل | Eng. Amer Karim</title><meta name="robots" content="noindex"><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a class="brand" href="../#docs"><span>← Eng. Amer Karim</span></a></header><main><section class="sec"><h2>دليل التشغيل</h2><pre class="doc"># Runbook: run, test, build
+
+Requirements: Node 20+. For Android: JDK 17 and the Android SDK (platform 34, build-tools 34.0.0).
+
+```bash
+npm ci
+npm run dev                         # local dev server
+npm run typecheck &amp;&amp; npm test       # checks and unit tests
+npm run build                       # web build in apps/web/dist (relative paths, works from any folder or sub-path)
+npm run e2e -w apps/web             # installs/offline test in headless Chrome (needs Chrome, set CHROME_PATH if not /usr/bin/google-chrome)
+npm run data -w apps/web            # rebuild src/data/ecosystem.json from scripts/audit-source.md
+```
+
+Data: the dashboard reads `apps/web/src/data/ecosystem.json`, generated from the reviewed audit table. It is a dated snapshot, not live. Personal pages are excluded by the generator. Lifecycle values are drafts.
+
+Android: see INSTALL.md. Windows: see INSTALL.md.
+
+## CI
+GitHub only runs workflows from `.github/workflows` at the repo root, and pushing one needs a token with the `workflow` permission. A ready workflow is in `ci-templates/amer-karim-ci.yml.txt`. To enable it, copy it to `.github/workflows/amer-karim-ci.yml` in the repo root. Until then, run the checks locally (see above).
+</pre></section></main></body></html>

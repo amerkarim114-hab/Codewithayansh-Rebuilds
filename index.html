@@ -42,7 +42,7 @@
 <button id="theme" type="button" aria-pressed="false" aria-label="تبديل الوضع الداكن والفاتح" title="الوضع الفاتح / الداكن">☀</button>
 <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
 <nav id="nav" aria-label="التنقل الرئيسي">
-<a href="#about">عني</a><a href="#people">ناسي</a><a href="#world">عالمي</a><a href="#projects">مشاريعي</a><a href="#built">اللي عملته</a><a href="#lab">المعمل</a><a href="#journey">رحلتي</a><a href="#contact">تواصل</a><a href="#words">كلمة</a>
+<a href="#about">عني</a><a href="#people">ناسي</a><a href="#world">عالمي</a><a href="#projects">مشاريعي</a><a href="#built">اللي عملته</a><a href="#lab">المعمل</a><a href="#journey">رحلتي</a><a href="#contact">تواصل</a><a href="#words">كلمة</a><a href="#ecosystem">منظومتي</a><a href="#downloads">التحميلات</a><a href="#growth">كبرت إزاي</a><a href="#status">الحالة والتوثيق</a>
 </nav>
 </header>
 <main>
@@ -173,6 +173,36 @@
 <p class="sig">عامر كريم</p>
 </div>
 </section>
+<section class="sec" id="ecosystem" aria-labelledby="eco-h">
+<h2 id="eco-h">منظومتي: كل مواقعي</h2>
+<p class="sub">كل موقع ومشروع ليا في مكان واحد، مع حالته والبيئة اللي شغال عليها وروابطه. <b id="eco-count">66</b> موقع.</p>
+<p class="eco-meta" id="eco-meta"></p>
+<div class="tools"><label class="search"><span class="vh">ابحث في المنظومة</span><input id="eco-q" type="search" placeholder="ابحث باسم الموقع…" autocomplete="off"></label><div class="filters" id="eco-filters" role="tablist" aria-label="التصنيفات"></div></div>
+<ul class="eco-grid" id="eco-grid"></ul>
+<p class="none" id="eco-none" hidden>مفيش نتيجة بالاسم ده.</p>
+<noscript><p>فعّل جافاسكربت لعرض القائمة.</p></noscript>
+</section>
+<section class="sec alt" id="downloads" aria-labelledby="dl-h">
+<h2 id="dl-h">التحميلات</h2>
+<p class="sub">تطبيق أندرويد للموقع. نسخة ويندوز لسه مش جاهزة.</p>
+<div class="cards3" id="dl-list"><article class="card"><h3>أندرويد</h3><p>جاري التحميل…</p></article></div>
+<div class="cards3" style="margin-top:18px"><article class="card"><h3>ويندوز</h3><p>لسه مش جاهزة. محتاجة جهاز بناء ويندوز وقرارك في التوقيع.</p></article></div>
+</section>
+<section class="sec" id="growth" aria-labelledby="gr-h">
+<h2 id="gr-h">كبرت إزاي</h2>
+<p class="sub">صور من مراحل عمري، بالترتيب.</p>
+<ol class="growth">
+<li><figure><img src="journey/01-early-childhood.jpg" alt="عامر كريم طفلًا صغيرًا في الماء" loading="lazy"><figcaption>1. الطفولة المبكرة</figcaption></figure></li>
+<li><figure><img src="journey/02-childhood.jpg" alt="عامر كريم طفلًا بجاكيت أخضر" loading="lazy"><figcaption>2. الطفولة</figcaption></figure></li>
+<li><figure><img src="journey/03-teenage-years.jpg" alt="عامر كريم مراهقًا ببدلة حمراء" loading="lazy"><figcaption>3. سنوات المراهقة</figcaption></figure></li>
+</ol>
+</section>
+<section class="sec alt" id="status" aria-labelledby="st-h">
+<h2 id="st-h">الحالة والتوثيق</h2>
+<p class="sub">آخر التحديثات وأدلة التشغيل.</p>
+<ul class="tl-up" id="up-list"></ul>
+<p id="docs" style="margin-top:22px"><a class="btn sm" href="docs/install.html">التثبيت</a> <a class="btn sm" href="docs/runbook.html">دليل التشغيل</a> <a class="btn sm" href="docs/rollback.html">الرجوع لنسخة سابقة</a> <a class="btn sm" href="docs/security.html">الأمان</a></p>
+</section>
 </main>
 <footer>
 <p><span class="en">Eng. Amer Karim</span> · موقع بشمهندس عامر كريم</p>
@@ -180,5 +210,6 @@
 </footer>
 <script src="projects.js"></script>
 <script src="app.js"></script>
+<script src="eco.js"></script>
 </body>
 </html>

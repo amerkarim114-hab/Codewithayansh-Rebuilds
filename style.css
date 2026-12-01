@@ -151,3 +151,13 @@ mark{background:rgba(252,163,17,.35);color:inherit;border-radius:3px}
 .growth figcaption{margin-top:8px;color:var(--mut)}
 pre.doc{white-space:pre-wrap;direction:ltr;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:18px;overflow-wrap:anywhere}
 @media(max-width:860px){.eco-grid,.growth{grid-template-columns:1fr}}
+/* certificates and writing */
+.certs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.certs figure{margin:0;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:12px;text-align:center}
+.certs img{width:100%;height:auto;display:block;border-radius:10px}
+.certs figcaption{margin-top:8px;color:var(--mut);font-size:14px}
+.wr{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:24px;margin-bottom:18px}
+.wr h3{margin:0 0 10px;color:var(--gold)}
+.wr p{margin:0 0 12px;line-height:2}
+.wr summary{cursor:pointer;color:var(--gold);font-weight:700;margin-bottom:12px}
+@media(max-width:860px){.certs{grid-template-columns:1fr}}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>AMER — ONE DAY | Future Engineer</title>
+<style>
+:root{
+ --bg:#080d18;--panel:rgba(17,27,45,.78);--line:rgba(163,190,220,.18);
+ --ink:#edf4ff;--muted:#9aabc2;--cyan:#73e1e8;--blue:#6c8cff;
+ --violet:#b99aff;--gold:#d8bd83;--pink:#f19bc8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 5%,#1a2943 0,transparent 38%),radial-gradient(ellipse at 85% 35%,#17233d 0,transparent 35%),var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+#stars{position:fixed;inset:0;pointer-events:none;opacity:.45;z-index:-1;background-image:radial-gradient(1px 1px at 12% 20%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 70% 14%,#9be9ff 50%,transparent 55%),radial-gradient(2px 2px at 88% 72%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 40% 82%,#fff 50%,transparent 55%);background-size:260px 220px,330px 290px,410px 350px,290px 260px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:#080d18c9;border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:13px;letter-spacing:2px;font-weight:800;color:var(--cyan);direction:ltr}
+.navlinks{display:flex;gap:8px;flex-wrap:wrap}
+.navlinks a{font-size:12px;color:var(--muted);padding:8px 10px;border-radius:20px}
+.navlinks a:hover{background:#ffffff12;color:white}
+main{max-width:1180px;margin:auto;padding:35px 22px 90px}
+.hero{min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:3px;direction:ltr;text-align:right}
+h1{font-size:clamp(42px,7vw,82px);line-height:1.02;margin:17px 0;direction:ltr;text-align:right;letter-spacing:-3px}
+h1 span{color:var(--cyan);text-shadow:0 0 35px #73e1e855}
+.hero p{max-width:580px;color:var(--muted);line-height:2;font-size:15px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.btn{border:1px solid var(--line);background:#ffffff0a;color:var(--ink);padding:12px 18px;border-radius:30px;transition:.25s}
+.btn.primary{background:linear-gradient(120deg,#6c8cff,#6ed8df);color:#08111d;border:0;font-weight:bold}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #0005}
+.hero-art{height:450px;display:grid;place-items:center;perspective:900px;position:relative}
+.orbit{width:min(390px,85vw);aspect-ratio:1;border:1px solid #73e1e844;border-radius:50%;position:relative;transform:rotateX(63deg) rotateZ(-25deg);box-shadow:0 0 70px #6c8cff22,inset 0 0 55px #73e1e811;animation:orbit 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:12%;border:1px solid #b99aff66;border-radius:50%;transform:rotateY(65deg)}
+.orbit:after{inset:25%;border-color:#73e1e866;transform:rotateY(-65deg)}
+.core{position:absolute;inset:0;display:grid;place-items:center;transform:rotateX(-63deg) rotateZ(25deg);font-size:95px;filter:drop-shadow(0 0 28px #73e1e8aa);animation:float 4s ease-in-out infinite}
+.orbit-label{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:3px;color:var(--muted);white-space:nowrap;direction:ltr}
+@keyframes orbit{to{transform:rotateX(63deg) rotateZ(335deg)}}
+@keyframes float{50%{translate:0 -15px}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:55px 0 20px}
+.section-head h2{font-size:26px;margin:0}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#18263dcc,#0e1728dd);border:1px solid var(--line);border-radius:22px;padding:22px;min-height:250px;position:relative;overflow:hidden;box-shadow:0 15px 45px #0002;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#73e1e855}
+.card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:var(--glow,#73e1e8);filter:blur(100px);opacity:.12;right:-70px;top:-70px;pointer-events:none}
+.card h3{margin:0 0 7px;font-size:19px}
+.card .desc{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 18px}
+.stage{min-height:125px;display:grid;place-items:center;position:relative;perspective:600px}
+.big{font-size:62px;filter:drop-shadow(0 0 18px #73e1e866)}
+.smallnote{font-size:11px;color:var(--muted);margin-top:9px}
+.center{text-align:center}
+.heart-button{font-size:62px;border:0;background:none;filter:drop-shadow(0 0 18px #b99aff);animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.tulips{font-size:48px;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(35px) scale(.7)}to{opacity:1;transform:none}}
+.envelope{background:linear-gradient(140deg,#e9b4d4,#f7d7e8);color:#30263a;border:0;border-radius:12px;padding:15px 24px;box-shadow:0 12px 30px #0004}
+.paper{background:#f9f6ee;color:#253044;border-radius:12px;padding:16px;max-width:290px;line-height:1.8;box-shadow:0 10px 25px #0005}
+.paper[hidden]{display:none}
+.bar{width:100%;height:13px;border-radius:20px;background:#070c15;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#6c8cff,#73e1e8);transition:width .35s}
+.range{width:100%;accent-color:var(--cyan);margin-top:14px}
+.mascot{font-size:70px;display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-18px) rotate(5deg)}}
+.shadow{width:60px;height:10px;border-radius:50%;background:#0009;margin:0 auto;filter:blur(3px);animation:shadow 1.2s infinite}
+@keyframes shadow{50%{transform:scale(.65);opacity:.4}}
+.switch{width:150px;height:65px;border-radius:50px;background:#26344a;border:1px solid var(--line);padding:6px;display:flex;align-items:center;transition:.4s;position:relative}
+.switch.on{background:#244e69}
+.handle{width:51px;height:51px;border-radius:50%;background:#f4f7fb;color:#172235;display:grid;place-items:center;font-size:23px;transition:.45s;position:relative}
+.switch.on .handle{transform:translateX(-83px);background:var(--cyan)}
+.walklegs{position:absolute;bottom:-6px;left:12px;font-size:13px;display:none}
+.switch.on .walklegs{display:block;animation:walk .25s infinite alternate}
+@keyframes walk{to{transform:rotate(35deg)}}
+.type-line{font-size:clamp(22px,4vw,34px);font-weight:900;color:var(--cyan);direction:ltr;text-align:center}
+.type-line .heart{color:#ff5b87;display:inline-block;animation:pulse .8s infinite}
+.neon-heart{font-size:100px;color:#ff4c9a;text-shadow:0 0 10px #ff4c9a,0 0 25px #ff4c9a,0 0 50px #35d9ff;animation:neon 1.7s infinite alternate}
+@keyframes neon{to{filter:brightness(1.5);text-shadow:0 0 20px #ff4c9a,0 0 55px #35d9ff}}
+.letter3d{width:180px;height:110px;background:#d8bd83;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);display:grid;place-items:center;color:#1b2637;transform:rotateX(12deg) rotateY(-15deg);box-shadow:0 20px 40px #0006}
+.music{position:sticky;bottom:12px;z-index:15;max-width:720px;margin:30px auto 0;background:#101b2beF;border:1px solid #73e1e844;backdrop-filter:blur(18px);border-radius:18px;padding:13px 16px;box-shadow:0 12px 45px #0008}
+.music-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.music-title{font-size:13px;font-weight:bold}
+.music-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.music-controls{display:flex;align-items:center;gap:8px}
+.music-controls button{border:1px solid var(--line);background:#ffffff10;color:white;border-radius:50%;width:35px;height:35px}
+#playlist{font-size:11px;color:var(--muted);margin-top:8px;max-height:65px;overflow:auto}
+input[type=file]{display:none}
+.upload{font-size:11px;color:var(--cyan);cursor:pointer;border:1px dashed #73e1e866;border-radius:20px;padding:8px 12px}
+audio{width:100%;height:28px;margin-top:8px;filter:invert(.85) hue-rotate(155deg)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:35px 0 10px;line-height:2}
+.ltr{direction:ltr}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:unset;padding-top:40px}.hero-art{height:310px;grid-row:1}.grid{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:2px}.navlinks a{padding:7px;font-size:11px}main{padding-inline:15px}.section-head{margin-top:42px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<header><div class="nav">
+ <div class="brand">AMER / FUTURE ENGINEER</div>
+ <nav class="navlinks">
+  <a href="#mission">الرؤية</a><a href="#experiments">التجارب</a><a href="#music">الموسيقى</a>
+ </nav>
+</div></header>
+<main>
+<section class="hero" id="mission">
+ <div>
+  <div class="eyebrow">ONE DAY OR DAY ONE</div>
+  <h1>FUTURE<br><span>ENGINEER.</span></h1>
+  <p>مش مجرد صفحة فيها مؤثرات؛ دي مساحة تفاعلية بتحوّل الأفكار السبعة إلى رحلة واحدة: من أول شرارة حلم، للتجربة، للتعلّم، ولحد ما يبقى الحلم واقع. الهدف: هندسة عين شمس — والخطوة تبدأ من النهارده.</p>
+  <div class="hero-actions">
+   <a class="btn primary" href="#experiments">ابدأ الرحلة</a>
+   <button class="btn" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">شغّل موسيقاك</button>
+  </div>
+  <div class="smallnote">AMER KARIM · ENGINEERING IS BUILT, NOT WISHED FOR.</div>
+ </div>
+ <div class="hero-art"><div class="orbit"><div class="core">⚙️</div></div><div class="orbit-label">DESIGN · BUILD · REPEAT</div></div>
+</section>
+
+<div class="section-head" id="experiments"><div><h2>مختبر الأفكار السبعة</h2><p>كل فكرة من الأمثلة الأصلية موجودة هنا، لكن بهوية هندسية موحّدة وتفاعلات مطوّرة.</p></div><span class="eyebrow">INTERACTIVE LAB / 07</span></div>
+<div class="grid">
+ <article class="card" style="--glow:#b99aff">
+  <h3>01 — A GIFT TO THE DREAM</h3><p class="desc">تطوير فكرة الهدية: القلب يفتح مشهد زهور، ثم ظرف، ثم رسالة من عامر إلى نسخته القادمة.</p>
+  <div class="stage center" id="giftStage"><button class="heart-button" onclick="openGift()">💜</button></div>
+  <div class="center"><button class="btn" onclick="resetGift()">إعادة التجربة</button></div>
+ </article>
+ <article class="card" style="--glow:#f19bc8">
+  <h3>02 — LETTER TO FUTURE ME</h3><p class="desc">الظرف والكارت والفتح والإغلاق موجودة، لكن الرسالة موجهة للمهندس الذي تعمل لتصبحه.</p>
+  <div class="stage"><div class="letter3d">✉<br><small>TO: FUTURE AMER</small></div></div>
+  <div class="center"><button class="btn" onclick="toggleLetter()">OPEN / CLOSE</button><div class="smallnote" id="letterState">الرسالة مغلقة</div><div class="paper" id="futureLetter" hidden>إلى عامر في المستقبل،<br>أتمنى أن تكون قد وصلت. لا تنسَ الليالي التي تعلّمت فيها، والمحاولات التي صنعت منك مهندسًا. <b>One day, they will call you Eng. Amer.</b></div></div>
+ </article>
+ <article class="card" style="--glow:#ef6464">
+  <h3>03 — THE PROGRESS ENGINE</h3><p class="desc">فكرة عدّاد الـ Deadline تحولت إلى مؤشر تقدّم لمهمتك. حرّك المؤشر بنفسك؛ لا يوجد عدّ تنازلي مضلل.</p>
+  <div class="stage"><div style="width:100%;text-align:center"><div style="display:flex;justify-content:space-between;font-size:32px"><span id="progressBot">🤖</span><span>🧑‍💻</span></div><div class="bar"><div class="fill" id="progressFill"></div></div><b id="progressText">MISSION PROGRESS — 0%</b><input class="range" type="range" min="0" max="100" value="0" oninput="setProgress(this.value)"></div></div>
+  <div class="smallnote">التقدم الحقيقي يتكوّن من خطوات صغيرة قابلة للقياس.</div>
+ </article>
+ <article class="card" style="--glow:#fff">
+  <h3>04 — THE CODE COMPANION</h3><p class="desc">الوحش الشبحي صار رفيق مختبر ثلاثي العيون؛ حركة مستمرة وظل متفاعل.</p>
+  <div class="stage center"><div><div class="mascot">👾</div><div class="shadow"></div></div></div>
+  <div class="center smallnote">THINK · TEST · DEBUG · IMPROVE</div>
+ </article>
+ <article class="card" style="--glow:#3b82f6">
+  <h3>05 — BUILD MODE SWITCH</h3><p class="desc">زر التشغيل المتحرك: يتحول المقبض إلى شخصية صغيرة تمشي عندما تدخل وضع الإنجاز.</p>
+  <div class="stage center"><button class="switch" id="buildSwitch" onclick="toggleBuild()" aria-label="تشغيل وضع الإنجاز"><span class="handle">⚪<span class="walklegs">╱╲</span></span></button></div>
+  <div class="center smallnote" id="buildStatus">FOCUS MODE: OFF</div>
+ </article>
+ <article class="card" style="--glow:#eab308">
+  <h3>06 — I LOVE ENGINEERING</h3><p class="desc">تحوّل النص الأصلي إلى نبض بصري: I LOVE YOU ثم I ♥ ENGINEERING — حبّ الفكرة والعمل عليها.</p>
+  <div class="stage"><div class="type-line" id="loveType">I LOVE YOU</div></div>
+  <div class="center"><button class="btn" onclick="togglePhrase()">CHANGE PHRASE</button></div>
+ </article>
+ <article class="card" style="--glow:#ff2d95">
+  <h3>07 — NEON DREAM CORE</h3><p class="desc">القلب النيون الأصلي أصبح قلبًا هندسيًا مضيئًا، يجمع الرمز العاطفي مع التروس والدوائر الكهربائية.</p>
+  <div class="stage"><div class="center"><div class="neon-heart">♥</div><div class="smallnote ltr">I ♥ ENGINEERING</div></div></div>
+  <div class="center smallnote">A DREAM WITH A BLUEPRINT.</div>
+ </article>
+</div>
+
+<section class="card" style="margin-top:18px;--glow:#73e1e8">
+ <div class="section-head" style="margin:0 0 15px"><div><h2>لوحة المهندس</h2><p>مساحة صغيرة لتحديد نية الجلسة قبل البدء.</p></div><span class="eyebrow">ENGINEER'S DESK</span></div>
+ <div class="grid">
+  <div><label for="missionInput" class="smallnote">مهمتك الحالية</label><input id="missionInput" placeholder="مثال: حل 20 مسألة فيزياء" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#08111e;color:white"></div>
+  <div><label for="ideaInput" class="smallnote">فكرة تريد بناءها</label><input id="ideaInput" placeholder="اكتب فكرة مشروعك القادمة" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#08111e;color:white"></div>
+ </div>
+ <div class="smallnote" id="deskMessage">ابدأ بمهمة واحدة واضحة. لا تحتاج أن تنهي الرحلة كلها اليوم.</div>
+ <button class="btn" style="margin-top:12px" onclick="showDesk()">اعرض نيّتك</button>
+</section>
+
+<section class="music" id="music">
+ <div class="music-top">
+  <div><div class="music-title">YOUR SOUNDTRACK / موسيقاك أنت</div><div class="music-sub">أضف ملفاتك الصوتية الأجنبية؛ الموقع لا يحتوي على أغنيات مدمجة.</div></div>
+  <label class="upload" for="audioFiles">＋ إضافة الأغاني</label><input id="audioFiles" type="file" accept="audio/*" multiple>
+ </div>
+ <div class="music-controls" style="margin-top:10px">
+  <button onclick="previousTrack()" aria-label="السابق">↶</button><button onclick="toggleAudio()" id="playBtn" aria-label="تشغيل أو إيقاف">▶</button><button onclick="nextTrack()" aria-label="التالي">↷</button>
+  <div style="font-size:11px;color:var(--muted)" id="trackName">لم تتم إضافة أغنية بعد</div>
+ </div>
+ <audio id="audioPlayer" controls></audio>
+ <div id="playlist">اختر ملفات MP3 أو WAV أو أي صيغة يدعمها متصفحك. التشغيل محلي من جهازك.</div>
+</section>
+<footer>AMER KARIM · ONE DAY OR DAY ONE<br>ENGINEERING IS NOT A DESTINATION ONLY — IT IS THE WAY YOU THINK.</footer>
+</main>
+<script>
+let giftStep=0,letterOpen=false,phraseAlt=false,buildOn=false;
+function openGift(){
+ const s=document.getElementById('giftStage');
+ if(giftStep===0){s.innerHTML='<div class="tulips">🌷 🌷 🌷<br>🌷 🌷 🌷</div>';giftStep=1;setTimeout(()=>{if(giftStep===1){s.innerHTML='<button class="envelope" onclick="openGift()">✉️<br>افتح رسالة المستقبل</button>';giftStep=2}},1100)}
+ else if(giftStep===2){s.innerHTML='<div class="paper">Dear Future Engineer,<br>كل خطوة صعبة كانت جزءًا من التصميم. استمر حتى ترى اسمك حيث حلمت أن يكون.<br><b>ENG. AMER KARIM</b> ⚙️</div>';giftStep=3}
+}
+function resetGift(){giftStep=0;document.getElementById('giftStage').innerHTML='<button class="heart-button" onclick="openGift()">💜</button>'}
+function toggleLetter(){letterOpen=!letterOpen;document.getElementById('futureLetter').hidden=!letterOpen;document.getElementById('letterState').textContent=letterOpen?'الرسالة مفتوحة — تذكّر وعدك لنفسك':'الرسالة مغلقة'}
+function setProgress(v){document.getElementById('progressFill').style.width=v+'%';document.getElementById('progressText').textContent='MISSION PROGRESS — '+v+'%';document.getElementById('progressBot').style.transform='translateX('+(-v*1.3)+'px)'}
+function toggleBuild(){buildOn=!buildOn;document.getElementById('buildSwitch').classList.toggle('on',buildOn);document.getElementById('buildStatus').textContent=buildOn?'FOCUS MODE: ON — LET’S BUILD':'FOCUS MODE: OFF'}
+function togglePhrase(){phraseAlt=!phraseAlt;document.getElementById('loveType').innerHTML=phraseAlt?'I <span class="heart">♥</span> ENGINEERING':'I LOVE YOU'}
+function showDesk(){let m=document.getElementById('missionInput').value.trim(),i=document.getElementById('ideaInput').value.trim();document.getElementById('deskMessage').textContent=(m?'مهمتك: '+m+'. ':'')+(i?'فكرتك: '+i+'. ':'')||'اكتب مهمة أو فكرة أولًا.'}
+
+// Music player: files are selected by the user and never uploaded to a server.
+const picker=document.getElementById('audioFiles'),player=document.getElementById('audioPlayer');
+let tracks=[],trackIndex=0;
+function loadTrack(i){if(!tracks.length)return;trackIndex=(i+tracks.length)%tracks.length;player.src=tracks[trackIndex].url;document.getElementById('trackName').textContent=tracks[trackIndex].name;document.getElementById('playBtn').textContent='▶';player.play().then(()=>document.getElementById('playBtn').textContent='Ⅱ').catch(()=>{});renderPlaylist()}
+function renderPlaylist(){document.getElementById('playlist').textContent=tracks.map((t,i)=>(i===trackIndex?'▶ ':'')+(i+1)+'. '+t.name).join('   ·   ')}
+picker.addEventListener('change',e=>{for(const f of e.target.files){if(f.type.startsWith('audio/'))tracks.push({name:f.name,url:URL.createObjectURL(f)})}if(tracks.length)loadTrack(tracks.length-1);picker.value=''});
+function toggleAudio(){if(!tracks.length){picker.click();return}if(player.paused){player.play().then(()=>document.getElementById('playBtn').textContent='Ⅱ').catch(()=>{})}else{player.pause();document.getElementById('playBtn').textContent='▶'}}
+function nextTrack(){if(tracks.length)loadTrack(trackIndex+1)}
+function previousTrack(){if(tracks.length)loadTrack(trackIndex-1)}
+player.addEventListener('ended',nextTrack);
+window.addEventListener('beforeunload',()=>tracks.forEach(t=>URL.revokeObjectURL(t.url)));
+</script>
+</body></html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b13">
+<title>AMER // SYNTHESIS — The Engineering Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#070b13;--panel:rgba(14,22,35,.76);--line:rgba(153,190,218,.18);--white:#eef5fb;--muted:#91a4b8;--cyan:#6ee7e8;--blue:#6d8cff;--violet:#b39aff;--amber:#e6c58c;--glow:rgba(110,231,232,.24);--mx:50%;--my:50%}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-3}
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(600px circle at var(--mx) var(--my),rgba(74,132,174,.13),transparent 65%),linear-gradient(180deg,rgba(7,11,19,.08),#070b13 88%)}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+header{position:fixed;top:0;left:0;right:0;z-index:25;border-bottom:1px solid transparent;transition:.3s}
+header.scrolled{background:rgba(7,11,19,.78);backdrop-filter:blur(20px);border-color:var(--line)}
+.nav{max-width:1400px;margin:auto;padding:19px 5vw;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font:500 12px 'DM Mono',monospace;letter-spacing:.2em;color:var(--cyan)}
+.navlinks{display:flex;gap:25px;align-items:center}
+.navlinks a{font:11px 'DM Mono',monospace;color:var(--muted);letter-spacing:.12em;transition:.2s}
+.navlinks a:hover{color:var(--cyan)}
+.navright{display:flex;align-items:center;gap:12px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:9px 14px;background:#ffffff08;font:10px 'DM Mono',monospace;letter-spacing:.12em}
+main{max-width:1400px;margin:auto;padding:0 5vw}
+.hero{min-height:100vh;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4vw;padding-top:100px}
+.kicker{font:11px 'DM Mono',monospace;letter-spacing:.28em;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(52px,8.5vw,126px);line-height:.86;letter-spacing:-.085em;margin:25px 0 27px;font-weight:800}
+h1 span{display:block;color:transparent;-webkit-text-stroke:1px rgba(225,241,255,.78)}
+.hero-copy{max-width:540px;color:var(--muted);font-size:14px;line-height:2}
+.hero-copy strong{color:var(--white);font-weight:600}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{border:1px solid var(--line);border-radius:4px;background:#ffffff08;padding:13px 18px;font:11px 'DM Mono',monospace;letter-spacing:.12em;transition:.25s}
+.btn:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 12px 35px #0006}
+.btn.primary{background:var(--cyan);color:#071017;border-color:var(--cyan);font-weight:500}
+.hero-meta{margin-top:48px;display:flex;gap:28px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.15em}
+.hero-meta b{display:block;color:var(--white);font-size:12px;margin-bottom:5px;font-weight:400}
+.scene-wrap{height:min(690px,75vh);min-height:450px;position:relative;display:grid;place-items:center;perspective:1100px}
+.scene{width:min(620px,100%);aspect-ratio:1;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,-8deg)) rotateY(var(--ry,14deg));transition:transform .18s ease-out}
+.ring{position:absolute;inset:9%;border:1px solid rgba(110,231,232,.42);border-radius:50%;transform:rotateX(72deg) rotateZ(-18deg);box-shadow:0 0 50px rgba(110,231,232,.08),inset 0 0 50px rgba(110,231,232,.06);animation:spin 30s linear infinite}
+.ring.r2{inset:20%;border-color:rgba(179,154,255,.4);transform:rotateY(68deg) rotateX(15deg);animation-direction:reverse;animation-duration:22s}
+.ring.r3{inset:31%;border-color:rgba(230,197,140,.3);transform:rotateX(75deg) rotateY(25deg);animation-duration:38s}
+@keyframes spin{to{rotate:0 0 1 360deg}}
+.core{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
+.core-disc{width:36%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#efffff 0,#72dfe7 5%,#1e6178 22%,#101d34 57%,#080e19 72%);box-shadow:0 0 25px #6ee7e855,0 0 90px #6ee7e822,inset 0 0 35px #9ffcff55;display:grid;place-items:center;transform:translateZ(65px);position:relative}
+.core-disc:before{content:"";position:absolute;inset:12%;border:1px solid #b9ffff88;border-radius:50%;box-shadow:0 0 20px #6ee7e8}
+.core-disc span{font:500 clamp(22px,4vw,45px) 'DM Mono',monospace;color:#efffff;text-shadow:0 0 18px #fff;letter-spacing:-.12em}
+.node{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);transform:translateZ(90px)}
+.node.n1{top:18%;left:26%}.node.n2{right:16%;top:44%;background:var(--violet);box-shadow:0 0 20px var(--violet)}.node.n3{bottom:19%;left:32%;background:var(--amber);box-shadow:0 0 20px var(--amber)}
+.hud{position:absolute;font:9px 'DM Mono',monospace;color:#9db8c8;letter-spacing:.16em}
+.hud.h1{top:12%;left:3%}.hud.h2{right:1%;bottom:20%;text-align:right}.hud.h3{left:10%;bottom:8%}
+.crosshair{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;opacity:.3;background:linear-gradient(90deg,transparent 49.9%,#6ee7e822 50%,transparent 50.1%),linear-gradient(transparent 49.9%,#6ee7e822 50%,transparent 50.1%)}
+.scroll{position:absolute;bottom:26px;left:5vw;font:9px 'DM Mono',monospace;letter-spacing:.2em;color:var(--muted);writing-mode:vertical-rl}
+.section{padding:115px 0;border-top:1px solid var(--line)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}
+.overline{font:10px 'DM Mono',monospace;color:var(--cyan);letter-spacing:.2em}
+h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.055em;margin:10px 0 0}
+.section-intro{max-width:390px;color:var(--muted);font-size:12px;line-height:1.9}
+.arch-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.panel{background:linear-gradient(145deg,rgba(20,33,51,.83),rgba(9,16,27,.84));border:1px solid var(--line);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 30%,rgba(110,231,232,.04),transparent 70%)}
+.blueprint{min-height:430px;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.blueprint-grid{position:absolute;inset:0;opacity:.14;background-image:linear-gradient(#83c9d51a 1px,transparent 1px),linear-gradient(90deg,#83c9d51a 1px,transparent 1px);background-size:32px 32px}
+.blueprint-content{position:relative;z-index:1}
+.blueprint h3{font-size:24px;max-width:390px;line-height:1.35}
+.blueprint p{color:var(--muted);font-size:12px;line-height:1.9;max-width:430px}
+.blueprint-svg{width:100%;max-height:220px;position:relative;z-index:1}
+.stat-stack{display:grid;gap:16px}
+.stat{padding:25px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.stat .number{font:40px 'DM Mono',monospace;color:var(--cyan)}
+.stat small{font:9px 'DM Mono',monospace;letter-spacing:.15em;color:var(--muted)}
+.lab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lab{min-height:220px;padding:23px;transition:.3s}
+.lab:hover{transform:translateY(-5px);border-color:#6ee7e866}
+.lab-num{font:10px 'DM Mono',monospace;color:var(--cyan)}
+.lab h3{font-size:17px;margin:34px 0 9px}
+.lab p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.lab-icon{position:absolute;right:20px;top:18px;font-size:23px;opacity:.7}
+.music-section{padding-bottom:70px}
+.player-shell{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;min-height:430px}
+.album-side{padding:35px;display:flex;flex-direction:column;justify-content:space-between;min-height:430px;background:radial-gradient(circle at 50% 40%,#183c50 0,#101d31 36%,#0b1320 70%)}
+.album-art{width:min(260px,80%);aspect-ratio:1;margin:auto;position:relative;display:grid;place-items:center;perspective:800px}
+.vinyl{width:100%;height:100%;border-radius:50%;background:repeating-radial-gradient(circle,#111923 0 2px,#263545 3px 4px,#111923 5px 7px);box-shadow:0 20px 45px #0008;display:grid;place-items:center;animation:vinyl 9s linear infinite;animation-play-state:paused;position:relative}
+.vinyl.playing{animation-play-state:running}
+.vinyl:before{content:"";position:absolute;inset:37%;border-radius:50%;background:radial-gradient(circle,#d7ffff,#65cdd6 35%,#142b40 75%);box-shadow:0 0 25px #6ee7e877}
+.vinyl:after{content:"";position:absolute;inset:47%;border-radius:50%;background:#07111b}
+@keyframes vinyl{to{transform:rotate(360deg)}}
+.disc-label{position:absolute;bottom:-32px;font:9px 'DM Mono',monospace;letter-spacing:.2em;color:#a6bdc9}
+.player-side{padding:35px;display:flex;flex-direction:column;justify-content:space-between}
+.track-kicker{font:10px 'DM Mono',monospace;color:var(--cyan);letter-spacing:.2em}
+.track-title{font-size:clamp(22px,3vw,38px);margin:12px 0 5px;letter-spacing:-.05em;overflow-wrap:anywhere}
+.track-sub{font-size:11px;color:var(--muted)}
+.wave{height:115px;width:100%;display:block;margin:15px 0}
+.progress-wrap{display:flex;align-items:center;gap:12px;font:9px 'DM Mono',monospace;color:var(--muted)}
+.progress{height:3px;background:#ffffff20;flex:1;position:relative;cursor:pointer}
+.progress-fill{height:100%;width:0;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.controls{display:flex;align-items:center;gap:12px;margin-top:22px}
+.ctrl{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#ffffff08;display:grid;place-items:center;font-size:14px}
+.ctrl.main{width:54px;height:54px;background:var(--cyan);color:#071017;border:0;font-size:18px}
+.player-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+.upload{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border:1px dashed #6ee7e877;color:var(--cyan);font:10px 'DM Mono',monospace;cursor:pointer}
+.upload input{display:none}
+.track-count{font:9px 'DM Mono',monospace;color:var(--muted)}
+.playlist{margin-top:18px;max-height:130px;overflow:auto;border-top:1px solid var(--line)}
+.track-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 5px;border-bottom:1px solid #ffffff0c;font-size:11px;color:var(--muted);cursor:pointer}
+.track-row.active,.track-row:hover{color:var(--cyan)}
+.track-row span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.visualizer-note{font:9px 'DM Mono',monospace;color:var(--muted);margin-top:12px;line-height:1.7}
+footer{padding:40px 0 55px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.12em}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d5ffff;color:#071017;padding:12px 18px;font:11px 'DM Mono',monospace;z-index:60;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:130px;gap:0}.scene-wrap{height:440px;min-height:0;grid-row:1}.hero-text{padding-bottom:70px}.arch-grid,.player-shell{grid-template-columns:1fr}.lab-grid{grid-template-columns:repeat(2,1fr)}.section{padding:80px 0}.album-side{min-height:340px}.navlinks{display:none}}
+@media(max-width:540px){main{padding:0 20px}.nav{padding:17px 20px}.scene-wrap{height:350px}.hero-meta{gap:15px}.section-top{display:block}.section-intro{margin-top:15px}.lab-grid{grid-template-columns:1fr}.blueprint{min-height:390px;padding:22px}.player-side,.album-side{padding:24px}.player-side{min-height:430px}footer{display:block;line-height:2.2}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="space"></canvas><div class="ambient"></div><div class="noise"></div>
+<header id="header"><div class="nav">
+ <a class="logo" href="#top">AMER / SYNTHESIS</a>
+ <nav class="navlinks"><a href="#vision">VISION</a><a href="#system">SYSTEM</a><a href="#lab">LAB</a><a href="#sound">SOUND ENGINE</a></nav>
+ <div class="navright"><span class="pill">PROJECT 002</span><a class="pill" href="amer_future_engineer_lab.html" title="Open the first project">PROJECT 001 ↗</a></div>
+</div></header>
+<main id="top">
+<section class="hero" id="vision">
+ <div class="hero-text">
+  <div class="kicker">A PERSONAL ENGINEERING UNIVERSE / 2026—∞</div>
+  <h1>MAKE<br><span>IT REAL.</span></h1>
+  <p class="hero-copy">A mind built to question. A hand built to create. <strong>A future built one deliberate move at a time.</strong><br>This is not a portfolio template. It is Amer’s interactive engineering universe — where sound becomes motion, ideas become systems, and ambition gets a blueprint.</p>
+  <div class="actions"><a class="btn primary" href="#sound">ENTER THE SOUND ENGINE ↘</a><a class="btn" href="#system">EXPLORE THE SYSTEM</a></div>
+  <div class="hero-meta"><div><b>01 / VISION</b>DEFINE THE WHY</div><div><b>02 / ENGINEERING</b>DESIGN THE HOW</div><div><b>03 / EXECUTION</b>BUILD THE WHAT</div></div>
+ </div>
+ <div class="scene-wrap" id="sceneWrap">
+  <div class="scene" id="scene">
+   <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+   <div class="core"><div class="core-disc"><span>AK</span></div><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i></div>
+   <div class="crosshair"></div>
+   <div class="hud h1">CORE SYSTEM<br>ACTIVE / 001</div><div class="hud h2">DREAM → DESIGN<br>DESIGN → BUILD</div><div class="hud h3">AIN SHAMS / ENGINEERING<br>FUTURE UNDER CONSTRUCTION</div>
+  </div>
+ </div>
+ <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section class="section" id="system">
+ <div class="section-top"><div><div class="overline">01 / THE BLUEPRINT</div><h2>Dreams need architecture.</h2></div><p class="section-intro">A goal is not a finished structure. It is a system of decisions, experiments, failures, iterations, and patient work.</p></div>
+ <div class="arch-grid">
+  <article class="panel blueprint"><div class="blueprint-grid"></div><div class="blueprint-content"><div class="overline">ENGINEERING MINDSET / AK-01</div><h3>From a single idea to a working reality.</h3><p>Think in systems. Break complex problems into smaller parts. Test assumptions. Improve the design. Repeat until the result earns its place in the real world.</p></div>
+   <svg class="blueprint-svg" viewBox="0 0 650 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#75dce2" stroke-width="1" opacity=".8"><path d="M40 170H610M90 30V190M220 30V190M350 30V190M480 30V190M590 30V190" stroke-dasharray="3 7"/><circle cx="350" cy="100" r="67"/><circle cx="350" cy="100" r="45"/><circle cx="350" cy="100" r="12"/><path d="M350 33V167M283 100H417M302 52L398 148M398 52L302 148"/><path d="M350 33L470 15H560M417 100L540 130H610M283 100L160 65H65"/></g>
+    <g fill="#d7f8f7" font-family="monospace" font-size="10"><text x="475" y="12">SYSTEM CORE</text><text x="545" y="145">OUTPUT</text><text x="30" y="57">INPUT</text><text x="295" y="205">ITERATION / 001</text></g>
+   </svg>
+  </article>
+  <div class="stat-stack">
+   <article class="panel stat"><small>THE NORTH STAR</small><div class="number">01</div><div>AIN SHAMS UNIVERSITY<br><span style="color:var(--muted);font-size:11px">Faculty of Engineering — ambition</span></div></article>
+   <article class="panel stat"><small>THE METHOD</small><div class="number">∞</div><div>LEARN / BUILD / REFINE<br><span style="color:var(--muted);font-size:11px">Progress is a continuous process</span></div></article>
+   <article class="panel stat"><small>THE SIGNATURE</small><div class="number" style="font-size:27px">A.K.</div><div>AMER KARIM<br><span style="color:var(--muted);font-size:11px">One day or day one.</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="lab">
+ <div class="section-top"><div><div class="overline">02 / CREATIVE SYSTEMS</div><h2>Ideas with a pulse.</h2></div><p class="section-intro">Seven original experiments evolve into a single visual language: precision, movement, interaction, and a little wonder.</p></div>
+ <div class="lab-grid">
+  <article class="panel lab"><span class="lab-icon">✉</span><div class="lab-num">EXPERIMENT / 01</div><h3>Messages to Tomorrow</h3><p>Interactive letters, milestones, and personal notes from the present to the future engineer.</p></article>
+  <article class="panel lab"><span class="lab-icon">⌁</span><div class="lab-num">EXPERIMENT / 02</div><h3>Deadline → Momentum</h3><p>Progress systems that turn large goals into measurable, achievable steps.</p></article>
+  <article class="panel lab"><span class="lab-icon">◉</span><div class="lab-num">EXPERIMENT / 03</div><h3>Living Interface</h3><p>Motion, responsive controls, ambient particles, and a system that reacts to the user.</p></article>
+  <article class="panel lab"><span class="lab-icon">⚙</span><div class="lab-num">EXPERIMENT / 04</div><h3>Mechanical Poetry</h3><p>Geometry and engineering symbols translated into a cinematic visual experience.</p></article>
+  <article class="panel lab"><span class="lab-icon">⌘</span><div class="lab-num">EXPERIMENT / 05</div><h3>Focus Protocol</h3><p>A clear transition between exploring, learning, building, and reflecting.</p></article>
+  <article class="panel lab"><span class="lab-icon">♫</span><div class="lab-num">EXPERIMENT / 06</div><h3>Sound to Structure</h3><p>Your own music drives the visualizer, lighting response, and the energy of the scene.</p></article>
+ </div>
+</section>
+
+<section class="section music-section" id="sound">
+ <div class="section-top"><div><div class="overline">03 / THE SOUND ENGINE</div><h2>Your music. Your universe.</h2></div><p class="section-intro">Add your own international tracks. The audio analyser reads the sound while it plays and turns its energy into a live visual signal.</p></div>
+ <div class="panel player-shell">
+  <div class="album-side">
+   <div class="overline">LIVE AUDIO / VISUAL SYSTEM</div>
+   <div class="album-art"><div class="vinyl" id="vinyl"></div><div class="disc-label">AMER / SOUND LAB</div></div>
+   <div style="font:9px 'DM Mono',monospace;color:#a8c2d0;letter-spacing:.14em">FREQUENCY · ENERGY · MOTION</div>
+  </div>
+  <div class="player-side">
+   <div>
+    <div class="track-kicker">NOW IN THE SOUND ENGINE</div>
+    <div class="track-title" id="trackTitle">Choose your soundtrack.</div>
+    <div class="track-sub" id="trackSub">Your local audio files stay on your device.</div>
+    <canvas class="wave" id="wave"></canvas>
+    <div class="progress-wrap"><span id="currentTime">00:00</span><div class="progress" id="seek"><div class="progress-fill" id="progressFill"></div></div><span id="duration">00:00</span></div>
+    <div class="controls"><button class="ctrl" id="prev" aria-label="Previous track">Ⅱ◀</button><button class="ctrl main" id="play" aria-label="Play">▶</button><button class="ctrl" id="next" aria-label="Next track">▶Ⅱ</button><button class="ctrl" id="mute" aria-label="Mute">♪</button></div>
+   </div>
+   <div>
+    <div class="player-bottom"><label class="upload">＋ ADD YOUR MUSIC<input type="file" id="files" accept="audio/*" multiple></label><span class="track-count" id="count">0 TRACKS</span></div>
+    <div class="playlist" id="playlist"><div class="track-row"><span>No tracks yet — add MP3, WAV, or another supported audio file.</span></div></div>
+    <div class="visualizer-note" id="audioStatus">VISUALIZER STANDBY · Press play to activate audio-reactive effects. Some browsers require a user gesture before audio analysis starts.</div>
+   </div>
+  </div>
+ </div>
+</section>
+<footer><span>AMER KARIM / FUTURE ENGINEER</span><span>ONE DAY OR DAY ONE.</span><a href="amer_future_engineer_lab.html">RETURN TO PROJECT 001 ↗</a></footer>
+</main>
+<div class="toast" id="toast"></div>
+<audio id="audio" crossorigin="anonymous"></audio>
+<script>
+const $=id=>document.getElementById(id);
+const header=$('header');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>30));
+document.addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')});
+const scene=$('scene'),wrap=$('sceneWrap');
+wrap.addEventListener('pointermove',e=>{const r=wrap.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;scene.style.setProperty('--ry',(x*22)+'deg');scene.style.setProperty('--rx',(-y*18-8)+'deg')});
+wrap.addEventListener('pointerleave',()=>{scene.style.setProperty('--ry','14deg');scene.style.setProperty('--rx','-8deg')});
+
+// Ambient star field
+const canvas=$('space'),ctx=canvas.getContext('2d');let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(150,Math.floor(innerWidth/8))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.2,v:Math.random()*.22+.04,a:Math.random()*.65+.15}))}
+function drawSpace(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.y+=s.v;if(s.y>innerHeight){s.y=0;s.x=Math.random()*innerWidth}ctx.globalAlpha=s.a;ctx.fillStyle='#b8eaff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(drawSpace)}
+addEventListener('resize',resize);resize();drawSpace();
+
+// Local playlist and Web Audio API analyser: no uploads or network requests for audio.
+const audio=$('audio'),fileInput=$('files');let tracks=[],index=0,ctxAudio=null,analyser=null,source=null,data=null,muted=false;
+function fmt(t){if(!Number.isFinite(t))return'00:00';return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function drawPlaylist(){ $('count').textContent=tracks.length+' TRACK'+(tracks.length===1?'':'S');$('playlist').innerHTML='';if(!tracks.length){$('playlist').innerHTML='<div class="track-row"><span>No tracks yet — add your own music.</span></div>';return}tracks.forEach((t,i)=>{const row=document.createElement('div');row.className='track-row'+(i===index?' active':'');const name=document.createElement('span');name.textContent=(i===index?'▶  ':'')+(i+1).toString().padStart(2,'0')+' / '+t.name;const dur=document.createElement('span');dur.textContent=i===index?'NOW':'';row.append(name,dur);row.addEventListener('click',()=>load(i,true));$('playlist').append(row)})}
+function load(i,autoplay){if(!tracks.length)return;index=(i+tracks.length)%tracks.length;audio.src=tracks[index].url;$('trackTitle').textContent=tracks[index].name;$('trackSub').textContent='LOCAL TRACK / '+(index+1)+' OF '+tracks.length;drawPlaylist();$('progressFill').style.width='0%';if(autoplay)playAudio()}
+fileInput.addEventListener('change',e=>{for(const f of e.target.files){if(f.type.startsWith('audio/'))tracks.push({name:f.name,url:URL.createObjectURL(f)})}if(tracks.length){load(tracks.length-1,false);toast('Music added to your private local playlist.')}fileInput.value=''});
+async function setupAudio(){if(!ctxAudio){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('audioStatus').textContent='Audio analysis is not supported in this browser; playback may still work.';return}ctxAudio=new AC();analyser=ctxAudio.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.82;source=ctxAudio.createMediaElementSource(audio);source.connect(analyser);analyser.connect(ctxAudio.destination);data=new Uint8Array(analyser.frequencyBinCount)}if(ctxAudio.state==='suspended')await ctxAudio.resume()}
+async function playAudio(){if(!tracks.length){fileInput.click();return}try{await setupAudio();await audio.play();$('play').textContent='Ⅱ';$('vinyl').classList.add('playing');$('audioStatus').textContent='LIVE ANALYSIS ACTIVE · Sound energy is driving the visualizer.'}catch(err){toast('Tap play again to allow audio playback.')}}
+function pauseAudio(){audio.pause();$('play').textContent='▶';$('vinyl').classList.remove('playing')}
+$('play').addEventListener('click',()=>audio.paused?playAudio():pauseAudio());
+$('prev').addEventListener('click',()=>{if(tracks.length)load(index-1,true)});
+$('next').addEventListener('click',()=>{if(tracks.length)load(index+1,true)});
+$('mute').addEventListener('click',()=>{muted=!muted;audio.muted=muted;$('mute').textContent=muted?'×':'♪'});
+audio.addEventListener('ended',()=>tracks.length&&load(index+1,true));
+audio.addEventListener('timeupdate',()=>{$('currentTime').textContent=fmt(audio.currentTime);$('duration').textContent=fmt(audio.duration);$('progressFill').style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%'});
+$('seek').addEventListener('click',e=>{if(!audio.duration)return;const r=e.currentTarget.getBoundingClientRect();audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration});
+const wave=$('wave'),wctx=wave.getContext('2d');let smooth=0;
+function drawWave(){const w=wave.clientWidth,h=wave.clientHeight,dpr=devicePixelRatio||1;if(wave.width!==Math.floor(w*dpr)||wave.height!==Math.floor(h*dpr)){wave.width=Math.floor(w*dpr);wave.height=Math.floor(h*dpr)}wctx.setTransform(dpr,0,0,dpr,0,0);wctx.clearRect(0,0,w,h);let energy=0;if(analyser&&data&& !audio.paused){analyser.getByteFrequencyData(data);energy=data.reduce((a,b)=>a+b,0)/(data.length*255)}smooth+=(energy-smooth)*.18;
+const bars=64,gap=3,bw=Math.max(1,(w-gap*(bars-1))/bars);for(let i=0;i<bars;i++){let v=0;if(data&&analyser&&!audio.paused){const at=Math.floor(i/bars*data.length);v=data[at]/255}else{v=.04+Math.sin(Date.now()/800+i*.35)*.025}const height=Math.max(3,(v*(h*.88))+(smooth*10));const x=i*(bw+gap),y=(h-height)/2;const grad=wctx.createLinearGradient(0,y,0,y+height);grad.addColorStop(0,'#b39aff');grad.addColorStop(.55,'#6ee7e8');grad.addColorStop(1,'#416b9c');wctx.fillStyle=grad;wctx.globalAlpha=.45+v*.55;wctx.fillRect(x,y,bw,height)}wctx.globalAlpha=1;
+const scale=1+smooth*.12;$('vinyl').style.transform='scale('+scale+')';document.documentElement.style.setProperty('--glow','rgba(110,231,232,'+(.12+smooth*.55)+')');requestAnimationFrame(drawWave)}
+drawWave();
+addEventListener('beforeunload',()=>tracks.forEach(t=>URL.revokeObjectURL(t.url)));
+</script>
+</body>
+</html>

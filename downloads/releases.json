@@ -1,0 +1,14 @@
+{
+  "releases": [
+    {
+      "id": "android-0.2.0-debug",
+      "platform": "android",
+      "version": "0.2.0",
+      "channel": "debug",
+      "url": "downloads/amer-karim-0.2.0-debug.apk",
+      "sha256": "0974f5829665bc9e3d10cde14c6d809702c85574c759b68be00b1f10a5b3f393",
+      "date": "2026-12-01",
+      "notes": "Debug-signed APK for testing. Package app.amerkarim.eng."
+    }
+  ]
+}

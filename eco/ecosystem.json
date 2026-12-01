@@ -1,0 +1,601 @@
+{
+  "snapshotDate": "2026-12-01",
+  "count": 66,
+  "note": "Snapshot data. Lifecycle values are drafts, not verified production states.",
+  "projects": [
+    {
+      "repo": "AC-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/AC-Lab",
+      "deployUrl": "https://ac-lab-three.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "AMER-KARIM",
+      "category": "Hub / portfolio / tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/AMER-KARIM",
+      "deployUrl": "https://amer-karim.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Acid-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Acid-Lab",
+      "deployUrl": "https://acid-lab-ten.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Animated-Login-Form",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Animated-Login-Form",
+      "deployUrl": "https://animated-login-form-gamma.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Atom-Orbitals",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Atom-Orbitals",
+      "deployUrl": "https://atom-orbitals.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Bezier-Easing-Lab",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Bezier-Easing-Lab",
+      "deployUrl": "https://bezier-easing-lab.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Body-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Body-Lab",
+      "deployUrl": "https://body-lab-ten.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Chladni-Plate",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Chladni-Plate",
+      "deployUrl": "https://chladni-plate-xi.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Circuit-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Circuit-Lab",
+      "deployUrl": "https://circuit-lab-rosy.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Clock-3D",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Clock-3D",
+      "deployUrl": "https://clock-3d-nine.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Cloth-Simulation",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Cloth-Simulation",
+      "deployUrl": "https://cloth-simulation-blond.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Codewithayansh-Rebuilds",
+      "category": "Template / rebuild",
+      "lifecycle": "Static",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Codewithayansh-Rebuilds",
+      "deployUrl": "https://eng-amer-karim.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "DNA-Helix",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/DNA-Helix",
+      "deployUrl": "https://dna-helix-six.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "DevDeck",
+      "category": "Hub / portfolio / tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/DevDeck",
+      "deployUrl": "https://devdeck-amer.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Double-Pendulum",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Double-Pendulum",
+      "deployUrl": "https://double-pendulum-alpha.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Effects-3D-Studio",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Effects-3D-Studio",
+      "deployUrl": "https://effects-3d-studio.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Electrochemistry-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Electrochemistry-Lab",
+      "deployUrl": "https://electrochemistry-lab.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Electronics-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Electronics-Lab",
+      "deployUrl": "https://electronics-lab-ten.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Endless-Labs",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Endless-Labs",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "Equilibrium-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Equilibrium-Lab",
+      "deployUrl": "https://equilibrium-lab-murex.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Flow-Field-Studio",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Flow-Field-Studio",
+      "deployUrl": "https://flow-field-studio.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Flower-Animation",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Flower-Animation",
+      "deployUrl": "https://flower-animation-amber.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Fourier-Sketch",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Fourier-Sketch",
+      "deployUrl": "https://fourier-sketch-five.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Fractal-Explorer",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Fractal-Explorer",
+      "deployUrl": "https://fractal-explorer-rho.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Glass-Studio",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Glass-Studio",
+      "deployUrl": "https://glass-studio-one.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Glowing-Flower",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Glowing-Flower",
+      "deployUrl": "https://glowing-flower-green.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Gravity-Sandbox",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Gravity-Sandbox",
+      "deployUrl": "https://gravity-sandbox-ochre.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Heart-Rain",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Heart-Rain",
+      "deployUrl": "https://heart-rain-xi.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Heart-Star-Pattern",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Heart-Star-Pattern",
+      "deployUrl": "https://heart-star-pattern.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Induction-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Induction-Lab",
+      "deployUrl": "https://induction-lab-gamma.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Kasper-Template",
+      "category": "Template / rebuild",
+      "lifecycle": "Static",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Kasper-Template",
+      "deployUrl": "https://kasper-template-one-snowy.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Kepler-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Kepler-Lab",
+      "deployUrl": "https://kepler-lab-five.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Knot-Explorer",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Knot-Explorer",
+      "deployUrl": "https://knot-explorer.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Laser-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Laser-Lab",
+      "deployUrl": "https://laser-lab-nu.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Leon-Template",
+      "category": "Template / rebuild",
+      "lifecycle": "Static",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Leon-Template",
+      "deployUrl": "https://leon-template-wine.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Liquid-Button",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Liquid-Button",
+      "deployUrl": "https://liquid-button-woad.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Loader-Lab",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Loader-Lab",
+      "deployUrl": "https://loader-lab-sable.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Login-Form-Animation",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Login-Form-Animation",
+      "deployUrl": "https://login-form-animation-three.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Magnet-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Magnet-Lab",
+      "deployUrl": "https://magnet-lab-amber.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Maze-3D",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Maze-3D",
+      "deployUrl": "https://maze-3d-nine.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Molecular-Geometry",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Molecular-Geometry",
+      "deployUrl": "https://molecular-geometry-mu.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Murmuration",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Murmuration",
+      "deployUrl": "https://murmuration-kohl.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Neon-Heart",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Neon-Heart",
+      "deployUrl": "https://neon-heart-seven.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Orbit-Solar-System",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Orbit-Solar-System",
+      "deployUrl": "https://orbit-solar-system-phi.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Orrery-3D",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Orrery-3D",
+      "deployUrl": "https://orrery-3d-phi.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Particle-Text-Morph",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Particle-Text-Morph",
+      "deployUrl": "https://particle-text-morph.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Photoelectric-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Photoelectric-Lab",
+      "deployUrl": "https://photoelectric-lab-ten.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Prime-Spiral-Explorer",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Prime-Spiral-Explorer",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "Procedural-Terrain",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Procedural-Terrain",
+      "deployUrl": "https://procedural-terrain-delta.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Projectile-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Projectile-Lab",
+      "deployUrl": "https://projectile-lab-two.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Quiz-App",
+      "category": "Template / rebuild",
+      "lifecycle": "Static",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Quiz-App",
+      "deployUrl": "https://quiz-app-gold-sigma-44.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Radium-Analog-Clock",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Radium-Analog-Clock",
+      "deployUrl": "https://radium-analog-clock.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Ripple-Tank",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Ripple-Tank",
+      "deployUrl": "https://ripple-tank.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Scorpion-Cursor",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Scorpion-Cursor",
+      "deployUrl": "https://scorpion-cursor-teal.vercel.app",
+      "vercelLink": "git-connected"
+    },
+    {
+      "repo": "Spectra-Lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/Spectra-Lab",
+      "deployUrl": "https://spectra-lab-two.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Tesseract-4D",
+      "category": "Math / simulation tool",
+      "lifecycle": "unverified",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/Tesseract-4D",
+      "deployUrl": "https://tesseract-4d.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "Thanawiya-Lab",
+      "category": "Archive candidate",
+      "lifecycle": "unverified",
+      "confidence": "Low",
+      "repoUrl": "https://github.com/amerkarim114-hab/Thanawiya-Lab",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "World-Explorer",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/World-Explorer",
+      "deployUrl": "https://world-explorer-six-tawny.vercel.app",
+      "vercelLink": "name-match-only"
+    },
+    {
+      "repo": "arabic-text-scene",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/arabic-text-scene",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "cairo-sunrise-study",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/cairo-sunrise-study",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "chem-quiz-lab",
+      "category": "Educational lab",
+      "lifecycle": "curriculum",
+      "confidence": "High",
+      "repoUrl": "https://github.com/amerkarim114-hab/chem-quiz-lab",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "last-minute-pov",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/last-minute-pov",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "orange-skies-study",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/orange-skies-study",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "particle-text-lab",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/particle-text-lab",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "pov-studio",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/pov-studio",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    },
+    {
+      "repo": "terminal-typing-lab",
+      "category": "UI experiment",
+      "lifecycle": "Experimental",
+      "confidence": "Medium",
+      "repoUrl": "https://github.com/amerkarim114-hab/terminal-typing-lab",
+      "deployUrl": null,
+      "vercelLink": "no-vercel-project"
+    }
+  ]
+}

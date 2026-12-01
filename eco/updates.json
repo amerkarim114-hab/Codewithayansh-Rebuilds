@@ -1,0 +1,7 @@
+{
+  "updates": [
+    { "date": "2026-12-01", "title": "Ecosystem audit", "detail": "Read-only audit of the repositories and Vercel projects. Results are the data source of the dashboard.", "link": "https://github.com/amerkarim114-hab/AMER-KARIM/pull/3" },
+    { "date": "2026-12-01", "title": "Independent review", "detail": "Second reviewer checked the counts and cleaned security-sensitive details out of the public docs.", "link": "https://github.com/amerkarim114-hab/AMER-KARIM/pull/4" },
+    { "date": "2026-12-01", "title": "Dashboard, PWA and install support", "detail": "Ecosystem dashboard, downloads, docs, status and updates pages, with offline support." }
+  ]
+}

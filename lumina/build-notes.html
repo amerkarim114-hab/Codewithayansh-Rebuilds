@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lumina — ملاحظات البناء</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../lumina/"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h2>Lumina Habiba Museum — ملاحظات البناء والسكربتات</h2><h3>Archive Core — سجل التشغيل</h3><pre>=== Lumina Habiba Museum — Archive Core ===
+
+[OK] May_2026.md: 42 messages parsed
+[OK] June_2026.md: 15 messages parsed
+[MISSING] July_2026.md — skipping (no invented data).
+[ORDER] 57 messages ordered canonically
+[PERSIST] Saved and verified: archive_export.json
+
+Total messages: 57
+Total imports:  2
+Search entries: 57</pre><h3>طبقات السكربتات</h3><pre>&lt;!-- الطبقة 1: التحسين الأساسي (إزالة التكرار + يوليو) --&gt;
+&lt;script src=&quot;Lumina_Habiba_Enhancement.js&quot;&gt;&lt;/script&gt;
+
+&lt;!-- الطبقة 2: استكمال النواقص + التكريمات --&gt;
+&lt;script src=&quot;Lumina_Habiba_Completion.js&quot;&gt;&lt;/script&gt;
+
+&lt;!-- الطبقة 3: التصدير + النسخ الاحتياطي + الطباعة --&gt;
+&lt;script src=&quot;Lumina_Habiba_Export.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;</pre><h3>سكربت البناء (1)</h3><pre>dotnet new console -n LuminaHabibaMuseum
+cd LuminaHabibaMuseum
+# انسخ الملف فوق Program.cs
+dotnet run -- ../May_2026.md ../June_2026.md ../July_2026.md</pre><h3>سكربت البناء (2)</h3><pre>dotnet run</pre></section></main></body></html>

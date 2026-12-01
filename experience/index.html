@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMER — The Engineering Experience</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .xp { background:#05030d; color:#dfe7ff; min-height:100vh; font-family:inherit; }
+  .xp .stars { position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .xp .wrap { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:2rem 1rem 5rem; }
+  .xp-hero { text-align:center; padding:4rem 1rem 3rem; }
+  .xp-hero .kicker { letter-spacing:.35em; font-size:.7rem; color:#76e6e8; }
+  .xp-hero h1 { font-size:clamp(2rem,6vw,3.6rem); margin:.6rem 0; background:linear-gradient(90deg,#b59aff,#76e6e8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .xp-hero p { color:#9fb0d8; max-width:46ch; margin:0 auto; }
+  .xp-hero .motto { margin-top:1.2rem; letter-spacing:.25em; font-size:.75rem; color:#b59aff; }
+  .xp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; margin-top:2rem; }
+  .station { border:1px solid rgba(181,154,255,.18); border-radius:16px; padding:1.2rem; background:rgba(13,8,32,.55); backdrop-filter:blur(4px); transition:border-color .3s; }
+  .station:hover { border-color:rgba(118,230,232,.5); }
+  .station h3 { font-size:.85rem; letter-spacing:.15em; color:#76e6e8; margin:0 0 .4rem; }
+  .station .desc { color:#9fb0d8; font-size:.85rem; margin:0 0 1rem; }
+  .stage { min-height:110px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .heart-btn { font-size:2.6rem; background:none; border:0; cursor:pointer; transition:transform .2s; }
+  .heart-btn:hover { transform:scale(1.15); }
+  .xp-btn { background:none; border:1px solid #b59aff; color:#b59aff; border-radius:999px; padding:.45rem 1.1rem; cursor:pointer; font-size:.75rem; letter-spacing:.12em; margin-top:.6rem; }
+  .xp-btn:hover { background:#b59aff; color:#05030d; }
+  .paper { background:#fdf6e3; color:#3a2f1d; border-radius:8px; padding:1rem; font-size:.9rem; line-height:1.8; text-align:start; box-shadow:0 10px 40px rgba(181,154,255,.25); }
+  .env { font-size:3rem; cursor:pointer; user-select:none; transition:transform .3s; }
+  .env:hover { transform:rotate(-6deg) scale(1.08); }
+  .xp-range { width:100%; accent-color:#76e6e8; }
+  .mission { text-align:center; letter-spacing:.2em; color:#76e6e8; font-size:.9rem; margin-top:.5rem; }
+  .ghost { font-size:3rem; display:inline-block; animation:xp-bob 2.4s ease-in-out infinite; }
+  @keyframes xp-bob { 50% { transform:translateY(-14px) } }
+  .ghost-words { letter-spacing:.25em; font-size:.7rem; color:#9fb0d8; margin-top:.6rem; }
+  .switch { width:64px; height:32px; border-radius:999px; border:1px solid #b59aff; position:relative; cursor:pointer; background:#0d0820; }
+  .switch .knob { position:absolute; top:3px; inset-inline-start:4px; width:24px; height:24px; border-radius:50%; background:#b59aff; transition:all .3s; }
+  .switch.on .knob { inset-inline-start:34px; background:#76e6e8; box-shadow:0 0 14px #76e6e8; }
+  .switch-label { text-align:center; font-size:.7rem; letter-spacing:.2em; color:#9fb0d8; margin-top:.5rem; }
+  .phrase { font-size:1.4rem; text-align:center; letter-spacing:.1em; }
+  .phrase span { color:#ff6b9d; }
+  .neon { text-align:center; font-size:2.2rem; color:#ff6b9d; text-shadow:0 0 8px #ff6b9d,0 0 24px #ff6b9d,0 0 48px #b59aff; animation:xp-pulse 1.6s ease-in-out infinite; }
+  @keyframes xp-pulse { 50% { text-shadow:0 0 4px #ff6b9d,0 0 12px #ff6b9d; opacity:.75 } }
+  .xp-input { width:100%; background:#0d0820; border:1px solid rgba(181,154,255,.3); color:#dfe7ff; border-radius:8px; padding:.55rem .8rem; font-size:.85rem; }
+  .goal-out { font-size:.75rem; color:#76e6e8; margin-top:.5rem; min-height:1em; letter-spacing:.08em; }
+  /* sound engine */
+  .engine { margin-top:3rem; border:1px solid rgba(118,230,232,.25); border-radius:20px; padding:1.5rem; background:rgba(8,5,22,.7); }
+  .engine h2 { font-size:1.1rem; letter-spacing:.2em; color:#76e6e8; margin:0 0 .3rem; text-align:center; }
+  .engine .sub2 { text-align:center; color:#9fb0d8; font-size:.8rem; margin-bottom:1.2rem; }
+  .record { width:110px; height:110px; margin:0 auto 1rem; border-radius:50%; background:conic-gradient(#b59aff,#76e6e8,#456d9b,#b59aff); display:flex; align-items:center; justify-content:center; font-size:2rem; transition:filter .2s; }
+  .record.playing { animation:xp-spin 3s linear infinite; }
+  @keyframes xp-spin { to { transform:rotate(360deg) } }
+  .wave { width:100%; height:90px; display:block; }
+  .transport { display:flex; gap:.7rem; justify-content:center; align-items:center; margin:.8rem 0; flex-wrap:wrap; }
+  .tbtn { background:#0d0820; border:1px solid rgba(181,154,255,.35); color:#dfe7ff; border-radius:10px; width:44px; height:44px; font-size:1rem; cursor:pointer; }
+  .tbtn:hover { border-color:#76e6e8; }
+  .seek { height:6px; background:#1a1240; border-radius:999px; cursor:pointer; margin:.6rem 0; }
+  .seek .fill { height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#b59aff,#76e6e8); }
+  .times { display:flex; justify-content:space-between; font-size:.7rem; color:#9fb0d8; }
+  .vol { display:flex; align-items:center; gap:.5rem; justify-content:center; margin-top:.6rem; font-size:.75rem; color:#9fb0d8; }
+  .vol input { accent-color:#b59aff; }
+  .playlist { margin-top:1rem; border-top:1px dashed rgba(181,154,255,.25); padding-top:.8rem; max-height:180px; overflow:auto; }
+  .track { display:flex; justify-content:space-between; padding:.45rem .6rem; border-radius:8px; font-size:.8rem; color:#9fb0d8; cursor:pointer; }
+  .track.active { background:rgba(118,230,232,.12); color:#76e6e8; }
+  .xp-toast { position:fixed; bottom:1.2rem; inset-inline:0; margin:0 auto; width:max-content; max-width:90vw; background:#1a1240; border:1px solid #76e6e8; color:#dfe7ff; border-radius:999px; padding:.5rem 1.2rem; font-size:.8rem; opacity:0; transition:opacity .3s; pointer-events:none; z-index:9; }
+  .xp-toast.show { opacity:1; }
+  .xp-status { text-align:center; font-size:.7rem; color:#9fb0d8; margin-top:.8rem; min-height:1em; }
+  /* focus mode */
+  .xp.focused .station:not(.keep), .xp.focused .xp-hero p, .xp.focused .engine { opacity:.18; filter:saturate(.3); transition:opacity .5s; }
+  .xp.focused .station.keep { border-color:#76e6e8; box-shadow:0 0 40px rgba(118,230,232,.15); }
+  @media (prefers-reduced-motion: reduce) { .ghost,.neon,.record.playing { animation:none } }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../#worlds"><span>&larr; Eng. Amer Karim</span></a></header>
+<div class="xp" id="xpRoot">
+<canvas class="stars" id="xpStars" aria-hidden="true"></canvas>
+<main class="wrap">
+  <section class="xp-hero">
+    <p class="kicker">AMER — THE ENGINEERING EXPERIENCE</p>
+    <h1>MAKE IT REAL.</h1>
+    <p>عالم عامر التفاعلي: سبع تجارب أصلية ومحرك صوتي في تجربة واحدة. الصوت والصورة والأهداف بتفضل على جهازك — مفيش حاجة بتترفع لأي خادم.</p>
+    <p class="motto">ONE DAY OR DAY ONE.</p>
+  </section>
+
+  <div class="xp-grid">
+    <article class="station"><h3>01 — THE DREAM GIFT</h3><p class="desc">قلب يفتح زهورًا ثم رسالة إلى المهندس الذي تعمل لتصبحه.</p>
+      <div class="stage" id="xpGiftStage"><button class="heart-btn" id="xpGiftBtn" type="button">💜</button></div>
+      <div style="text-align:center"><button class="xp-btn" id="xpGiftReset" type="button">RESET</button></div>
+    </article>
+
+    <article class="station"><h3>02 — LETTER TO FUTURE AMER</h3><p class="desc">ظرف ثلاثي الأبعاد ورسالة قابلة للفتح والإغلاق.</p>
+      <div class="stage" style="flex-direction:column;gap:.8rem">
+        <div class="env" id="xpEnv" role="button" tabindex="0">✉️</div>
+        <div class="paper" id="xpLetter" hidden>Dear Future Amer,<br>لا تنسَ البدايات. كل مسألة حللتها وكل فكرة بنيتها كانت لبنة في طريقك. <b>One day, they will call you Engineer.</b></div>
+      </div>
+      <div style="text-align:center"><button class="xp-btn" id="xpLetterBtn" type="button">OPEN / CLOSE</button></div>
+    </article>
+
+    <article class="station"><h3>03 — PROGRESS ENGINE</h3><p class="desc">مؤشر إنجاز يدوي وواقعي لمهمتك الحالية، بدل عدّ تنازلي عشوائي.</p>
+      <div class="stage" style="flex-direction:column;gap:.6rem">
+        <input type="range" class="xp-range" id="xpProgress" min="0" max="100" value="0">
+        <div class="mission" id="xpMission">MISSION 0%</div>
+      </div>
+    </article>
+
+    <article class="station"><h3>04 — CODE COMPANION</h3><p class="desc">الشبح المتحرك رمز للفضول والتجربة والتصحيح المستمر.</p>
+      <div class="stage" style="flex-direction:column"><span class="ghost">👾</span><p class="ghost-words">THINK · TEST · DEBUG · BUILD</p></div>
+    </article>
+
+    <article class="station" id="xpFocusStation"><h3>05 — FOCUS MODE</h3><p class="desc">مفتاح تفاعلي ينقلك بصريًا إلى وضع التركيز.</p>
+      <div class="stage" style="flex-direction:column;gap:.4rem">
+        <div class="switch" id="xpSwitch" role="switch" aria-checked="false" tabindex="0"><div class="knob"></div></div>
+        <p class="switch-label" id="xpSwitchLabel">FOCUS MODE / OFF</p>
+      </div>
+    </article>
+
+    <article class="station"><h3>06 — I LOVE ENGINEERING</h3><p class="desc">تبديل حي بين العبارة الأصلية والعبارة الهندسية.</p>
+      <div class="stage" style="flex-direction:column;gap:.6rem">
+        <p class="phrase" id="xpPhrase">I LOVE YOU</p>
+        <button class="xp-btn" id="xpPhraseBtn" type="button">CHANGE PHRASE</button>
+      </div>
+    </article>
+
+    <article class="station"><h3>07 — NEON CORE</h3><p class="desc">قلب نيون نابض داخل عالم بصري هندسي.</p>
+      <div class="stage"><div class="neon">♥<div style="font-size:.8rem;letter-spacing:.25em;margin-top:.4rem">I ♥ ENGINEERING</div></div></div>
+    </article>
+
+    <article class="station"><h3>08 — ENGINEER'S DESK</h3><p class="desc">اكتب هدفك أو مشروعك القادم — بيتحفظ على جهازك بس.</p>
+      <div class="stage" style="flex-direction:column;gap:.6rem">
+        <input class="xp-input" id="xpGoal" type="text" maxlength="120" placeholder="ONE CLEAR STEP AT A TIME.">
+        <button class="xp-btn" id="xpGoalBtn" type="button">SET MY INTENTION</button>
+        <p class="goal-out" id="xpGoalOut"></p>
+      </div>
+    </article>
+  </div>
+
+  <section class="engine">
+    <h2>09 — THE SOUND ENGINE</h2>
+    <p class="sub2">موسيقاك أنت. ارفع ملفاتك الصوتية وخلّي الترددات تحرك المشهد — الملفات بتفضل على جهازك.</p>
+    <div class="record" id="xpRecord">♪</div>
+    <canvas class="wave" id="xpWave"></canvas>
+    <div class="seek" id="xpSeek"><div class="fill" id="xpSeekFill"></div></div>
+    <div class="times"><span id="xpElapsed">00:00</span><span id="xpTotal">00:00</span></div>
+    <div class="transport">
+      <button class="tbtn" id="xpPrev" type="button" title="السابق">⏮</button>
+      <button class="tbtn" id="xpPlay" type="button" title="تشغيل">▶</button>
+      <button class="tbtn" id="xpNext" type="button" title="التالي">⏭</button>
+      <button class="tbtn" id="xpMute" type="button" title="كتم">🔊</button>
+      <label class="tbtn" style="display:flex;align-items:center;justify-content:center;width:auto;padding:0 .8rem;font-size:.75rem" title="إضافة ملفات">＋<input type="file" id="xpMusic" accept="audio/*" multiple hidden></label>
+    </div>
+    <div class="vol">🔈 <input type="range" id="xpVol" min="0" max="100" value="90"> 🔊</div>
+    <p class="xp-status" id="xpAudioStatus">AUDIO ENGINE STANDBY — أضف ملفاتك واضغط تشغيل.</p>
+    <div class="playlist" id="xpPlaylist"><div class="track">No tracks yet — add MP3, WAV, M4A…</div></div>
+    <p class="xp-status" id="xpTrackCount">0 TRACKS</p>
+    <audio id="xpAudio"></audio>
+  </section>
+</main>
+</div>
+<div class="xp-toast" id="xpToast"></div>
+<script src="experience.js" defer></script>
+</body>
+</html>

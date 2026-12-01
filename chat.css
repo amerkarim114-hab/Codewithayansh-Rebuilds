@@ -9,3 +9,8 @@
 .wa-note{align-self:center;max-width:85%;text-align:center;color:var(--mut);font-size:13px;background:rgba(255,255,255,.04);border-radius:10px;padding:6px 12px;margin:6px 0}
 .wa-sec{align-self:center;color:var(--gold);font-weight:700;font-size:15px;margin:16px 0 4px;text-align:center}
 @media(max-width:700px){.wa-msg{max-width:88%}}
+.wa-msg audio{display:block;width:min(320px,70vw);margin:2px 0}
+.wa-msg video{display:block;max-width:min(320px,72vw);max-height:420px;border-radius:10px;background:#000}
+.wa-tr{margin-top:4px;font-size:13px}
+.wa-tr summary{cursor:pointer;color:var(--gold);font-size:12px}
+.wa-tr p{margin:4px 0 0;line-height:1.9;color:var(--mut);unicode-bidi:plaintext;text-align:start}

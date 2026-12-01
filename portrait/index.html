@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بورتريه الجسيمات الهندسية — AMER</title>
+<meta name="robots" content="index,follow">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23f5c542'/%3E%3C/svg%3E">
+<style>
+  .pp-wrap { max-width: 960px; margin: 1rem auto 3rem; padding: 0 1rem; }
+  .pp-canvas-box { position: relative; border: 1px solid rgba(120,190,255,.25); border-radius: 14px; overflow: hidden; background: #070b16; }
+  #pp { display: block; width: 100%; height: min(78vh, 720px); touch-action: manipulation; }
+  .pp-controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; margin: 1rem 0; }
+  .pp-controls .btn { cursor: pointer; }
+  .pp-label { display: inline-flex; align-items: center; gap: .4rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); padding: .45rem .9rem; border-radius: 999px; font-size: .85rem; cursor: pointer; }
+  #pp-status { text-align: center; color: #ff9; min-height: 1.2em; font-size: .85rem; }
+  .pp-note { text-align: center; color: #9ab; font-size: .8rem; margin-top: .5rem; }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../#worlds"><span>&larr; Eng. Amer Karim</span></a></header>
+<main><section class="sec">
+  <div class="pp-wrap">
+    <h1 style="text-align:center">بورتريه الجسيمات الهندسية</h1>
+    <p style="text-align:center;color:#bcd">صورة تتجمّع من آلاف النقاط الضوئية وخطوط الدوائر، وتُبنى أمامك من الفراغ. المعالجة كلها على جهازك — لا تُرفع أي صورة إلى أي خادم.</p>
+    <div class="pp-canvas-box"><canvas id="pp"></canvas></div>
+    <div class="pp-controls">
+      <button id="pp-replay" class="btn btn-primary" type="button">↻ إعادة التجميع</button>
+      <label class="pp-label"><input type="checkbox" id="pp-reduce"> تقليل الحركة</label>
+      <label class="pp-label">استخدم صورة أخرى <input type="file" id="pp-upload" accept="image/*" style="max-width:9rem"></label>
+    </div>
+    <p id="pp-status" aria-live="polite"></p>
+    <p class="pp-note">يعمل بدون إنترنت بعد أول تحميل، ويحترم إعداد تقليل الحركة في نظامك.</p>
+  </div>
+</section></main>
+<script src="portrait.js" defer></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 (function(){
   var q = document.getElementById('sq'), out = document.getElementById('sr'), idx = [];
+  var pre = new URLSearchParams(location.search).get('q'); if(pre) q.value = pre;
   fetch('search-index.json').then(function(r){return r.json()}).then(function(d){ idx = d; run(); });
   function esc(s){ return s.replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
   function run(){

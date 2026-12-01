@@ -1,14 +1,14 @@
 {
   "releases": [
     {
-      "id": "android-0.2.0-debug",
+      "id": "android-live-debug",
       "platform": "android",
       "version": "0.2.0",
       "channel": "debug",
-      "url": "downloads/amer-karim-0.2.0-debug.apk",
-      "sha256": "0974f5829665bc9e3d10cde14c6d809702c85574c759b68be00b1f10a5b3f393",
+      "url": "downloads/eng-amer-karim-live-debug.apk",
+      "sha256": "7962364394345744cc693c6eefdbfdebe8795612c9daee8182f33d5065f17969",
       "date": "2026-12-01",
-      "notes": "Debug-signed APK for testing. Package app.amerkarim.eng."
+      "notes": "Android app that opens this site (Eng Amer Karim). Debug-signed for testing."
     }
   ]
 }

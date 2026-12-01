@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina Habiba Museum — An Architecture of Memory</title>
+<style>
+  :root {
+    --obsidian: #0A0A0B;
+    --graphite: #1C1C1E;
+    --gold: #C9A66B;
+    --ivory: #F5F1E8;
+    --petrol: #1A2F2A;
+    --serif: "Playfair Display", "EB Garamond", Georgia, serif;
+    --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --arabic: "Amiri", "Traditional Arabic", serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: var(--sans);
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ═══ ENTRANCE ═══ */
+  #entrance {
+    position: fixed;
+    inset: 0;
+    background: var(--obsidian);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 1.2s ease;
+  }
+  #entrance.fade-out { opacity: 0; pointer-events: none; }
+
+  #entrance h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: revealTitle 2s ease 0.5s forwards;
+  }
+  #entrance p {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ivory);
+    margin-top: 1rem;
+    opacity: 0;
+    animation: revealTitle 2s ease 1.5s forwards;
+  }
+  #entrance .skip {
+    margin-top: 3rem;
+    padding: 0.7rem 2rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--sans);
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    opacity: 0;
+    animation: revealTitle 1s ease 2.5s forwards;
+    transition: all 0.3s;
+  }
+  #entrance .skip:hover { background: var(--gold); color: var(--obsidian); }
+
+  @keyframes revealTitle {
+    to { opacity: 1; }
+  }
+
+  /* ═══ HEADER ═══ */
+  header {
+    border-bottom: 1px solid rgba(201,166,107,0.2);
+    padding: 2rem 5vw;
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,11,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+  header h1 {
+    font-family: var(--serif);
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+  }
+  header .sub {
+    color: rgba(245,241,232,0.5);
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ═══ NAV ═══ */
+  nav {
+    position: sticky;
+    top: 80px;
+    background: rgba(28,28,30,0.9);
+    backdrop-filter: blur(8px);
+    padding: 0.8rem 5vw;
+    border-bottom: 1px solid rgba(201,166,107,0.1);
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    z-index: 90;
+  }
+  nav a {
+    color: rgba(245,241,232,0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ═══ LAYOUT ═══ */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 5vw;
+  }
+
+  section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 160px;
+  }
+
+  section > h2 {
+    font-family: var(--serif);
+    color: var(--gold);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid rgba(201,166,107,0.25);
+  }
+
+  section > h3 {
+    font-family: var(--serif);
+    color: var(--ivory);
+    font-size: 1.2rem;
+    margin: 1.5rem 0 0.8rem;
+  }
+
+  p { margin-bottom: 1rem; color: rgba(245,241,232,0.85); }
+  li { margin-right: 1.5rem; margin-bottom: 0.4rem; color: rgba(245,241,232,0.85); }
+
+  /* ═══ MANIFESTO ═══ */
+  .manifesto {
+    background: linear-gradient(135deg, rgba(26,47,42,0.4), rgba(28,28,30,0.6));
+    border: 1px solid rgba(201,166,107,0.2);
+    padding: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .manifesto blockquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .manifesto .signature {
+    color: rgba(245,241,232,0.6);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    line-height: 2;
+  }
+
+  /* ═══ STATS ═══ */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .stat {
+    background: var(--graphite);
+    border: 1px solid rgba(201,166,107,0.15);
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .stat .num {
+    font-family: var(--serif);
+    color: var(--gold);
+    font-size: 1.8rem;
+    display: block;
+  }
+  .stat .lbl {
+    font-size: 0.75rem;
+    color: rgba(245,241,232,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* ═══ CONVERSATION ═══ */
+  .conv-source {
+    margin-bottom: 3rem;
+  }
+  .conv-source > h3 {
+    font-family: var(--serif);
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+  .conv-meta {
+    font-size: 0.7rem;
+    color: rgba(245,241,232,0.4);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .message {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    background: var(--graphite);
+    border-right: 2px solid var(--gold);
+    border-radius: 2px;
+  }
+  .message.plain {
+    background: transparent;
+    border-right: none;
+    border-right: 2px solid rgba(201,166,107,0.1);
+    opacity: 0.65;
+    font-style: italic;
+  }
+  .msg-header {
+    flex-shrink: 0;
+    min-width: 100px;
+    font-size: 0.7rem;
+    color: var(--gold);
+    line-height: 1.4;
+  }
+  .msg-header .sender {
+    display: block;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .msg-header .time {
+    display: block;
+    color: rgba(201,166,107,0.5);
+    font-size: 0.65rem;
+  }
+  .msg-body {
+    flex: 1;
+    color: rgba(245,241,232,0.9);
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.95rem;
+  }
+
+  /* ═══ SEARCH ═══ */
+  .search-box {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background: var(--graphite);
+    border: 1px solid rgba(201,166,107,0.25);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--gold); }
+  .search-box::placeholder { color: rgba(245,241,232,0.3); }
+
+  mark {
+    background: var(--gold);
+    color: var(--obsidian);
+    padding: 0 2px;
+  }
+  .message.hidden { display: none; }
+
+  /* ═══ SIGNATURE ═══ */
+  .signature-block {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(201,166,107,0.2);
+    margin-top: 4rem;
+  }
+  .signature-block h2 {
+    font-family: var(--serif);
+    color: var(--gold);
+    font-size: 2rem;
+    border: none;
+    padding: 0;
+    margin-bottom: 1rem;
+  }
+  .signature-block p {
+    font-family: var(--serif);
+    font-style: italic;
+    color: rgba(245,241,232,0.7);
+  }
+  .signature-block .tagline {
+    margin-top: 2rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+    font-style: normal;
+  }
+
+  /* ═══ MISSING BADGE ═══ */
+  .missing-badge {
+    display: inline-block;
+    background: rgba(201,166,107,0.15);
+    border: 1px solid rgba(201,166,107,0.3);
+    color: var(--gold);
+    font-size: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media (max-width: 600px) {
+    .message { flex-direction: column; gap: 0.3rem; }
+    .msg-header { min-width: auto; }
+    nav { top: 70px; }
+    main { padding: 2rem 4vw; }
+  }
+
+  /* ═══ REDUCED MOTION ═══ */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    #entrance h1, #entrance p, #entrance .skip { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ ENTRANCE ═══════════ -->
+<div id="entrance">
+  <h1>LUMINA HABIBA</h1>
+  <p>An Architecture of Memory</p>
+  <button class="skip" onclick="enterMuseum()">ENTER MUSEUM</button>
+</div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <h1>LUMINA HABIBA MUSEUM</h1>
+  <div class="sub">CURATED BY AMER KARIM · ONE DAY. ONE DREAM. ONE ENGINEER.</div>
+</header>
+
+<nav>
+  <a href="#manifesto">المبدأ</a>
+  <a href="#stats">الإحصائيات</a>
+  
+  <a href="#records">السجلات الموثقة</a>
+  <a href="#specs">المواصفات الهندسية</a>
+</nav>
+
+<main>
+
+<!-- ═══════════ MANIFESTO ═══════════ -->
+<section id="manifesto">
+  <div class="manifesto">
+    <blockquote>Immutable Sources → Structured Metadata → Cinematic Experience</blockquote>
+    <div class="signature">
+      AMER KARIM<br>
+      Engineer by Dream. Artist by Nature. Unfinished, Not Defeated.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS ═══════════ -->
+<section id="stats">
+  <h2>إحصائيات الأرشيف</h2>
+  <div class="stats">
+    <div class="stat">
+      <span class="num" id="stat-files">0</span>
+      <span class="lbl">ملفات المصدر</span>
+    </div>
+    <div class="stat">
+      <span class="num" id="stat-messages">0</span>
+      <span class="lbl">رسالة</span>
+    </div>
+    <div class="stat">
+      <span class="num" id="stat-lines">0</span>
+      <span class="lbl">سطر</span>
+    </div>
+    <div class="stat">
+      <span class="num" id="stat-missing">0</span>
+      <span class="lbl">ملفات ناقصة (لم تُخترع)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SEARCH ═══════════ -->
+<section>
+  <h2>البحث في الأرشيف</h2>
+  <input type="text" class="search-box" id="searchBox" 
+         placeholder="ابحث عن أي كلمة... (عربي أو إنجليزي)"
+         oninput="searchArchive(this.value)">
+  <div id="searchInfo" style="font-size:0.8rem;color:rgba(245,241,232,0.5);margin-bottom:1rem;"></div>
+</section>
+
+<!-- ═══════════ CONVERSATIONS ═══════════ -->
+
+
+<!-- ═══════════ RECORDS ═══════════ -->
+<section id="records">
+  <h2>السجلات الموثقة</h2>
+
+  <h3>تكريمات رياضة — درجات الطلاب</h3>
+  <p>سجل رسمي بدرجات الطلاب في المجموعات الأكاديمية المختلفة.</p>
+  <div class="stats">
+    <div class="stat"><span class="num">1</span><span class="lbl">مجموعة السبت/الثلاثاء 9ص — 44 طالب</span></div>
+    <div class="stat"><span class="num">2</span><span class="lbl">مجموعة السبت/الثلاثاء 4م — 17 طالب</span></div>
+    <div class="stat"><span class="num">3</span><span class="lbl">مجموعة الأحد/الأربعاء 9ص — 34 طالب</span></div>
+    <div class="stat"><span class="num">4</span><span class="lbl">مجموعة الأحد/الأربعاء 12م — 68 طالب</span></div>
+    <div class="stat"><span class="num">5</span><span class="lbl">مجموعة الاثنين/الخميس 9ص — 35 طالب</span></div>
+    <div class="stat"><span class="num">6</span><span class="lbl">مجموعة الخلود — 25 طالب</span></div>
+  </div>
+
+  <h3>شهادة ClassPoint</h3>
+  <p><strong>Amer Karim Ahmed Hamdy</strong> — ClassPoint Certified Trainer</p>
+  <p>Certificate Number: <strong>2603817</strong> · June 19, 2026 · Palestine</p>
+</section>
+
+<!-- ═══════════ SPECS ═══════════ -->
+<section id="specs">
+  <h2>المواصفات الهندسية</h2>
+
+  <h3>01 — الهوية الفلسفية</h3>
+  <p>Lumina Habiba Museum ليس موقعاً. إنه <strong>عمارة الذاكرة</strong>.</p>
+  <ul>
+    <li>لا اختراع لذكريات أو تواريخ أو أشخاص أو وسائط</li>
+    <li>النصوص والمحادثات الأصلية غير قابلة للتعديل</li>
+    <li>متحف واحد متواصل — ليس مواقع متعددة</li>
+    <li>كل قرار تصميمي له غرض وظيفي أو عاطفي</li>
+  </ul>
+
+  <h3>02 — نظام التصميم المقفول</h3>
+  <ul>
+    <li><strong>Obsidian Black</strong> #0A0A0B — الخلفية الأساسية</li>
+    <li><strong>Dark Graphite</strong> #1C1C1E — الأسطح الثانوية</li>
+    <li><strong>Antique Gold</strong> #C9A66B — اللمسات والخطوط</li>
+    <li><strong>Warm Ivory</strong> #F5F1E8 — النصوص</li>
+    <li><strong>Deep Petrol Green</strong> #1A2F2A — العمق والجو</li>
+  </ul>
+
+  <h3>03 — غرف المتحف (10 غرف في Shell واحد)</h3>
+  <ol>
+    <li>Cinematic Entrance — المدخل السينمائي</li>
+    <li>Museum Map — خريطة المتحف</li>
+    <li>Memory Tree — شجرة الذكريات</li>
+    <li>Reflection Lake — بحيرة التأمل</li>
+    <li>Letter Hall — قاعة الرسائل</li>
+    <li>Music Chamber — غرفة الموسيقى</li>
+    <li>Infinite Gallery — المعرض اللانهائي</li>
+    <li>Timeline — الخط الزمني</li>
+    <li>Conversations Archive — أرشيف المحادثات</li>
+    <li>Curator's Content Studio — استوديو أمين المتحف (خاص)</li>
+  </ol>
+
+  <h3>04 — قاعدة بيانات Neon</h3>
+  <p>Neon هو المصدر الوحيد للحقيقة. لا قاعدة بيانات ثانية. ترحيلات إضافية فقط.</p>
+
+  <h3>05–10 — المواصفات التفصيلية</h3>
+  <p>المواصفات الكاملة موجودة في الملفات الأصلية (05 Curator Studio، 06 Cinematic Entrance، 07 Music Chamber، 08 Conversations Archive، 09 Engineering Standards، 10 Roadmap).</p>
+</section>
+
+<!-- ═══════════ SIGNATURE ═══════════ -->
+<div class="signature-block">
+  <h2>LUMINA HABIBA</h2>
+  <p>A Museum of Memories. An Architecture of Emotions.</p>
+  <p style="margin-top:2rem;color:var(--ivory);">AMER KARIM</p>
+  <p>Engineer by Dream. Artist by Nature. Unfinished, Not Defeated.</p>
+  <p class="tagline">ONE DAY. ONE DREAM. ONE ENGINEER.</p>
+</div>
+
+</main>
+
+<script>
+// ═══════════ ENTRANCE ═══════════
+function enterMuseum() {
+  document.getElementById('entrance').classList.add('fade-out');
+}
+setTimeout(() => {
+  document.getElementById('entrance').classList.add('fade-out');
+}, 5000);
+
+// ═══════════ STATS ═══════════
+function updateStats() {
+  const sources = document.querySelectorAll('.conv-source');
+  let totalMessages = 0;
+  let totalLines = 0;
+  let missing = 0;
+
+  sources.forEach(src => {
+    if (src.querySelector('.missing-badge')) missing++;
+    const msgs = src.querySelectorAll('.message');
+    totalMessages += msgs.length;
+    msgs.forEach(m => {
+      totalLines += (m.querySelector('.msg-body')?.textContent || '').split('\n').length;
+    });
+  });
+
+  document.getElementById('stat-files').textContent = sources.length - missing;
+  document.getElementById('stat-messages').textContent = totalMessages;
+  document.getElementById('stat-lines').textContent = totalLines;
+  document.getElementById('stat-missing').textContent = missing;
+}
+
+// ═══════════ SEARCH ═══════════
+function searchArchive(query) {
+  const q = query.trim().toLowerCase();
+  const messages = document.querySelectorAll('.message');
+  const info = document.getElementById('searchInfo');
+
+  // إزالة التظليل السابق
+  messages.forEach(msg => {
+    const body = msg.querySelector('.msg-body');
+    if (body) body.innerHTML = body.textContent;
+  });
+
+  if (!q) {
+    messages.forEach(m => m.classList.remove('hidden'));
+    info.textContent = '';
+    return;
+  }
+
+  let found = 0;
+  messages.forEach(msg => {
+    const body = msg.querySelector('.msg-body');
+    const text = (body?.textContent || '').toLowerCase();
+    const header = (msg.querySelector('.msg-header')?.textContent || '').toLowerCase();
+    const combined = text + ' ' + header;
+
+    if (combined.includes(q)) {
+      msg.classList.remove('hidden');
+      found++;
+      // تظليل
+      if (body) {
+        const original = body.textContent;
+        const regex = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+        body.innerHTML = original.replace(regex, '<mark>$1</mark>');
+      }
+    } else {
+      msg.classList.add('hidden');
+    }
+  });
+
+  info.textContent = `عدد النتائج: ${found} رسالة`;
+}
+
+// ═══════════ INIT ═══════════
+document.addEventListener('DOMContentLoaded', updateStats);
+</script>
+
+</body>
+</html>

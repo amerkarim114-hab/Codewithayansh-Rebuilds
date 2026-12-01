@@ -151,5 +151,5 @@ mark{background:rgba(252,163,17,.35);color:inherit;border-radius:3px}
 .growth figcaption{margin-top:8px;color:var(--mut)}
 pre.doc{white-space:pre-wrap;direction:ltr;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:18px;overflow-wrap:anywhere}
 @media(max-width:860px){.eco-grid,.growth{grid-template-columns:1fr}}
-#pwa-install{position:fixed;inset-inline-start:16px;bottom:16px;z-index:60;padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1a1200;font:700 15px 'Tajawal',sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+#pwa-install{position:fixed;left:16px;bottom:16px;z-index:60;padding:12px 20px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#1a1200;font:700 15px 'Tajawal',sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 #pwa-install[hidden]{display:none}

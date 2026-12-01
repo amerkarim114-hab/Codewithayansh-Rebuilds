@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lumina — Unified Master Implementation Prompt</title><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>.doc p,.doc li{overflow-wrap:anywhere}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main><section class="sec doc"><h1 id="lumina-habiba-museum">LUMINA HABIBA MUSEUM</h1>
+<h2 id="unified-master-implementation-prompt">Unified Master Implementation Prompt</h2>
+<p><strong>By Amer Karim</strong></p>
+<blockquote>
+<p><strong>One Continuous Museum. One Source of Truth. One Engineer.</strong><br />
+A Museum of Memories. An Architecture of Emotions.</p>
+</blockquote>
+<hr />
+<h2 id="execution-directive">0. EXECUTION DIRECTIVE</h2>
+<p>Continue the existing <strong>Lumina Habiba Museum — by Amer</strong> project.<br />
+This document is the single authoritative master prompt. All previous briefs are superseded by this unified version.</p>
+<h3 id="mandatory-workflow">Mandatory Workflow</h3>
+<ol type="1">
+<li>Inspect the current project, routes, components, assets, design tokens, and Neon integration.</li>
+<li>Confirm Neon is the existing database. <strong>Do not replace Neon. Do not create a second database.</strong></li>
+<li>Map existing tables, content, and asset storage before any change.</li>
+<li>Implement additive, reversible migrations only.</li>
+<li>Build the Curator’s Content Studio as a private management interface.</li>
+<li>Upgrade Cinematic Entrance and Music Chamber without breaking existing rooms.</li>
+<li>Preserve all original content exactly. Never invent memories, dates, messages, or media.</li>
+<li>Test persistence, playback, navigation, mobile, RTL, and reduced-motion.</li>
+</ol>
+<h3 id="absolute-constraints">Absolute Constraints</h3>
+<ul>
+<li>One continuous museum, not multiple sites.</li>
+<li>No generic SaaS dashboard.</li>
+<li>No fake content of any kind.</li>
+<li>No voice rooms, live audio, microphone access, or group calls.</li>
+<li>Music Chamber is a listening salon only.</li>
+<li>Original conversation text and media files remain immutable.</li>
+<li>Neon credentials never reach the client.</li>
+</ul>
+<hr />
+<h2 id="project-identity-philosophy">1. PROJECT IDENTITY &amp; PHILOSOPHY</h2>
+<p><strong>Project:</strong> Lumina Habiba Museum<br />
+<strong>Curated by:</strong> Amer Karim<br />
+<strong>Subject:</strong> Carefully curated digital museum preserving real memories and archive material associated with Habiba Ahmed.</p>
+<h3 id="core-principle">Core Principle</h3>
+<blockquote>
+<p><strong>Immutable Sources → Structured Metadata → Cinematic Experience</strong></p>
+</blockquote>
+<p>The museum is a premium, cinematic, quiet, intimate, editorial space.</p>
+<p><strong>Visual Language (Locked)</strong> - Obsidian Black / Deep Charcoal - Restrained Antique Gold - Warm Ivory typography - Subtle glass only where functional - Fine architectural rules and engraved details - Elegant serif display + highly readable interface type - Cinematic lighting and controlled depth - Calm spacing, intentional negative space - Full Arabic RTL + mixed Arabic/English support</p>
+<p><strong>Avoid:</strong> Neon gradients, SaaS cards, excessive rounded rectangles, random particles, heavy parallax, constant motion, fake counters.</p>
+<hr />
+<h2 id="museum-information-architecture">2. MUSEUM INFORMATION ARCHITECTURE</h2>
+<p>Preserve and refine these rooms as one continuous experience:</p>
+<ol type="1">
+<li>Cinematic Entrance</li>
+<li>Museum Map / Navigation</li>
+<li>Memory Tree</li>
+<li>Reflection Lake</li>
+<li>Letter Hall</li>
+<li>Music Chamber</li>
+<li>Infinite Gallery</li>
+<li>Timeline</li>
+<li>Conversations Archive (Read-only)</li>
+<li>Curator’s Content Studio (Private management interface)</li>
+</ol>
+<hr />
+<h2 id="neon-database-architecture">3. NEON DATABASE ARCHITECTURE</h2>
+<p><strong>Neon is the single source of truth.</strong></p>
+<h3 id="rules">Rules</h3>
+<ul>
+<li>Reuse existing Neon connection and ORM/query layer.</li>
+<li>Additive migrations only.</li>
+<li>Never drop or rename production columns without backup.</li>
+<li>Media binaries stay in existing asset storage. Neon stores metadata only.</li>
+<li>Server-side access only. Never expose <code>DATABASE_URL</code>.</li>
+</ul>
+<h3 id="core-logical-entities">Core Logical Entities</h3>
+<ul>
+<li><code>media_assets</code></li>
+<li><code>image_records</code></li>
+<li><code>memory_records</code></li>
+<li><code>decoration_assets</code></li>
+<li><code>audio_assets</code></li>
+<li><code>playlists</code></li>
+<li><code>conversation_sources</code> (immutable raw files)</li>
+<li><code>conversation_messages</code> (exact text preserved)</li>
+<li><code>timeline_events</code></li>
+<li><code>room_placements</code></li>
+<li><code>content_relations</code> (explicit foreign keys only)</li>
+<li><code>content_tags</code></li>
+</ul>
+<p>Every record must have: - Stable ID - Display title (separate from original filename) - Source reference - Created / Updated timestamps - Visibility state where relevant</p>
+<hr />
+<h2 id="curators-content-studio">4. CURATOR’S CONTENT STUDIO</h2>
+<p>Private interface for Amer only. Not a public room. Not a generic dashboard.</p>
+<h3 id="content-types">Content Types</h3>
+<p><strong>Images</strong> — Display title, caption, date + certainty, tags, related memories, gallery/timeline placement.<br />
+<strong>Memories</strong> — Title, excerpt, full story, date certainty, linked images/letters, timeline position.<br />
+<strong>Decorations</strong> — Backgrounds, frames, ornaments, overlays with clear purpose.<br />
+<strong>Music &amp; Sound</strong> — Real tracks only, duration from file, attribution.<br />
+<strong>Conversations</strong> — Import from <code>May_2026.md</code>, <code>June_2026.md</code>, <code>July_2026.md</code> with preview, duplicate detection, and immutable raw source.</p>
+<h3 id="rules-1">Rules</h3>
+<ul>
+<li>Server-side authorization on every write.</li>
+<li>No client-side password gates.</li>
+<li>Never invent missing metadata.</li>
+<li>Empty states must be honest and designed.</li>
+</ul>
+<hr />
+<h2 id="cinematic-entrance">5. CINEMATIC ENTRANCE</h2>
+<p>Sequence (8–12 seconds maximum): 1. Initial stillness (Obsidian / black marble) 2. Title reveal: Lumina Habiba Museum + “by Amer” 3. Restrained warm light sweep 4. Subtle threshold / door moment 5. Optional short sound cue (after explicit interaction only) 6. Seamless transition into Museum Map</p>
+<p><strong>Sound Rules</strong> - Never autoplay audible sound. - Clear Skip Intro / Enter Museum control always visible. - Respect <code>prefers-reduced-motion</code>. - If audio fails, visual entrance still works perfectly.</p>
+<hr />
+<h2 id="music-chamber">6. MUSIC CHAMBER</h2>
+<p>Quiet listening salon. Not a voice room.</p>
+<h3 id="requirements">Requirements</h3>
+<ul>
+<li>Only real tracks supplied by curator.</li>
+<li>Beautiful empty state if no tracks exist.</li>
+<li>Functional controls: Play/Pause, Previous/Next, Seek, Volume, Mute, Queue.</li>
+<li>Accurate duration from actual media.</li>
+<li>No microphone access.</li>
+<li>Playback must not unexpectedly restart when changing rooms.</li>
+<li>Subtle audio-reactive visuals only if reliable; static fallback otherwise.</li>
+</ul>
+<hr />
+<h2 id="conversations-archive">7. CONVERSATIONS ARCHIVE</h2>
+<ul>
+<li>Three monthly source files remain complete and separate.</li>
+<li>Exact message text, sender, timestamps, emojis, and order preserved.</li>
+<li>Read-only for visitors.</li>
+<li>Search with correct context.</li>
+<li>Duplicate and partial-overlap detection during import.</li>
+<li>No live chat, typing indicators, or voice features.</li>
+</ul>
+<hr />
+<h2 id="engineering-standards">8. ENGINEERING STANDARDS</h2>
+<ul>
+<li><strong>Immutability</strong> of source media and conversation text.</li>
+<li><strong>Provenance</strong> on every record.</li>
+<li><strong>Zero Duplication</strong> — one record, one asset, one path.</li>
+<li><strong>RTL First</strong> for Arabic.</li>
+<li><strong>Motion Budget</strong> — animation only when it serves emotion.</li>
+<li><strong>Progressive Enhancement</strong> and strong reduced-motion support.</li>
+<li><strong>Performance</strong> — lazy loading, virtualized long lists, optimized images and audio.</li>
+<li><strong>Accessibility</strong> — keyboard navigation, 44×44 touch targets, sufficient contrast, visible focus.</li>
+</ul>
+<hr />
+<h2 id="acceptance-tests">9. ACCEPTANCE TESTS</h2>
+<h3 id="neon-data">Neon &amp; Data</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+Existing Neon connection reused</li>
+<li><input type="checkbox" disabled="" />
+No second database created</li>
+<li><input type="checkbox" disabled="" />
+Additive migrations only</li>
+<li><input type="checkbox" disabled="" />
+Existing data intact</li>
+<li><input type="checkbox" disabled="" />
+New content persists after reload</li>
+</ul>
+<h3 id="content-studio">Content Studio</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+Images, memories, music, and decorations can be managed</li>
+<li><input type="checkbox" disabled="" />
+Display titles separate from original filenames</li>
+<li><input type="checkbox" disabled="" />
+Public visitors cannot access curator actions</li>
+</ul>
+<h3 id="entrance-music">Entrance &amp; Music</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+Skip works</li>
+<li><input type="checkbox" disabled="" />
+Sound is opt-in</li>
+<li><input type="checkbox" disabled="" />
+Reduced-motion respected</li>
+<li><input type="checkbox" disabled="" />
+Only real tracks appear</li>
+<li><input type="checkbox" disabled="" />
+Player controls functional</li>
+</ul>
+<h3 id="archive-integrity">Archive &amp; Integrity</h3>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+Original messages unchanged</li>
+<li><input type="checkbox" disabled="" />
+Existing rooms remain functional</li>
+<li><input type="checkbox" disabled="" />
+Mobile, RTL, and accessibility tested</li>
+</ul>
+<hr />
+<h2 id="final-signature">10. FINAL SIGNATURE</h2>
+<p><strong>LUMINA HABIBA</strong><br />
+A Museum of Memories. An Architecture of Emotions.</p>
+<p><strong>AMER KARIM</strong><br />
+Engineer by Dream. Artist by Nature.<br />
+Unfinished, Not Defeated.</p>
+<p><em>Built with precision. Designed with meaning. Driven by determination.</em></p>
+<p><strong>ONE DAY. ONE DREAM. ONE ENGINEER.</strong></p></section></main></body></html>

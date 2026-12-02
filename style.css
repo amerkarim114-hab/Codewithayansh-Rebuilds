@@ -205,3 +205,13 @@ pre.doc{white-space:pre-wrap;direction:ltr;text-align:left;background:var(--card
 .chips .btn.on{background:var(--gold);color:#1a1200}
 ul.certs li[hidden]{display:none}
 .cx-hide{display:none!important}
+.nav-more{position:relative}
+.nav-more summary{cursor:pointer;color:var(--mut);padding:6px 12px;border-radius:999px;font-weight:500;list-style:none;user-select:none}
+.nav-more summary::-webkit-details-marker{display:none}
+.nav-more summary:hover{color:var(--tx);background:var(--ln)}
+.nav-more[open] summary{color:var(--tx);background:var(--ln)}
+.nav-more-list{position:absolute;top:calc(100% + 6px);inset-inline-start:0;background:var(--bg2);border:1px solid var(--ln);border-radius:12px;padding:8px;display:flex;flex-direction:column;min-width:190px;z-index:60;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+@media(max-width:860px){
+.nav-more-list{position:static;border:0;box-shadow:none;padding:0 0 0 14px;min-width:0}
+.nav-more summary{padding:12px 16px;font-size:17px}
+}

@@ -1,13 +1,13 @@
 (function(){
 var L={all:'الكل',big:'المنصات الكبرى',love:'قلوب وحب',game:'ألعاب',sci:'علوم ومحاكاة',tool:'أدوات',algo:'خوارزميات',ui:'واجهات',art:'فن وحركة'};
-var P=window.PROJECTS||[],cur='all',q='',shown=50,STEP=50;
+var P=window.PROJECTS||[],cur='all',q='',shown=24,STEP=24;
 var grid=document.getElementById('grid'),more=document.getElementById('more'),none=document.getElementById('none'),cnt=document.getElementById('count'),fl=document.getElementById('filters');
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 Object.keys(L).forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',k==='all');b.textContent=L[k];b.onclick=function(){cur=k;shown=STEP;[].forEach.call(fl.children,function(x){x.setAttribute('aria-selected',x===b)});render()};fl.appendChild(b)});
 function list(){var s=q.trim().toLowerCase();return P.filter(function(p){var okc=cur==='all'||(cur==='big'?p.star:p.c===cur);return okc&&(!s||(p.t+' '+p.f).toLowerCase().indexOf(s)>-1)})}
 function render(){var l=list();cnt.textContent=P.length;none.hidden=l.length>0;var v=l.slice(0,shown);
 grid.innerHTML=v.map(function(p){return '<li><a href="'+encodeURI(p.f)+'/" target="_blank" rel="noopener"><b>'+esc(p.t)+'</b><span class="tag">'+L[p.c]+'</span>'+(p.star?'<span class="star">★ كبير</span>':'')+'</a></li>'}).join('');
-more.hidden=l.length<=shown;more.textContent='أظهر 50 كمان (متبقي '+(l.length-shown)+')'}
+more.hidden=l.length<=shown;more.textContent='أظهر '+STEP+' كمان (متبقي '+(l.length-shown)+')'}
 more.onclick=function(){shown+=STEP;render()};
 document.getElementById('q').addEventListener('input',function(e){q=e.target.value;shown=STEP;render()});
 var nav=document.getElementById('nav'),bg=document.getElementById('burger');
@@ -150,4 +150,30 @@ if(certFilter&&certCtl){
     certCtl.setOpen(b.dataset.f!=='all'||userOpen);
   });
 }
+})();
+
+
+/* numbers grid collapse */
+(function(){
+var ng=document.getElementById('numgrid');
+if(!ng)return;
+var items=[].slice.call(ng.children),open=false;
+var btn=document.createElement('button');btn.type='button';btn.className='btn';
+var wrap=document.createElement('div');wrap.className='more';wrap.appendChild(btn);
+function apply(){
+  items.forEach(function(li,i){li.classList.toggle('cx-hide',!open&&i>=4)});
+  btn.textContent=open?'إخفاء الباقي':'عرض كل الأرقام ('+items.length+')';
+  btn.setAttribute('aria-expanded',open?'true':'false');
+}
+btn.onclick=function(){open=!open;apply()};
+apply();
+ng.insertAdjacentElement('afterend',wrap);
+})();
+
+/* nav "more" group: close after picking a link or tapping outside */
+(function(){
+var nm=document.getElementById('nav-more');
+if(!nm)return;
+nm.addEventListener('click',function(e){if(e.target.closest('a'))nm.removeAttribute('open')});
+document.addEventListener('click',function(e){if(!nm.contains(e.target))nm.removeAttribute('open')});
 })();

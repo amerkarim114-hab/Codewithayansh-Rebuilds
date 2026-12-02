@@ -44,7 +44,7 @@
 <button id="langbtn" type="button" aria-pressed="false" aria-label="Switch to English" title="English">EN</button>
 <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
 <nav id="nav" aria-label="التنقل الرئيسي">
-<a href="#about">عني</a><a href="#people">ناسي</a><a href="#world">عالمي</a><a href="#journey">رحلتي</a><a href="#growth">كبرت إزاي</a><a href="#certs">شهاداتي</a><a href="#projects">مشاريعي</a><a href="#worlds">عوالمي</a><a href="#built">اللي عملته</a><a href="#lab">المعمل</a><a href="#ecosystem">منظومتي</a><a href="#albums">ألبومات</a><a href="#writing">كتاباتي</a><a href="#moments">لحظات</a><a href="#words">كلمة</a><a href="#downloads">التحميلات</a><a href="#docs2">الأرشيف</a><a href="search.html">بحث</a><a href="#status">الحالة والتوثيق</a><a href="#contact">تواصل</a>
+<a href="#about">عني</a><a href="#certs">شهاداتي</a><a href="#projects">مشاريعي</a><a href="#worlds">عوالمي</a><a href="#ecosystem">منظومتي</a><a href="#writing">كتاباتي</a><a href="#albums">ألبومات</a><a href="#contact">تواصل</a><details class="nav-more" id="nav-more"><summary>المزيد</summary><span class="nav-more-list"><a href="#people">ناسي</a><a href="#world">عالمي</a><a href="#journey">رحلتي</a><a href="#growth">كبرت إزاي</a><a href="#built">اللي عملته</a><a href="#lab">المعمل</a><a href="#moments">لحظات</a><a href="#words">كلمة</a><a href="#downloads">التحميلات</a><a href="#docs2">الأرشيف</a><a href="search.html">بحث</a><a href="#status">الحالة والتوثيق</a></span></details>
 </nav>
 </header>
 <main>
@@ -315,6 +315,7 @@
 <p class="eco-meta" id="eco-meta"></p>
 <div class="tools"><label class="search"><span class="vh">ابحث في المنظومة</span><input id="eco-q" type="search" placeholder="ابحث باسم الموقع…" autocomplete="off"></label><div class="filters" id="eco-filters" role="tablist" aria-label="التصنيفات"></div></div>
 <ul class="eco-grid" id="eco-grid"></ul>
+<div class="more"><button class="btn" id="eco-more" type="button" hidden></button></div>
 <p class="none" id="eco-none" hidden>مفيش نتيجة بالاسم ده.</p>
 <noscript><p>فعّل جافاسكربت لعرض القائمة.</p></noscript>
 </section>

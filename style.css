@@ -163,3 +163,10 @@ pre.doc{white-space:pre-wrap;direction:ltr;text-align:left;background:var(--card
 @media(max-width:860px){.certs{grid-template-columns:1fr}}
 #pwa-install{position:fixed;bottom:18px;inset-inline-start:18px;z-index:999;background:var(--gold,#fca311);color:#0a1128;border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer}
 #pwa-install[hidden]{display:none}
+.badges{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.badges figure{margin:0;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:10px;text-align:center}
+.badges img{width:100%;height:auto;display:block;border-radius:8px}
+.badges figcaption{margin-top:6px;color:var(--mut);font-size:12px}
+@media(max-width:860px){.badges{grid-template-columns:repeat(3,1fr)}}
+.certpairs{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.certpairs{grid-template-columns:1fr}}

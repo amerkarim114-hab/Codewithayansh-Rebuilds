@@ -40,7 +40,7 @@ html,body{height:100%;overflow:hidden}
 </head>
 <body>
 <a class="skip" href="#s0">تخطَّ للبداية</a>
-<header class="pbar"><a href="index.html">الموقع</a><b>بريزنتيشن الموقع</b><a href="#s0" id="top">البداية</a></header>
+<header class="pbar"><a href="index.html">الموقع</a><b>بريزنتيشن الموقع</b><span><button id="langbtn" type="button" aria-pressed="false" aria-label="Switch to English" title="English" style="width:auto;height:auto;border:none;background:none;color:var(--gold);font-weight:700;font-family:inherit;font-size:inherit;cursor:pointer;padding:0 10px">EN</button><a href="#s0" id="top">البداية</a></span></header>
 <div class="prog" id="prog"></div>
 <nav class="dots" id="dots" aria-label="شرائح"></nav>
 <button class="apbtn" id="apbtn" type="button" aria-pressed="true">⏸ إيقاف مؤقت</button>
@@ -154,6 +154,7 @@ html,body{height:100%;overflow:hidden}
 </section>
 </main>
 <script src="theme.js" defer></script>
+<script src="i18n.js" defer></script>
 <script src="pwa.js" defer></script>
 <script>
 var deck=document.getElementById('deck'),prog=document.getElementById('prog'),dots=document.getElementById('dots'),apbtn=document.getElementById('apbtn');

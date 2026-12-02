@@ -75,17 +75,25 @@ function fail(msg){
   var b=document.getElementById("gate-btn");if(b){b.disabled=false;b.textContent="افتح";}
 }
 
-function unlock(pass){
-  var b=document.getElementById("gate-btn");if(b){b.disabled=true;b.textContent="لحظة…";}
-  var e=document.getElementById("gate-err");if(e)e.hidden=true;
+function attemptUnlock(pass,onFail){
   deriveKey(pass).then(function(bits){
     return importRaw(bits).then(function(key){
       var target=document.body.getAttribute("data-target");
       var kind=document.body.getAttribute("data-kind")||"page";
       var p=(kind==="file")?openFile(key,target):renderPage(key,target);
-      return p.then(function(){storeKey(bits);}).catch(function(){fail("كلمة السر مش صح. جرّب تاني.");});
+      return p.then(function(){storeKey(bits);});
     });
-  }).catch(function(){fail("حصل خطأ. جرّب تاني.");});
+  }).catch(onFail);
+}
+
+function unlock(pass){
+  var b=document.getElementById("gate-btn");if(b){b.disabled=true;b.textContent="لحظة…";}
+  var e=document.getElementById("gate-err");if(e)e.hidden=true;
+  var trimmed=pass.trim();
+  var wrong=function(){fail("كلمة السر مش صح. جرّب تاني.");};
+  attemptUnlock(pass,function(){
+    if(trimmed&&trimmed!==pass){attemptUnlock(trimmed,wrong);}else{wrong();}
+  });
 }
 
 document.addEventListener("DOMContentLoaded",function(){

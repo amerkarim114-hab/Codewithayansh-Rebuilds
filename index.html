@@ -151,7 +151,7 @@
 <h2 id="ce-h">شهاداتي</h2>
 <p class="sub">شهادات حقيقية حصلت عليها.</p>
 <div class="chips" id="cert-filter"><button type="button" class="btn on" data-f="all">الكل</button><button type="button" class="btn" data-f="cisco">Cisco</button><button type="button" class="btn" data-f="ibm">IBM SkillsBuild</button><button type="button" class="btn" data-f="microsoft">Microsoft</button><button type="button" class="btn" data-f="classpoint">ClassPoint</button><button type="button" class="btn" data-f="digiteach">Digiteach</button><button type="button" class="btn" data-f="aman">أمان</button><button type="button" class="btn" data-f="engaz">إنجاز</button><button type="button" class="btn" data-f="supermuslim">سوبر مسلم</button><button type="button" class="btn" data-f="msmq">مايكروسوفت القليوبية</button></div>
-<ul class="certs certpairs">
+<ul class="certs certpairs" id="cert-grid">
 <li data-i="cisco"><figure><img src="certs/01-python-essentials-1.png" alt="شهادة Python Essentials 1" loading="lazy"><figcaption>Python Essentials 1<br><small>2025-08-14</small><br><a class="btn" href="certs/01-python-essentials-1.pdf" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block">افتح الشهادة (PDF)</a></figcaption></figure></li>
 <li data-i="cisco"><figure><img src="certs/02-data-science-python.png" alt="شهادة Data Science Essentials with Python" loading="lazy"><figcaption>Data Science Essentials with Python<br><small>2025-11-15</small><br><a class="btn" href="certs/02-data-science-python.pdf" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block">افتح الشهادة (PDF)</a></figcaption></figure></li>
 <li data-i="cisco"><figure><img src="certs/03-cyber-threat-mgmt-2025.png" alt="شهادة Cyber Threat Management" loading="lazy"><figcaption>Cyber Threat Management<br><small>2025-09-20</small><br><a class="btn" href="certs/03-cyber-threat-mgmt-2025.pdf" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block">افتح الشهادة (PDF)</a></figcaption></figure></li>
@@ -186,6 +186,7 @@
 <li data-i="msmq"><figure><img src="certs/mit-app-inventor-completion-en.jpg" alt="شهادة إتمام MIT App Inventor (النسخة الإنجليزية)" loading="lazy"><figcaption>MIT App Inventor — Certificate of Completion<br><small>2025-08-09</small><br><a class="btn" href="certs/mit-app-inventor-completion-en.jpg" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block">افتح الشهادة</a> <a class="btn" href="https://www.facebook.com/groups/558867355658210/posts/1319944092883862/" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block;margin-inline-start:8px">المنشور</a></figcaption></figure></li>
 </ul>
 <h3 style="margin-top:26px">الأوسمة والشارات</h3>
+<div id="badges-all">
 <h4 style="margin:18px 0 10px">شارات Cisco — الزرقاء</h4>
 <ul class="badges">
 <li><figure><img src="badges/01-A-cisco-blue.jpg" alt="Python Essentials 1" loading="lazy"><figcaption>Python Essentials 1</figcaption></figure></li>
@@ -232,6 +233,7 @@
 <ul class="badges">
 <li><figure><img src="badges/25-E-edpuzzle-lesson-legend.png" alt="شارة Edpuzzle Lesson Legend" loading="lazy"><figcaption>Edpuzzle Lesson Legend — 3 أنشطة تفاعلية<br><small>2026-06-19</small><br><a class="btn" href="certs/private/" style="margin-top:8px;display:inline-block">بريد الجائزة (بكلمة سر)</a></figcaption></figure></li>
 </ul>
+</div>
 <h3 style="margin-top:26px">عضويات وقبولات</h3>
 <ul class="certs">
 <li><figure><img src="certs/huawei-talent-logo.png" alt="Huawei ICT Academy" loading="lazy"><figcaption>قبول عضوية: طالب وزارة الشباب على منصة Huawei Talent — Huawei ICT Academy<br><small>2026-04-09 — قبول عضوية، وليست شهادة</small><br><a class="btn" href="certs/private/" style="margin-top:8px;display:inline-block">بريد القبول (بكلمة سر)</a> <a class="btn" href="https://e.huawei.com/en/talent/" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block;margin-inline-start:8px">منصة Huawei Talent</a></figcaption></figure></li>
@@ -241,7 +243,7 @@
 <li><figure><img src="certs/google-logo.png" alt="Google Developer Program" loading="lazy"><figcaption>عضوية Google Developer Program<br><small>2026-11-20 — عضوية</small><br><a class="btn" href="certs/private/" style="margin-top:8px;display:inline-block">بريد العضوية (بكلمة سر)</a></figcaption></figure></li>
 </ul>
 <h3 style="margin-top:26px">إنجازات داخل المقررات</h3>
-<ul class="certs">
+<ul class="certs" id="ach-grid">
 <li><figure><img src="certs/achievement-incident-response.png" alt="إنجاز وحدة Incident Response" loading="lazy"><figcaption>إتمام وحدة Incident Response — مقرر Cyber Threat Management (Cisco Networking Academy)<br><small>2026-03-23 — إنجاز وحدة داخل المقرر، وليست شهادة</small><br><a class="btn" href="certs/private/" style="margin-top:8px;display:inline-block">سجل الإنجاز (بكلمة سر)</a></figcaption></figure></li>
 <li><figure><img src="certs/achievement-vulnerability-risk.png" alt="إنجاز وحدة Vulnerability Assessment and Risk Management" loading="lazy"><figcaption>إتمام وحدة Vulnerability Assessment and Risk Management — مقرر Cyber Threat Management (Cisco Networking Academy)<br><small>2026-03-23 — إنجاز وحدة داخل المقرر، وليست شهادة</small><br><a class="btn" href="certs/private/" style="margin-top:8px;display:inline-block">سجل الإنجاز (بكلمة سر)</a></figcaption></figure></li>
 <li><figure><img src="certs/achievement-basic-cisco-configuration.png" alt="إنجاز وحدة Basic Cisco Configuration" loading="lazy"><figcaption>إتمام وحدة Basic Cisco Configuration — مقرر Networking Devices and Initial Configuration (Cisco Networking Academy)<br><small>2026-03-22 — إنجاز وحدة داخل المقرر، وليست شهادة</small><br><a class="btn" href="certs/private/" style="margin-top:8px;display:inline-block">سجل الإنجاز (بكلمة سر)</a></figcaption></figure></li>

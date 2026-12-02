@@ -204,3 +204,4 @@ pre.doc{white-space:pre-wrap;direction:ltr;text-align:left;background:var(--card
 .chips .btn{padding:8px 18px;font-size:14px}
 .chips .btn.on{background:var(--gold);color:#1a1200}
 ul.certs li[hidden]{display:none}
+.cx-hide{display:none!important}

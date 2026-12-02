@@ -271,6 +271,11 @@ var EAK_I18N={
  "أنا وصاحبي في الشارع": "My friend and I in the street",
  "Eng. Amer Karim - م. عامر كريم": "Eng. Amer Karim photo",
 
+ "ثبّت التطبيق": "Install the app",
+ "تثبيت تطبيق Eng Amer Karim": "Install the Eng Amer Karim app",
+ "على الآيفون: اضغط زر المشاركة ثم \"إضافة إلى الشاشة الرئيسية\".": "On iPhone: tap the Share button then \"Add to Home Screen\"."
+,
+
  "قسم خاص": "Private section",
  "قسم خاص | Eng. Amer Karim": "Private section | Eng. Amer Karim",
  "القسم ده خاص. اكتب كلمة السر عشان تفتحه.": "This section is private. Enter the passphrase to open it.",
@@ -316,8 +321,9 @@ nodes.forEach(function(n){var t=norm(n.nodeValue);if(t&&map[t]){n.nodeValue=map[
 if(map===T){PARTS.forEach(function(p){if(n.nodeValue.indexOf(p[0])>-1)n.nodeValue=n.nodeValue.split(p[0]).join(p[1]);});}});}
 function applyAttrs(root,map){
 ['placeholder','aria-label','title','alt'].forEach(function(attr){
-(root.querySelectorAll?root.querySelectorAll('['+attr+']'):[]).forEach(function(el){
-var v=el.getAttribute(attr);if(v&&map[v])el.setAttribute(attr,map[v]);});});}
+var els=root.querySelectorAll?[].slice.call(root.querySelectorAll('['+attr+']')):[];
+if(root.getAttribute&&root.getAttribute(attr))els.push(root);
+els.forEach(function(el){var v=el.getAttribute(attr);if(v&&map[v])el.setAttribute(attr,map[v]);});});}
 function setLang(l){
 var map=l==='en'?T:R;
 walkText(document,map);

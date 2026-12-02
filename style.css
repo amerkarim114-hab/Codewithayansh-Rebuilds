@@ -215,3 +215,11 @@ ul.certs li[hidden]{display:none}
 .nav-more-list{position:static;border:0;box-shadow:none;padding:0 0 0 14px;min-width:0}
 .nav-more summary{padding:12px 16px;font-size:17px}
 }
+.sec.folded{padding-top:30px;padding-bottom:30px}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;user-select:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0;flex:1}
+.fold>summary::after{content:"+";color:var(--gold);font-size:30px;font-weight:700;line-height:1;min-width:20px;text-align:center}
+.fold[open]>summary::after{content:"−"}
+.fold>summary:hover h2{color:var(--gold)}
+.fold-body{margin-top:20px}

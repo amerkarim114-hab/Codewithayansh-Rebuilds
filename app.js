@@ -177,3 +177,28 @@ if(!nm)return;
 nm.addEventListener('click',function(e){if(e.target.closest('a'))nm.removeAttribute('open')});
 document.addEventListener('click',function(e){if(!nm.contains(e.target))nm.removeAttribute('open')});
 })();
+
+/* secondary sections fold closed; every link that points at one opens it first */
+(function(){
+var FOLD=['people','world','journey','growth','worlds','built','lab','albums','writing','moments','words','qod','downloads','docs2','status'];
+FOLD.forEach(function(id){
+  var s=document.getElementById(id);if(!s)return;
+  var h2=s.querySelector('h2');if(!h2)return;
+  var d=document.createElement('details');d.className='fold';
+  var sum=document.createElement('summary');sum.appendChild(h2);
+  var body=document.createElement('div');body.className='fold-body';
+  while(s.firstChild)body.appendChild(s.firstChild);
+  d.appendChild(sum);d.appendChild(body);s.appendChild(d);
+  s.classList.add('folded');
+});
+function openFold(id){
+  var s=document.getElementById(id);if(!s)return;
+  var d=s.querySelector('details.fold');if(d&&!d.open)d.open=true;
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;
+  openFold(a.getAttribute('href').slice(1));
+});
+if(location.hash.length>1)openFold(location.hash.slice(1));
+window.addEventListener('hashchange',function(){openFold(location.hash.slice(1))});
+})();

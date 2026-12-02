@@ -277,6 +277,7 @@ var EAK_I18N={
 ,
 
  "قسم خاص": "Private section",
+"الرئيسية": "Home",
  "قسم خاص | Eng. Amer Karim": "Private section | Eng. Amer Karim",
  "القسم ده خاص. اكتب كلمة السر عشان تفتحه.": "This section is private. Enter the passphrase to open it.",
  "كلمة السر": "Passphrase",

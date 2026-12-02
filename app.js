@@ -12,6 +12,7 @@ more.onclick=function(){shown+=STEP;render()};
 document.getElementById('q').addEventListener('input',function(e){q=e.target.value;shown=STEP;render()});
 var nav=document.getElementById('nav'),bg=document.getElementById('burger');
 bg.onclick=function(){var o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+var topBtn=document.getElementById('top-btn');addEventListener('scroll',function(){topBtn.classList.toggle('show',scrollY>600)},{passive:true});topBtn.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 nav.addEventListener('click',function(){nav.classList.remove('open')});
 render();
 var sd=document.getElementById('stepdata');if(sd){var S=JSON.parse(sd.textContent),st=document.getElementById('stxt');[].forEach.call(document.querySelectorAll('#stepper button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#stepper button'),function(x){x.setAttribute('aria-selected',x===b)});st.textContent=S[+b.dataset.i]}})}

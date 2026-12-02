@@ -94,3 +94,15 @@ form.addEventListener('submit',function(e){e.preventDefault();var t=inp.value.tr
  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},30000);
  fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-20),website:''}),signal:ctl.signal}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(o){if(o.j&&o.j.reply){w.textContent=o.j.reply;hist.push({role:'assistant',content:o.j.reply})}else{hist.pop();w.textContent=ERR[o.j&&o.j.error]||'\u062d\u0635\u0644\u062a \u0645\u0634\u0643\u0644\u0629\u060c \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.'}}).catch(function(){hist.pop();w.textContent='\u0645\u0641\u064a\u0634 \u0627\u062a\u0635\u0627\u0644. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.'}).then(function(){clearTimeout(to);busy=false;log.scrollTop=log.scrollHeight})});
 })();
+
+var certFilter=document.getElementById('cert-filter');
+if(certFilter){
+  var certItems=document.querySelectorAll('ul.certs li[data-i]');
+  certFilter.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-f]');
+    if(!b)return;
+    certFilter.querySelectorAll('.btn').forEach(function(x){x.classList.toggle('on',x===b)});
+    var f=b.dataset.f;
+    certItems.forEach(function(li){li.hidden=(f!=='all'&&li.dataset.i!==f)});
+  });
+}

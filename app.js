@@ -175,7 +175,7 @@ document.addEventListener('click',function(e){if(!nm.contains(e.target))nm.remov
 
 /* every section folds closed below the hero; every link that points at one opens it first */
 (function(){
-var FOLD=['about','people','world','journey','growth','certs','projects','worlds','built','lab','ecosystem','albums','writing','moments','words','qod','downloads','docs2','status','contact'];
+var FOLD=['about','people','world','journey','growth','certs','projects','worlds','built','lab','ecosystem','albums','writing','moments','words','qod','downloads','docs2','newwork','status','contact'];
 FOLD.forEach(function(id){
   var s=document.getElementById(id);if(!s)return;
   var h2=s.querySelector('h2');if(!h2)return;

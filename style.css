@@ -253,3 +253,10 @@ blockquote{padding:18px}
 .badges.ach figcaption b{display:block;color:var(--tx);font-size:13px;margin-bottom:2px}
 .badges.ach figcaption small{display:block;margin-top:3px;font-size:11px}
 .badges.ach .achlink{display:inline-block;margin-top:6px;font-size:12px;color:var(--gold);border-bottom:1px dotted var(--gold)}
+
+.nw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.nw figure{margin:0;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:12px}
+.nw img{width:100%;height:auto;display:block;border-radius:8px;background:#fff}
+.nw figcaption{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.nw-st{color:var(--mut);font-size:13px}
+@media(max-width:860px){.nw{grid-template-columns:1fr}}

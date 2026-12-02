@@ -271,6 +271,18 @@ var EAK_I18N={
  "أنا وصاحبي في الشارع": "My friend and I in the street",
  "Eng. Amer Karim - م. عامر كريم": "Eng. Amer Karim photo",
 
+ "قسم خاص": "Private section",
+ "قسم خاص | Eng. Amer Karim": "Private section | Eng. Amer Karim",
+ "القسم ده خاص. اكتب كلمة السر عشان تفتحه.": "This section is private. Enter the passphrase to open it.",
+ "كلمة السر": "Passphrase",
+ "افتح": "Open",
+ "كلمة السر مش صح. جرّب تاني.": "Wrong passphrase. Try again.",
+ "بحث في الموقع": "Search the site",
+ "يبحث في الأرشيف والمستندات والألبومات والمشاريع الجديدة.": "Searches the archive, documents, albums and new projects.",
+ "اكتب هنا…": "Type here…",
+ "اكتب كلمة للبحث في الأرشيف والمستندات والألبومات.": "Type a word to search the archive, documents and albums."
+,
+
  "بريزنتيشن الموقع | Eng. Amer Karim": "Site presentation | Eng. Amer Karim",
  "تخطَّ للبداية": "Skip to the start",
  "الموقع": "The site",
@@ -296,10 +308,12 @@ var EAK_I18N={
 (function(){
 var T=EAK_I18N,R={};for(var k in T)R[T[k]]=k;
 function norm(s){return s.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'');}
+var PARTS=[['لا نتائج عن «','No results for «'],[' نتيجة',' results']];
 function walkText(root,map){
 var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,nodes=[];
 while((n=w.nextNode()))nodes.push(n);
-nodes.forEach(function(n){var t=norm(n.nodeValue);if(t&&map[t])n.nodeValue=map[t];});}
+nodes.forEach(function(n){var t=norm(n.nodeValue);if(t&&map[t]){n.nodeValue=map[t];return;}
+if(map===T){PARTS.forEach(function(p){if(n.nodeValue.indexOf(p[0])>-1)n.nodeValue=n.nodeValue.split(p[0]).join(p[1]);});}});}
 function applyAttrs(root,map){
 ['placeholder','aria-label','title','alt'].forEach(function(attr){
 (root.querySelectorAll?root.querySelectorAll('['+attr+']'):[]).forEach(function(el){

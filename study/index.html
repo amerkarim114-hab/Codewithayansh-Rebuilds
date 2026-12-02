@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مساحة المذاكرة — حاسبات الفيزياء والرياضيات</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://eng-amer-karim.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tool h3{margin-top:0}
+.f{font-size:20px;color:var(--acc,#e8a020);direction:ltr;text-align:center;background:rgba(255,255,255,.04);border-radius:10px;padding:8px;margin:8px 0}
+.tool form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+.tool input{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:inherit;font-size:15px;direction:ltr;text-align:left}
+.tool button{grid-column:1/-1}
+.res{margin-top:10px;border-radius:10px;padding:10px;background:rgba(255,255,255,.05);line-height:1.9}
+.res .steps{font-size:14px;opacity:.85;direction:ltr;text-align:left}
+.res .out{font-size:19px;font-weight:700;direction:ltr;text-align:left}
+.res .err{color:#ff7b7b}
+.note{opacity:.75;font-size:13px}
+h2.cat{margin:28px 0 4px}
+</style></head><body><header class="top"><a class="brand" href="../#docs2"><span>&larr; Eng. Amer Karim</span></a></header><main>
+<section class="sec doc"><h1>مساحة المذاكرة</h1>
+<p>حاسبات تفاعلية لمنهج الفيزياء والرياضيات: تدخل القيم، والأداة تحسب وتعرض القانون والتعويض والنتيجة بالوحدات. كل الحسابات تتم على جهازك، من غير إنترنت.</p>
+
+<h2 class="cat">الفيزياء — المغناطيسية والتيار</h2>
+<div class="tools">
+
+<div class="tool card"><h3>القوة المغناطيسية على سلك</h3><p class="f">F = B·I·L·sinθ</p>
+<form data-tool="wire">
+<label>الكثافة B (تسلا T)<input name="B" type="number" step="any" required></label>
+<label>التيار I (أمبير A)<input name="I" type="number" step="any" required></label>
+<label>طول السلك L (متر m)<input name="L" type="number" step="any" required></label>
+<label>الزاوية θ (درجة)<input name="th" type="number" step="any" value="90" required></label>
+<button class="btn pri" type="submit">احسب</button></form><div class="res" hidden></div></div>
+
+<div class="tool card"><h3>القوة على شحنة متحركة</h3><p class="f">F = B·q·v·sinθ</p>
+<form data-tool="charge">
+<label>الكثافة B (تسلا T)<input name="B" type="number" step="any" required></label>
+<label>الشحنة q (كولوم C)<input name="q" type="number" step="any" required></label>
+<label>السرعة v (م/ث)<input name="v" type="number" step="any" required></label>
+<label>الزاوية θ (درجة)<input name="th" type="number" step="any" value="90" required></label>
+<button class="btn pri" type="submit">احسب</button></form><div class="res" hidden></div></div>
+
+<div class="tool card"><h3>عزم الازدواج على ملف</h3><p class="f">τ = B·I·A·N·sinθ</p>
+<form data-tool="torque">
+<label>الكثافة B (تسلا T)<input name="B" type="number" step="any" required></label>
+<label>التيار I (أمبير A)<input name="I" type="number" step="any" required></label>
+<label>مساحة الملف A (م²)<input name="A" type="number" step="any" required></label>
+<label>عدد اللفات N<input name="N" type="number" step="any" value="1" required></label>
+<label>الزاوية θ (درجة)<input name="th" type="number" step="any" value="90" required></label>
+<button class="btn pri" type="submit">احسب</button></form><div class="res" hidden></div></div>
+
+<div class="tool card"><h3>نصف قطر مسار شحنة</h3><p class="f">r = m·v / (B·q)</p>
+<form data-tool="radius">
+<label>الكتلة m (كجم)<input name="m" type="number" step="any" required></label>
+<label>السرعة v (م/ث)<input name="v" type="number" step="any" required></label>
+<label>الكثافة B (تسلا T)<input name="B" type="number" step="any" required></label>
+<label>الشحنة q (كولوم C)<input name="q" type="number" step="any" required></label>
+<button class="btn pri" type="submit">احسب</button></form><div class="res" hidden></div><p class="note">الشحنة عمودية على المجال (θ = 90°).</p></div>
+
+<div class="tool card"><h3>التدفق المغناطيسي</h3><p class="f">Φ = B·A·cosθ</p>
+<form data-tool="flux">
+<label>الكثافة B (تسلا T)<input name="B" type="number" step="any" required></label>
+<label>المساحة A (م²)<input name="A" type="number" step="any" required></label>
+<label>الزاوية θ (درجة)<input name="th" type="number" step="any" value="0" required></label>
+<button class="btn pri" type="submit">احسب</button></form><div class="res" hidden></div><p class="note">θ بين المجال والعمودي على السطح.</p></div>
+
+<div class="tool card"><h3>القوة بين سلكين متوازيين</h3><p class="f">F/L = μ₀·I₁·I₂ / (2π·d)</p>
+<form data-tool="wires">
+<label>التيار I₁ (أمبير)<input name="I1" type="number" step="any" required></label>
+<label>التيار I₂ (أمبير)<input name="I2" type="number" step="any" required></label>
+<label>المسافة d (متر)<input name="d" type="number" step="any" required></label>
+<label>طول السلك L (متر)<input name="L" type="number" step="any" value="1" required></label>
+<button class="btn pri" type="submit">احسب</button></form><div class="res" hidden></div><p class="note">μ₀ = 4π × 10⁻⁷ ويبر/أمبير·متر. تجاذب إذا كان التياران في نفس الاتجاه، تنافر إذا كانا متعاكسين.</p></div>
+
+</div>
+
+<h2 class="cat">الرياضيات</h2>
+<div class="tools">
+
+<div class="tool card"><h3>المعادلة التربيعية</h3><p class="f">a·x² + b·x + c = 0</p>
+<form data-tool="quad">
+<label>a<input name="a" type="number" step="any" required></label>
+<label>b<input name="b" type="number" step="any" required></label>
+<label>c<input name="c" type="number" step="any" required></label>
+<button class="btn pri" type="submit">احسب الجذور</button></form><div class="res" hidden></div></div>
+
+<div class="tool card"><h3>نظام معادلتين خطيتين</h3><p class="f">a₁x + b₁y = c₁<br>a₂x + b₂y = c₂</p>
+<form data-tool="sys">
+<label>a₁<input name="a1" type="number" step="any" required></label>
+<label>b₁<input name="b1" type="number" step="any" required></label>
+<label>c₁<input name="c1" type="number" step="any" required></label>
+<label>a₂<input name="a2" type="number" step="any" required></label>
+<label>b₂<input name="b2" type="number" step="any" required></label>
+<label>c₂<input name="c2" type="number" step="any" required></label>
+<button class="btn pri" type="submit">احسب x و y</button></form><div class="res" hidden></div><p class="note">طريقة كرامر (Cramer).</p></div>
+
+<div class="tool card"><h3>النسب المثلثية</h3><p class="f">sin θ · cos θ · tan θ</p>
+<form data-tool="trig">
+<label>الزاوية θ (درجة)<input name="th" type="number" step="any" required></label>
+<button class="btn pri" type="submit">احسب</button></form><div class="res" hidden></div></div>
+
+</div>
+</section></main><script src="study.js"></script></body></html>

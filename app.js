@@ -134,11 +134,6 @@ if(badgesAll){
   var bctl=collapser([].slice.call(badgesAll.children),2,'عرض كل الأوسمة والشارات ('+bn+')','إخفاء الباقي');
   badgesAll.insertAdjacentElement('afterend',bctl.wrap);
 }
-var achGrid=document.getElementById('ach-grid');
-if(achGrid){
-  var actl=collapser([].slice.call(achGrid.children),3,'عرض كل إنجازات المقررات ('+achGrid.children.length+')','إخفاء الباقي');
-  achGrid.insertAdjacentElement('afterend',actl.wrap);
-}
 /* the issuer filter shows every match, so it opens the list while it is active */
 var certFilter=document.getElementById('cert-filter');
 if(certFilter&&certCtl){

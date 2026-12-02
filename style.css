@@ -6,7 +6,7 @@ a{color:var(--gold);text-decoration:none}
 .skip{position:absolute;top:-60px;right:8px}.skip:focus{top:8px;background:#fff;color:#000;padding:8px;z-index:99}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--tx);font-family:Georgia,serif;font-weight:700;font-size:19px;direction:ltr}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);font-family:Georgia,serif;font-weight:700;font-size:19px;direction:ltr;white-space:nowrap;flex-shrink:0}
 .logo{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--bg2);color:var(--gold);font-size:15px;border:1px solid var(--gold)}
 nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}nav a{color:var(--mut);padding:6px 12px;border-radius:999px;font-weight:500}nav a:hover{color:var(--tx);background:var(--ln)}
 .burger{display:none;background:none;border:0;padding:8px;cursor:pointer}.burger i{display:block;width:24px;height:2px;background:var(--tx);margin:5px 0}
@@ -51,7 +51,7 @@ footer{text-align:center;padding:34px 16px 44px;color:var(--mut);border-top:1px 
 .burger{display:block}nav{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;background:var(--bg2);padding:10px 14px 16px;border-bottom:1px solid var(--ln)}nav.open{display:flex}
 .grid2,.cards3{grid-template-columns:1fr}.hero{padding-top:56px}.sec{padding:46px 16px}.projects{grid-template-columns:repeat(2,1fr);gap:10px}.projects a{padding:12px}.projects b{font-size:15px}
 }
-@media(max-width:380px){.projects{grid-template-columns:1fr}}
+@media(max-width:380px){.projects{grid-template-columns:1fr}.brand{font-size:16px;gap:8px}}
 .photo{margin:20px 0 0;display:flex;align-items:center;gap:16px}.photo .mono{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:2px solid var(--gold);color:var(--gold);font-size:46px;font-weight:700}.photo img{width:132px;height:132px;border-radius:14px;object-fit:contain;background:#f5f5f5;border:2px solid var(--gold)}.photo figcaption{font-family:Georgia,serif;font-size:22px;direction:ltr}
 
 .duo{margin:30px auto 0;max-width:420px;text-align:center}.duo img{width:100%;height:auto;border-radius:var(--r);border:2px solid var(--gold);display:block}.duo figcaption{color:var(--mut);margin-top:10px}

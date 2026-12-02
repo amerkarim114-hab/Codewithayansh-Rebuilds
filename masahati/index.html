@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مساحتي — المكتبة واليوميات ومواقيت الصلاة</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://eng-amer-karim.vercel.app; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="../theme.js"></script><link rel="stylesheet" href="../style.css"><style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.tabs .btn[aria-selected="true"]{background:var(--acc,#e8a020);color:#101425;border-color:transparent}
+.pt-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.pt-list li{display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,255,255,.05);border-radius:12px;padding:12px;border:1px solid transparent}
+.pt-list li.next{border-color:var(--acc,#e8a020);background:rgba(232,160,32,.1)}
+.pt-list b{font-size:20px}
+.pt-date{font-size:17px}
+.pt-next{background:rgba(232,160,32,.12);border-radius:10px;padding:10px;text-align:center}
+.mform{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:16px}
+.mform input,.mform textarea{padding:9px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:inherit;font-size:15px;font-family:inherit}
+.mform textarea{grid-column:1/-1;min-height:130px;resize:vertical}
+.mform button{justify-self:start}
+#books-list,#quotes-list,#diary-list{list-style:none;padding:0;display:grid;gap:12px}
+.book,.quote{background:rgba(255,255,255,.05);border-radius:12px;padding:12px}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,.1);margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc,#e8a020);border-radius:6px}
+.muted{opacity:.7;font-size:13px}
+.empty{opacity:.6}
+.row{margin-top:8px}
+.privacy{opacity:.7;font-size:13px;border:1px dashed rgba(255,255,255,.25);border-radius:10px;padding:10px}
+h3.sec-h{margin:26px 0 8px}
+#diary-saved{color:#7ee08a;margin-inline-start:8px}
+</style></head><body><header class="top"><a class="brand" href="../#world"><span>&larr; Eng. Amer Karim</span></a></header><main>
+<section class="sec doc"><h1>مساحتي</h1>
+<p>مساحتك الشخصية: مواقيت الصلاة بالقاهرة (محسوبة فلكيًا على جهازك)، مكتبتك واقتباساتك، ويومياتك.</p>
+<p class="privacy">🔒 كل البيانات (الكتب، الاقتباسات، اليوميات) بتتحفظ على جهازك فقط (localStorage) — لا تُرسل ولا تُنشر في أي مكان، وتشتغل من غير إنترنت.</p>
+
+<div class="tabs" role="tablist">
+<button class="btn" role="tab" data-tab="prayer" aria-selected="true">مواقيت الصلاة</button>
+<button class="btn" role="tab" data-tab="library" aria-selected="false">مكتبتي واقتباساتي</button>
+<button class="btn" role="tab" data-tab="diary" aria-selected="false">يومياتي</button>
+</div>
+
+<div id="tab-prayer" role="tabpanel">
+<div id="pt-body"></div>
+<p class="muted">الحساب بالطريقة الفلكية (هيئة المساحة المصرية: الفجر 19.5°، العشاء 17.5°) لإحداثيات القاهرة، من غير سيرفر ولا إنترنت.</p>
+</div>
+
+<div id="tab-library" role="tabpanel" hidden>
+<h3 class="sec-h">أضف كتاب</h3>
+<form class="mform" id="book-form">
+<input name="title" placeholder="اسم الكتاب" required>
+<input name="author" placeholder="المؤلف (اختياري)">
+<input name="total" type="number" min="1" placeholder="عدد الصفحات" required>
+<button class="btn pri" type="submit">أضف</button>
+</form>
+<ul id="books-list"></ul>
+<h3 class="sec-h">أضف اقتباس</h3>
+<form class="mform" id="quote-form">
+<textarea name="qtext" placeholder="الاقتباس" required></textarea>
+<input name="qsrc" placeholder="المصدر (اختياري)">
+<button class="btn pri" type="submit">أضف</button>
+</form>
+<ul id="quotes-list"></ul>
+</div>
+
+<div id="tab-diary" role="tabpanel" hidden>
+<h3 class="sec-h" id="diary-day">يوميات</h3>
+<form class="mform" id="diary-form">
+<textarea id="diary-text" placeholder="اكتب يومياتك هنا…"></textarea>
+<button class="btn pri" type="submit">احفظ</button><span id="diary-saved"></span>
+</form>
+<ul id="diary-list"></ul>
+</div>
+
+</section></main><script src="masahati.js"></script></body></html>

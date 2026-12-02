@@ -106,3 +106,48 @@ if(certFilter){
     certItems.forEach(function(li){li.hidden=(f!=='all'&&li.dataset.i!==f)});
   });
 }
+
+/* long card lists collapse behind a toggle; all items stay in the markup */
+(function(){
+function collapser(items,n,moreLabel,lessLabel){
+  var open=false;
+  var btn=document.createElement('button');btn.type='button';btn.className='btn';
+  var wrap=document.createElement('div');wrap.className='more';wrap.appendChild(btn);
+  function apply(){
+    items.forEach(function(li,i){li.classList.toggle('cx-hide',!open&&i>=n)});
+    btn.textContent=open?lessLabel:moreLabel;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    wrap.hidden=items.length<=n;
+  }
+  btn.onclick=function(){open=!open;apply()};
+  apply();
+  return {wrap:wrap,setOpen:function(v){open=v;apply()},isOpen:function(){return open}};
+}
+var certGrid=document.getElementById('cert-grid'),certCtl=null;
+if(certGrid){
+  certCtl=collapser([].slice.call(certGrid.children),6,'عرض كل الشهادات ('+certGrid.children.length+')','إخفاء الباقي');
+  certGrid.insertAdjacentElement('afterend',certCtl.wrap);
+}
+var badgesAll=document.getElementById('badges-all');
+if(badgesAll){
+  var bn=badgesAll.querySelectorAll('li').length;
+  var bctl=collapser([].slice.call(badgesAll.children),2,'عرض كل الأوسمة والشارات ('+bn+')','إخفاء الباقي');
+  badgesAll.insertAdjacentElement('afterend',bctl.wrap);
+}
+var achGrid=document.getElementById('ach-grid');
+if(achGrid){
+  var actl=collapser([].slice.call(achGrid.children),3,'عرض كل إنجازات المقررات ('+achGrid.children.length+')','إخفاء الباقي');
+  achGrid.insertAdjacentElement('afterend',actl.wrap);
+}
+/* the issuer filter shows every match, so it opens the list while it is active */
+var certFilter=document.getElementById('cert-filter');
+if(certFilter&&certCtl){
+  var userOpen=false;
+  certCtl.wrap.querySelector('button').addEventListener('click',function(){userOpen=certCtl.isOpen()});
+  certFilter.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-f]');
+    if(!b)return;
+    certCtl.setOpen(b.dataset.f!=='all'||userOpen);
+  });
+}
+})();

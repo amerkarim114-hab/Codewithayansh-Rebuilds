@@ -166,6 +166,7 @@ var EAK_I18N={
     "شارة Credly": "Credly badge",
     "Microsoft Elevate Educator – Explorer (2025-2026)": "Microsoft Elevate Educator – Explorer (2025-2026)",
     "المنشور": "The post",
+    "لقطة المنشور": "Post screenshot",
     "Microsoft Elevate Educator: Expert 2026-2027": "Microsoft Elevate Educator: Expert 2026-2027",
     "ورشة تصميم الألعاب التعليمية الإلكترونية — الورشة 57 «أنجز ألعابك مع إنجاز»": "Electronic Educational Games Design — Workshop 57 (Injaz)",
     "شهادة حضور — مبادرة Digiteach: الافتتاح وورشة Gemini": "Certificate of Attendance — Digiteach Initiative: opening and Gemini workshop",

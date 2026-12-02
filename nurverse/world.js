@@ -202,10 +202,13 @@ function loadLetterText(){
   var raw=null;try{raw=sessionStorage.getItem("eak-gk-v1");}catch(e){}
   if(!raw)return Promise.reject(new Error("locked"));
   return crypto.subtle.importKey("raw",_lB64(raw),{name:"AES-GCM"},false,["decrypt"]).then(function(key){
-    return fetch("letter.txt.enc",{credentials:"same-origin"});
-  }).then(function(r){if(!r.ok)throw new Error("fetch");return r.arrayBuffer();}).then(function(buf){
-    return crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(buf,0,12)},key,buf.slice(12));
-  }).then(function(plain){return new TextDecoder().decode(plain);});
+    return fetch("letter.txt.enc",{credentials:"same-origin"}).then(function(r){
+      if(!r.ok)throw new Error("fetch");
+      return r.arrayBuffer();
+    }).then(function(buf){
+      return crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(buf,0,12)},key,buf.slice(12));
+    }).then(function(plain){return new TextDecoder().decode(plain);});
+  });
 }
 function openLetter(){
   $("#letter").classList.add("open");

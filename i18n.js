@@ -164,7 +164,7 @@ var EAK_I18N={
  "افتح الشهادة (PDF)": "Open the certificate (PDF)",
     "افتح الشهادة": "Open the certificate",
     "شارة Credly": "Credly badge",
-    "Microsoft Elevate Educator – Explorer — شارة موثقة على Credly": "Microsoft Elevate Educator – Explorer — verified Credly badge",
+    "Microsoft Elevate Educator – Explorer (2025-2026)": "Microsoft Elevate Educator – Explorer (2025-2026)",
     "المنشور": "The post",
     "Microsoft Elevate Educator: Expert 2026-2027": "Microsoft Elevate Educator: Expert 2026-2027",
     "ورشة تصميم الألعاب التعليمية الإلكترونية — الورشة 57 «أنجز ألعابك مع إنجاز»": "Electronic Educational Games Design — Workshop 57 (Injaz)",

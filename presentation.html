@@ -14,10 +14,12 @@ html,body{height:100%;overflow:hidden}
 .deck{height:100vh;height:100dvh;position:relative;overflow:hidden}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px;background:var(--bg);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.4s ease,visibility 0s linear 1.4s}
 .slide:nth-child(even){background:var(--bg2)}
-.slide.on{opacity:1;visibility:visible;pointer-events:auto;z-index:2;transition:opacity 1.4s ease;animation:kb 7s ease-out forwards}
+.slide.on{opacity:1;visibility:visible;pointer-events:auto;z-index:2;transition:opacity 1.4s ease}
+.slide.on .wrap{animation:kb 7s ease-out forwards}
 .slide.was{opacity:1;visibility:visible;pointer-events:none;z-index:1;transition:none}
 @keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.05) translateY(-10px)}}
-@media(prefers-reduced-motion:reduce){.slide.on{animation:none}.slide{transition-duration:.3s}}
+@media(prefers-reduced-motion:reduce){.slide.on .wrap{animation:none}.slide{transition-duration:.3s}}
+.slide .wrap{display:flex;flex-direction:column;align-items:center;width:100%}
 .slide .num{position:absolute;top:76px;inset-inline-start:22px;color:var(--mut);font-size:14px;opacity:.8}
 .slide h1,.slide h2{font-size:clamp(34px,7vw,64px);margin:0 0 14px;line-height:1.35}
 .slide h1 .en{display:block;font-size:clamp(40px,8vw,84px)}
@@ -45,113 +47,70 @@ html,body{height:100%;overflow:hidden}
 <nav class="dots" id="dots" aria-label="شرائح"></nav>
 <button class="apbtn" id="apbtn" type="button" aria-pressed="true">⏸ إيقاف مؤقت</button>
 <main class="deck" id="deck">
-<section class="slide" id="s0"><span class="num en">1 / 21</span>
-<p class="kick">أهلًا بيك في عالمي</p>
+<section class="slide" id="s0"><span class="num en">1 / 21</span><div class="wrap"><p class="kick">أهلًا بيك في عالمي</p>
 <h1><span class="en">Eng. Amer Karim</span><small>موقع بشمهندس عامر كريم</small></h1>
 <p>ده بيتي على النت. فيه أنا، وناسي اللي بحبهم، واللي بحبه وبعمله، ومعاهم كل مشاريعي شغالة جوّاه، مش مجرد لينكات. دي جولة في كل أقسامه بالترتيب.</p>
-<a class="go" href="#s1">ابدأ الجولة</a>
-<p class="hint">العرض بيشتغل لوحده زي الفيديو — تقدر توقفه أو تتنقل بالأسهم والدوائر</p>
-</section>
-<section class="slide" id="s1"><span class="num en">2 / 21</span>
-<h2>أنا مين؟</h2>
+<a class="go" href="#s1">ابدأ الجولة</a></div><p class="hint">العرض بيشتغل لوحده زي الفيديو — تقدر توقفه أو تتنقل بالأسهم والدوائر</p></section>
+<section class="slide" id="s1"><span class="num en">2 / 21</span><div class="wrap"><h2>أنا مين؟</h2>
 
-<a class="go" href="index.html#about">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s2"><span class="num en">3 / 21</span>
-<h2>ناسي</h2>
+<a class="go" href="index.html#about">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s2"><span class="num en">3 / 21</span><div class="wrap"><h2>ناسي</h2>
 <p>الدنيا بالناس. دول اللي بيعمروها عندي.</p>
-<a class="go" href="index.html#people">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s3"><span class="num en">4 / 21</span>
-<h2>عالمي</h2>
+<a class="go" href="index.html#people">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s3"><span class="num en">4 / 21</span><div class="wrap"><h2>عالمي</h2>
 <p>الحاجات اللي بتشكّلني وبتعمر يومي.</p>
-<a class="go" href="index.html#world">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s4"><span class="num en">5 / 21</span>
-<h2>مشاريعي</h2>
+<a class="go" href="index.html#world">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s4"><span class="num en">5 / 21</span><div class="wrap"><h2>مشاريعي</h2>
 <p>كل المشاريع دي جوّا الموقع ده نفسه، بتفتح وتشتغل من هنا. 500 مشروع. وكل مشاريعي ومواقعي بره الموقع (منشورة ومتحقق منها) هنا: منظومتي.</p>
-<a class="go" href="index.html#projects">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s5"><span class="num en">6 / 21</span>
-<h2>عوالمي</h2>
+<a class="go" href="index.html#projects">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s5"><span class="num en">6 / 21</span><div class="wrap"><h2>عوالمي</h2>
 <p>مشاريع وأفكار بنيتها وأخرى لسه قيد التصميم. الحالة مكتوبة صراحة على كل واحد.</p>
-<a class="go" href="index.html#worlds">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s6"><span class="num en">7 / 21</span>
-<h2>اللي عملته</h2>
+<a class="go" href="index.html#worlds">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s6"><span class="num en">7 / 21</span><div class="wrap"><h2>اللي عملته</h2>
 <p>حاجات حقيقية اتعملت واشتغلت، من غير مبالغة.</p>
-<a class="go" href="index.html#built">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s7"><span class="num en">8 / 21</span>
-<h2>معمل صغير</h2>
+<a class="go" href="index.html#built">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s7"><span class="num en">8 / 21</span><div class="wrap"><h2>معمل صغير</h2>
 <p>محاكاة حية بتشتغل قدامك: بندول مزدوج. حرّك الجاذبية وشوف الفوضى.</p>
-<a class="go" href="index.html#lab">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s8"><span class="num en">9 / 21</span>
-<h2>رحلتي مع المشاريع</h2>
+<a class="go" href="index.html#lab">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s8"><span class="num en">9 / 21</span><div class="wrap"><h2>رحلتي مع المشاريع</h2>
 <p>محطات حقيقية بس.</p>
-<a class="go" href="index.html#journey">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s9"><span class="num en">10 / 21</span>
-<h2>كبرت إزاي</h2>
+<a class="go" href="index.html#journey">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s9"><span class="num en">10 / 21</span><div class="wrap"><h2>كبرت إزاي</h2>
 <p>صور من مراحل عمري، بالترتيب.</p>
-<a class="go" href="index.html#growth">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s10"><span class="num en">11 / 21</span>
-<h2>شهاداتي</h2>
+<a class="go" href="index.html#growth">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s10"><span class="num en">11 / 21</span><div class="wrap"><h2>شهاداتي</h2>
 <p>شهادات حقيقية حصلت عليها.</p>
-<a class="go" href="index.html#certs">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s11"><span class="num en">12 / 21</span>
-<h2>ألبومات</h2>
+<a class="go" href="index.html#certs">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s11"><span class="num en">12 / 21</span><div class="wrap"><h2>ألبومات</h2>
 <p>كل الصور · ألبوم 1 · ألبوم 2 · ألبوم 3 · رسالة · فيديو</p>
-<a class="go" href="index.html#albums">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s12"><span class="num en">13 / 21</span>
-<h2>كتاباتي</h2>
+<a class="go" href="index.html#albums">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s12"><span class="num en">13 / 21</span><div class="wrap"><h2>كتاباتي</h2>
 <p>كلامي زي ما كتبته.</p>
-<a class="go" href="index.html#writing">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s13"><span class="num en">14 / 21</span>
-<h2>كلمة من القلب</h2>
+<a class="go" href="index.html#writing">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s13"><span class="num en">14 / 21</span><div class="wrap"><h2>كلمة من القلب</h2>
 
-<a class="go" href="index.html#words">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s14"><span class="num en">15 / 21</span>
-<h2>جملة هندسية النهارده</h2>
+<a class="go" href="index.html#words">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s14"><span class="num en">15 / 21</span><div class="wrap"><h2>جملة هندسية النهارده</h2>
 
-<a class="go" href="index.html#qod">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s15"><span class="num en">16 / 21</span>
-<h2>منظومتي: كل مواقعي</h2>
+<a class="go" href="index.html#qod">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s15"><span class="num en">16 / 21</span><div class="wrap"><h2>منظومتي: كل مواقعي</h2>
 <p>كل موقع ومشروع ليا في مكان واحد، مع حالته والبيئة اللي شغال عليها وروابطه. 66 موقع.</p>
-<a class="go" href="index.html#ecosystem">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s16"><span class="num en">17 / 21</span>
-<h2>التحميلات</h2>
+<a class="go" href="index.html#ecosystem">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s16"><span class="num en">17 / 21</span><div class="wrap"><h2>التحميلات</h2>
 <p>تطبيق أندرويد للموقع. نسخة ويندوز لسه مش جاهزة.</p>
-<a class="go" href="index.html#downloads">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s17"><span class="num en">18 / 21</span>
-<h2>الأرشيف والمستندات</h2>
+<a class="go" href="index.html#downloads">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s17"><span class="num en">18 / 21</span><div class="wrap"><h2>الأرشيف والمستندات</h2>
 <p>AMER NURVERSE · مساحتي · أسئلة الفيزياء · الأرشيف</p>
-<a class="go" href="index.html#docs2">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s18"><span class="num en">19 / 21</span>
-<h2>الحالة والتوثيق</h2>
+<a class="go" href="index.html#docs2">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s18"><span class="num en">19 / 21</span><div class="wrap"><h2>الحالة والتوثيق</h2>
 <p>آخر التحديثات وأدلة التشغيل.</p>
-<a class="go" href="index.html#status">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s19"><span class="num en">20 / 21</span>
-<h2>تواصل معايا</h2>
+<a class="go" href="index.html#status">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s19"><span class="num en">20 / 21</span><div class="wrap"><h2>تواصل معايا</h2>
 <p>أي فكرة أو سؤال أو مجرد سلام. أنا بقرأ كل رسالة.</p>
-<a class="go" href="index.html#contact">افتح القسم في الموقع</a>
-</section>
-<section class="slide" id="s20"><span class="num en">21 / 21</span>
-<h2>خلصت الجولة</h2>
+<a class="go" href="index.html#contact">افتح القسم في الموقع</a></div></section>
+<section class="slide" id="s20"><span class="num en">21 / 21</span><div class="wrap"><h2>خلصت الجولة</h2>
 <p>الموقع كله شغال، وكل حاجة فيه متاحة حتى من غير نت.</p>
-<a class="go" href="index.html">ارجع للموقع</a>
-</section>
+<a class="go" href="index.html">ارجع للموقع</a></div></section>
 </main>
 <script src="theme.js" defer></script>
 <script src="i18n.js" defer></script>

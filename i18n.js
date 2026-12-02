@@ -331,6 +331,24 @@ var EAK_I18N={
  "الموقع كله شغال، وكل حاجة فيه متاحة حتى من غير نت.": "The whole site works, and everything in it is available even offline.",
  "ارجع للموقع": "Back to the site"
 ,
+ "مساحة شخصية عربية: مواقيت الصلاة بالقاهرة (محسوبة فلكيًا على جهازك)، مكتبة روايات واقتباسات، ويوميات. بياناتك كلها على جهازك فقط.": "A personal Arabic space: Cairo prayer times (computed astronomically on your device), a library of novels and quotes, and a diary. All your data stays on your device only.",
+ "افتح مساحتي": "Open my space",
+ "الحالة: شغالة.": "Status: live.",
+ "افتح الشهادة": "Open the certificate",
+ "شارة Credly": "Credly badge",
+ "المنشور": "The post",
+ "لقطة المنشور": "Post screenshot",
+ "ورشة تصميم الألعاب التعليمية الإلكترونية — الورشة 57 «أنجز ألعابك مع إنجاز»": "Educational e-games design workshop — Workshop 57 «Build your games with Injaz»",
+ "شهادة حضور — مبادرة Digiteach: الافتتاح وورشة Gemini": "Attendance certificate — Digiteach initiative: opening and Gemini workshop",
+ "شهادة حضور — مبادرة Digiteach: الافتتاح وورشة Gemini (النسخة الإنجليزية)": "Attendance certificate — Digiteach initiative: opening and Gemini workshop (English version)",
+ "شهادة حضور — مبادرة Digiteach: ورشة منتجات المعلم المبدع الرقمية": "Attendance certificate — Digiteach initiative: creative teacher digital products workshop",
+ "شهادة حضور — مبادرة Digiteach: ورشة منتجات المعلم المبدع الرقمية (النسخة الإنجليزية)": "Attendance certificate — Digiteach initiative: creative teacher digital products workshop (English version)",
+ "شهادة تقدير — مبادرة Digiteach: حفل ختام المرحلة الأولى": "Recognition certificate — Digiteach initiative: phase one closing ceremony",
+ "شهادة شكر وتقدير — مبادرة أمان: الورشة الأولى": "Appreciation certificate — Aman initiative: first workshop",
+ "شهادة شكر وتقدير — مبادرة أمان: الورشة الثانية «استراتيجيات حماية الطلاب من مخاطر العالم الرقمي»": "Appreciation certificate — Aman initiative: second workshop «Strategies to protect students from digital-world risks»",
+ "شهادة تقدير — دورة سوبر مسلم بتقدير ممتاز": "Recognition certificate — Super Muslim course, excellent grade",
+ "شهادة تميز وإبداع — MIT App Inventor: مايكروسوفت القليوبية وأكاديمية الإبداع الرقمي": "Excellence and creativity certificate — MIT App Inventor: Microsoft Qalyubia and Digital Creativity Academy",
+ "مساحة المذاكرة": "Study space",
  "شرائح": "Slides"
 };
 (function(){

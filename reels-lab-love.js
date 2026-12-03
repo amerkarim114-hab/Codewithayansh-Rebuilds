@@ -31,7 +31,7 @@ var t0=performance.now(),chips=document.getElementById('chips'),cur=-1;
 F.forEach(function(f,i){var b=document.createElement('button');b.textContent=f.t.replace('y = ','');b.onclick=function(){t0=performance.now()-i*SEG*1000};chips.appendChild(b)});
 var hm=location.hash.match(/t(\d+)/);if(hm)t0-=(+hm[1])*1000+400;
 var song=document.getElementById('song'),sg=document.getElementById('sg'),lastLoop=-1;
-sg.onclick=function(){if(song.paused){song.currentTime=((performance.now()-t0)/1000)%TOTAL;song.play();sg.textContent='🔇 وقّف الأغنية';sg.className='snd on'}else{song.pause();sg.textContent='🔊 شغّل الأغنية';sg.className='snd'}};
+sg.onclick=function(){if(song.paused){song.currentTime=((performance.now()-t0)/1000)%TOTAL;song.play();sg.textContent='وقّف الأغنية';sg.className='snd on'}else{song.pause();sg.textContent='شغّل الأغنية';sg.className='snd'}};
 function pts(f,a,b,n){var o=[];for(var i=0;i<=n;i++){var x=a+(b-a)*i/n;o.push([x,f(x)])}return o}
 function curveParts(f){
  if(f.circle){var L=[],R=[];for(var i=0;i<=60;i++){var th=Math.PI/2+Math.PI*i/60;L.push([Math.cos(th)*80,-110+(-Math.sin(th))*80+0])}

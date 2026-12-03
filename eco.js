@@ -40,7 +40,7 @@ if(dl){get('downloads/releases.json').then(function(d){
     var m='الإصدار '+r.version+' · '+r.date;if(r.size)m+=' · '+Math.round(r.size/1024)+' كيلوبايت';if(r.min_android)m+=' · أندرويد '+r.min_android+' وأحدث';
     c.appendChild(el('p','eco-meta',m));
     var w=el('div','rel');w.appendChild(link(r.url,'نزّل التطبيق (APK)','btn pri'));c.appendChild(w);
-    c.appendChild(el('code',null,'SHA-256: '+r.sha256));
+    var sh=el('code',null,'SHA-256: '+r.sha256);sh.style.display='block';sh.style.wordBreak='break-all';sh.style.marginTop='10px';c.appendChild(sh);
     dl.appendChild(c)});
   if(d.releases.length&&d.how){var n=el('article','card');n.appendChild(el('h3',null,'طريقة التثبيت'));n.appendChild(el('p',null,d.how));dl.appendChild(n)}
 }).catch(function(){})}

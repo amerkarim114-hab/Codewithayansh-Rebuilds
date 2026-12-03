@@ -1,6 +1,5 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#tabs button').forEach(function(x){x.className=''});b.className='on';['a','b','c'].forEach(function(k){$('p'+k).hidden=k!==b.dataset.t});if(b.dataset.t==='b')num();if(b.dataset.t==='c')eu()}});
 var S=[["1 + 1","نبدأ بالمطلوب"],["1 + S(0)","لأن 1 = S(0)"],["S(1 + 0)","قاعدة الجمع: a + S(b) = S(a + b)"],["S(1)","قاعدة الجمع: a + 0 = a"],["2","تعريف: 2 = S(1)  ∎"]];
 var i=0,timer=null;
 function render(){var h='';for(var k=0;k<=i;k++)h+='<div class="row">'+(k?'= ':'')+S[k][0]+'<small>'+S[k][1]+'</small></div>';$('steps').innerHTML=h}

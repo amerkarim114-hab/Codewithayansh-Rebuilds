@@ -66,7 +66,7 @@ function frame(now){
  g.setTransform(c.width/SW,0,0,c.width/SW,0,0);
  g.fillStyle=BG;g.fillRect(0,0,SW,SH);
  // titles
- g.textAlign='center';g.font='bold 40px "Segoe UI",Arial,sans-serif';g.fillStyle=WH;g.fillText('POV: LAS FUNCIONES',SW/2,214);g.fillStyle=YL;g.fillText('SE ENAMORAN',SW/2,270);
+ g.textAlign='center';g.font='bold 40px "Segoe UI",Arial,sans-serif';
  var fade=Math.min(1,s.p*(s.q?3:2.2));eqText(f.t,f.col,fade,356);
  // panel
  g.fillStyle=PANEL;g.strokeStyle=BORDER;g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(PX,PY,PW,PH,22):g.rect(PX,PY,PW,PH);g.fill();g.stroke();

@@ -46,7 +46,22 @@
 .pf-t b{font-size:15px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-t em{font-style:normal;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
 @media(max-width:560px){.pf-list{grid-template-columns:1fr 1fr;gap:10px}.pf{padding:9px 10px}.pf-t b{font-size:14px}}
-</style></head>
+</style><style>
+.pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px;margin:20px 0 0}
+.pj{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.pj:hover{transform:translateY(-2px);border-color:var(--gold)}
+.pj-shot{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--ln)}
+.pj-shot img{width:100%;height:100%;object-fit:cover;display:block}
+.pj-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pj-body h3{margin:0;font-size:16px;color:var(--gold);line-height:1.4}
+.pj-body p{margin:0;font-size:13.5px;line-height:1.65;color:var(--tx)}
+.pj-look{font-size:13px;color:var(--mut)}
+.pj-look a{color:var(--gold)}
+.pj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px;font-size:13px}
+.pj-links a{color:var(--gold);text-decoration:none;border:1px solid var(--ln);border-radius:999px;padding:4px 11px}
+.pj-links a:hover{border-color:var(--gold)}
+</style>
+</head>
 <body>
 <a class="skip" href="#projects">تخطي إلى المشاريع</a>
 <header class="top" id="top">
@@ -258,12 +273,78 @@
 <h2>مشاريعي</h2>
 <p class="sub">كل المشاريع دي جوّا الموقع ده نفسه، بتفتح وتشتغل من هنا. <b id="count">500</b> مشروع. وكل مشاريعي ومواقعي بره الموقع (منشورة ومتحقق منها) هنا: <a href="#ecosystem">منظومتي</a>.</p>
 <p class="big"><a href="solver.html" style="display:inline-block;padding:12px 20px;border-radius:14px;border:1px solid currentColor;text-decoration:none;font-weight:700">حلّال مسائل الفيزياء والرياضيات: تدخل المعطيات، يطلعلك القانون والتعويض والناتج بالوحدات، ومعاه رسم بياني ←</a></p>
-<p class="big"><a href="https://amer-karim-maths-lab.vercel.app" target="_blank" rel="noopener" style="display:inline-block;padding:12px 20px;border-radius:14px;border:1px solid currentColor;text-decoration:none;font-weight:700">معمل الرياضيات (موقع منفصل): الجبر والتفاضل والهندسة الفراغية، تكتب أرقامك وتشوف الحل بالخطوات والرسم ←</a></p>
-<p style="margin:10px 0 0;font-size:15px;color:var(--mut)">شكل معمل الرياضيات: <a href="https://amer-karim-maths-lab.vercel.app/?theme=notebook" target="_blank" rel="noopener" style="color:var(--gold)">Notebook</a> · <a href="https://amer-karim-maths-lab.vercel.app/?theme=blueprint" target="_blank" rel="noopener" style="color:var(--gold)">Blueprint</a> · <a href="https://amer-karim-maths-lab.vercel.app/?theme=aurora" target="_blank" rel="noopener" style="color:var(--gold)">Aurora</a></p>
 <p class="big"><a href="coding-lab/" id="coding-lab-link" style="display:inline-block;padding:12px 20px;border-radius:14px;border:1px solid currentColor;text-decoration:none;font-weight:700">معمل البرمجة: مشاريع صغيرة شغالة، بتزيد على دفعات ←</a></p>
 <p class="big"><a href="graph-hyperbolic.html" style="display:inline-block;padding:12px 20px;border-radius:14px;border:1px solid currentColor;text-decoration:none;font-weight:700">الدوال الزائدية: شوف sinh و cosh و tanh بتتحرك قدامك ←</a></p>
 <p class="big"><a href="spiral-theodorus.html" style="display:inline-block;padding:12px 20px;border-radius:14px;border:1px solid currentColor;text-decoration:none;font-weight:700">دوامة ثيودوروس: شوف الدوامة بتتبني خطوة بخطوة ←</a></p>
 <p class="big"><a href="chats.html" style="display:inline-block;padding:12px 20px;border-radius:14px;border:1px solid currentColor;text-decoration:none;font-weight:700">أرشيف الشات: محادثات محفوظة على الموقع ←</a></p>
+<h3 class="pf-h">مشاريع منشورة بره الموقع</h3>
+<p class="sub">كل مشروع هنا موقع لوحده على نطاق خاص بيه، وبيفتح في تاب جديد. تحت كل واحد روابط نسخه التانية والكود.</p>
+<div class="pj-grid">
+<article class="pj">
+<a class="pj-shot" href="https://amer-karim-salah-compass.vercel.app" target="_blank" rel="noopener"><img src="shots/salah.jpg" alt="Salah Compass" width="900" height="562" loading="lazy"></a>
+<div class="pj-body">
+<h3>Salah Compass</h3>
+<p>مواقيت الصلاة واتجاه القبلة. بيحسبهم جوّا المتصفح من غير إنترنت، ومفيش أي بيانات بتطلع من جهازك.</p>
+
+<p class="pj-links"><a href="https://amer-karim-salah-compass.vercel.app" target="_blank" rel="noopener">افتح المشروع</a><a href="https://amerkarim114-hab.github.io/Salah-Compass/" target="_blank" rel="noopener">GitHub Pages</a><a href="https://github.com/amerkarim114-hab/Salah-Compass" target="_blank" rel="noopener">الكود</a></p>
+</div>
+</article>
+<article class="pj">
+<a class="pj-shot" href="https://amer-karim-dimensio.vercel.app" target="_blank" rel="noopener"><img src="shots/dimensio.jpg" alt="Dimensio" width="900" height="562" loading="lazy"></a>
+<div class="pj-body">
+<h3>Dimensio</h3>
+<p>تحليل الأبعاد في الفيزيا: تكتب المعادلة يقولك الأبعاد متوافقة ولا لأ، ويحوّل الوحدات.</p>
+
+<p class="pj-links"><a href="https://amer-karim-dimensio.vercel.app" target="_blank" rel="noopener">افتح المشروع</a><a href="https://amerkarim114-hab.github.io/Dimensio/" target="_blank" rel="noopener">GitHub Pages</a><a href="https://github.com/amerkarim114-hab/Dimensio" target="_blank" rel="noopener">الكود</a></p>
+</div>
+</article>
+<article class="pj">
+<a class="pj-shot" href="https://amer-karim-csv-lens.vercel.app" target="_blank" rel="noopener"><img src="shots/csvlens.jpg" alt="CSV Lens" width="900" height="562" loading="lazy"></a>
+<div class="pj-body">
+<h3>CSV Lens</h3>
+<p>تحمّل ملف CSV يطلعلك تقرير عن جودة البيانات: الأنواع، القيم الناقصة، التكرار، والقيم الشاذة. الملف مايطلعش من جهازك.</p>
+
+<p class="pj-links"><a href="https://amer-karim-csv-lens.vercel.app" target="_blank" rel="noopener">افتح المشروع</a><a href="https://amerkarim114-hab.github.io/CSV-Lens/" target="_blank" rel="noopener">GitHub Pages</a><a href="https://github.com/amerkarim114-hab/CSV-Lens" target="_blank" rel="noopener">الكود</a></p>
+</div>
+</article>
+<article class="pj">
+<a class="pj-shot" href="https://amer-karim-kinematics-solver.vercel.app" target="_blank" rel="noopener"><img src="shots/kinematics.jpg" alt="Kinematics Solver" width="900" height="562" loading="lazy"></a>
+<div class="pj-body">
+<h3>Kinematics Solver</h3>
+<p>مسائل الحركة بعجلة ثابتة: تدخل أي ٣ قيم من الخمسة، يطلعلك القانون والتعويض والناتج خطوة بخطوة.</p>
+
+<p class="pj-links"><a href="https://amer-karim-kinematics-solver.vercel.app" target="_blank" rel="noopener">افتح المشروع</a><a href="https://amerkarim114-hab.github.io/Amer-Karim-Kinematics-Solver/" target="_blank" rel="noopener">GitHub Pages</a></p>
+</div>
+</article>
+<article class="pj">
+<a class="pj-shot" href="https://amer-karim-projectile-motion-lab.vercel.app" target="_blank" rel="noopener"><img src="shots/projectile.jpg" alt="Projectile Motion Lab" width="900" height="562" loading="lazy"></a>
+<div class="pj-body">
+<h3>Projectile Motion Lab</h3>
+<p>حركة المقذوفات: سرعة الإطلاق والزاوية والارتفاع، مع خطوات الحل ورسم متحرك للمسار.</p>
+
+<p class="pj-links"><a href="https://amer-karim-projectile-motion-lab.vercel.app" target="_blank" rel="noopener">افتح المشروع</a><a href="https://amerkarim114-hab.github.io/Amer-Karim-Projectile-Motion-Lab/" target="_blank" rel="noopener">GitHub Pages</a><a href="https://huggingface.co/spaces/AmerKarim114/Amer-Karim-Projectile-Motion-Lab" target="_blank" rel="noopener">Hugging Face</a></p>
+</div>
+</article>
+<article class="pj">
+<a class="pj-shot" href="https://amer-karim-maths-lab.vercel.app" target="_blank" rel="noopener"><img src="shots/mathslab.jpg" alt="Maths Lab" width="900" height="562" loading="lazy"></a>
+<div class="pj-body">
+<h3>Maths Lab</h3>
+<p>معمل الرياضيات: الجبر والتفاضل والهندسة الفراغية. تكتب أرقامك وتشوف الحل بالخطوات والرسم.</p>
+<p class="pj-look">الشكل: <a href="https://amer-karim-maths-lab.vercel.app/?theme=notebook" target="_blank" rel="noopener">Notebook</a> · <a href="https://amer-karim-maths-lab.vercel.app/?theme=blueprint" target="_blank" rel="noopener">Blueprint</a> · <a href="https://amer-karim-maths-lab.vercel.app/?theme=aurora" target="_blank" rel="noopener">Aurora</a></p>
+<p class="pj-links"><a href="https://amer-karim-maths-lab.vercel.app" target="_blank" rel="noopener">افتح المشروع</a><a href="https://huggingface.co/spaces/AmerKarim114/Amer-Karim-Maths-Lab" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/amerkarim114-hab/Amer-Karim-Maths-Lab" target="_blank" rel="noopener">الكود</a></p>
+</div>
+</article>
+<article class="pj">
+<a class="pj-shot" href="https://amer-karim-cron-explainer.vercel.app" target="_blank" rel="noopener"><img src="shots/cron.jpg" alt="Cron Explainer" width="900" height="562" loading="lazy"></a>
+<div class="pj-body">
+<h3>Cron Explainer</h3>
+<p>يشرح تعبيرات cron بخمس خانات بالكلام العادي، ويطلعلك أوقات التشغيل الجاية.</p>
+
+<p class="pj-links"><a href="https://amer-karim-cron-explainer.vercel.app" target="_blank" rel="noopener">افتح المشروع</a><a href="https://amerkarim114-hab.github.io/Amer-Karim-Cron-Explainer/" target="_blank" rel="noopener">GitHub Pages</a></p>
+</div>
+</article>
+</div>
+
 <div class="tools">
 <label class="search"><span class="vh">ابحث في المشاريع</span><input id="q" type="search" placeholder="ابحث باسم المشروع…" autocomplete="off"></label>
 <div class="filters" id="filters" role="tablist" aria-label="التصنيفات"></div>
@@ -317,6 +398,7 @@
 <section class="sec" id="ecosystem" aria-labelledby="eco-h">
 <h2 id="eco-h">منظومتي: كل مواقعي</h2>
 <p class="sub">كل موقع ومشروع ليا في مكان واحد، مع حالته والبيئة اللي شغال عليها وروابطه. <b id="eco-count">66</b> موقع.</p>
+<p class="sub" style="margin-top:10px">مشاريع الفيزيا والرياضيات على نطاقاتها: <a href="https://amer-karim-salah-compass.vercel.app" target="_blank" rel="noopener">Salah Compass</a> · <a href="https://amer-karim-dimensio.vercel.app" target="_blank" rel="noopener">Dimensio</a> · <a href="https://amer-karim-csv-lens.vercel.app" target="_blank" rel="noopener">CSV Lens</a> · <a href="https://amer-karim-kinematics-solver.vercel.app" target="_blank" rel="noopener">Kinematics Solver</a> · <a href="https://amer-karim-projectile-motion-lab.vercel.app" target="_blank" rel="noopener">Projectile Motion Lab</a> · <a href="https://amer-karim-maths-lab.vercel.app" target="_blank" rel="noopener">Maths Lab</a> · <a href="https://amer-karim-cron-explainer.vercel.app" target="_blank" rel="noopener">Cron Explainer</a></p>
 <p class="eco-meta" id="eco-meta"></p>
 <div class="tools"><label class="search"><span class="vh">ابحث في المنظومة</span><input id="eco-q" type="search" placeholder="ابحث باسم الموقع…" autocomplete="off"></label><div class="filters" id="eco-filters" role="tablist" aria-label="التصنيفات"></div></div>
 <ul class="eco-grid" id="eco-grid"></ul>

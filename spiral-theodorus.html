@@ -1,0 +1,493 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>دوامة ثيودوروس | THEODORUS SPIRAL | Eng. Amer Karim</title>
+<meta name="description" content="دوامة ثيودوروس تفاعلية: مثلثات قائمة كل واحد ضلعه ١ ووتره جذر عدد طبيعي، من √2 لحد √1000. قرّب، اسحب، ودوس على أي مثلث تشوف حسابه.">
+<meta name="theme-color" content="#05060a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060a; --bg2:#0b0e17; --card:#0d111c; --line:#1d2333;
+  --ink:#eef2ff; --mut:#9aa6c4;
+  --cy:#86c2ec; --mg:#b77cb6; --acc:#ff2e63;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+a{color:var(--cy);text-decoration:none}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(5,6,10,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);direction:ltr}
+.top .nm{font-weight:800;letter-spacing:.3px;color:var(--ink)}
+.top .nm b{color:#ff7a59}
+.top .sp{margin-inline-start:auto;display:flex;gap:8px;direction:rtl}
+.top .sp a{padding:4px 11px;border:1px solid var(--line);border-radius:99px;font-size:.82rem;color:var(--mut)}
+.top .sp a:hover{color:var(--ink);border-color:#ff7a59}
+main{max-width:1020px;margin:0 auto;padding:18px 14px 56px}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;margin:6px 0 14px}
+.kick{font-family:Orbitron,"Arial Black",system-ui,sans-serif;font-weight:900;letter-spacing:.14em;
+  font-size:clamp(1.5rem,4.6vw,3rem);line-height:1.06;color:transparent;
+  -webkit-text-stroke:1.4px rgba(255,255,255,.72);text-stroke:1.4px rgba(255,255,255,.72);
+  filter:drop-shadow(0 0 14px rgba(255,255,255,.22));position:relative;display:inline-block;padding:0 .1em}
+.kick .arc{position:absolute;left:-0.34em;top:50%;width:2.1em;height:2.1em;margin-top:-1.05em;
+  border-radius:50%;border:0.05em solid rgba(255,46,99,.5);border-top-color:transparent;
+  border-right-color:transparent;transform:rotate(38deg);
+  filter:drop-shadow(0 0 9px rgba(255,46,99,.6));pointer-events:none}
+h1{font-size:clamp(1.15rem,4.6vw,1.7rem);margin-top:8px;font-weight:800;letter-spacing:.01em}
+.lead{color:var(--mut);font-size:.95rem;max-width:44ch;margin:6px auto 0}
+
+/* ---------- stage ---------- */
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 50%,#0a0d16 0%,#05060a 62%);touch-action:none;
+  aspect-ratio:1/1;box-shadow:0 18px 60px -28px rgba(134,194,236,.35)}
+@media(min-width:820px){.stage{aspect-ratio:4/3;max-height:560px}}
+#cv{display:block;width:100%;height:100%}
+.ring{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
+.ring.on{opacity:.92}
+.ring .l{position:absolute;left:50%;top:50%;font-family:Orbitron,system-ui,sans-serif;font-weight:900;
+  color:#fff;text-shadow:0 0 8px rgba(255,255,255,.75),0 0 22px rgba(134,194,236,.5);
+  transform-origin:0 0;will-change:transform}
+.ring .rot{position:absolute;inset:0;animation:spin 46s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hud{position:absolute;top:10px;left:10px;direction:ltr;font-family:ui-monospace,Consolas,monospace;
+  font-size:.68rem;line-height:1.5;color:#cdd8f5;background:rgba(5,6,10,.45);border:1px solid rgba(29,35,51,.7);
+  border-radius:9px;padding:4px 7px;backdrop-filter:blur(3px);pointer-events:none;opacity:.9}
+.hud b{color:#fff;font-weight:700}
+.hud .c{color:var(--cy)}.hud .m{color:var(--mg)}
+.pick{position:absolute;right:10px;top:10px;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pick button{font-size:.75rem;padding:5px 9px;background:rgba(8,10,18,.88);border:1px solid var(--line);color:#cdd8f5;backdrop-filter:blur(4px)}
+.tip{position:absolute;left:10px;right:10px;bottom:46px;direction:rtl;font-size:.74rem;color:#dfe7ff;
+  background:rgba(5,6,10,.82);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:none;
+  backdrop-filter:blur(6px)}
+.tip.on{display:block}
+
+/* ---------- controls ---------- */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row+.row{margin-top:12px}
+button{font:inherit;cursor:pointer;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:8px 14px;transition:.16s}
+button:hover{border-color:#ff7a59}
+button.on{background:#ff7a59;color:#160a06;border-color:#ff7a59;font-weight:800}
+.fld{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:170px}
+.fld label{font-size:.76rem;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.fld label b{color:var(--ink);font-family:ui-monospace,monospace}
+input[type=range]{width:100%;accent-color:#ff7a59}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:.8rem;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--mut);cursor:pointer}
+.chip.on{color:#08111e;background:var(--cy);border-color:var(--cy);font-weight:700}
+.chip.mg.on{background:var(--mg);border-color:var(--mg);color:#140a14}
+
+/* ---------- readout ---------- */
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.read div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.read span{display:block;font-size:.7rem;color:var(--mut)}
+.read b{font-family:ui-monospace,monospace;font-size:.98rem;direction:ltr;display:block}
+.math{direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math","STIX Two Math",Cambria,serif}
+
+h2{font-size:1.15rem;margin:26px 0 8px;color:#ffd7c9}
+h2 small{display:block;font-size:.74rem;color:var(--mut);font-weight:400;letter-spacing:.02em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cards .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.cards .c h3{font-size:.95rem;margin-bottom:4px;color:var(--cy)}
+.cards .c p{font-size:.86rem;color:var(--mut)}
+.cards .c .f{margin-top:8px;font-size:1.02rem;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--mut);font-weight:600;font-size:.72rem}
+td.n{font-family:ui-monospace,monospace;direction:ltr}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 8px}
+footer{text-align:center;color:var(--mut);padding:26px 14px;font-size:.86rem}
+footer a{color:var(--mut)}
+.mth{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,monospace;font-size:.95em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head><body>
+
+<header class="top"><a class="nm" href="/">Eng. <b>Amer Karim</b></a>
+<nav class="sp"><a href="reels-lab.html">معمل الريلز</a><a href="/">الرئيسية</a></nav></header>
+
+<main>
+<section class="hero">
+  <div class="kick">THEODORUS SPIRAL<span class="arc"></span></div>
+  <h1>دوامة ثيودوروس</h1>
+  <p class="lead">كل مثلث قايم ضلعه ١ ووتره جذر عدد طبيعي: <span class="mth">√2</span>، <span class="mth">√3</span>، <span class="mth">√4</span> … <span class="mth">√1000</span>. الدوامة كلها بتلف حوالين نفس النقطة، وكل مثلث بيكبر الوتر واحد. جرّب بإيدك.</p>
+</section>
+
+<div class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="ring" id="ring"><div class="rot" id="rot"></div></div>
+  <div class="hud" id="hud"><span class="c">n</span> <b>0</b> / 1000<br><span class="c">√n</span> <b>1.000</b><br><span class="m">turns</span> <b>0.00</b></div>
+  <div class="tip" id="tip"></div>
+  <div class="pick"><button id="zout" title="تصغير">−</button><button id="zin" title="تكبير">+</button><button id="zfit">ملاءمة</button><button id="zstart">البداية</button></div>
+</div>
+
+<div class="panel">
+  <div class="row">
+    <button id="play" class="on">⏸ وقف</button>
+    <button id="restart">↺ من الأول</button>
+    <button id="full"><span dir="ltr">√1000</span> خلصها</button>
+    <button id="spin" class="on">دوران</button>
+  </div>
+  <div class="row">
+    <div class="fld"><label>عدد المثلثات <b id="nOut">1000</b></label><input id="nRange" type="range" min="1" max="1000" value="1000"></div>
+    <div class="fld"><label>السرعة <b id="spOut">1.0×</b></label><input id="spRange" type="range" min="0.2" max="4" step="0.1" value="1"></div>
+  </div>
+  <div class="row"><div class="chips">
+    <button class="chip on" id="cFill">تعبئة الألوان</button>
+    <button class="chip on" id="cEdge">حدود المثلثات</button>
+    <button class="chip on" id="cLab">الأرقام</button>
+    <button class="chip on" id="cLet">الحروف الدوّارة</button>
+    <button class="chip" id="cRim">دايرة <span dir="ltr">√1000</span></button>
+  </div></div>
+  <div class="read">
+    <div><span>المثلث الحالي</span><b id="rN">1</b></div>
+    <div><span>الوتر <span dir="ltr">√n</span></span><b id="rR">1.000</b></div>
+    <div><span>زاويته عند المركز</span><b id="rA">45.00°</b></div>
+    <div><span>الزاوية التراكمية</span><b id="rT">0.00°</b></div>
+    <div><span>اللفات</span><b id="rL">0.00</b></div>
+  </div>
+  <p style="font-size:.82rem;color:var(--mut);margin-top:10px">اسحب بإيدك تحرّك، قرّب بالعجلة أو بصباعين، ودوس على أي مثلث تشوف حسابه لوحده.</p>
+</div>
+
+<h2>إزاي الدوامة بتتبني <small>فيثاغورس، خطوة كل مرة</small></h2>
+<div class="cards">
+  <div class="c"><h3>١) أول مثلث</h3><p>ضلعين كل واحد ١ بزاوية قايمة، يبقى الوتر:</p><p class="f math">√(1²+1²) = √2</p></div>
+  <div class="c"><h3>٢) كل مثلث بعده</h3><p>خد وتر اللي قبله كضلع، وضيف عليه ضلع ١ قايم عليه:</p><p class="f math">(√n)² + 1² = n + 1 = (√(n+1))²</p></div>
+  <div class="c"><h3>٣) الزاوية</h3><p>كل مرة الزاوية أصغر شوية، فالدوامة تلف حوالين نفس النقطة:</p><p class="f math">θₙ = atan(1/√n)</p></div>
+</div>
+
+<h2>أول خطوات الدوامة <small>الأرقام الحقيقية</small></h2>
+<div class="tw"><table id="tbl"><thead><tr><th>n</th><th>الوتر <span dir="ltr">√n</span></th><th>زاويته</th><th>التراكمي</th><th>لفات</th></tr></thead><tbody></tbody></table></div>
+
+</main>
+<footer>Eng. Amer Karim · One Day or Day One<br><a href="reels-lab.html">معمل الريلز</a></footer>
+
+<script>
+(function(){
+"use strict";
+var MAX=1000;
+var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+var stage=document.getElementById('stage'), ringEl=document.getElementById('ring'), rotEl=document.getElementById('rot');
+var hud=document.getElementById('hud'), tip=document.getElementById('tip');
+
+var S={N:MAX,count:0,playing:true,speed:1,fill:true,edge:true,lab:true,let:true,rim:false,
+       zoom:1,px:0,py:0,sel:0,hov:0,spin:true,t:0};
+
+/* ---------- geometry ---------- */
+var V=[], A=[];
+(function(){
+  var th=0; V.push({x:1,y:0,th:0}); A.push(0);
+  for(var n=1;n<=MAX;n++){
+    th-=Math.atan(1/Math.sqrt(n));
+    var r=Math.sqrt(n+1);
+    V.push({x:r*Math.cos(th),y:r*Math.sin(th),th:th}); A.push(th);
+  }
+})();
+function easeCount(t){ // slow start, fast finish: count ∝ t²
+  var c=Math.pow(t*3.95,2);
+  return Math.min(S.N, Math.max(1,Math.round(c)));
+}
+
+/* ---------- layout ---------- */
+var W=1,H=1,dpr=1, k=1, cx=0, cy=0;
+function calcK(){ return Math.min(W,H)*0.45/Math.sqrt(S.N)*S.zoom; }
+function resize(){
+  var r=cv.getBoundingClientRect();
+  W=Math.max(1,r.width); H=Math.max(1,r.height);
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  k=calcK();
+  cx=W/2+S.px; cy=H/2+S.py;
+  layoutRing(); draw();
+}
+function layoutRing(){
+  var m=Math.min(W,H), R=m*0.448, fs=Math.max(13,Math.min(m*0.058,32));
+  var s='THEODORUS SPIRAL', out='';
+  for(var i=0;i<s.length;i++){
+    var ch=s[i]===' '?'&nbsp;':s[i];
+    var a=(i/s.length)*360;
+    out+='<span class="l" style="font-size:'+fs.toFixed(1)+'px;transform:rotate('+a.toFixed(2)+'deg) translate(0,'+(-R).toFixed(1)+'px) translate(-50%,-50%)">'+ch+'</span>';
+  }
+  rotEl.innerHTML=out;
+}
+function zoomAt(sx,sy,f){
+  var wx=(sx-cx)/k, wy=(sy-cy)/k;
+  S.zoom=Math.max(0.45,Math.min(60,S.zoom*f));
+  k=calcK();
+  S.px=sx-wx*k-W/2; S.py=sy-wy*k-H/2;
+  cx=W/2+S.px; cy=H/2+S.py;
+  draw();
+}
+
+/* ---------- drawing ---------- */
+function tri(n,path){ // triangle n: O, V[n-1], V[n]
+  var a=V[n-1], b=V[n];
+  path.moveTo(0,0); path.lineTo(a.x,a.y); path.lineTo(b.x,b.y); path.closePath();
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  var cnt=S.count;
+  ctx.save();
+  ctx.translate(cx,cy); ctx.scale(k,k);
+
+  // fills (two passes so overlaps mix like the reel)
+  if(S.fill){
+    var p1=new Path2D(), p2=new Path2D();
+    for(var n=1;n<=cnt;n++){ tri(n, n%2 ? p1 : p2); }
+    ctx.globalAlpha=0.62; ctx.fillStyle='#86c2ec'; ctx.fill(p1);
+    ctx.globalAlpha=0.56; ctx.fillStyle='#c07cb8'; ctx.fill(p2);
+    ctx.globalAlpha=1;
+  }
+  // edges: soft glow pass + crisp pass
+  if(S.edge){
+    var pe=new Path2D();
+    for(var n2=1;n2<=cnt;n2++){ tri(n2,pe); }
+    ctx.lineJoin='round';
+    ctx.strokeStyle='rgba(200,225,255,.16)'; ctx.lineWidth=2.6/k; ctx.stroke(pe);
+    ctx.strokeStyle='rgba(255,255,255,.48)'; ctx.lineWidth=0.8/k; ctx.stroke(pe);
+  }
+  // selected / hovered triangle
+  var hi=S.sel||S.hov;
+  if(hi&&hi<=cnt){
+    var ph=new Path2D(); tri(hi,ph);
+    ctx.fillStyle='rgba(255,255,255,.20)'; ctx.fill(ph);
+    ctx.strokeStyle='#fff'; ctx.lineWidth=2.4/k; ctx.stroke(ph);
+    ctx.strokeStyle='rgba(255,46,99,.9)'; ctx.lineWidth=4.6/k; ctx.globalAlpha=.5; ctx.stroke(ph); ctx.globalAlpha=1;
+  }
+  // rim circle √1000
+  if(S.rim){
+    ctx.beginPath(); ctx.arc(0,0,Math.sqrt(MAX),0,Math.PI*2);
+    ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=1.4/k; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(V[MAX].x,V[MAX].y);
+    ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=1.6/k; ctx.stroke();
+  }
+  ctx.restore();
+
+  // center glow (screen space, cheap)
+  var gr=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*0.10);
+  gr.addColorStop(0,'rgba(255,255,255,.96)');
+  gr.addColorStop(.22,'rgba(255,255,255,.62)');
+  gr.addColorStop(.55,'rgba(200,220,255,.16)');
+  gr.addColorStop(1,'rgba(150,180,235,0)');
+  ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(cx,cy,Math.min(W,H)*0.10,0,Math.PI*2); ctx.fill();
+
+  // labels 1 / √n on the first triangles (only when big enough)
+  if(S.lab || S.rim){
+    ctx.save(); ctx.translate(cx,cy); ctx.scale(k,k);
+    if(S.lab) drawLabels();
+    if(S.rim) drawRimLabel();
+    ctx.restore();
+  }
+  hudUpdate();
+}
+function fsWorld(){ return 14/k; } // ~14 css px
+function txt(str,x,y,size,align,base){
+  ctx.save(); ctx.translate(x,y); ctx.scale(1/k,1/k);
+  ctx.font='600 '+size+'px system-ui,-apple-system,Segoe UI,Tahoma,sans-serif';
+  ctx.fillStyle='rgba(255,255,255,.94)'; ctx.textAlign=align||'center'; ctx.textBaseline=base||'middle';
+  ctx.shadowColor='rgba(0,0,0,.85)'; ctx.shadowBlur=6;
+  ctx.fillText(str,0,0); ctx.restore();
+}
+function radical(num,x,y,size,align,base){
+  ctx.save(); ctx.translate(x,y); ctx.scale(1/k,1/k);
+  ctx.font='600 '+size+'px "Cambria Math","STIX Two Math",Cambria,serif';
+  ctx.fillStyle='rgba(255,255,255,.96)'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.shadowColor='rgba(0,0,0,.85)'; ctx.shadowBlur=6;
+  var wnum=ctx.measureText(num).width;
+  var tot=wnum+size*0.44;
+  var x0= align==='left'? 0 : align==='right'? -tot : -tot/2;
+  ctx.textAlign='left';
+  ctx.fillText('√',x0,-size*0.06);
+  var wv=ctx.measureText('√').width;
+  ctx.fillText(num,x0+wv*0.94,0);
+  ctx.fillRect(x0+wv*0.9,-size*0.62,wnum+wv*0.12,Math.max(1,size*0.055));
+  ctx.restore();
+}
+function drawLabels(){
+  var size=14; if(k<18) return;         // only when the first triangles are big on screen
+  var maxN=Math.min(S.count,60);
+  for(var n=1;n<=maxN;n++){
+    var a=V[n-1], b=V[n];
+    // unit edge a->b
+    var ux=(a.x+b.x)/2, uy=(a.y+b.y)/2;
+    // radial edge O->b (length √(n+1))
+    if(n<=4){
+      var nx=b.x/Math.sqrt(n+1), ny=b.y/Math.sqrt(n+1);
+      var off=fsWorld()*0.55;
+      radical(String(n+1), b.x*0.55+nx*off, b.y*0.55+ny*off, size,'center','middle');
+    }
+    if(n===1){
+      var dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1;
+      txt('1', ux+dx/L*fsWorld()*0.5, uy+dy/L*fsWorld()*0.5, size,'center','middle');
+      txt('1', a.x*0.5, a.y*0.5+fsWorld()*0.55, size,'center','middle');
+    }
+  }
+}
+function drawRimLabel(){
+  var a=V[MAX], mx=a.x*0.55, my=a.y*0.55;
+  var nx=-a.y/Math.sqrt(MAX), ny=a.x/Math.sqrt(MAX);
+  radical('1000', mx+nx*fsWorld()*0.9, my+ny*fsWorld()*0.9, 15,'center','middle');
+}
+
+/* ---------- hud / readouts ---------- */
+function fmt(x,d){ return x.toFixed(d); }
+function hudUpdate(){
+  var n=Math.max(1,Math.min(S.count,S.N));
+  var r=Math.sqrt(n), ang=Math.atan(1/r)*180/Math.PI, cum=-A[n]*180/Math.PI;
+  var turns=cum/360;
+  hud.innerHTML='<span class="c">n</span> <b>'+n+'</b> / '+S.N+'<br><span class="c">√n</span> <b>'+r.toFixed(3)+'</b><br><span class="m">turns</span> <b>'+turns.toFixed(2)+'</b>';
+  document.getElementById('rN').textContent=n;
+  document.getElementById('rR').textContent=r.toFixed(3);
+  document.getElementById('rA').textContent=ang.toFixed(2)+'°';
+  document.getElementById('rT').textContent=Math.abs(cum).toFixed(1)+'°';
+  document.getElementById('rL').textContent=Math.abs(turns).toFixed(2);
+  document.getElementById('nOut').textContent=S.N;
+  ringEl.classList.toggle('on', S.let && n>=Math.min(S.N,120));
+}
+
+/* ---------- loop ---------- */
+var last=0, raf=0;
+function tick(ts){
+  if(!last) last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(S.playing){
+    S.t+=dt*S.speed;
+    var target=easeCount(S.t);
+    if(target>S.count){ S.count=Math.min(target,S.N); draw(); }
+    if(S.count>=S.N){ S.playing=false; setPlayBtn(); }
+  }
+  raf=requestAnimationFrame(tick);
+}
+function setPlayBtn(){
+  var b=document.getElementById('play');
+  b.textContent=S.playing?'⏸ وقف':'▶ تشغيل'; b.classList.toggle('on',S.playing);
+}
+function start(){ S.t=0; S.count=0; S.playing=true; S.sel=0; setPlayBtn(); draw(); }
+
+/* ---------- picking ---------- */
+function inTri(px,py,n){
+  var a=V[n-1], b=V[n];
+  function s(p,q,r){ return (p.x-r.x)*(q.y-r.y)-(q.x-r.x)*(p.y-r.y); }
+  var P={x:px,y:py}, O={x:0,y:0};
+  var d1=s(P,a,b), d2=s(P,b,O), d3=s(P,O,a);
+  var neg=(d1<0)||(d2<0)||(d3<0), pos=(d1>0)||(d2>0)||(d3>0);
+  return !(neg&&pos);
+}
+function pick(sx,sy){
+  var wx=(sx-cx)/k, wy=(sy-cy)/k;
+  if(Math.hypot(wx,wy)>Math.sqrt(S.N)+0.5) return 0;
+  for(var n=Math.min(S.count,S.N);n>=1;n--){ if(inTri(wx,wy,n)) return n; }
+  return 0;
+}
+function showTip(n){
+  if(!n){ tip.classList.remove('on'); return; }
+  var r=Math.sqrt(n), ang=Math.atan(1/r)*180/Math.PI, cum=Math.abs(A[n]*180/Math.PI);
+  tip.innerHTML='<b>مثلث '+n+'</b><br>الوتر <span class="math">√'+n+'</span> = '+r.toFixed(3)+
+    '<br>الزاوية '+ang.toFixed(2)+'°<br>التراكمي '+cum.toFixed(1)+'° ('+(cum/360).toFixed(2)+' لفة)'+
+    '<br><span class="math">(√'+n+')² + 1² = '+(n+1)+'</span>';
+  tip.classList.add('on');
+}
+
+/* ---------- input ---------- */
+var ptrs=new Map(), dragging=false, moved=0, lastX=0, lastY=0, pinch0=0, pinchZ=1;
+stage.addEventListener('pointerdown',function(e){
+  stage.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){ dragging=true; moved=0; lastX=e.clientX; lastY=e.clientY; }
+  if(ptrs.size===2){ var a=[...ptrs.values()]; pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); pinchZ=S.zoom; }
+});
+stage.addEventListener('pointermove',function(e){
+  var p=ptrs.get(e.pointerId);
+  if(p){ p.x=e.clientX; p.y=e.clientY; }
+  if(ptrs.size===2){
+    var a=[...ptrs.values()]; var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+    if(pinch0>0){ var r=stage.getBoundingClientRect();
+      zoomAt((a[0].x+a[1].x)/2-r.left,(a[0].y+a[1].y)/2-r.top, (pinchZ*d/pinch0)/S.zoom); }
+    return;
+  }
+  if(dragging){
+    var dx=e.clientX-lastX, dy=e.clientY-lastY;
+    moved+=Math.abs(dx)+Math.abs(dy);
+    S.px+=dx; S.py+=dy; lastX=e.clientX; lastY=e.clientY;
+    cx=W/2+S.px; cy=H/2+S.py; draw();
+    return;
+  }
+  if(e.pointerType==='mouse'){
+    var r2=stage.getBoundingClientRect();
+    var n=pick(e.clientX-r2.left,e.clientY-r2.top);
+    if(n!==S.hov){ S.hov=n; showTip(n); draw(); }
+  }
+});
+stage.addEventListener('pointerup',function(e){
+  var r=stage.getBoundingClientRect();
+  var wasDrag=moved>8;
+  ptrs.delete(e.pointerId);
+  if(ptrs.size<2) pinch0=0;
+  if(ptrs.size===0){ dragging=false;
+    if(!wasDrag && e.pointerType!=='mouse'){
+      var n=pick(e.clientX-r.left,e.clientY-r.top);
+      S.sel=(n===S.sel)?0:n; showTip(S.sel); draw();
+    } else if(!wasDrag && e.pointerType==='mouse'){
+      var n2=pick(e.clientX-r.left,e.clientY-r.top);
+      S.sel=(n2===S.sel)?0:n2; showTip(S.sel); draw();
+    }
+  }
+});
+stage.addEventListener('pointercancel',function(e){ ptrs.delete(e.pointerId); dragging=false; pinch0=0; });
+stage.addEventListener('wheel',function(e){
+  e.preventDefault();
+  var r=stage.getBoundingClientRect();
+  zoomAt(e.clientX-r.left,e.clientY-r.top, Math.exp(-e.deltaY*0.0016));
+},{passive:false});
+
+/* ---------- ui wiring ---------- */
+document.getElementById('play').onclick=function(){ S.playing=!S.playing; if(S.playing&&S.count>=S.N){ S.t=0; S.count=0; } setPlayBtn(); };
+document.getElementById('restart').onclick=start;
+document.getElementById('full').onclick=function(){ S.count=S.N; S.playing=false; S.t=3; setPlayBtn(); draw(); };
+document.getElementById('spin').onclick=function(){ S.spin=!S.spin; this.classList.toggle('on',S.spin); rotEl.style.animationPlayState=S.spin?'running':'paused'; };
+document.getElementById('nRange').oninput=function(){ S.N=+this.value; S.count=Math.min(S.count,S.N); if(S.count===0)S.count=1; k=calcK(); draw(); };
+document.getElementById('spRange').oninput=function(){ S.speed=+this.value; document.getElementById('spOut').textContent=S.speed.toFixed(1)+'×'; };
+document.getElementById('cFill').onclick=function(){ S.fill=!S.fill; this.classList.toggle('on',S.fill); draw(); };
+document.getElementById('cEdge').onclick=function(){ S.edge=!S.edge; this.classList.toggle('on',S.edge); draw(); };
+document.getElementById('cLab').onclick=function(){ S.lab=!S.lab; this.classList.toggle('on',S.lab); draw(); };
+document.getElementById('cLet').onclick=function(){ S.let=!S.let; this.classList.toggle('on',S.let); draw(); };
+document.getElementById('cRim').onclick=function(){ S.rim=!S.rim; this.classList.toggle('on',S.rim); draw(); };
+document.getElementById('zin').onclick=function(){ zoomAt(W/2,H/2,1.35); };
+document.getElementById('zout').onclick=function(){ zoomAt(W/2,H/2,1/1.35); };
+document.getElementById('zfit').onclick=function(){ S.zoom=1; S.px=0; S.py=0; cx=W/2; cy=H/2; k=calcK(); draw(); };
+document.getElementById('zstart').onclick=function(){
+  S.count=6; S.t=Math.sqrt(6)/3.95; S.playing=false; setPlayBtn(); S.sel=0;
+  S.zoom=12*Math.sqrt(S.N/MAX);
+  k=calcK();
+  var mx=(V[0].x+V[5].x)/2, my=(V[0].y+V[5].y)/2;
+  S.px=-mx*k; S.py=-my*k; cx=W/2+S.px; cy=H/2+S.py; draw();
+};
+
+/* ---------- table ---------- */
+(function(){
+  var tb=document.querySelector('#tbl tbody'), h='';
+  for(var n=1;n<=10;n++){
+    var r=Math.sqrt(n), ang=Math.atan(1/r)*180/Math.PI, cum=Math.abs(A[n]*180/Math.PI);
+    h+='<tr><td class="n">'+n+'</td><td class="n">'+r.toFixed(4)+'</td><td class="n">'+ang.toFixed(2)+'°</td><td class="n">'+cum.toFixed(1)+'°</td><td class="n">'+(cum/360).toFixed(2)+'</td></tr>';
+  }
+  tb.innerHTML=h;
+})();
+
+/* ---------- boot ---------- */
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.has('n')){
+    var v=Math.max(1,Math.min(MAX,parseInt(q.get('n'),10)||MAX));
+    S.N=v; S.count=v; S.playing=false; S.t=3; setPlayBtn();
+  }
+  if(q.get('rim')==='1'){ S.rim=true; document.getElementById('cRim').classList.add('on'); }
+  if(q.get('view')==='start'){ setTimeout(function(){ document.getElementById('zstart').click(); },60); }
+})();
+new ResizeObserver(resize).observe(stage);
+window.addEventListener('orientationchange',function(){ setTimeout(resize,200); });
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  S.playing=false; S.count=S.N; setPlayBtn();
+}
+resize();
+if(S.count>0){ draw(); } else { start(); }
+raf=requestAnimationFrame(tick);
+})();
+</script></body></html>

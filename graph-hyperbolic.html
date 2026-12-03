@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sinh و cosh و tanh — الدوال الزائدية | Eng. Amer Karim</title>
+<meta name="description" content="المنحنيات الزائدية y = sinh x و y = cosh x و y = tanh x بجراف تفاعلي: رسم متحرك، زوم، تحريك، ونقطة بتقرا قيمتها.">
+<meta name="theme-color" content="#0a1128">
+<style>
+:root{--bg:#0a1128;--bg2:#101a3a;--ink:#eaf0ff;--mut:#9fb0d8;--acc:#ff7a59;--acc2:#7fd6c2;--card:#131f45;--line:#24325f;
+--stage:#1a1816;--c-sinh:#ffffff;--c-cosh:#e8a293;--c-tanh:#a9b7c4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+body{overflow-x:hidden}
+a{color:var(--acc2);text-decoration:none}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 16px;background:rgba(10,17,40,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);direction:ltr}
+.top .nm{font-weight:800;letter-spacing:.3px;font-size:.95rem}
+.top .nm b{color:var(--acc)}
+.top nav{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;direction:rtl}
+.top nav a{padding:4px 10px;border-radius:99px;border:1px solid var(--line);font-size:.82rem;color:var(--mut)}
+.top nav a:hover{color:var(--ink);border-color:var(--acc)}
+main{max-width:900px;margin:0 auto;padding:20px 14px 54px}
+h1{font-size:clamp(1.35rem,5.4vw,2.2rem);line-height:1.35;margin-bottom:6px}
+h1 .eq{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.86em;letter-spacing:-.5px}
+p.lead{color:var(--mut);margin-bottom:14px;font-size:.98rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.stagecard{padding:12px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;direction:ltr}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:.75rem;color:var(--mut);cursor:pointer;user-select:none;font-family:inherit}
+.chip .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 8px currentColor}
+.chip .eq{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.78rem}
+.chip.on{color:var(--ink);border-color:rgba(255,255,255,.28);background:#16224c}
+.chip.off{opacity:.42}
+.stagewrap{position:relative;width:100%;max-width:430px;margin:0 auto;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--stage);border:1px solid #2a2724}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.wm{position:absolute;left:0;right:0;bottom:10px;text-align:center;pointer-events:none;font-weight:700;font-size:.9rem;letter-spacing:.2px;direction:ltr}
+.wm .a{color:#f0b429}.wm .b{color:#f3f1ee}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:12px}
+button{font:inherit;cursor:pointer;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:7px 11px;font-size:.86rem;line-height:1.3}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);color:#1b0f0a;border-color:var(--acc);font-weight:700}
+button:active{transform:translateY(1px)}
+.hint{color:var(--mut);font-size:.78rem;text-align:center;margin-top:9px}
+.cap{text-align:center;color:var(--acc2);font-size:.86rem;margin-top:9px;min-height:1.4em}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.val{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+.val .k{font-size:.74rem;color:var(--mut);direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace}
+.val .v{font-size:1.05rem;font-weight:700;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;letter-spacing:-.3px}
+.val.s .v{color:var(--c-sinh)}.val.c .v{color:var(--c-cosh)}.val.t .v{color:var(--c-tanh)}
+.probe{margin-top:12px;display:flex;align-items:center;gap:10px}
+.probe label{font-size:.85rem;color:var(--mut);white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--acc);direction:ltr}
+.ident{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:.9rem;color:var(--mut);direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;flex-wrap:wrap}
+.ident b{color:var(--acc2)}
+h2{font-size:1.12rem;margin:0 0 6px;color:var(--acc2)}
+.defs{display:grid;gap:8px;margin-top:6px}
+.def{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.def .eq{display:block;direction:ltr;unicode-bidi:isolate;font-family:"Cambria Math",Cambria,ui-monospace,monospace;font-size:1.02rem;color:var(--ink)}
+.def span.t{color:var(--mut);font-size:.85rem}
+ul.pts{list-style:none;display:grid;gap:9px;margin-top:4px}
+ul.pts li{position:relative;padding-inline-start:18px;color:var(--mut);font-size:.92rem}
+ul.pts li:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+ul.pts li b{color:var(--ink)}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.93em;color:var(--ink)}
+footer{text-align:center;color:var(--mut);padding:22px 16px 34px;font-size:.86rem}
+footer .tag{color:var(--acc);font-weight:700}
+@media(min-width:720px){main{padding-top:26px}.stagewrap{max-width:460px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="nm">Eng. <b>Amer Karim</b></span>
+  <nav><a href="/">الرئيسية</a><a href="reels-lab.html">فكاهة عمورة</a></nav>
+</header>
+<main>
+  <h1>الدوال الزائدية <span class="eq">sinh · cosh · tanh</span></h1>
+  <p class="lead">المنحنيات بتترسم واحدة واحدة، والكاميرا بتوسّع معاها لوحدها. جرّب بإيدك: اسحب، اعمل زوم، واضغط على أي نقطة عشان تشوف قيمتها.</p>
+
+  <section class="card stagecard">
+    <div class="legend" id="legend"></div>
+    <div class="stagewrap" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="wm"><span class="a">Eng</span> <span class="b">Amer Karim</span></div>
+    </div>
+    <div class="cap" id="cap">بيترسم دلوقتي…</div>
+    <div class="ctl">
+      <button id="play" class="on">⏸ إيقاف</button>
+      <button id="replay">↺ من الأول</button>
+      <button id="follow" class="on">🎯 تتبع تلقائي</button>
+      <button id="zin">＋ زوم</button>
+      <button id="zout">－ زوم</button>
+      <button id="reset">⤾ إعادة الضبط</button>
+      <button id="snd">🔊 صوت</button>
+    </div>
+    <div class="hint">اسحب عشان تحرّك · اضغط عشان تحدد نقطة · عجلة الماوس أو إصبعين للزوم · دبل كليك يرجّع التتبع</div>
+  </section>
+
+  <section class="card">
+    <h2>النقطة المختارة</h2>
+    <div class="row3">
+      <div class="val s"><div class="k">sinh x</div><div class="v" id="vs">–</div></div>
+      <div class="val c"><div class="k">cosh x</div><div class="v" id="vc">–</div></div>
+      <div class="val t"><div class="k">tanh x</div><div class="v" id="vt">–</div></div>
+    </div>
+    <div class="probe"><label for="pr">حرّك x</label><input type="range" id="pr" min="-6" max="6" step="0.01" value="1.2"><span class="v" id="vx" style="direction:ltr;font-family:ui-monospace,monospace;min-width:64px;text-align:center">1.20</span></div>
+    <div class="ident">cosh² x − sinh² x = <b id="idn">1.000000</b><span style="color:#6f80ab">(دايمًا ١)</span></div>
+  </section>
+
+  <section class="card">
+    <h2>الدوال دي إيه بالظبط؟</h2>
+    <div class="defs">
+      <div class="def"><span class="eq">sinh x = (eˣ − e⁻ˣ)/2</span><span class="t">الجزء الوتر من الدالة الأسية</span></div>
+      <div class="def"><span class="eq">cosh x = (eˣ + e⁻ˣ)/2</span><span class="t">الجزء الزوجي منها</span></div>
+      <div class="def"><span class="eq">tanh x = sinh x / cosh x</span><span class="t">نفس فكرة الظل بس بالزائدية</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>اللي الجراف بيقوله</h2>
+    <ul class="pts">
+      <li><b>sinh و cosh قريبين أوي من بعض:</b> الفرق بينهم هو <span class="m">e⁻ˣ</span> — عند <span class="m">x = 4</span> الفرق <span class="m">0.018</span> بس، وعشان كده المنحنيين بيلزقوا في بعض وانت رايح يمين.</li>
+      <li><b>tanh بيقف عند 1:</b> لأنه خارج قسمة، البسط والمقام بيكبروا بنفس السرعة، فالناتج بيقرب من <span class="m">1</span> (و <span class="m">−1</span> شمال) وعمره ما بيعديها. وده الفرق اللي في الجراف: اتنين طاروا لفوق وواحد قعد مكانه.</li>
+      <li><b>الهوية اللي فوق:</b> <span class="m">cosh² x − sinh² x = 1</span> بتفضل صح عند أي قيمة لـ x، والتطبيق بيحسبها فوق لايف من نفس الأرقام اللي في النقطة المختارة.</li>
+      <li><b>فين بتشوفها؟</b> سلك معلق من طرفين بياخد شكل <span class="m">cosh</span>، و <span class="m">tanh</span> بتظهر في حسابات السرعة في النسبية.</li>
+    </ul>
+  </section>
+</main>
+<footer>Eng. Amer Karim · <span class="tag">One Day or Day One</span></footer>
+
+<script>
+(function(){
+  "use strict";
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  var stage=document.getElementById('stage');
+  var COL={bg:'#1a1816', axis:'rgba(255,255,255,.42)', tick:'rgba(255,255,255,.30)', lab:'rgba(255,255,255,.70)',
+           sinh:'#ffffff', cosh:'#e8a293', tanh:'#a9b7c4'};
+
+  var F=[
+    {k:'sinh', name:'y = sinh x', f:Math.sinh, c:COL.sinh, on:true, t0:0.10},
+    {k:'cosh', name:'y = cosh x', f:Math.cosh, c:COL.cosh, on:true, t0:0.46},
+    {k:'tanh', name:'y = tanh x', f:Math.tanh, c:COL.tanh, on:true, t0:0.10}
+  ];
+
+  var W=0,H=0,DPR=1;
+  var view={cx:0,cy:0,sx:60,sy:60};
+  var auto=true, playing=true, prog=0, speed=1, lastT=0, probeX=1.2;
+  var TIP0=-2.4, TIP1=4.8, DUR=24000;
+
+  function tipX(){ return TIP0+(TIP1-TIP0)*prog; }
+  function tipXAt(p){ return TIP0+(TIP1-TIP0)*p; }
+  var PH=H; // plot height (canvas minus watermark strip)
+  function X(wx){ return W/2+(wx-view.cx)*view.sx; }
+  function Y(wy){ return PH/2-(wy-view.cy)*view.sy; }
+  function invX(px){ return (px-W/2)/view.sx+view.cx; }
+  function invY(py){ return view.cy-(py-PH/2)/view.sy; }
+
+  function curveTip(c){
+    var t=tipX();
+    if(prog<=c.t0) return null;
+    var start=tipXAt(c.t0), span=Math.max(0.0001,(TIP1-start));
+    var f=Math.min(1,(prog-c.t0)/0.05);
+    return start+(t-start)*Math.min(1,0.25+0.75*f);
+  }
+
+  function fitAuto(){
+    var tip=tipX();
+    var spanX=3.6+0.92*Math.max(0,tip);
+    view.sx=W/spanX;
+    view.cx=tip+0.17*spanX-spanX/2;
+    var lo=0,hi=0,any=false;
+    for(var j=0;j<F.length;j++){
+      var c=F[j]; if(!c.on||prog<c.t0) continue;
+      var v=c.f(tip);
+      if(isFinite(v)){ any=true; if(v<lo)lo=v; if(v>hi)hi=v; }
+    }
+    if(!any){ lo=-1.2; hi=1.2; }
+    var pad=Math.max(0.35,(hi-lo)*0.13);
+    lo-=pad; hi+=pad;
+    var range=Math.max(2.4,hi-lo);
+    view.sy=PH/range;
+    view.cy=(lo+hi)/2;
+  }
+
+  function niceStep(span,target){
+    var raw=span/target, e=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/e, m;
+    if(f<1.5)m=1; else if(f<2.4)m=2; else if(f<3.6)m=2.5; else if(f<7.5)m=5; else m=10;
+    return m*e;
+  }
+  function fmt(v,step){
+    var d=step>=1?0:Math.min(4,Math.max(0,-Math.floor(Math.log10(step)+1e-9)));
+    var s=v.toFixed(d);
+    if(s==='-0'||s==='-0.0'||s==='-0.00'||s==='-0.000') s=s.slice(1);
+    return s;
+  }
+
+  function drawAxes(){
+    var xr=W/view.sx, yr=PH/view.sy;
+    var ax=Math.max(0,Math.min(PH,Y(0)));      // x-axis screen y
+    var ay=Math.max(0,Math.min(W,X(0)));      // y-axis screen x
+    var zeroVisY=(Y(0)>-2&&Y(0)<PH+2), zeroVisX=(X(0)>-2&&X(0)<W+2);
+
+    ctx.lineWidth=1;
+    ctx.strokeStyle=COL.axis;
+    ctx.beginPath();
+    if(zeroVisY){ ctx.moveTo(0,Math.round(ax)+.5); ctx.lineTo(W,Math.round(ax)+.5); }
+    if(zeroVisX){ ctx.moveTo(Math.round(ay)+.5,0); ctx.lineTo(Math.round(ay)+.5,PH); }
+    ctx.stroke();
+
+    // ticks + numbers
+    var stepX=niceStep(xr,5), stepY=niceStep(yr,5);
+    ctx.fillStyle=COL.lab; ctx.strokeStyle=COL.tick; ctx.lineWidth=1;
+    ctx.font='12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='top'; ctx.direction='ltr';
+
+    var x0=Math.ceil(invX(0)/stepX)*stepX, x1=invX(W), i, px, py, v, s;
+    for(v=x0; v<=x1+1e-9; v+=stepX){
+      if(Math.abs(v)<stepX*1e-6) continue;
+      px=X(v); if(px<-20||px>W+20) continue;
+      ctx.beginPath(); ctx.moveTo(px,ax-3.5); ctx.lineTo(px,ax+3.5); ctx.stroke();
+      s=fmt(v,stepX);
+      var hw=ctx.measureText(s).width/2;
+      ctx.fillText(s,Math.max(hw+2,Math.min(W-hw-2,px)),Math.min(PH-14,ax+6));
+    }
+    ctx.textAlign='right'; ctx.textBaseline='middle';
+    var y0=Math.ceil(invY(PH)/stepY)*stepY, y1=invY(0);
+    for(v=y0; v<=y1+1e-9; v+=stepY){
+      if(Math.abs(v)<stepY*1e-6) continue;
+      py=Y(v); if(py<-20||py>PH+20) continue;
+      ctx.beginPath(); ctx.moveTo(ay-3.5,py); ctx.lineTo(ay+3.5,py); ctx.stroke();
+      s=fmt(v,stepY);
+      var tw=ctx.measureText(s).width;
+      var lx=Math.max(tw+4,ay-7);
+      if(lx>W-2) lx=W-2;
+      ctx.fillText(s,lx,py);
+    }
+    // origin 0
+    if(zeroVisX&&zeroVisY){
+      ctx.textAlign='right'; ctx.textBaseline='top';
+      ctx.fillText('0',ay-6,ax+6);
+    }
+  }
+
+  function drawCurve(c){
+    var t=curveTip(c); if(t===null) return;
+    var xL=invX(-6), xR=Math.min(t,invX(W+6));
+    if(xR<=xL) return;
+    ctx.save();
+    ctx.strokeStyle=c.c; ctx.lineWidth=1.95; ctx.lineJoin='round'; ctx.lineCap='round';
+    ctx.shadowColor=c.c; ctx.shadowBlur=4;
+    ctx.beginPath();
+    var started=false, prevY=null;
+    var stepPx=1;
+    for(var px=-6; px<=Math.min(W+6,X(xR)); px+=stepPx){
+      var wx=invX(px);
+      if(wx>t) break;
+      var wy=c.f(wx);
+      var py=Y(wy);
+      if(!isFinite(py)||py<-PH*4||py>PH*5){ started=false; continue; }
+      if(!started){ ctx.moveTo(px,py); started=true; }
+      else ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawTips(){
+    var items=[];
+    for(var i=0;i<F.length;i++){
+      var c=F[i], t=curveTip(c); if(t===null) continue;
+      var wy=c.f(t); if(!isFinite(wy)) continue;
+      var px=X(t), py=Y(wy);
+      if(px<-40||px>W+40) continue;
+      items.push({c:c,px:px,py:py,label:c.name});
+    }
+    if(!items.length) return;
+    // place labels to the right of the dot, stacked without overlap
+    var lab=[];
+    for(var k=0;k<items.length;k++){
+      var it=items[k];
+      var right=it.px+16, left=it.px-16;
+      var toRight=(right+ctx.measureText(it.label).width+2)<W-4;
+      lab.push({it:it, x:toRight?right:left, y:it.py, align:toRight?'left':'right'});
+    }
+    ctx.font='600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+    ctx.textBaseline='middle'; ctx.direction='ltr';
+    lab.sort(function(a,b){return a.y-b.y;});
+    for(var j=1;j<lab.length;j++){
+      if(lab[j].y-lab[j-1].y<19) lab[j].y=lab[j-1].y+19;
+    }
+    for(var m=0;m<lab.length;m++){
+      var L=lab[m], c2=L.it.c;
+      // dot on the curve
+      ctx.save();
+      ctx.shadowColor=c2.c; ctx.shadowBlur=10;
+      ctx.fillStyle=c2.c; ctx.globalAlpha=.30;
+      ctx.beginPath(); ctx.arc(L.it.px,L.it.py,6.6,0,7); ctx.fill();
+      ctx.globalAlpha=1;
+      ctx.beginPath(); ctx.arc(L.it.px,L.it.py,4.1,0,7); ctx.fill();
+      ctx.restore();
+      // connector if label moved
+      ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1;
+      if(Math.abs(L.y-L.it.py)>1.5){
+        ctx.beginPath();
+        ctx.moveTo(L.it.px+(L.align==='left'?6:-6),L.it.py);
+        ctx.lineTo(L.x+(L.align==='left'?-3:3),L.y);
+        ctx.stroke();
+      }
+      ctx.fillStyle='#ffffff';
+      ctx.textAlign=L.align;
+      ctx.fillText(L.it.label,L.x,L.y);
+    }
+  }
+
+  function drawProbe(){
+    if(probeX<invX(0)-1||probeX>invX(W)+1) return;
+    var px=X(probeX);
+    ctx.save();
+    ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=1; ctx.setLineDash([4,5]);
+    ctx.beginPath(); ctx.moveTo(px,0); ctx.lineTo(px,PH); ctx.stroke();
+    ctx.setLineDash([]);
+    for(var i=0;i<F.length;i++){
+      var c=F[i]; if(!c.on) continue;
+      var wy=c.f(probeX), py=Y(wy);
+      if(py<-30||py>PH+30) continue;
+      ctx.beginPath(); ctx.arc(px,py,4.2,0,7);
+      ctx.fillStyle=COL.bg; ctx.fill();
+      ctx.lineWidth=2; ctx.strokeStyle=c.c; ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function draw(){
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.fillStyle=COL.bg; ctx.fillRect(0,0,W,H);
+    drawAxes();
+    drawProbe();
+    for(var i=0;i<F.length;i++) drawCurve(F[i]);
+    drawTips();
+  }
+
+  function num(v){
+    if(!isFinite(v)) return '–';
+    var a=Math.abs(v);
+    if(a>=1000) return v.toFixed(0);
+    if(a>=100) return v.toFixed(1);
+    if(a>=1) return v.toFixed(3);
+    return v.toFixed(4);
+  }
+  function updateReadout(){
+    var s=Math.sinh(probeX), c=Math.cosh(probeX), t=Math.tanh(probeX);
+    document.getElementById('vs').textContent=num(s);
+    document.getElementById('vc').textContent=num(c);
+    document.getElementById('vt').textContent=num(t);
+    document.getElementById('vx').textContent=probeX.toFixed(2);
+    document.getElementById('idn').textContent=(c*c-s*s).toFixed(6);
+    document.getElementById('pr').value=probeX;
+  }
+
+  // ---- optional soft tick as the tip passes each integer x
+  var sndOn=false, lastTick=null, actx=null;
+  function tick(){
+    try{
+      if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+      var o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime;
+      o.type='sine'; o.frequency.value=880;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.05,t+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.13);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.14);
+    }catch(e){}
+  }
+  document.getElementById('snd').addEventListener('click',function(){
+    sndOn=!sndOn; this.className=sndOn?'on':'';
+    this.textContent=sndOn?'🔊 الصوت شغال':'🔊 صوت';
+    if(sndOn){ lastTick=Math.floor(tipX()); tick(); }
+  });
+
+  var capEl=document.getElementById('cap');
+  function updateCap(){
+    if(prog<0.02) capEl.textContent='بيترسم دلوقتي…';
+    else if(prog<0.45) capEl.textContent='sinh و tanh بيبدأوا من نفس النقطة، tanh بيلزق عند −1';
+    else if(prog<0.6) capEl.textContent='cosh دخل على الخط — فرقه عن sinh صغير جدًا';
+    else if(prog<0.95) capEl.textContent='الكاميرا بتوسّع: sinh و cosh بيطيروا، و tanh قاعد عند 1';
+    else capEl.textContent='tanh خلاص وقف عند 1 — الباقي لسه بيطير. جرّب تسحب وتعمل زوم.';
+  }
+
+  function frame(ts){
+    if(!lastT) lastT=ts;
+    var dt=ts-lastT; lastT=ts;
+    if(dt>120) dt=120;
+    if(playing){
+      prog+=dt*speed/DUR;
+      if(prog>=1){ prog=1; playing=false; syncPlayBtn(); }
+    }
+    if(auto) fitAuto();
+    if(sndOn){ var kk=Math.floor(tipX()); if(lastTick!==null&&kk!==lastTick) tick(); lastTick=kk; }
+    draw(); updateCap();
+    requestAnimationFrame(frame);
+  }
+
+  function syncPlayBtn(){
+    var b=document.getElementById('play');
+    b.textContent=playing?'⏸ إيقاف':'▶ تشغيل';
+    b.className=playing?'on':'';
+  }
+
+  function resize(){
+    var r=stage.getBoundingClientRect();
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    W=Math.max(1,Math.round(r.width)); H=Math.max(1,Math.round(r.height));
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    cv.style.width=W+'px'; cv.style.height=H+'px';
+    PH=H-26;
+    if(auto) fitAuto();
+    draw();
+  }
+
+  // ---- legend chips
+  var legend=document.getElementById('legend');
+  F.forEach(function(c){
+    var b=document.createElement('button');
+    b.className='chip on'; b.type='button'; b.dataset.k=c.k; b.title=c.name;
+    b.innerHTML='<i class="dot" style="background:'+c.c+';color:'+c.c+'"></i><span class="eq">'+c.k+'</span>';
+    b.addEventListener('click',function(){
+      c.on=!c.on;
+      b.className='chip '+(c.on?'on':'off');
+      if(auto) fitAuto();
+      draw();
+    });
+    legend.appendChild(b);
+  });
+
+  // ---- controls
+  document.getElementById('play').addEventListener('click',function(){
+    if(prog>=1){ prog=0; }
+    playing=!playing; syncPlayBtn();
+  });
+  document.getElementById('replay').addEventListener('click',function(){
+    prog=0; playing=true; auto=true; setFollow(true); syncPlayBtn(); fitAuto(); draw();
+  });
+  function setFollow(v){
+    auto=v;
+    var f=document.getElementById('follow');
+    f.className=v?'on':'';
+    f.textContent=v?'🎯 تتبع تلقائي':'🎯 تتبع مقفول';
+  }
+  document.getElementById('follow').addEventListener('click',function(){
+    setFollow(!auto); if(auto) fitAuto(); draw();
+  });
+  document.getElementById('zin').addEventListener('click',function(){ zoomAt(W/2,H/2,1.45); });
+  document.getElementById('zout').addEventListener('click',function(){ zoomAt(W/2,H/2,1/1.45); });
+  document.getElementById('reset').addEventListener('click',function(){
+    setFollow(true); fitAuto(); draw();
+  });
+  function zoomAt(px,py,k){
+    var wx=invX(px), wy=invY(py);
+    setFollow(false);
+    view.sx*=k; view.sy*=k;
+    view.sx=Math.min(view.sx, W/0.35); view.sy=Math.min(view.sy, PH/0.35);
+    view.cx=wx-(px-W/2)/view.sx;
+    view.cy=wy+(py-PH/2)/view.sy;
+    draw();
+  }
+
+  // ---- pointer: drag pan, tap probe, pinch zoom
+  var ptrs=new Map(), moved=false, startPt=null, pinch0=0, pinchMid=null, pinchView=null;
+  cv.addEventListener('pointerdown',function(e){
+    cv.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===1){ moved=false; startPt={x:e.clientX,y:e.clientY}; }
+    else if(ptrs.size===2){
+      var a=[...ptrs.values()];
+      pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+      pinchMid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2};
+      pinchView={sx:view.sx,sy:view.sy,cx:view.cx,cy:view.cy};
+      moved=true;
+    }
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!ptrs.has(e.pointerId)) return;
+    var prev=ptrs.get(e.pointerId);
+    ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===2&&pinch0>0){
+      var a=[...ptrs.values()];
+      var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+      if(d>4){
+        var k=d/pinch0;
+        setFollow(false);
+        var r=cv.getBoundingClientRect();
+        var mx=pinchMid.x-r.left, my=pinchMid.y-r.top;
+        var wx=pinchView.cx-(mx-W/2)/pinchView.sx, wy=pinchView.cy+(my-PH/2)/pinchView.sy;
+        view.sx=pinchView.sx*k; view.sy=pinchView.sy*k;
+        view.sx=Math.min(view.sx,W/0.35); view.sy=Math.min(view.sy,PH/0.35);
+        view.cx=wx-(mx-W/2)/view.sx; view.cy=wy+(my-PH/2)/view.sy;
+        draw();
+      }
+      return;
+    }
+    if(startPt){
+      var dx=e.clientX-startPt.x, dy=e.clientY-startPt.y;
+      if(Math.abs(dx)+Math.abs(dy)>6) moved=true;
+      if(moved){
+        setFollow(false);
+        view.cx-=dx/view.sx; view.cy+=dy/view.sy;
+        startPt={x:e.clientX,y:e.clientY};
+        draw();
+      }
+    }
+  });
+  function endPtr(e){
+    var wasSingle=(ptrs.size===1);
+    ptrs.delete(e.pointerId);
+    if(ptrs.size<2) pinch0=0;
+    if(wasSingle&&!moved&&startPt){
+      var r=cv.getBoundingClientRect();
+      probeX=Math.max(-6,Math.min(6,invX(e.clientX-r.left)));
+      updateReadout(); draw();
+    }
+    if(ptrs.size===0) startPt=null;
+  }
+  cv.addEventListener('pointerup',endPtr);
+  cv.addEventListener('pointercancel',endPtr);
+  cv.addEventListener('wheel',function(e){
+    e.preventDefault();
+    var r=cv.getBoundingClientRect();
+    zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*0.0016));
+  },{passive:false});
+  cv.addEventListener('dblclick',function(){ setFollow(true); fitAuto(); draw(); });
+
+  document.getElementById('pr').addEventListener('input',function(e){
+    probeX=parseFloat(e.target.value); updateReadout(); draw();
+  });
+
+  // ---- hash for screenshots: #p=0.6&probe=2&free
+  (function(){
+    var h=location.hash.slice(1); if(!h) return;
+    h.split('&').forEach(function(p){
+      var kv=p.split('=');
+      if(kv[0]==='p'){ prog=Math.max(0,Math.min(1,parseFloat(kv[1])||0)); playing=false; }
+      if(kv[0]==='probe'){ probeX=Math.max(-6,Math.min(6,parseFloat(kv[1])||0)); }
+      if(kv[0]==='free'){ auto=false; }
+    });
+  })();
+
+  window.addEventListener('resize',resize);
+  if(window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+  resize();
+  setFollow(auto); syncPlayBtn(); updateReadout();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

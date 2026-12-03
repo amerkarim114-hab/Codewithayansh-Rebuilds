@@ -42,6 +42,12 @@ function curveParts(f){
   return {L:pts(function(x){return -60-9.5*sq(x+170)},-170,0,40),R:pts(function(x){return -60-9.5*sq(x)},0,170,40)} }
  return {L:pts(f.f,-f.r,0,80),R:pts(f.f,0,f.r,80)}}
 var CACHE=F.map(curveParts);
+function arc(x0,w,fy){var o=[];for(var i=0;i<=40;i++){var u=i/40;o.push([x0+w*u,fy(u)])}return o}
+var S=Math.sin,C=Math.cos,PI2=Math.PI/2;
+CACHE[8]={L:arc(-150,120,function(u){return 30-95*Math.sqrt(u)}),R:arc(30,120,function(u){return -10-80*Math.sqrt(u)})};
+CACHE[9]={L:arc(-150,120,function(u){return -75+80*Math.sqrt(u)}),R:arc(30,120,function(u){return 5-85*Math.sqrt(u)*(1-0.0)+0})};
+CACHE[10]={L:arc(-165,135,function(u){return 100-210*S(u*PI2)}),R:arc(30,135,function(u){return 100-210*(1-C(u*PI2))})};
+CACHE[11]={L:arc(-165,135,function(u){return -110+230*S(u*PI2)}),R:arc(30,135,function(u){return -110+230*(1-C(u*PI2))})};
 function figure(hx,headY,col,girl,sway,gap){
  var r=26,sw=Math.sin(performance.now()/260+(girl?1:0))*sway;
  g.strokeStyle=WH;g.lineWidth=4.6;g.lineCap='round';g.lineJoin='round';
@@ -62,8 +68,8 @@ function eqText(txt,col,alpha,y){g.globalAlpha=alpha;g.fillStyle=col;g.textAlign
  function drawState(s,al){var f=F[s.i],P=CACHE[s.i];g.globalAlpha=al;
  // gap animation
  var dur=s.q?0.5:0.3;var jp=f.apart?ease(s.p*1.2)*0.35:ease(s.p/dur);
- var gap0=f.apart?125:105;var gap=gap0*(1-((s.i<=2)?0:jp));var cg=f.apart?gap:0;
- var joined=!f.apart&&s.p>0.78;
+ var gap0=f.apart?125:105;var CONV=[3,5,6,7,12,13];var gap=gap0*(1-((CONV.indexOf(s.i)<0)?0:jp));var cg=0;
+ var joined=CONV.indexOf(s.i)>=0&&s.p>0.1;
  function draw(arr,sgn,col){g.strokeStyle=col;g.lineWidth=7;g.lineCap='round';g.lineJoin='round';g.beginPath();var st=false;arr.forEach(function(p){var X=OX+p[0]+sgn*cg,Y=OY+p[1];if(Y<PY-20||Y>PY+PH+20){st=false;return}st?g.lineTo(X,Y):g.moveTo(X,Y);st=true});g.stroke()}
  draw(P.L,-1,CY);draw(P.R,1,PK);
  // figures: head sits at curve point near their x
@@ -71,8 +77,8 @@ function eqText(txt,col,alpha,y){g.globalAlpha=alpha;g.fillStyle=col;g.textAlign
  if(f.circle){lx=OX-30-gap*0.2;rx=OX+30+gap*0.2}
  function yAt(arr,sgn,x){var best=1e9,by=0;arr.forEach(function(p){var X=OX+p[0]+sgn*cg;var dd=Math.abs(X-x);if(dd<best){best=dd;by=OY+p[1]}});return by}
  var ly=f.circle?OY-70:yAt(P.L,-1,lx),ry=f.circle?OY-70:yAt(P.R,1,rx);
- var lh=Math.max(PY+60,Math.min(HIP-90,ly-58)),rh=Math.max(PY+60,Math.min(HIP-90,ry-58));
- var swy=f.apart?5*s.p:2;
+ var lh=Math.max(PY+60,Math.min(HIP-90,ly-58)),rh=Math.max(PY+60,Math.min(HIP-90,ry-58));if(f.apart){lx=OX-115;rx=OX+115;lh=rh=HIP-110}
+ var swy=0;
  figure(lx,lh,CY,false,swy,gap);figure(rx,rh,PK,true,swy,gap);
  if(joined||s.i===13&&s.p>.5){g.strokeStyle=YL;g.lineWidth=3;var hx=OX,hy=Math.min(lh,rh)-84;g.beginPath();g.moveTo(hx,hy+22);g.bezierCurveTo(hx-34,hy-2,hx-14,hy-30,hx,hy-12);g.bezierCurveTo(hx+14,hy-30,hx+34,hy-2,hx,hy+22);g.stroke()}
  g.globalAlpha=1}

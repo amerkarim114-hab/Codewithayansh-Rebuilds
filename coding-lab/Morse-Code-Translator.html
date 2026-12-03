@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Morse Code Translator</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Morse Code Translator</h1><p class="sub">حوّل أي نص إنجليزي لمورس والعكس، واسمع الإشارة بصوتها الحقيقي.</p>
+<div class="row"><button id="tm">Text to Morse</button><button id="mt">Morse to Text</button><button id="pl">Play</button><button id="sp">Stop</button></div>
+<textarea id="i" rows="4" style="width:100%">HELLO WORLD</textarea>
+<textarea id="o" rows="4" style="width:100%" readonly></textarea>
+<p class="sub">بين الحروف مسافة، وبين الكلمات /</p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const M={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.',0:'-----'};
+const R={};for(const k in M)R[M[k]]=k;const I=document.getElementById('i'),O=document.getElementById('o');
+function enc(){O.value=I.value.toUpperCase().split(' ').map(w=>[...w].map(c=>M[c]||'').filter(Boolean).join(' ')).join(' / ')}
+function dec(){O.value=I.value.trim().split('/').map(w=>w.trim().split(/\s+/).map(s=>R[s]||'').join('')).join(' ')}
+document.getElementById('tm').onclick=enc;document.getElementById('mt').onclick=dec;
+let ac,stop=false;
+document.getElementById('pl').onclick=()=>{enc();stop=false;ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime+.1;const dot=.08;
+for(const ch of O.value){if(ch==='.'){beep(t,dot);t+=dot}else if(ch==='-'){beep(t,3*dot);t+=3*dot}else if(ch===' '){t+=3*dot}else{t+=7*dot}t+=dot}
+function beep(st,d){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=650;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,st);g.gain.setValueAtTime(0,st+d);o.start(st);o.stop(st+d)}};
+document.getElementById('sp').onclick=()=>{if(ac)ac.close();ac=null};enc()
+</script></body></html>

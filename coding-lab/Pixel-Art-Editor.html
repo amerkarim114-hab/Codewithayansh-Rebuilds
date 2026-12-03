@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pixel Art Editor</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Pixel Art Editor</h1><p class="sub">ارسم بيكسل آرت على شبكة 16 في 16، بألوان جاهزة، وحمّل رسمتك PNG.</p>
+<div class="row"><div id="pl" class="row" style="margin:0"></div><button id="er">Eraser</button><button id="cl">Clear</button><button id="dl">Download PNG</button></div><canvas id="c" width="512" height="512" style="width:min(512px,100%);background:#fff;cursor:crosshair;image-rendering:pixelated"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const N=16,c=document.getElementById('c'),x=c.getContext('2d');const cols=['#111827','#ef4444','#f59e0b','#facc15','#22c55e','#0ea5e9','#6366f1','#a855f7','#ec4899','#ffffff'];
+let cur='#111827',dn=false;const grid=Array.from({length:N},()=>Array(N).fill('#ffffff'));
+const pl=document.getElementById('pl');cols.forEach(cl=>{const b=document.createElement('button');b.style.cssText='width:30px;height:30px;border-radius:8px;border:2px solid #0003;background:'+cl+';padding:0';
+b.onclick=()=>{cur=cl;[...pl.children].forEach(k=>k.style.outline='');b.style.outline='3px solid #312e81'};pl.appendChild(b)});
+pl.children[0].style.outline='3px solid #312e81';
+function draw(){for(let i=0;i<N;i++)for(let j=0;j<N;j++){x.fillStyle=grid[i][j];x.fillRect(j*32,i*32,32,32);x.strokeStyle='#0001';x.strokeRect(j*32,i*32,32,32)}}
+function pt(e){const b=c.getBoundingClientRect();const j=Math.floor((e.clientX-b.left)*N/b.width),i=Math.floor((e.clientY-b.top)*N/b.height);
+if(i>=0&&j>=0&&i<N&&j<N){grid[i][j]=cur;draw()}}
+c.addEventListener('pointerdown',e=>{dn=true;pt(e)});c.addEventListener('pointermove',e=>{if(dn)pt(e)});addEventListener('pointerup',()=>dn=false);
+document.getElementById('er').onclick=()=>cur='#ffffff';
+document.getElementById('cl').onclick=()=>{for(let i=0;i<N;i++)grid[i].fill('#ffffff');draw()};
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.download='pixel-art.png';a.href=c.toDataURL();a.click()};
+grid[4][4]=grid[4][5]=grid[5][4]=grid[5][5]='#6366f1';grid[10][10]=grid[10][11]=grid[11][10]=grid[11][11]='#ef4444';draw()
+</script></body></html>

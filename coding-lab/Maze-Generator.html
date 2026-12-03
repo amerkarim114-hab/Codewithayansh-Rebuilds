@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maze Generator and Solver</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Maze Generator and Solver</h1><p class="sub">متاهة عشوائية بتتبني قدامك، وزرار يحلها بأقصر طريق.</p>
+<div class="row"><button id="nw">New maze</button><button id="sv">Solve</button><select id="sz"><option value="15">15 x 15</option><option value="21" selected>21 x 21</option><option value="31">31 x 31</option></select></div><canvas id="c" width="620" height="620" style="width:100%;background:#0f172a"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let N=21,vis,path;
+function gen(){N=+document.getElementById('sz').value;vis=Array.from({length:N},()=>Array(N).fill(false));path=null;
+const st=[[0,0]];vis[0][0]=true;const D=[[1,0],[-1,0],[0,1],[0,-1]];
+while(st.length){const[a,b]=st[st.length-1];const opts=D.filter(([da,db])=>{const na=a+da,nb=b+db;return na>=0&&nb>=0&&na<N&&nb<N&&!vis[na][nb]});
+if(!opts.length){st.pop();continue}const[da,db]=opts[Math.floor(Math.random()*opts.length)];vis[a+da][b+db]=true;a===da+b?0:0;st.push([a+da,b+db]);vis[a+da][b+db]=true}
+draw()}
+function walls(){const w=Array.from({length:2*N+1},()=>Array(2*N+1).fill(true));
+const seen=Array.from({length:N},()=>Array(N).fill(false));const st=[[0,0]];seen[0][0]=true;w[1][1]=false;const D=[[1,0],[-1,0],[0,1],[0,-1]];
+while(st.length){const cur=st[st.length-1],a=cur[0],b=cur[1];const opts=D.filter(d=>{const na=a+d[0],nb=b+d[1];return na>=0&&nb>=0&&na<N&&nb<N&&!seen[na][nb]});
+if(!opts.length){st.pop();continue}const d=opts[Math.floor(Math.random()*opts.length)];const na=a+d[0],nb=b+d[1];seen[na][nb]=true;
+w[2*na+1][2*nb+1]=false;w[2*a+1+d[0]][2*b+1+d[1]]=false;st.push([na,nb])}return w}
+let W;
+function draw(){W=W||walls();const s=620/(2*N+1);x.fillStyle='#0f172a';x.fillRect(0,0,620,620);
+for(let i=0;i<2*N+1;i++)for(let j=0;j<2*N+1;j++)if(!W[i][j]){x.fillStyle='#e8ecff';x.fillRect(j*s,i*s,s+.5,s+.5)}
+if(path){x.fillStyle='#22d3ee';for(const[i,j]of path)x.fillRect(j*s,i*s,s+.5,s+.5)}
+x.fillStyle='#4ade80';x.fillRect(s,s,s+.5,s+.5);x.fillStyle='#f43f5e';x.fillRect((2*N-1)*s,(2*N-1)*s,s+.5,s+.5)}
+function solve(){const q=[[1,1]],par={},key=(i,j)=>i+','+j;par[key(1,1)]=null;const D=[[1,0],[-1,0],[0,1],[0,-1]];const T=2*N-1;
+while(q.length){const[i,j]=q.shift();if(i===T&&j===T){path=[];let k=key(i,j),cur=[i,j];while(cur){path.push(cur);const p=par[k];cur=p?p.split(',').map(Number):null;k=p}draw();return}
+for(const[di,dj]of D){const ni=i+di,nj=j+dj;if(ni>=0&&nj>=0&&ni<=T&&nj<=T&&!W[ni][nj]&&!(key(ni,nj)in par)){par[key(ni,nj)]=key(i,j);q.push([ni,nj])}}}}
+document.getElementById('nw').onclick=()=>{W=null;path=null;gen()};document.getElementById('sv').onclick=solve;gen()
+</script></body></html>

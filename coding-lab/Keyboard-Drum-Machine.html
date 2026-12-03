@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keyboard Drum Machine</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.pd{width:100px;height:90px;border-radius:16px;font-size:14px;line-height:1.5}.pd b{font-size:22px}.pd.on{filter:brightness(1.6);transform:scale(.94)}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Keyboard Drum Machine</h1><p class="sub">دوس على الأزرار أو على كيبوردك (A S D F G H J K) واطلع إيقاع درامز حقيقي.</p>
+<div class="row" id="g" style="gap:10px"></div><p class="sub">كل زرار بيصنع صوته بالـWeb Audio من غير أي ملفات.</p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const S=[['A','Kick'],['S','Snare'],['D','Hi-hat'],['F','Tom'],['G','Clap'],['H','Rim'],['J','Shaker'],['K','Cymbal']];
+let ac;const g=document.getElementById('g');
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac}
+function env(g2,t,d,v){g2.gain.setValueAtTime(v,t);g2.gain.exponentialRampToValueAtTime(.001,t+d)}
+function noise(d){const a=ctx(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),o=b.getChannelData(0);for(let i=0;i<o.length;i++)o[i]=Math.random()*2-1;const s=a.createBufferSource();s.buffer=b;return s}
+function play(k){const a=ctx(),t=a.currentTime;
+if(k===0){const o=a.createOscillator(),g2=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);env(g2,t,.25,.9);o.connect(g2);g2.connect(a.destination);o.start(t);o.stop(t+.26)}
+if(k===1){const n=noise(.2),f=a.createBiquadFilter(),g2=a.createGain();f.type='bandpass';f.frequency.value=1800;env(g2,t,.2,.6);n.connect(f);f.connect(g2);g2.connect(a.destination);n.start(t)}
+if(k===2){const n=noise(.06),f=a.createBiquadFilter(),g2=a.createGain();f.type='highpass';f.frequency.value=7000;env(g2,t,.06,.4);n.connect(f);f.connect(g2);g2.connect(a.destination);n.start(t)}
+if(k===3){const o=a.createOscillator(),g2=a.createGain();o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(90,t+.2);env(g2,t,.3,.7);o.connect(g2);g2.connect(a.destination);o.start(t);o.stop(t+.31)}
+if(k===4){const n=noise(.12),f=a.createBiquadFilter(),g2=a.createGain();f.type='bandpass';f.frequency.value=1200;f.Q.value=1.5;env(g2,t,.12,.55);n.connect(f);f.connect(g2);g2.connect(a.destination);n.start(t)}
+if(k===5){const o=a.createOscillator(),g2=a.createGain();o.frequency.value=1700;env(g2,t,.03,.5);o.connect(g2);g2.connect(a.destination);o.start(t);o.stop(t+.04)}
+if(k===6){const n=noise(.05),f=a.createBiquadFilter(),g2=a.createGain();f.type='highpass';f.frequency.value=5000;env(g2,t,.05,.25);n.connect(f);f.connect(g2);g2.connect(a.destination);n.start(t)}
+if(k===7){const n=noise(.4),f=a.createBiquadFilter(),g2=a.createGain();f.type='highpass';f.frequency.value=6000;env(g2,t,.4,.35);n.connect(f);f.connect(g2);g2.connect(a.destination);n.start(t)}}
+S.forEach((s2,i)=>{const b=document.createElement('button');b.className='pd';b.innerHTML='<b>'+s2[0]+'</b><br>'+s2[1];b.onclick=()=>{play(i);flash(b)};g.appendChild(b)});
+function flash(b){b.classList.add('on');setTimeout(()=>b.classList.remove('on'),120)}
+addEventListener('keydown',e=>{const i=S.findIndex(s2=>s2[0]===e.key.toUpperCase());if(i>=0&&!e.repeat){play(i);flash(g.children[i])}})
+</script></body></html>

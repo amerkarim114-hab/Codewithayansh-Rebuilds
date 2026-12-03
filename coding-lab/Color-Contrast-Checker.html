@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color Contrast Checker</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Color Contrast Checker</h1><p class="sub">اختار لونين وشوف نسبة التباين بينهم، وهل بتعدي معايير WCAG للقراءة ولا لأ.</p>
+<div class="row"><label>Text <input type="color" id="c1" value="#1e1b4b"></label><label>Background <input type="color" id="c2" value="#f5f3ff"></label></div>
+<div id="pv" style="padding:26px;border-radius:14px;font-size:22px;font-weight:700;margin:10px 0">This is how your text will look على الخلفية دي</div>
+<div class="row"><b id="rt" style="font-size:26px"></b><span id="aa"></span><span id="aaa"></span></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const C1=document.getElementById('c1'),C2=document.getElementById('c2'),PV=document.getElementById('pv'),RT=document.getElementById('rt'),AA=document.getElementById('aa'),AAA=document.getElementById('aaa');
+function lum(h){const v=[0,2,4].map(i=>parseInt(h.slice(i+1,i+3),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function run(){const l1=lum(C1.value),l2=lum(C2.value);const r=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);
+PV.style.color=C1.value;PV.style.background=C2.value;RT.textContent=r.toFixed(2)+' : 1';
+const mk2=(el,ok3,ok4)=>{el.textContent=(ok4?'Pass AAA':ok3?'Pass AA':'Fail')+' '+el.dataset.k;el.style.cssText='padding:7px 12px;border-radius:9px;font-weight:700;color:#fff;background:'+(ok4?'#16a34a':ok3?'#65a30d':'#dc2626')};
+AA.dataset.k='normal';AAA.dataset.k='large';mk2(AA,r>=4.5,r>=7);mk2(AAA,r>=3,r>=4.5)}
+C1.oninput=C2.oninput=run;run()
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lissajous Curve Lab</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Lissajous Curve Lab</h1><p class="sub">حرّك السلايدرز وشوف منحنيات Lissajous بتترسم وتتحرك لايف.</p>
+<div class="row"><label>a <input type="range" id="a" min="1" max="9" value="3"></label><label>b <input type="range" id="b" min="1" max="9" value="4"></label><label>phase <input type="range" id="p" min="0" max="314" value="0"></label><label><input type="checkbox" id="an" checked> animate</label></div><canvas id="c" width="700" height="460" style="width:100%;background:#0f172a"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let t=0;
+const A=document.getElementById('a'),B=document.getElementById('b'),P=document.getElementById('p'),AN=document.getElementById('an');
+function draw(){x.fillStyle='rgba(11,16,32,.25)';x.fillRect(0,0,700,460);const a=+A.value,b=+B.value,p=+P.value/100,ph=AN.checked?t:p;
+x.strokeStyle='#22d3ee';x.lineWidth=2;x.beginPath();
+for(let s=0;s<=Math.PI*2*Math.max(a,b)*2+.02;s+=.01){const px=350+300*Math.sin(a*s+ph),py=230+190*Math.sin(b*s);s?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.lineWidth=1;
+if(AN.checked)t+=.02;requestAnimationFrame(draw)}draw()
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HSL Harmony Wheel</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>HSL Harmony Wheel</h1><p class="sub">اختار لون أساسي وهو يطلعلك التناغمات: المكمّل والمتجاور والمثلثي، مع أكواد جاهزة للنسخ.</p>
+<div class="row"><label>Hue <input type="range" id="h" min="0" max="359" value="230"></label><label>Sat <input type="range" id="s" min="20" max="100" value="70"></label><label>Light <input type="range" id="l" min="15" max="85" value="55"></label></div><div id="w" class="row" style="align-items:stretch"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const H=document.getElementById('h'),S=document.getElementById('s'),L=document.getElementById('l'),W=document.getElementById('w');
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
+return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
+function run(){const h=+H.value,s=+S.value,l=+L.value;W.innerHTML='';
+const sets=[['Base',[0]],['Complementary',[0,180]],['Analogous',[-30,0,30]],['Triadic',[0,120,240]],['Split complementary',[0,150,210]]];
+for(const[name,offs]of sets){const col=document.createElement('div');col.innerHTML='<b style="font-size:14px">'+name+'</b>';col.style.cssText='display:flex;flex-direction:column;gap:6px';
+for(const o of offs){const hh=(h+o+360)%360,hex=hsl2hex(hh,s,l);const sw=document.createElement('button');sw.style.cssText='width:110px;height:64px;border-radius:12px;border:0;background:'+hex+';color:'+(l>60?'#111':'#fff')+';font:700 12px ui-monospace,monospace';sw.textContent=hex;
+sw.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(hex);sw.textContent='copied';setTimeout(()=>sw.textContent=hex,700)};col.appendChild(sw)}W.appendChild(col)}}
+H.oninput=S.oninput=L.oninput=run;run()
+</script></body></html>

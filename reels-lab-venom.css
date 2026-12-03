@@ -7,3 +7,7 @@
  z-index:2;overflow:hidden}
 .venom::after{content:'';position:absolute;left:8%;right:8%;top:6%;height:26%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0));pointer-events:none}
 .venom:active{transform:translate(-50%,-50%) scale(.985)}
+
+body.reelfull{background:#efeeF1}
+body.reelfull main{max-width:none;padding:0}
+body.reelfull .stage{width:100%;max-width:none;height:calc(100vh - 52px);min-height:0;border:0;border-radius:0;margin:0;background:#efeeF1}

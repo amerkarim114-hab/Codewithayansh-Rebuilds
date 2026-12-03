@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color Match Rush</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#w{font:900 72px system-ui;text-align:center;margin:40px 0;min-height:90px}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Color Match Rush</h1><p class="sub">اللون اللي مكتوب مش هو اللون اللي ظاهر! اختار اسم اللون الظاهر بسرعة في 30 ثانية.</p>
+<div class="row" style="justify-content:space-between"><b>Score <span id="sc">0</span></b><b>Time <span id="tm">30</span></b><b>Best <span id="bs">0</span></b></div><div id="w">READY</div><div id="bt" class="row" style="justify-content:center"></div><div style="text-align:center"><button id="st">Start</button></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const C={Red:'#ef4444',Blue:'#3b82f6',Green:'#22c55e',Yellow:'#eab308',Purple:'#a855f7'};const N=Object.keys(C);let sc=0,tm=30,cur,iv=null;const w=document.getElementById('w');const bs=document.getElementById('bs');bs.textContent=localStorage.cmrBest||0;
+const bt=document.getElementById('bt');N.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.style.background=C[n];b.onclick=()=>{if(!iv)return;if(n==cur){sc++}else{sc=Math.max(0,sc-1)}document.getElementById('sc').textContent=sc;nx()};bt.appendChild(b)});
+function nx(){const a=N[Math.floor(Math.random()*5)];cur=N[Math.floor(Math.random()*5)];w.textContent=a.toUpperCase();w.style.color=C[cur]}
+document.getElementById('st').onclick=()=>{clearInterval(iv);sc=0;tm=30;document.getElementById('sc').textContent=0;nx();iv=setInterval(()=>{tm--;document.getElementById('tm').textContent=tm;if(tm<=0){clearInterval(iv);iv=null;w.style.color='#fff';w.textContent='Score '+sc;if(sc>(+localStorage.cmrBest||0)){localStorage.cmrBest=sc;bs.textContent=sc}}},1000)}
+</script></body></html>

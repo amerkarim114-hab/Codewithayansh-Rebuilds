@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Breakout Bricks</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Breakout Bricks</h1><p class="sub">كسر الطوب بالكورة والمضرب. حرّك الماوس أو صباعك، عندك 3 محاولات.</p>
+<div class="row"><b>Score <span id="sc">0</span></b><b>Lives <span id="lv">3</span></b><button id="st">Start</button></div>
+<canvas id="c" width="560" height="360" style="width:100%;background:#0f172a"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let paddle,ball,bricks,sc,lv,run=false,tm;
+const RW=56,RH=18,COLS=9,ROWS=5;
+function build(){bricks=[];const cols=['#f43f5e','#fb923c','#fbbf24','#4ade80','#22d3ee'];
+for(let r=0;r<ROWS;r++)for(let i=0;i<COLS;i++)bricks.push({px:12+i*(RW+4),py:20+r*(RH+6),col:cols[r],hit:false})}
+function reset(){paddle={px:230,w:100};ball={px:280,py:300,vx:3,vy:-3.5};build();sc=0;lv=3;document.getElementById('sc').textContent=0;document.getElementById('lv').textContent=3}
+function step(){ball.px+=ball.vx;ball.py+=ball.vy;
+if(ball.px<6||ball.px>554)ball.vx=-ball.vx;if(ball.py<6)ball.vy=-ball.vy;
+if(ball.py>340&&ball.px>paddle.px&&ball.px<paddle.px+paddle.w){ball.vy=-Math.abs(ball.vy);ball.vx=(ball.px-(paddle.px+paddle.w/2))/12}
+if(ball.py>368){lv--;document.getElementById('lv').textContent=lv;if(lv<=0){over('Game over, score '+sc);return}ball={px:280,py:300,vx:3,vy:-3.5}}
+for(const b of bricks){if(!b.hit&&ball.px>b.px-4&&ball.px<b.px+RW+4&&ball.py>b.py-4&&ball.py<b.py+RH+4){b.hit=true;ball.vy=-ball.vy;sc+=10;document.getElementById('sc').textContent=sc;break}}
+if(bricks.every(b=>b.hit)){over('You win! Score '+sc);return}draw()}
+function draw(){x.fillStyle='#0f172a';x.fillRect(0,0,560,360);
+for(const b of bricks)if(!b.hit){x.fillStyle=b.col;x.fillRect(b.px,b.py,RW,RH)}
+x.fillStyle='#e8ecff';x.fillRect(paddle.px,344,paddle.w,10);
+x.beginPath();x.arc(ball.px,ball.py,7,0,7);x.fillStyle='#f43f5e';x.fill()}
+function over(m){clearInterval(tm);run=false;draw();x.fillStyle='#e8ecff';x.font='700 26px system-ui';x.textAlign='center';x.fillText(m,280,200);x.textAlign='left'}
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();paddle.px=Math.max(0,Math.min(460,(e.clientX-r.left)*560/r.width-paddle.w/2))});
+document.getElementById('st').onclick=()=>{reset();clearInterval(tm);run=true;tm=setInterval(step,16)};reset();draw()
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit Simulator</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Orbit Simulator</h1><p class="sub">كواكب بتلف حوالين الشمس بسرعات ومدارات مختلفة. ضيف كواكب وتحكم في الزمن.</p>
+<div class="row"><button id="ad">Add planet</button><label>Speed <input type="range" id="sp" min="1" max="30" value="10"></label><button id="cl">Clear trails</button></div>
+<canvas id="c" width="640" height="480" style="width:100%;background:#0b1020"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');const COLS=['#22d3ee','#f43f5e','#4ade80','#fbbf24','#a78bfa','#fb923c'];
+let P=[{r:90,v:.9,s:8,col:COLS[0],a:0},{r:150,v:.55,s:12,col:COLS[2],a:2},{r:210,v:.35,s:16,col:COLS[4],a:4}];
+document.getElementById('ad').onclick=()=>{if(P.length>=8)return;P.push({r:70+P.length*28,v:.3+Math.random(),s:6+Math.random()*12,col:COLS[P.length%COLS.length],a:Math.random()*6})};
+document.getElementById('cl').onclick=()=>{x.fillStyle='#0b1020';x.fillRect(0,0,640,480)};
+function step(){const sp=+document.getElementById('sp').value/300;
+x.fillStyle='rgba(11,16,32,.08)';x.fillRect(0,0,640,480);
+x.beginPath();x.arc(320,240,26,0,7);x.fillStyle='#fbbf24';x.fill();
+for(const p of P){p.a+=p.v*sp*3;const px=320+p.r*Math.cos(p.a),py=240+p.r*.72*Math.sin(p.a);
+x.beginPath();x.arc(px,py,p.s,0,7);x.fillStyle=p.col;x.fill()}
+requestAnimationFrame(step)}step()
+</script></body></html>

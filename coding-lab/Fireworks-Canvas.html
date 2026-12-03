@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fireworks Canvas</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Fireworks Canvas</h1><p class="sub">دوس في أي مكان في السما وهيطلع صاروخ ويفرقع ألعاب نارية. لوحدها كمان كل شوية.</p>
+<p class="sub">اضغط في أي حتة على الشاشة</p><canvas id="c" width="700" height="440" style="width:100%;background:#05070f;cursor:crosshair"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let R=[],P=[];
+const COLS=['#22d3ee','#f43f5e','#4ade80','#fbbf24','#a78bfa','#fb923c','#f472b6'];
+function launch(tx,ty){R.push({px:tx+((Math.random()*60)-30),py:440,tx:tx,ty:ty,v:-(7+Math.random()*3),col:COLS[Math.floor(Math.random()*COLS.length)]})}
+function boom(r){for(let i=0;i<70;i++){const a=Math.random()*6.283,v=1+Math.random()*4.5;P.push({px:r.px,py:r.py,vx:v*Math.cos(a),vy:v*Math.sin(a),life:1,col:r.col})}}
+c.onclick=e=>{const b=c.getBoundingClientRect();launch((e.clientX-b.left)*700/b.width,(e.clientY-b.top)*440/b.height)};
+setInterval(()=>{if(R.length<3&&Math.random()<.5)launch(80+Math.random()*540,70+Math.random()*180)},1600);
+function step(){x.fillStyle='rgba(5,7,15,.22)';x.fillRect(0,0,700,440);
+R=R.filter(r=>{r.py+=r.v;if(r.py<=r.ty){boom(r);return false}
+x.beginPath();x.arc(r.px,r.py,3,0,7);x.fillStyle=r.col;x.fill();return true});
+P=P.filter(p=>{p.px+=p.vx;p.py+=p.vy;p.vy+=.05;p.vx*=.985;p.life-=.014;if(p.life<=0)return false;
+x.globalAlpha=Math.max(0,p.life);x.beginPath();x.arc(p.px,p.py,2.2,0,7);x.fillStyle=p.col;x.fill();x.globalAlpha=1;return true});
+requestAnimationFrame(step)}step()
+</script></body></html>

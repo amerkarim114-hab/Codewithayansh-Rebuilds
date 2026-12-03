@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minesweeper Classic</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#g{display:grid;grid-template-columns:repeat(9,38px);gap:3px;margin:14px 0}.cl{width:38px;height:38px;font:800 16px system-ui;border-radius:8px;padding:0;background:#c7d2fe}.cl.open{background:#f1f5f9}.cl.mine{background:#fecaca;color:#991b1b}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Minesweeper Classic</h1><p class="sub">مينسويبر 9 في 9 بعشر ألغام. دوس شمال لتكشف ويمين (أو ضغطة مطولة) لتحط علم.</p>
+<div class="row"><b>Mines <span id="mn">10</span></b><b id="st"></b><button id="nw">New game</button></div><div id="g"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const N=9,MN=10;let B,rev,flg,over;const g=document.getElementById('g');
+function start(){B=Array.from({length:N*N},()=>({m:0,n:0}));rev=new Set();flg=new Set();over=false;document.getElementById('st').textContent='';document.getElementById('mn').textContent=MN;
+let placed=0;while(placed<MN){const i=Math.floor(Math.random()*N*N);if(!B[i].m){B[i].m=1;placed++}}
+for(let i=0;i<N*N;i++){if(B[i].m)continue;const r=Math.floor(i/N),c2=i%N;let n=0;
+for(let dr=-1;dr<2;dr++)for(let dc=-1;dc<2;dc++){const nr=r+dr,nc=c2+dc;if(nr>=0&&nc>=0&&nr<N&&nc<N&&B[nr*N+nc].m)n++}B[i].n=n}draw()}
+function reveal(i){if(rev.has(i)||flg.has(i))return;rev.add(i);if(B[i].n===0&&!B[i].m){const r=Math.floor(i/N),c2=i%N;
+for(let dr=-1;dr<2;dr++)for(let dc=-1;dc<2;dc++){const nr=r+dr,nc=c2+dc;if(nr>=0&&nc>=0&&nr<N&&nc<N)reveal(nr*N+nc)}}}
+function draw(){g.innerHTML='';for(let i=0;i<N*N;i++){const b=document.createElement('button');b.className='cl';const cols=['','#2563eb','#16a34a','#dc2626','#7c3aed','#b45309','#0891b2','#111','#666'];
+if(rev.has(i)){b.classList.add('open');if(B[i].m){b.textContent='X';b.classList.add('mine')}else if(B[i].n){b.textContent=B[i].n;b.style.color=cols[B[i].n]}}
+else if(flg.has(i))b.textContent='F';
+b.onclick=()=>{if(over)return;if(flg.has(i))return;reveal(i);
+if(B[i].m){over=true;document.getElementById('st').textContent='Boom, game over';B.forEach((c3,j)=>{if(c3.m)rev.add(j)})}
+else if(rev.size===N*N-MN){over=true;document.getElementById('st').textContent='You win'}draw()};
+b.oncontextmenu=e=>{e.preventDefault();if(over||rev.has(i))return;if(flg.has(i))flg.delete(i);else if(flg.size<MN)flg.add(i);document.getElementById('mn').textContent=MN-flg.size;draw()};
+g.appendChild(b)}}
+document.getElementById('nw').onclick=start;start()
+</script></body></html>

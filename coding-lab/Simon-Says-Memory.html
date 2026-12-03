@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simon Says Memory</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#g{display:grid;grid-template-columns:repeat(2,130px);gap:10px;margin:14px 0}.pd2{width:130px;height:110px;border-radius:16px;padding:0;opacity:.45}.pd2.on{opacity:1;transform:scale(.96)}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Simon Says Memory</h1><p class="sub">الألوان بتضي بنغمات بترتيب، وانت تكرر نفس الترتيب. كل مرحلة بتزود خطوة.</p>
+<div class="row"><b>Level <span id="lv">-</span></b><b>Best <span id="bs">0</span></b><button id="st">Start</button></div>
+<div id="g"><button class="pd2" style="background:#ef4444" data-i="0"></button><button class="pd2" style="background:#22c55e" data-i="1"></button><button class="pd2" style="background:#3b82f6" data-i="2"></button><button class="pd2" style="background:#eab308" data-i="3"></button></div>
+<p id="m" style="min-height:26px;font-weight:700"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+let seq=[],pos=0,accept=false;const F=[261,329,392,523];let ac;
+document.getElementById('bs').textContent=localStorage.simon||0;
+function tone(i){ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g2=ac.createGain();o.frequency.value=F[i];o.connect(g2);g2.connect(ac.destination);const t=ac.currentTime;g2.gain.setValueAtTime(.3,t);g2.gain.setValueAtTime(0,t+.35);o.start(t);o.stop(t+.36)}
+function flash(i){const b=document.querySelectorAll('.pd2')[i];b.classList.add('on');tone(i);setTimeout(()=>b.classList.remove('on'),320)}
+async function show(){accept=false;document.getElementById('m').textContent='Watch';for(const i of seq){await new Promise(r=>setTimeout(r,520));flash(i)}await new Promise(r=>setTimeout(r,520));accept=true;pos=0;document.getElementById('m').textContent='Your turn'}
+document.getElementById('st').onclick=()=>{seq=[Math.floor(Math.random()*4)];document.getElementById('lv').textContent=1;show()};
+document.querySelectorAll('.pd2').forEach(b=>b.onclick=()=>{if(!accept)return;const i=+b.dataset.i;flash(i);
+if(i===seq[pos]){pos++;if(pos===seq.length){accept=false;const lv=seq.length;if(lv>+(localStorage.simon||0)){localStorage.simon=lv;document.getElementById('bs').textContent=lv}
+setTimeout(()=>{seq.push(Math.floor(Math.random()*4));document.getElementById('lv').textContent=seq.length;show()},800)}}
+else{accept=false;document.getElementById('m').textContent='Wrong. Reached level '+seq.length+'. Press Start'}})
+</script></body></html>

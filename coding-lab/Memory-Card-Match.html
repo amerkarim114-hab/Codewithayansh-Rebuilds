@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Memory Card Match</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#g{display:grid;grid-template-columns:repeat(4,76px);gap:8px;margin:14px 0}.cd2{width:76px;height:76px;font:800 26px system-ui;border-radius:12px;padding:0;background:#c7d2fe}.cd2.open{background:#fff}.cd2.done{background:#86efac;pointer-events:none}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Memory Card Match</h1><p class="sub">اقلب الكروت وطابق الأزواج المتشابهة في أقل عدد محاولات. 8 أزواج.</p>
+<div class="row"><b>Moves <span id="mv">0</span></b><b>Pairs <span id="pr">0</span>/8</b><button id="rs">Restart</button></div><div id="g"></div><p id="wn" style="font-size:22px;font-weight:800"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+let first=null,lock=false,pairs=0,mv=0;const g=document.getElementById('g');
+function start(){pairs=0;mv=0;first=null;document.getElementById('mv').textContent=0;document.getElementById('pr').textContent=0;document.getElementById('wn').textContent='';g.innerHTML='';
+const L='ABCDEFGH'.split('');const deck=L.concat(L).sort(()=>Math.random()-.5);
+deck.forEach(ch=>{const b=document.createElement('button');b.className='cd2';b.dataset.v=ch;b.textContent='?';b.onclick=()=>flip(b);g.appendChild(b)})}
+function flip(b){if(lock||b.classList.contains('open')||b.classList.contains('done'))return;
+b.classList.add('open');b.textContent=b.dataset.v;
+if(!first){first=b;return}
+mv++;document.getElementById('mv').textContent=mv;
+if(first.dataset.v===b.dataset.v){first.classList.add('done');b.classList.add('done');first=null;pairs++;document.getElementById('pr').textContent=pairs;
+if(pairs===8)document.getElementById('wn').textContent='مبروك! خلصتها في '+mv+' محاولة'}
+else{lock=true;const f=first;first=null;setTimeout(()=>{f.classList.remove('open');f.textContent='?';b.classList.remove('open');b.textContent='?';lock=false},650)}}
+document.getElementById('rs').onclick=start;start()
+</script></body></html>

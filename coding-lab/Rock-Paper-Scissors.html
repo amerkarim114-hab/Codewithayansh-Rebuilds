@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rock Paper Scissors</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Rock Paper Scissors</h1><p class="sub">حجر ورقة مقص ضد الكمبيوتر، مع سكور وسجل الجولات.</p>
+<div class="row"><button class="ch" data-v="Rock">Rock</button><button class="ch" data-v="Paper">Paper</button><button class="ch" data-v="Scissors">Scissors</button></div>
+<p id="m" style="font-size:20px;font-weight:700;min-height:28px"></p>
+<div class="row"><b>You <span id="y">0</span></b><b>Computer <span id="pc">0</span></b><b>Draws <span id="dr">0</span></b></div>
+<ol id="h" style="line-height:1.8;padding-left:22px"></ol>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+let y=0,pc=0,dr=0;const M=document.getElementById('m'),H=document.getElementById('h');const C=['Rock','Paper','Scissors'];
+document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{const u=b.dataset.v,cmp=C[Math.floor(Math.random()*3)];let r;
+if(u===cmp){r='Draw';dr++}else if((u==='Rock'&&cmp==='Scissors')||(u==='Paper'&&cmp==='Rock')||(u==='Scissors'&&cmp==='Paper')){r='You win';y++}else{r='Computer wins';pc++}
+M.textContent=u+' vs '+cmp+' - '+r;document.getElementById('y').textContent=y;document.getElementById('pc').textContent=pc;document.getElementById('dr').textContent=dr;
+const li=document.createElement('li');li.textContent=u+' / '+cmp+' - '+r;H.prepend(li);if(H.children.length>8)H.lastChild.remove()})
+</script></body></html>

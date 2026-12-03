@@ -3,3 +3,8 @@
 .paint .bar .stat{background:#fff;color:#222;border-color:#bbb}
 .paint canvas{border-radius:0;background:#f1f1ee;border-color:#c8c8c8;touch-action:none;cursor:crosshair}
 .cap{margin:8px 0;padding:6px 14px;background:#fff;color:#111;border-radius:8px;display:inline-block;font-weight:800}
+
+.frm{background:#000;padding:18px 0;text-align:center;border-radius:0 0 10px 10px}
+.frm canvas{border-radius:0}
+.lb{display:inline-block;background:#fff;color:#000;font-weight:900;font-size:1.05rem;padding:3px 14px;transform:skewX(-8deg);margin:10px 0;direction:ltr}
+.lb.top{background:#fff}

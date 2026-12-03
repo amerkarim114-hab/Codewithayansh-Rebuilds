@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trivia Quiz App</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Trivia Quiz App</h1><p class="sub">اختبار معلومات عامة: 10 أسئلة اختيار من متعدد، وشوف نتيجتك في الآخر.</p>
+<p id="q" style="font:800 24px system-ui;min-height:36px"></p><div id="an"></div>
+<p id="m" style="font-size:19px;font-weight:700;min-height:26px"></p>
+<div class="row"><button id="nx" style="display:none">Next</button><button id="rs">Restart</button><b id="sc"></b></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const QS=[['عاصمة اليابان؟',['طوكيو','بكين','سول','بانكوك'],0],
+['أكبر كوكب في المجموعة الشمسية؟',['المريخ','المشتري','زحل','الأرض'],1],
+['عدد أيام السنة الكبيسة؟',['364','365','366','367'],2],
+['لغة تصميم صفحات الويب؟',['HTML','بايثون','SQL','سي'],0],
+['أطول نهر في العالم؟',['الأمازون','النيل','الدانوب','الكونغو'],1],
+['سنة أول كأس عالم؟',['1920','1930','1934','1950'],1],
+['عدد قارات العالم؟',['5','6','7','8'],2],
+['أصغر دولة في العالم؟',['موناكو','الفاتيكان','مالطا','قطر'],1],
+['العنصر رمزه O؟',['ذهب','أكسجين','حديد','فضة'],1],
+['كم لاعب في فريق الكورة؟',['9','10','11','12'],2]];
+let i=0,sc=0,lock=false;
+function ask(){lock=false;document.getElementById('m').textContent='';document.getElementById('nx').style.display='none';
+document.getElementById('sc').textContent='Question '+(i+1)+'/10';
+const[q,opts,a]=QS[i];document.getElementById('q').textContent=q;const an=document.getElementById('an');an.innerHTML='';
+opts.forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;b.style.cssText='display:block;width:100%;max-width:420px;margin:6px 0;text-align:left;padding:12px 16px';
+b.onclick=()=>{if(lock)return;lock=true;if(j===a){sc++;b.style.background='#16a34a';document.getElementById('m').textContent='صح'}
+else{b.style.background='#dc2626';an.children[a].style.background='#16a34a';document.getElementById('m').textContent='غلط'}
+if(i===9)document.getElementById('m').textContent+=' - انتهى! نتيجتك '+sc+'/10';else document.getElementById('nx').style.display=''};
+an.appendChild(b)})}
+document.getElementById('nx').onclick=()=>{i++;ask()};
+document.getElementById('rs').onclick=()=>{i=0;sc=0;ask()};ask()
+</script></body></html>

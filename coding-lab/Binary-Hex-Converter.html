@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Binary Hex Converter</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Binary Hex Converter</h1><p class="sub">حوّل الأرقام بين العشري والثنائي والثماني والهكسا في الاتجاهين، لحظي.</p>
+<div class="row"><label>Decimal <input id="d" value="2026" style="flex:1;font-family:ui-monospace,monospace"></label></div>
+<div class="row"><label>Binary <input id="b" style="flex:1;font-family:ui-monospace,monospace"></label></div>
+<div class="row"><label>Octal <input id="o" style="flex:1;font-family:ui-monospace,monospace"></label></div>
+<div class="row"><label>Hex <input id="h" style="flex:1;font-family:ui-monospace,monospace"></label></div>
+<p id="m" class="sub"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const D=document.getElementById('d'),B=document.getElementById('b'),O=document.getElementById('o'),H=document.getElementById('h'),M=document.getElementById('m');
+function set(n,from){M.textContent='';if(isNaN(n)||n<0||!Number.isInteger(n)){M.textContent='رقم صحيح موجب بس';return}
+if(from!=='d')D.value=n;if(from!=='b')B.value=n.toString(2);if(from!=='o')O.value=n.toString(8);if(from!=='h')H.value=n.toString(16).toUpperCase()}
+D.oninput=()=>set(parseInt(D.value,10),'d');B.oninput=()=>set(parseInt(B.value,2),'b');
+O.oninput=()=>set(parseInt(O.value,8),'o');H.oninput=()=>set(parseInt(H.value,16),'h');set(2026,'d')
+</script></body></html>

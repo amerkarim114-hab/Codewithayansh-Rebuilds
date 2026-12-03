@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Random Picker Wheel</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Random Picker Wheel</h1><p class="sub">عجلة الحظ: اكتب الاختيارات ولف العجلة وهيختار لك واحد.</p>
+<textarea id="i" rows="5" style="width:100%">بيتزا
+كشري
+شاورما
+فراخ
+سمك
+مكرونة</textarea>
+<div class="row"><button id="sp">Spin</button><b id="w" style="font-size:24px"></b></div>
+<canvas id="c" width="380" height="380" style="width:min(380px,100%);display:block;margin:0 auto"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let ang=0,spinning=false;
+const COLS=['#6366f1','#ec4899','#f59e0b','#22c55e','#0ea5e9','#a855f7','#ef4444','#14b8a6'];
+function items(){return document.getElementById('i').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function draw(){const it=items();x.clearRect(0,0,380,380);if(!it.length)return;const a=6.283/it.length;
+it.forEach((s,ix)=>{x.beginPath();x.moveTo(190,190);x.arc(190,190,175,ang+ix*a,ang+(ix+1)*a);x.closePath();
+x.fillStyle=COLS[ix%COLS.length];x.fill();x.save();x.translate(190,190);x.rotate(ang+ix*a+a/2);
+x.fillStyle='#fff';x.font='700 16px system-ui';x.textAlign='left';x.fillText(s,60,6);x.restore()});
+x.beginPath();x.moveTo(190,6);x.lineTo(178,30);x.lineTo(202,30);x.closePath();x.fillStyle='#1e1b4b';x.fill()}
+document.getElementById('i').oninput=draw;
+document.getElementById('sp').onclick=()=>{if(spinning)return;const it=items();if(!it.length)return;spinning=true;
+let v=.25+Math.random()*.2;document.getElementById('w').textContent='';
+const step=()=>{ang+=v;v*=.985;draw();if(v>.002)requestAnimationFrame(step);
+else{spinning=false;const a=6.283/it.length;const ix=Math.floor(((6.283-(ang%6.283))%6.283)/a)%it.length;
+document.getElementById('w').textContent='الاختيار: '+it[ix]}};step()};draw()
+</script></body></html>

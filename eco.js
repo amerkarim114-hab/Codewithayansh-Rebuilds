@@ -34,9 +34,15 @@ if(grid){get('eco/ecosystem.json').then(function(d){
 var dl=D.getElementById('dl-list');
 if(dl){get('downloads/releases.json').then(function(d){
   dl.textContent='';
-  d.releases.forEach(function(r){var c=el('article','card');c.appendChild(el('h3',null,'أندرويد '+r.version+(r.channel==='debug'?' (نسخة تجريبية)':'')));
-    c.appendChild(el('p',null,r.notes+' التاريخ: '+r.date+'. النسخة التجريبية موقّعة بمفتاح تجريبي ولسه متجربتش على موبايل حقيقي.'));
-    var w=el('div','rel');w.appendChild(link(r.url,'نزّل الـ APK','btn pri'));w.appendChild(el('code',null,'SHA-256: '+r.sha256));c.appendChild(w);dl.appendChild(c)});
+  d.releases.forEach(function(r){var c=el('article','card');
+    c.appendChild(el('h3',null,r.title||('أندرويد '+r.version+(r.channel==='debug'?' (نسخة تجريبية)':''))));
+    c.appendChild(el('p',null,r.notes));
+    var m='الإصدار '+r.version+' · '+r.date;if(r.size)m+=' · '+Math.round(r.size/1024)+' كيلوبايت';if(r.min_android)m+=' · أندرويد '+r.min_android+' وأحدث';
+    c.appendChild(el('p','eco-meta',m));
+    var w=el('div','rel');w.appendChild(link(r.url,'نزّل التطبيق (APK)','btn pri'));c.appendChild(w);
+    c.appendChild(el('code',null,'SHA-256: '+r.sha256));
+    dl.appendChild(c)});
+  if(d.releases.length&&d.how){var n=el('article','card');n.appendChild(el('h3',null,'طريقة التثبيت'));n.appendChild(el('p',null,d.how));dl.appendChild(n)}
 }).catch(function(){})}
 var up=D.getElementById('up-list');
 if(up){get('eco/updates.json').then(function(d){d.updates.forEach(function(u){var li=el('li');li.appendChild(el('time',null,u.date));li.appendChild(el('b',null,u.title));li.appendChild(el('p','eco-meta',u.detail));up.appendChild(li)})}).catch(function(){})}

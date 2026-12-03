@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPA Calculator</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>GPA Calculator</h1><p class="sub">حاسبة المعدل التراكمي: ضيف المواد والتقدير والساعات، وهيحسب الـGPA فورًا.</p>
+<div id="rows"></div><div class="row"><button id="ad">Add course</button><button id="rm">Remove last</button></div>
+<p id="r" style="font:800 34px system-ui;margin:8px 0"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const G={A:4,'A-':3.7,'B+':3.3,B:3,'B-':2.7,'C+':2.3,C:2,'D':1,F:0};const rows=document.getElementById('rows');
+function add(name,gr,cr){const d=document.createElement('div');d.className='row';
+d.innerHTML='<input value="'+(name||'')+'" placeholder="اسم المادة" style="flex:1;min-width:120px"><select>'+Object.keys(G).map(k=>'<option'+(k===gr?' selected':'')+'>'+k+'</option>').join('')+'</select><input type="number" value="'+(cr||3)+'" min="1" max="6" style="width:70px">';
+d.querySelectorAll('input,select').forEach(i=>i.oninput=calc);rows.appendChild(d)}
+function calc(){let pts=0,crs=0;rows.querySelectorAll('.row').forEach(d=>{const s=d.querySelector('select'),c2=d.querySelectorAll('input')[1];
+const cr=+c2.value||0;pts+=G[s.value]*cr;crs+=cr});
+document.getElementById('r').textContent=crs?'GPA: '+(pts/crs).toFixed(2)+'  ('+crs+' credits)':'Add courses'}
+document.getElementById('ad').onclick=()=>{add('Course '+(rows.children.length+1),'B',3);calc()};
+document.getElementById('rm').onclick=()=>{if(rows.children.length)rows.lastChild.remove();calc()};
+add('Math','A',3);add('Programming','A-',4);add('Physics','B+',3);calc()
+</script></body></html>

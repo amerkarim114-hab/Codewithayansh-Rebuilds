@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zakat Calculator</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Zakat Calculator</h1><p class="sub">حاسبة الزكاة: حط فلوسك وذهبك وديونك، وهيحسب الزكاة 2.5% لو عدت النصاب.</p>
+<div class="row"><label>كاش ومدخرات <input type="number" id="c1" value="100000" style="width:120px"></label><label>قيمة ذهب <input type="number" id="g1" value="0" style="width:110px"></label></div>
+<div class="row"><label>فضة/استثمارات <input type="number" id="s1" value="0" style="width:110px"></label><label>ديون عليك <input type="number" id="d1" value="0" style="width:110px"></label></div>
+<div class="row"><label>النصاب <input type="number" id="ns" value="350000" style="width:120px"></label><span class="sub">(قيمة 85 جرام ذهب، عدّلها حسب السعر)</span></div>
+<p id="r" style="font:800 30px system-ui;margin:8px 0"></p><p id="d2" class="sub" style="font-size:17px"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+function run(){const g=id=>+document.getElementById(id).value||0;
+const tot=g('c1')+g('g1')+g('s1')-g('d1'),ns=g('ns');const R=document.getElementById('r');
+if(tot<=0){R.textContent='';return}
+if(tot>=ns){R.textContent='الزكاة: '+(tot*.025).toFixed(0);R.style.color='#16a34a';
+document.getElementById('d2').textContent='الوعاء الزكوي '+tot.toFixed(0)+' أكبر من النصاب '+ns+', فتدفع 2.5%'}
+else{R.textContent='مفيش زكاة عليك';R.style.color='#b45309';
+document.getElementById('d2').textContent='الوعاء الزكوي '+tot.toFixed(0)+' أقل من النصاب '+ns}}
+document.querySelectorAll('input').forEach(i=>i.oninput=run);run()
+</script></body></html>

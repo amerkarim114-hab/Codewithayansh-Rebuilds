@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drum Pad</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Drum Pad</h1><p class="sub">درام باد: 9 بادات بأصوات متولدة من الكود نفسه. دوس أو استخدم أرقام الكيبورد.</p>
+<div id="pd" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const PADS=[['Kick',60,'1'],['Snare',180,'2'],['Hat',900,'3'],['Clap',420,'4'],['Tom',120,'5'],['Rim',1500,'6'],['Cowbell',540,'7'],['Shaker',2200,'8'],['Boom',45,'9']];
+let ac=null;
+function hit(i){ac=ac||new (window.AudioContext||window.webkitAudioContext)();const[nm,f]=PADS[i];const t=ac.currentTime;
+const g=ac.createGain();g.connect(ac.destination);
+if(nm==='Snare'||nm==='Clap'||nm==='Hat'||nm==='Shaker'){
+const len=ac.sampleRate*(nm==='Hat'?.06:nm==='Shaker'?.08:.18);const buf=ac.createBuffer(1,len,ac.sampleRate);
+const d=buf.getChannelData(0);for(let k=0;k<len;k++)d[k]=Math.random()*2-1;
+const src=ac.createBufferSource();src.buffer=buf;const bp=ac.createBiquadFilter();bp.type='highpass';bp.frequency.value=f;
+src.connect(bp);bp.connect(g);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);src.start(t);return}
+const o=ac.createOscillator();o.type=nm==='Cowbell'?'square':'sine';o.frequency.setValueAtTime(f,t);
+o.frequency.exponentialRampToValueAtTime(Math.max(30,f*.4),t+.25);o.connect(g);
+g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32);
+const btns=document.querySelectorAll('#pd button');const b=btns[i];if(b){b.style.background='#4f46e5';setTimeout(()=>b.style.background='#1e1b4b',110)}}
+const pd=document.getElementById('pd');
+PADS.forEach(([nm,f,key],i)=>{const b=document.createElement('button');
+b.style.cssText='height:90px;border-radius:14px;background:#1e1b4b;color:#fff;font:700 15px system-ui;border:0;cursor:pointer';
+b.innerHTML=nm+'<br><span style="opacity:.6;font-size:12px">key '+key+'</span>';b.onclick=()=>hit(i);pd.appendChild(b)});
+addEventListener('keydown',e=>{const i=PADS.findIndex(p=>p[2]===e.key);if(i>=0)hit(i)})
+</script></body></html>

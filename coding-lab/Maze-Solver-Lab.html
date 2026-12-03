@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maze Solver Lab</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Maze Solver Lab</h1><p class="sub">ولّد متاهة عشوائية بحجم تختاره، وشوف الحل بيتولد بنفسه كمان.</p>
+<div class="row"><label>Size <input type="range" id="sz" min="6" max="30" value="15"></label><b id="sv">15</b><button id="go">New maze</button><button id="sol">Show solution</button></div>
+<canvas id="c" width="560" height="560" style="width:min(560px,100%);background:#fff;border-radius:12px"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const C=document.getElementById('c'),X=C.getContext('2d');let G=[],n=15,showSol=false;
+function gen(){n=+document.getElementById('sz').value;document.getElementById('sv').textContent=n;
+G=Array.from({length:n},()=>Array.from({length:n},()=>({t:1,r:1,b:1,l:1,v:false})));
+const st=[[0,0]];G[0][0].v=true;
+while(st.length){const[cy,cx]=st[st.length-1];const ns=[];
+const dirs=[[-1,0,'t','b'],[1,0,'b','t'],[0,-1,'l','r'],[0,1,'r','l']];
+for(const[dy,dx,a,b]of dirs){const ny=cy+dy,nx=cx+dx;if(ny>=0&&nx>=0&&ny<n&&nx<n&&!G[ny][nx].v)ns.push([ny,nx,a,b])}
+if(!ns.length){st.pop();continue}const[ny,nx,a,b]=ns[Math.floor(Math.random()*ns.length)];
+G[cy][cx][a]=0;G[ny][nx][b]=0;G[ny][nx].v=true;st.push([ny,nx])}
+paint()}
+function path(){const prev={};const q=[[0,0]];prev['0,0']=null;
+while(q.length){const[y,x]=q.shift();if(y===n-1&&x===n-1)break;
+const cell=G[y][x];const mv=[[!cell.t,-1,0],[!cell.b,1,0],[!cell.l,0,-1],[!cell.r,0,1]];
+for(const[ok,dy,dx]of mv){if(!ok)continue;const ny=y+dy,nx=x+dx;const k=ny+','+nx;
+if(prev[k]===undefined){prev[k]=y+','+x;q.push([ny,nx])}}}
+const out=[];let k=(n-1)+','+(n-1);
+while(k){const[a,b]=k.split(',').map(Number);out.push([a,b]);k=prev[k]}
+return out.reverse()}
+function paint(){const s=560/n;X.clearRect(0,0,560,560);X.fillStyle='#fff';X.fillRect(0,0,560,560);
+if(showSol){const p=path();X.strokeStyle='#a5b4fc';X.lineWidth=Math.max(3,s*.35);X.beginPath();
+p.forEach(([y,x],i)=>{const px=x*s+s/2,py=y*s+s/2;if(i)X.lineTo(px,py);else X.moveTo(px,py)});X.stroke()}
+X.strokeStyle='#1e1b4b';X.lineWidth=Math.max(1.5,s*.12);X.beginPath();
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){const c=G[y][x],px=x*s,py=y*s;
+if(c.t){X.moveTo(px,py);X.lineTo(px+s,py)}if(c.l){X.moveTo(px,py);X.lineTo(px,py+s)}
+if(y===n-1&&c.b){X.moveTo(px,py+s);X.lineTo(px+s,py+s)}if(x===n-1&&c.r){X.moveTo(px+s,py);X.lineTo(px+s,py+s)}}
+X.stroke();X.fillStyle='#16a34a';X.fillRect(0,0,s*.35,s*.35);
+X.fillStyle='#dc2626';X.fillRect(560-s*.35,560-s*.35,s*.35,s*.35)}
+document.getElementById('go').onclick=gen;
+document.getElementById('sz').oninput=()=>{showSol=false;gen()};
+document.getElementById('sol').onclick=()=>{showSol=!showSol;paint()};gen()
+</script></body></html>

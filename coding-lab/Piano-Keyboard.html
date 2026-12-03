@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piano Keyboard</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#kb{user-select:none}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Piano Keyboard</h1><p class="sub">بيانو ويب: دوس على المفاتيح أو استخدم الكيبورد، بيشتغل بـWeb Audio من غير أي ملفات صوت.</p>
+<div id="kb" style="position:relative;height:200px;margin:10px 0"></div>
+<p class="sub">استخدم أزرار الكيبورد: A S D F G H J للبيض، و W E T Y U للسوداء.</p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const NOTES=[['C',261.63,'w'],['D',293.66,'e'],['E',329.63,''],['F',349.23,'t'],['G',392,'y'],['A',440,'u'],['B',493.88,'']];
+let ac=null;
+function play(freq){ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=freq;
+o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,ac.currentTime);
+g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.9);
+o.start();o.stop(ac.currentTime+1)}
+const kb=document.getElementById('kb');const W=100/7;
+NOTES.forEach(([n,f],i)=>{const d=document.createElement('button');d.className='wk';
+d.style.cssText='position:absolute;left:'+(i*W)+'%;width:'+W+'%;height:100%;border:1px solid #333;border-radius:0 0 8px 8px;background:#fff;font-weight:700;padding-bottom:8px;display:flex;align-items:flex-end;justify-content:center';
+d.textContent=n;d.onclick=()=>play(f);kb.appendChild(d)});
+NOTES.forEach(([n,f,k],i)=>{if(!k)return;const b=document.createElement('button');b.className='bk';
+b.style.cssText='position:absolute;left:'+((i+1)*W-3.5)+'%;width:7%;height:60%;top:0;border:0;border-radius:0 0 6px 6px;background:#1e1b4b;z-index:2;padding:0';
+b.onclick=()=>play(f);kb.appendChild(b)});
+addEventListener('keydown',e=>{const key=e.key.toLowerCase();const map={a:0,s:1,d:2,f:3,g:4,h:5,j:6};
+if(key in map)play(NOTES[map[key]][1]);const bl={w:0,e:1,t:3,y:4,u:5};if(key in bl)play(NOTES[bl[key]][1])})
+</script></body></html>

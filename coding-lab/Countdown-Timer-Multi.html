@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multi Countdown Timer</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Multi Countdown Timer</h1><p class="sub">تلات مؤقتات في نفس الوقت: لكل واحد دقايق لوحده، وبيبّي لما يخلص.</p>
+<div id="ts" class="row" style="align-items:flex-start"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const NAMES=['شاي','مذاكرة','تمرين'];const ts=document.getElementById('ts');
+NAMES.forEach((nm,ix)=>{const d=document.createElement('div');
+d.style.cssText='flex:1;min-width:160px;padding:14px;border-radius:14px;background:#fff;border:1px solid #8884;text-align:center';
+d.innerHTML='<b>'+nm+'</b><p class="tm2" style="font:800 34px ui-monospace,monospace;margin:8px 0">00:00</p>'+
+'<div class="row" style="justify-content:center"><input type="number" class="mn" value="'+(ix+1)*5+'" min="1" max="99" style="width:60px"><button class="st">Start</button><button class="rs">Reset</button></div>';
+ts.appendChild(d);
+let left=0,tm=null;const P=d.querySelector('.tm2'),MN=d.querySelector('.mn');
+const show=()=>{const m=Math.floor(left/60),s=left%60;P.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+P.style.color=left===0&&tm?'#dc2626':'#1e1b4b'};
+const beep=()=>{try{const ac=new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator();const g=ac.createGain();
+o.connect(g);g.connect(ac.destination);o.frequency.value=880;o.start();g.gain.setValueAtTime(.25,ac.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.7);o.stop(ac.currentTime+.7)}catch(e){}};
+d.querySelector('.st').onclick=e=>{if(tm){clearInterval(tm);tm=null;e.target.textContent='Start';return}
+left=(+MN.value||1)*60;e.target.textContent='Pause';
+tm=setInterval(()=>{left--;if(left<=0){clearInterval(tm);tm=null;left=0;beep();e.target.textContent='Start'}show()},1000);show()};
+d.querySelector('.rs').onclick=()=>{clearInterval(tm);tm=null;left=0;d.querySelector('.st').textContent='Start';show()};
+left=0;show()})
+</script></body></html>

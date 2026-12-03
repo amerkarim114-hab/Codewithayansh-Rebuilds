@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diff Text Checker</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Diff Text Checker</h1><p class="sub">قارن نصين سطر بسطر وشوف اللي اتضاف واللي اتشال بلون مختلف.</p>
+<div class="row" style="align-items:stretch;gap:12px"><textarea id="a" rows="8" style="flex:1">const name = "Amer";
+const age = 24;
+console.log(name);</textarea>
+<textarea id="b" rows="8" style="flex:1">const name = "Amer Karim";
+const age = 24;
+const city = "Cairo";
+console.log(name);</textarea></div>
+<div class="row"><button id="go">Compare</button><b id="sm"></b></div>
+<pre id="o" style="background:#fff;border:1px solid #8884;border-radius:12px;padding:12px;font-size:14px;overflow:auto"></pre>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+function diff(a,b){const n=a.length,m=b.length;const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+const out=[];let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){out.push([' ',a[i]]);i++;j++}
+else if(dp[i+1][j]>=dp[i][j+1]){out.push(['-',a[i]]);i++}else{out.push(['+',b[j]]);j++}}
+while(i<n)out.push(['-',a[i++]]);while(j<m)out.push(['+',b[j++]]);return out}
+document.getElementById('go').onclick=()=>{const A=document.getElementById('a').value.split('\n'),B=document.getElementById('b').value.split('\n');
+const d=diff(A,B);let add=0,rem=0,html='';
+for(const[op,line]of d){if(op==='+'){add++;html+='<div style="background:#dcfce7;color:#166534">+ '+line.replace(/</g,'&lt;')+'</div>'}
+else if(op==='-'){rem++;html+='<div style="background:#fee2e2;color:#991b1b">- '+line.replace(/</g,'&lt;')+'</div>'}
+else html+='<div style="opacity:.65">  '+line.replace(/</g,'&lt;')+'</div>'}
+document.getElementById('o').innerHTML=html;
+document.getElementById('sm').textContent='+'+add+' / -'+rem};
+document.getElementById('go').click()
+</script></body></html>

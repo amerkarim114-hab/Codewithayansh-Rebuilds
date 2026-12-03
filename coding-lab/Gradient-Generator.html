@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gradient Generator</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Gradient Generator</h1><p class="sub">اعمل تدرج لوني بأي زاوية، شوفه لايف، وانسخ CSS جاهز.</p>
+<div class="row"><label>Color 1 <input type="color" id="c1" value="#6366f1"></label><label>Color 2 <input type="color" id="c2" value="#ec4899"></label>
+<label>Angle <input type="range" id="a" min="0" max="360" value="135"></label><b id="av">135</b></div>
+<div class="row"><select id="tp"><option>linear</option><option>radial</option></select><button id="cp">Copy CSS</button></div>
+<div id="pv" style="height:220px;border-radius:16px;margin:12px 0"></div>
+<pre id="cd" style="background:#fff;border:1px solid #8884;border-radius:12px;padding:12px;font-size:14px"></pre>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+function run(){const c1=document.getElementById('c1').value,c2=document.getElementById('c2').value;
+const a=document.getElementById('a').value,tp=document.getElementById('tp').value;
+document.getElementById('av').textContent=a;
+const css=tp==='linear'?'linear-gradient('+a+'deg, '+c1+', '+c2+')':'radial-gradient(circle, '+c1+', '+c2+')';
+document.getElementById('pv').style.background=css;
+document.getElementById('cd').textContent='background: '+css+';'}
+document.querySelectorAll('input,select').forEach(i=>i.oninput=run);
+document.getElementById('cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('cd').textContent)};run()
+</script></body></html>

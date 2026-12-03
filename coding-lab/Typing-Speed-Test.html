@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typing Speed Test</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Typing Speed Test</h1><p class="sub">اختبر سرعتك في الكتابة: نصوص إنجليزي، وحساب WPM والدقة في آخر النص.</p>
+<p id="tx" style="font:600 19px ui-monospace,monospace;line-height:1.8;background:#fff;border:1px solid #8884;border-radius:12px;padding:14px"></p>
+<textarea id="i" rows="4" style="width:100%;font-family:ui-monospace,monospace" placeholder="ابدأ الكتابة هنا..."></textarea>
+<div class="row"><b id="tm">0.0s</b><b id="w">WPM 0</b><b id="ac">100%</b><button id="rs">Restart</button></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const TEXT='The quick brown fox jumps over the lazy dog while the programmer writes clean code and tests it before shipping to the world.';
+const I=document.getElementById('i'),TX=document.getElementById('tx');
+let t0=null,tm=null;
+function paint(){const typed=I.value;let h='';
+for(let i=0;i<TEXT.length;i++){const c=TEXT[i]===' '?'&nbsp;':TEXT[i];
+if(i<typed.length)h+='<span style="background:'+(typed[i]===TEXT[i]?'#dcfce7':'#fee2e2')+';color:'+(typed[i]===TEXT[i]?'#166534':'#991b1b')+'">'+c+'</span>';
+else h+='<span style="opacity:.55">'+c+'</span>'}
+TX.innerHTML=h}
+function tick(){const secs=(Date.now()-t0)/1000;document.getElementById('tm').textContent=secs.toFixed(1)+'s';
+const words=I.value.trim().split(/\s+/).filter(Boolean).length;
+document.getElementById('w').textContent='WPM '+(secs<0.6?0:Math.round(words/(secs/60)||0));
+let ok=0;for(let i=0;i<Math.min(I.value.length,TEXT.length);i++)if(I.value[i]===TEXT[i])ok++;
+document.getElementById('ac').textContent=Math.round(ok/Math.max(1,I.value.length)*100)+'%';
+if(I.value.length>=TEXT.length){clearInterval(tm);tm=null}}
+I.oninput=()=>{if(!t0){t0=Date.now();tm=setInterval(tick,100)}paint()};
+document.getElementById('rs').onclick=()=>{clearInterval(tm);tm=null;t0=null;I.value='';document.getElementById('tm').textContent='0.0s';
+document.getElementById('w').textContent='WPM 0';document.getElementById('ac').textContent='100%';paint()};paint()
+</script></body></html>

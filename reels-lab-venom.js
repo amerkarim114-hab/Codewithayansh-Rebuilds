@@ -1,38 +1,85 @@
 (function(){
 var st=document.getElementById('stage'),c=document.getElementById('cv'),g=c.getContext('2d'),b=document.getElementById('vb');
-var d,W,H;function size(){d=Math.min(devicePixelRatio||1,2);W=c.width=st.clientWidth*d;H=c.height=st.clientHeight*d}size();addEventListener('resize',size);
-var N=14,pts=[],mouse={x:-999,y:-999,in:false},reach=0,tip={x:0,y:0},tv={x:0,y:0},n=0;
-for(var i=0;i<N;i++)pts.push({x:0,y:0,px:0,py:0});
-function rect(){var r=b.getBoundingClientRect(),s=st.getBoundingClientRect();return {x:(r.left-s.left)*d,y:(r.top-s.top)*d,w:r.width*d,h:r.height*d}}
-function nearest(R,p){var cx=R.x+R.w/2,cy=R.y+R.h/2;var dx=p.x-cx,dy=p.y-cy;var k=Math.max(Math.abs(dx)/(R.w/2),Math.abs(dy)/(R.h/2),1e-6);return {x:cx+dx/k*0.97,y:cy+dy/k*0.97,dist:Math.hypot(dx,dy)-Math.hypot(dx/k,dy/k)}}
-function move(e){var s=st.getBoundingClientRect();var t=e.touches?e.touches[0]:e;mouse.x=(t.clientX-s.left)*d;mouse.y=(t.clientY-s.top)*d;mouse.in=true}
-st.addEventListener('pointermove',move);st.addEventListener('pointerdown',move);st.addEventListener('pointerleave',function(){mouse.in=false});
-st.addEventListener('touchmove',move,{passive:true});st.addEventListener('touchend',function(){mouse.in=false});
-document.getElementById('th').onclick=function(){st.classList.toggle('dark')};
-b.onclick=function(){n++;document.getElementById('cn').textContent=n;b.animate([{transform:'translate(-50%,-50%) scale(.9)'},{transform:'translate(-50%,-50%) scale(1.06)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:350})};
-var init=false,range=170*d;if(location.hash==='#test'){setTimeout(function(){var R=rect();mouse.x=R.x+R.w+110*d;mouse.y=R.y-50*d;mouse.in=true},100)}
-function frame(){var R=rect();g.clearRect(0,0,W,H);var base=nearest(R,mouse);
- var want=mouse.in&&base.dist<range?1:0;reach+=(want-reach)*(want?0.25:0.1);
- var target=mouse.in?mouse:{x:R.x+R.w/2,y:R.y+R.h/2};
- if(!init){tip.x=R.x+R.w/2;tip.y=R.y+R.h/2;init=true}
- // tip spring toward a point between base and cursor scaled by reach
- var tx=base.x+(target.x-base.x)*reach,ty=base.y+(target.y-base.y)*reach;
- tv.x+=(tx-tip.x)*0.22;tv.y+=(ty-tip.y)*0.22;tv.x*=0.62;tv.y*=0.62;tip.x+=tv.x;tip.y+=tv.y;
- // chain
- var ax=base.x,ay=base.y;
- pts[0].x=ax;pts[0].y=ay;pts[N-1].x=tip.x;pts[N-1].y=tip.y;
- for(var i=1;i<N-1;i++){var p=pts[i],f=i/(N-1);var vx=(p.x-p.px)*0.82,vy=(p.y-p.py)*0.82;p.px=p.x;p.py=p.y;
-  var gx=ax+(tip.x-ax)*f,gy=ay+(tip.y-ay)*f;vx+=(gx-p.x)*0.2;vy+=(gy-p.y)*0.2+0.08*d*f;p.x+=vx;p.y+=vy}
- if(reach>0.02){
-  var dark=st.classList.contains('dark');var thick=reach*(62*d);
-  g.strokeStyle='#0a0a0c';g.lineCap='round';g.lineJoin='round';var M=60,pq=null;
-  for(var j=0;j<=M;j++){var u=j/M*(N-1),i0=Math.floor(u),i1=Math.min(N-1,i0+1),f2=u-i0;var qx=pts[i0].x+(pts[i1].x-pts[i0].x)*f2,qy=pts[i0].y+(pts[i1].y-pts[i0].y)*f2;var f=j/M;
-   var r=thick*(0.5*Math.pow(1-f,1.2)+0.12)*(1+0.12*Math.sin(f*10+performance.now()/240));
-   if(pq){g.lineWidth=Math.max(2*d,r);g.beginPath();g.moveTo(pq[0],pq[1]);g.lineTo(qx,qy);g.stroke()}pq=[qx,qy]}
-  g.fillStyle='#0a0a0c';g.beginPath();g.arc(pq[0],pq[1],thick*0.14,0,7);g.fill();
+var d=1,W=0,H=0;
+function size(){d=Math.min(devicePixelRatio||1,2);W=c.width=Math.round(st.clientWidth*d);H=c.height=Math.round(st.clientHeight*d)}
+size();addEventListener('resize',size);
+function rect(){var r=b.getBoundingClientRect(),s=st.getBoundingClientRect();
+ return {x:(r.left-s.left)*d,y:(r.top-s.top)*d,w:r.width*d,h:r.height*d,cx:(r.left-s.left+r.width/2)*d,cy:(r.top-s.top+r.height/2)*d}}
+var mouse={x:0,y:0,in:false},reach=0;
+function move(e){var s=st.getBoundingClientRect();var t=e.touches?e.touches[0]:e;
+ mouse.x=(t.clientX-s.left)*d;mouse.y=(t.clientY-s.top)*d;mouse.in=true}
+st.addEventListener('pointermove',move);
+st.addEventListener('pointerdown',move);
+st.addEventListener('pointerleave',function(){mouse.in=false});
+st.addEventListener('touchend',function(){mouse.in=false});
+st.addEventListener('touchmove',move,{passive:true});
+
+// droplets that hang off the edge of the button and reach toward the pointer
+var N=5,dr=[];
+for(var i=0;i<N;i++)dr.push({x:0,y:0,vx:0,vy:0,px:0,py:0,
+ f:(i/(N-1)-0.5)*0.78,          // spread along the edge
+ len:10+Math.random()*20,       // how far it hangs out
+ r:3.6+Math.random()*2.8,
+ ph:Math.random()*6.28,
+ k:0.16+Math.random()*0.10,
+ first:true});
+var loose=[],lastSpawn=0;
+
+function edgePoint(R,ang){ // point on the pill's outline in direction ang
+ var a=Math.abs(Math.cos(ang)),bb=Math.abs(Math.sin(ang));
+ var rx=R.w/2,ry=R.h/2;
+ // superellipse-ish: use the ellipse of the pill body then clamp
+ var k=1/Math.sqrt((a/rx)*(a/rx)+(bb/ry)*(bb/ry));
+ return {x:R.cx+Math.cos(ang)*k,y:R.cy+Math.sin(ang)*k};
+}
+function frame(now){
+ var R=rect();
+ g.clearRect(0,0,W,H);
+ var tx=mouse.in?mouse.x:R.cx,ty=mouse.in?mouse.y:R.cy;
+ var dist=Math.hypot(tx-R.cx,ty-R.cy);
+ var want=window.__F||(mouse.in?Math.max(0,Math.min(1,(dist-R.w*0.5)/(R.w*0.30))):0);
+ reach+=(want-reach)*0.12;
+ var ang=Math.atan2(ty-R.cy,tx-R.cx);
+ // hang each droplet off the outline, near its own spread angle
+ for(var i=0;i<N;i++){
+  var q=dr[i];
+  var a2=ang+q.f*0.9;
+  var e=edgePoint(R,a2);
+  var wob=Math.sin(now/300+q.ph)*0.35+Math.sin(now/170+q.ph*2)*0.15;
+  var len=q.len*d*(0.25+1.05*reach)*(1+wob*0.5);
+  var gx=e.x+Math.cos(a2)*len, gy=e.y+Math.sin(a2)*len;
+  if(q.first){q.x=gx;q.y=gy;q.first=false}
+  q.vx+=(gx-q.x)*q.k; q.vy+=(gy-q.y)*q.k+0.35*d;
+  q.vx*=0.74; q.vy*=0.74; q.x+=q.vx; q.y+=q.vy;
+  q.ex=e.x; q.ey=e.y;
  }
- // button lean
- var dx=(mouse.x-(R.x+R.w/2))/W*14*reach,dy=(mouse.y-(R.y+R.h/2))/H*8*reach;b.style.marginLeft=(dx)+'px';b.style.marginTop=(dy)+'px';
- requestAnimationFrame(frame)}
+ // strands + droplets (goo)
+ g.fillStyle='#08080a'; g.strokeStyle='#08080a'; g.lineCap='round'; g.lineJoin='round';
+ for(var i=0;i<N;i++){
+  var q=dr[i];
+  var mx=(q.ex+q.x)/2+Math.sin(now/240+q.ph)*8*d, my=(q.ey+q.y)/2+Math.cos(now/210+q.ph)*8*d;
+  var w1=Math.max(2*d,q.r*d*1.5), w2=Math.max(1.6*d,q.r*d*0.85);
+  var steps=10;
+  for(var s2=0;s2<steps;s2++){
+   var u0=s2/steps,u1=(s2+1)/steps;
+   var x0=bez(q.ex,mx,q.x,u0),y0=bez(q.ey,my,q.y,u0),x1=bez(q.ex,mx,q.x,u1),y1=bez(q.ey,my,q.y,u1);
+   g.lineWidth=w1+(w2-w1)*u0;
+   g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+  }
+  g.beginPath();g.arc(q.x,q.y,q.r*d*(0.7+0.3*reach),0,7);g.fill();
+ }
+ // loose drops that break off
+ if(reach>0.25&&now-lastSpawn>260){lastSpawn=now;
+  var q=dr[Math.floor(Math.random()*N)];
+  loose.push({x:q.x,y:q.y,vx:(Math.random()-0.5)*1.6*d,vy:(Math.random()-0.5)*1.6*d-0.2*d,r:(1.6+Math.random()*2.6)*d,a:0.9});
+ }
+ for(var i=loose.length-1;i>=0;i--){var p=loose[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.05*d;p.vx*=0.99;p.vy*=0.99;p.a-=0.012;
+  if(p.a<=0){loose.splice(i,1);continue}
+  g.globalAlpha=Math.max(0,p.a);g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();g.globalAlpha=1}
+ requestAnimationFrame(frame);
+}
+function bez(a,b,c2,t){var u=1-t;return u*u*a+2*u*t*b+t*t*c2}
 requestAnimationFrame(frame);
+var hm=location.hash.match(/test=(-?[0-9]+),(-?[0-9]+)/);console.log("HASH",location.hash,hm);
+if(hm){setTimeout(function(){var R=rect();mouse.x=R.cx+(+hm[1])*d;mouse.y=R.cy+(+hm[2])*d;mouse.in=true;window.__F=1;var t=performance.now();for(var k2=0;k2<70;k2++){frame(t+k2*16)}},120)}
 })();

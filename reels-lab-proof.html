@@ -1,19 +1,15 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إثبات ١+١=٢ | Eng. Amer Karim</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><link rel="stylesheet" href="reels-lab-lab.css"><link rel="stylesheet" href="reels-lab-proof.css"></head><body>
-<main><h1>إثبات ١ + ١ = ٢</h1><p class="lead">ثلاث طرق مختلفة توصل لنفس النتيجة، والحسابات بتتعمل قدامك.</p>
+<main><h1>إثبات ١ + ١ = ٢</h1><p class="lead">الإثبات خطوة بخطوة زي الفيديو بالظبط.</p>
 <div class="reel" id="reel"><div id="rl" class="rl"></div><button id="rr" class="rbtn">إعادة التشغيل</button></div>
-<div class="card"><div class="ctl" id="tabs"><button data-t="a" class="on">١) بيانو</button><button data-t="b">٢) التكامل (جاما)</button><button data-t="c">٣) يولر</button></div></div>
-<div id="pa" class="card pane"><h2>إثبات بيانو: من التعريف</h2>
 <p>التعريفات: <span class="math">1 = S(0)</span> و <span class="math">2 = S(1)</span>، والجمع: <span class="math">a + 0 = a</span> و <span class="math">a + S(b) = S(a + b)</span>.</p>
 <div id="steps" class="math"></div><div class="ctl"><button id="nx" class="on">الخطوة اللي بعدها</button><button id="rp">من الأول</button><button id="au">تلقائي</button></div></div>
-<div id="pb" class="card pane" hidden><h2>إثبات بالتكامل: دالة جاما</h2>
 <p>الصفر عاملي <span class="math">0! = 1</span>، ومعاها <span class="math tx" data-tex="n! = \Gamma(n+1) = \int_0^\infty t^n e^{-t}\,dt"></span>.</p>
 <p class="math tx" data-tex="1 = 0! = \int_0^\infty e^{-t}dt \qquad 1 = 1! = \int_0^\infty t\,e^{-t}dt"></p>
 <p class="math tx" data-tex="1 + 1 = \int_0^\infty (1+t)e^{-t}dt = \int_0^\infty t^2 e^{-t}dt = 2! = 2"></p>
 <p>الخطوة الوسطى بالتكامل بالتجزئة: <span class="math tx" data-tex="\int t^2 e^{-t} = 2\int t\,e^{-t}"></span>. وده حساب رقمي حي (طريقة سيمبسون):</p>
 <div class="ctl"><label>الحد الأعلى b <input id="bb" type="range" min="5" max="40" value="30"></label><span class="stat">b = <b id="bv">30</b></span></div>
 <div id="num" class="math"></div></div>
-<div id="pc" class="card pane" hidden><h2>إثبات يولر</h2>
 <p><span class="math tx" data-tex="e^{ix} = 1 + \tfrac{ix}{1!} - \tfrac{x^2}{2!} - \tfrac{ix^3}{3!} + \cdots"></span> والطول بتاعها <span class="math tx" data-tex="|e^{ix}|^2 = \cos^2 x + \sin^2 x = 1"></span> لأي x. يعني <span class="math tx" data-tex="1 + 1 = 2\,|e^{ix}|^2"></span> ثابتة بتساوي 2.</p>
 <div class="ctl"><label>x <input id="xs" type="range" min="-6.28" max="6.28" step="0.01" value="1"></label><label>عدد حدود المتسلسلة <input id="ns" type="range" min="1" max="20" value="6"></label></div>
 <div id="eu" class="math"></div><canvas id="cv" style="max-width:340px"></canvas></div>

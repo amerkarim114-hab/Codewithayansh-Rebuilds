@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حلّال مسائل الفيزياء والرياضيات — ثالثة ثانوي | Eng. Amer Karim</title>
+<meta name="description" content="منصة حل مسائل لمنهج ثالثة ثانوي: تدخل المعطيات، تطلع القانون والتعويض والناتج بالوحدات، مع رسم بياني للناتج. فيزياء ورياضيات.">
+<meta name="theme-color" content="#0a1128">
+<style>
+:root{--bg:#0a1128;--bg2:#101a3a;--ink:#eaf0ff;--mut:#9fb0d8;--acc:#ff7a59;--acc2:#7fd6c2;--card:#131f45;--line:#24325f;--ok:#8ce99a;--warn:#ffd166;--bad:#ff8fa3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+body{overflow-x:hidden}
+a{color:var(--acc2);text-decoration:none}
+.top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;background:rgba(10,17,40,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);direction:ltr}
+.top .nm{font-weight:800;letter-spacing:.3px;font-size:.95rem}
+.top .nm b{color:var(--acc)}
+.top nav{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap;direction:rtl}
+.top nav a{padding:4px 10px;border-radius:99px;border:1px solid var(--line);font-size:.82rem;color:var(--mut)}
+.top nav a:hover{color:var(--ink);border-color:var(--acc)}
+main{max-width:900px;margin:0 auto;padding:20px 14px 54px}
+h1{font-size:clamp(1.35rem,5.4vw,2.2rem);line-height:1.35;margin-bottom:6px}
+h1 .eq{display:block;direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.56em;letter-spacing:-.2px;color:var(--acc2);margin-top:4px;font-weight:600}
+p.lead{color:var(--mut);margin-bottom:14px;font-size:.98rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+h2{font-size:1.12rem;margin:0 0 6px;color:var(--acc2)}
+.tabs{display:flex;gap:8px;margin:6px 0 10px}
+.tabs button{flex:1}
+button{font:inherit;cursor:pointer;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:8px 12px;font-size:.9rem;line-height:1.3}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);color:#1b0f0a;border-color:var(--acc);font-weight:700}
+button:active{transform:translateY(1px)}
+.picker{display:flex;flex-wrap:wrap;gap:7px}
+.picker button{font-size:.82rem;padding:6px 10px;border-radius:99px;color:var(--mut)}
+.picker button.on{color:#1b0f0a}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.f label{font-size:.83rem;color:var(--mut)}
+.f .u{color:var(--acc2);font-size:.78rem}
+.f input{font:inherit;font-size:.95rem;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:7px 10px;direction:ltr;text-align:left;width:100%;min-width:0}
+.f input:focus{outline:none;border-color:var(--acc)}
+.f input.bad{border-color:var(--bad)}
+.go{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.go .msg{font-size:.84rem;color:var(--mut)}
+.out{margin-top:12px;display:grid;gap:9px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.step .k{font-size:.76rem;color:var(--mut);display:block;margin-bottom:2px}
+.step .v{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:"Cambria Math",Cambria,ui-monospace,monospace;font-size:1rem;display:block;word-break:break-word}
+.step.res{border-color:rgba(140,233,154,.5);background:#132a24}
+.step.res .v{font-size:1.16rem;font-weight:700;color:var(--ok)}
+.step.note .v{font-family:inherit;direction:rtl;text-align:right;font-size:.88rem;color:var(--warn)}
+.stage{width:100%;max-width:520px;margin:12px auto 0;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0d1530;border:1px solid var(--line);display:none}
+.stage.show{display:block}
+canvas{display:block;width:100%;height:100%}
+.cap{text-align:center;color:var(--acc2);font-size:.84rem;margin-top:8px;min-height:1.3em}
+ul.pts{list-style:none;display:grid;gap:7px;margin-top:6px}
+ul.pts li{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.88rem;color:var(--mut)}
+ul.pts li b{color:var(--ink)}
+footer{max-width:900px;margin:0 auto;padding:0 14px 40px;color:var(--mut);font-size:.85rem;text-align:center}
+footer .tag{color:var(--acc);font-weight:700}
+@media(max-width:520px){.fields{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="nm">Eng. <b>Amer Karim</b></span>
+  <nav><a href="/">الرئيسية</a><a href="study/">مساحة المذاكرة</a><a href="coding-lab/">المعمل</a></nav>
+</header>
+<main>
+  <h1>حلّال مسائل الفيزياء والرياضيات <span class="eq">Physics &amp; Maths Solver</span></h1>
+  <p class="lead">منهج ثالثة ثانوي. تختار المسألة، تدخل المعطيات بوحداتها، ويطلعلك القانون والتعويض والناتج النهائي بالوحدة، ومعاه رسم بياني يوضّح الناتج. الحساب كله بيحصل على جهازك، مفيش أي حاجة بتتبعت لأي مكان.</p>
+
+  <section class="card">
+    <div class="tabs" role="tablist" aria-label="الفرع">
+      <button id="tab-phy" class="on" data-branch="phy">فيزياء</button>
+      <button id="tab-math" data-branch="math">رياضيات</button>
+    </div>
+    <div class="picker" id="picker"></div>
+  </section>
+
+  <section class="card" id="panel">
+    <h2 id="stitle">اختر مسألة من فوق</h2>
+    <p class="lead" id="sdesc" style="margin-bottom:0"></p>
+    <div class="fields" id="fields"></div>
+    <div class="go">
+      <button id="go" class="on">احسب</button>
+      <span class="msg" id="msg">اكتب الأرقام، وبعدين اضغط احسب.</span>
+    </div>
+    <div class="out" id="out"></div>
+    <div class="stage" id="stage"><canvas id="cv"></canvas></div>
+    <div class="cap" id="cap"></div>
+  </section>
+
+  <section class="card">
+    <h2>قبل ما تعتمد على الناتج</h2>
+    <ul class="pts">
+      <li><b>الوحدات:</b> كل خانة جانبها وحدتها. لو مدخل قيمة بوحدة تانية (زي السنتيمتر أو الجرام) حوّلها الأول للنظام الدولي.</li>
+      <li><b>التقريب:</b> النتيجة بتتقرّب لثلاث خانات عشرية، والأرقام الكبيرة جدًا أو الصغيرة جدًا بتطلع بالصيغة العلمية.</li>
+      <li><b>الاتجاه:</b> في المسائل اللي فيها زاوية، الزاوية بتتقاس بالدرجات من الاتجاه الموجب للمحور الأفقي.</li>
+      <li><b>الحل مش بديل عن الخطوات:</b> القانون والتعويض مكتوبين تحت كل ناتج، اكتبهم في ورقة الإجابة زي ما هما.</li>
+    </ul>
+  </section>
+</main>
+<footer>Eng. Amer Karim · <span class="tag">One Day or Day One</span></footer>
+<script>
+/* ==== PURE START ==== */
+var G = 9.8, GG = 6.674e-11, PI = Math.PI;
+
+function num(v, d){
+  if (v === '' || v === null || v === undefined) return NaN;
+  var x = Number(v);
+  return isFinite(x) ? x : NaN;
+}
+function fmt(x, d){
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  d = (d === undefined ? 3 : d);
+  var a = Math.abs(x);
+  if (a !== 0 && (a < 1e-4 || a >= 1e6)) return x.toExponential(3).replace('e', ' × 10^');
+  var s = x.toFixed(d);
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  if (s === '-0') s = '0';
+  return s;
+}
+function withUnit(x, u, d){ return fmt(x, d) + (u ? ' ' + u : ''); }
+function deg2rad(a){ return a * PI / 180; }
+function rad2deg(a){ return a * 180 / PI; }
+
+/* polynomials: array ascending powers [c0, c1, c2, ...] */
+function parseCoefs(text){
+  if (typeof text !== 'string') return null;
+  var parts = text.split(/[,\s]+/).filter(function(t){ return t !== ''; });
+  var out = [];
+  for (var i = 0; i < parts.length; i++){
+    var x = Number(parts[i].replace(/[−–]/g, '-'));
+    if (!isFinite(x)) return null;
+    out.push(x);
+  }
+  return out.length ? out : null;
+}
+function polyStr(cs){
+  var terms = [];
+  for (var i = cs.length - 1; i >= 0; i--){
+    var c = cs[i];
+    if (Math.abs(c) < 1e-12) continue;
+    var sign = c < 0 ? '−' : '+';
+    var ac = Math.abs(c);
+    var coef = i === 0 ? fmt(ac) : (Math.abs(ac - 1) < 1e-12 ? '' : fmt(ac));
+    var pw = i === 0 ? '' : (i === 1 ? 'x' : 'x^' + i);
+    terms.push({ sign: sign, text: coef + pw });
+  }
+  if (!terms.length) return '0';
+  var s = (terms[0].sign === '−' ? '−' : '') + terms[0].text;
+  for (var j = 1; j < terms.length; j++) s += ' ' + terms[j].sign + ' ' + terms[j].text;
+  return s;
+}
+function polyEval(cs, x){
+  var y = 0;
+  for (var i = cs.length - 1; i >= 0; i--) y = y * x + cs[i];
+  return y;
+}
+function polyDeriv(cs){
+  var out = [];
+  for (var i = 1; i < cs.length; i++) out.push(cs[i] * i);
+  return out.length ? out : [0];
+}
+function polyInteg(cs){
+  var out = [0];
+  for (var i = 0; i < cs.length; i++) out.push(cs[i] / (i + 1));
+  return out;
+}
+
+var SOLVERS = {};
+
+/* ---------------- PHYSICS ---------------- */
+SOLVERS.motion = {
+  branch: 'phy', title: 'معادلات الحركة في خط مستقيم',
+  desc: 'سرعة ابتدائية وعجلة وزمن: تطلع السرعة النهائية والمسافة، ومعاها رسم بياني للسرعة مع الزمن.',
+  fields: [
+    { k: 'u', label: 'السرعة الابتدائية', unit: 'm/s', def: 0 },
+    { k: 'a', label: 'العجلة', unit: 'm/s²', def: 2 },
+    { k: 't', label: 'الزمن', unit: 's', def: 5 }
+  ],
+  calc: function(v){
+    var u = num(v.u), a = num(v.a), t = num(v.t);
+    var vf = u + a * t, s = u * t + 0.5 * a * t * t, vv = u * u + 2 * a * s;
+    return {
+      steps: [
+        { k: 'قانون السرعة', v: 'v = u + a t' },
+        { k: 'التعويض', v: 'v = ' + fmt(u) + ' + (' + fmt(a) + ')(' + fmt(t) + ') = ' + withUnit(vf, 'm/s') },
+        { k: 'قانون المسافة', v: 's = u t + ½ a t²' },
+        { k: 'التعويض', v: 's = ' + fmt(u) + '(' + fmt(t) + ') + ½(' + fmt(a) + ')(' + fmt(t) + ')² = ' + withUnit(s, 'm') },
+        { k: 'تحقق', v: 'v² = u² + 2 a s  →  ' + fmt(vv) + ' ≈ ' + fmt(vf * vf) },
+        { k: 'الناتج', v: 'v = ' + withUnit(vf, 'm/s') + '   ,   s = ' + withUnit(s, 'm'), res: true }
+      ],
+      viz: { type: 'motion', u: u, a: a, t: t },
+      cap: 'الخط ده سرعة الجسم مع الزمن، والمساحة تحته هي المسافة المقطوعة.'
+    };
+  }
+};
+
+SOLVERS.newton2 = {
+  branch: 'phy', title: 'قانون نيوتن التاني والوزن',
+  desc: 'الكتلة والعجلة: تطلع القوة المحصلة. ولو أدخلت الكتلة بس تطلع الوزن على الأرض.',
+  fields: [
+    { k: 'm', label: 'الكتلة', unit: 'kg', def: 5 },
+    { k: 'a', label: 'العجلة', unit: 'm/s²', def: 3 }
+  ],
+  calc: function(v){
+    var m = num(v.m), a = num(v.a);
+    var F = m * a, W = m * G;
+    return {
+      steps: [
+        { k: 'القانون', v: 'F = m a   ,   W = m g' },
+        { k: 'التعويض', v: 'F = (' + fmt(m) + ')(' + fmt(a) + ')' },
+        { k: 'الوزن', v: 'W = (' + fmt(m) + ')(9.8) = ' + withUnit(W, 'N') },
+        { k: 'الناتج', v: 'F = ' + withUnit(F, 'N'), res: true }
+      ],
+      viz: { type: 'bars', title: 'القوة والوزن', items: [{ label: 'F', value: F, unit: 'N' }, { label: 'W', value: W, unit: 'N' }] },
+      cap: 'مقارنة بين القوة المحصلة ووزن نفس الكتلة.'
+    };
+  }
+};
+
+SOLVERS.work = {
+  branch: 'phy', title: 'الشغل والقدرة',
+  desc: 'قوة ومسافة وزاوية وزمن: تطلع الشغل والقدرة.',
+  fields: [
+    { k: 'F', label: 'القوة', unit: 'N', def: 50 },
+    { k: 'd', label: 'المسافة', unit: 'm', def: 10 },
+    { k: 'th', label: 'الزاوية', unit: '°', def: 0 },
+    { k: 't', label: 'الزمن', unit: 's', def: 5 }
+  ],
+  calc: function(v){
+    var F = num(v.F), d = num(v.d), th = num(v.th), t = num(v.t);
+    var W = F * d * Math.cos(deg2rad(th)), P = W / t;
+    return {
+      steps: [
+        { k: 'القانون', v: 'W = F d cos θ   ,   P = W / t' },
+        { k: 'التعويض', v: 'W = (' + fmt(F) + ')(' + fmt(d) + ') cos ' + fmt(th) + '° = ' + withUnit(W, 'J') },
+        { k: 'التعويض', v: 'P = ' + fmt(W) + ' / ' + fmt(t) + ' = ' + withUnit(P, 'W') },
+        { k: 'الناتج', v: 'W = ' + withUnit(W, 'J') + '   ,   P = ' + withUnit(P, 'W'), res: true }
+      ],
+      viz: { type: 'bars', title: 'الشغل والقدرة', items: [{ label: 'W', value: W, unit: 'J' }, { label: 'P', value: P, unit: 'W' }] },
+      cap: 'لو الزاوية 90° الشغل بيبقى صفر، لأن cos 90° = 0.'
+    };
+  }
+};
+
+SOLVERS.energy = {
+  branch: 'phy', title: 'طاقة الحركة وطاقة الوضع',
+  desc: 'كتلة وسرعة وارتفاع: تطلع طاقة الحركة وطاقة الوضع والطاقة الميكانيكية الكلية.',
+  fields: [
+    { k: 'm', label: 'الكتلة', unit: 'kg', def: 2 },
+    { k: 'v', label: 'السرعة', unit: 'm/s', def: 6 },
+    { k: 'h', label: 'الارتفاع', unit: 'm', def: 5 }
+  ],
+  calc: function(v){
+    var m = num(v.m), vv = num(v.v), h = num(v.h);
+    var KE = 0.5 * m * vv * vv, PE = m * G * h, E = KE + PE;
+    return {
+      steps: [
+        { k: 'القانون', v: 'KE = ½ m v²   ,   PE = m g h   ,   E = KE + PE' },
+        { k: 'التعويض', v: 'KE = ½(' + fmt(m) + ')(' + fmt(vv) + ')² = ' + withUnit(KE, 'J') },
+        { k: 'التعويض', v: 'PE = (' + fmt(m) + ')(9.8)(' + fmt(h) + ') = ' + withUnit(PE, 'J') },
+        { k: 'الناتج', v: 'E = ' + withUnit(E, 'J'), res: true }
+      ],
+      viz: { type: 'bars', title: 'توزيع الطاقة', items: [{ label: 'KE', value: KE, unit: 'J' }, { label: 'PE', value: PE, unit: 'J' }, { label: 'E', value: E, unit: 'J' }] },
+      cap: 'في السقوط الحر الطاقة الميكانيكية بتفضل ثابتة، اللي بيقل هو الارتفاع.'
+    };
+  }
+};
+
+SOLVERS.momentum = {
+  branch: 'phy', title: 'كمية الحركة والدفع',
+  desc: 'كتلة وسرعة قبل وبعد وزمن التصادم: تطلع كمية الحركة والتغير والدفع والقوة.',
+  fields: [
+    { k: 'm', label: 'الكتلة', unit: 'kg', def: 0.5 },
+    { k: 'u', label: 'السرعة قبل', unit: 'm/s', def: 10 },
+    { k: 'v', label: 'السرعة بعد', unit: 'm/s', def: -4 },
+    { k: 't', label: 'زمن التلامس', unit: 's', def: 0.02 }
+  ],
+  calc: function(v){
+    var m = num(v.m), u = num(v.u), vv = num(v.v), t = num(v.t);
+    var p1 = m * u, p2 = m * vv, dp = p2 - p1, F = dp / t;
+    return {
+      steps: [
+        { k: 'القانون', v: 'p = m v   ,   الدفع = F t = Δp' },
+        { k: 'قبل', v: 'p₁ = (' + fmt(m) + ')(' + fmt(u) + ') = ' + withUnit(p1, 'kg·m/s') },
+        { k: 'بعد', v: 'p₂ = (' + fmt(m) + ')(' + fmt(vv) + ') = ' + withUnit(p2, 'kg·m/s') },
+        { k: 'التغير', v: 'Δp = ' + withUnit(dp, 'kg·m/s') + '   ,   F = Δp / t = ' + withUnit(F, 'N') },
+        { k: 'الناتج', v: 'F = ' + withUnit(F, 'N') + '   (الدفع = ' + withUnit(dp, 'N·s') + ')', res: true }
+      ],
+      viz: { type: 'bars', title: 'كمية الحركة قبل وبعد', items: [{ label: 'p₁', value: p1, unit: 'kg·m/s' }, { label: 'p₂', value: p2, unit: 'kg·m/s' }, { label: 'Δp', value: dp, unit: 'kg·m/s' }] },
+      cap: 'الإشارة السالبة معناها الاتجاه اتغير بعد التصادم.'
+    };
+  }
+};
+
+SOLVERS.collision = {
+  branch: 'phy', title: 'تصادم جسمين (حفظ كمية الحركة)',
+  desc: 'كتلتين وسرعتين قبل التصادم: السرعة المشتركة بعد التصادم الملتحم، والسرعتين لو التصادم مرن.',
+  fields: [
+    { k: 'm1', label: 'كتلة الأول', unit: 'kg', def: 2 },
+    { k: 'u1', label: 'سرعة الأول', unit: 'm/s', def: 6 },
+    { k: 'm2', label: 'كتلة التاني', unit: 'kg', def: 4 },
+    { k: 'u2', label: 'سرعة التاني', unit: 'm/s', def: 0 }
+  ],
+  calc: function(v){
+    var m1 = num(v.m1), u1 = num(v.u1), m2 = num(v.m2), u2 = num(v.u2);
+    var M = m1 + m2, vc = (m1 * u1 + m2 * u2) / M;
+    var v1 = ((m1 - m2) * u1 + 2 * m2 * u2) / M, v2 = ((m2 - m1) * u2 + 2 * m1 * u1) / M;
+    var pBefore = m1 * u1 + m2 * u2, pAfter = M * vc;
+    return {
+      steps: [
+        { k: 'القانون', v: 'm₁u₁ + m₂u₂ = (m₁+m₂) v' },
+        { k: 'التعويض', v: '(' + fmt(m1) + ')(' + fmt(u1) + ') + (' + fmt(m2) + ')(' + fmt(u2) + ') = (' + fmt(M) + ') v' },
+        { k: 'ملتحم', v: 'v = ' + withUnit(vc, 'm/s') + '   (كمية الحركة بعد = ' + withUnit(pAfter, 'kg·m/s') + ')' },
+        { k: 'مرن', v: 'v₁′ = ' + withUnit(v1, 'm/s') + '   ,   v₂′ = ' + withUnit(v2, 'm/s') },
+        { k: 'الناتج', v: 'v = ' + withUnit(vc, 'm/s'), res: true }
+      ],
+      viz: { type: 'bars', title: 'كمية الحركة قبل وبعد', items: [{ label: 'قبل', value: pBefore, unit: 'kg·m/s' }, { label: 'بعد', value: pAfter, unit: 'kg·m/s' }] },
+      cap: 'كمية الحركة قبل وبعد التصادم لازم تطلع زي بعض بالظبط.'
+    };
+  }
+};
+
+SOLVERS.circular = {
+  branch: 'phy', title: 'الحركة الدائرية',
+  desc: 'كتلة ونصف قطر وسرعة: تطلع العجلة المركزية والقوة والسرعة الزاوية والزمن الدوري.',
+  fields: [
+    { k: 'm', label: 'الكتلة', unit: 'kg', def: 0.2 },
+    { k: 'r', label: 'نصف القطر', unit: 'm', def: 0.5 },
+    { k: 'v', label: 'السرعة', unit: 'm/s', def: 3 }
+  ],
+  calc: function(v){
+    var m = num(v.m), r = num(v.r), vv = num(v.v);
+    var ac = vv * vv / r, F = m * ac, w = vv / r, T = 2 * PI / w;
+    return {
+      steps: [
+        { k: 'القانون', v: 'a = v² / r   ,   F = m a   ,   ω = v / r   ,   T = 2π / ω' },
+        { k: 'التعويض', v: 'a = (' + fmt(vv) + ')² / ' + fmt(r) + ' = ' + withUnit(ac, 'm/s²') },
+        { k: 'القوة', v: 'F = (' + fmt(m) + ')(' + fmt(ac) + ') = ' + withUnit(F, 'N') },
+        { k: 'زاوية', v: 'ω = ' + withUnit(w, 'rad/s') + '   ,   T = ' + withUnit(T, 's') },
+        { k: 'الناتج', v: 'F = ' + withUnit(F, 'N'), res: true }
+      ],
+      viz: { type: 'circle', r: r, v: vv },
+      cap: 'القوة المركزية دايمًا متجهة لمركز الدايرة، مش للخارج.'
+    };
+  }
+};
+
+SOLVERS.projectile = {
+  branch: 'phy', title: 'المقذوفات',
+  desc: 'سرعة إطلاق وزاوية: تطلع أقصى ارتفاع، المدى، وزمن الطيران.',
+  fields: [
+    { k: 'u', label: 'سرعة الإطلاق', unit: 'm/s', def: 20 },
+    { k: 'th', label: 'زاوية الإطلاق', unit: '°', def: 45 },
+    { k: 'h', label: 'ارتفاع البداية', unit: 'm', def: 0 }
+  ],
+  calc: function(v){
+    var u = num(v.u), th = num(v.th), h0 = num(v.h);
+    var th_r = deg2rad(th), uy = u * Math.sin(th_r), ux = u * Math.cos(th_r);
+    var H = h0 + uy * uy / (2 * G);
+    var T = (uy + Math.sqrt(uy * uy + 2 * G * h0)) / G;
+    var R = ux * T;
+    return {
+      steps: [
+        { k: 'تحليل السرعة', v: 'uₓ = u cos θ = ' + withUnit(ux, 'm/s') + '   ,   u_y = u sin θ = ' + withUnit(uy, 'm/s') },
+        { k: 'أقصى ارتفاع', v: 'H = h₀ + u_y² / 2g = ' + withUnit(H, 'm') },
+        { k: 'زمن الطيران', v: 'T = (u_y + √(u_y² + 2 g h₀)) / g = ' + withUnit(T, 's') },
+        { k: 'المدى', v: 'R = uₓ T = ' + withUnit(R, 'm') },
+        { k: 'الناتج', v: 'R = ' + withUnit(R, 'm') + '   ,   H = ' + withUnit(H, 'm') + '   ,   T = ' + withUnit(T, 's'), res: true }
+      ],
+      viz: { type: 'projectile', u: u, th: th, h0: h0 },
+      cap: 'أكبر مدى بيحصل عند زاوية 45° لو الارتفاع صفر.'
+    };
+  }
+};
+
+SOLVERS.ohm = {
+  branch: 'phy', title: 'قانون أوم والقدرة الكهربية',
+  desc: 'فرق الجهد والمقاومة: تطلع شدة التيار والقدرة المستهلكة.',
+  fields: [
+    { k: 'V', label: 'فرق الجهد', unit: 'V', def: 12 },
+    { k: 'R', label: 'المقاومة', unit: 'Ω', def: 4 }
+  ],
+  calc: function(v){
+    var V = num(v.V), R = num(v.R);
+    var I = V / R, P = V * I;
+    return {
+      steps: [
+        { k: 'القانون', v: 'I = V / R   ,   P = V I' },
+        { k: 'التعويض', v: 'I = ' + fmt(V) + ' / ' + fmt(R) + ' = ' + withUnit(I, 'A') },
+        { k: 'القدرة', v: 'P = (' + fmt(V) + ')(' + fmt(I) + ') = ' + withUnit(P, 'W') },
+        { k: 'الناتج', v: 'I = ' + withUnit(I, 'A') + '   ,   P = ' + withUnit(P, 'W'), res: true }
+      ],
+      viz: { type: 'bars', title: 'التيار والقدرة', items: [{ label: 'I', value: I, unit: 'A' }, { label: 'P', value: P, unit: 'W' }] },
+      cap: 'لو المقاومة زادت والتيار ثابت، القدرة بتزيد مع المقاومة (P = I²R).'
+    };
+  }
+};
+
+SOLVERS.resistors = {
+  branch: 'phy', title: 'توصيل المقاومات',
+  desc: 'تلات مقاومات وجهد: تطلع المقاومة المكافئة على التوالي وعلى التوازي، والتيار في كل حالة.',
+  fields: [
+    { k: 'R1', label: 'المقاومة الأولى', unit: 'Ω', def: 2 },
+    { k: 'R2', label: 'المقاومة التانية', unit: 'Ω', def: 3 },
+    { k: 'R3', label: 'المقاومة التالتة', unit: 'Ω', def: 6 },
+    { k: 'V', label: 'فرق الجهد', unit: 'V', def: 12 }
+  ],
+  calc: function(v){
+    var R1 = num(v.R1), R2 = num(v.R2), R3 = num(v.R3), V = num(v.V);
+    var Rs = R1 + R2 + R3, Rp = 1 / (1 / R1 + 1 / R2 + 1 / R3);
+    var Is = V / Rs, Ip = V / Rp;
+    return {
+      steps: [
+        { k: 'توالي', v: 'R = R₁ + R₂ + R₃ = ' + withUnit(Rs, 'Ω') + '   ,   I = V/R = ' + withUnit(Is, 'A') },
+        { k: 'توازي', v: '1/R = 1/R₁ + 1/R₂ + 1/R₃  →  R = ' + withUnit(Rp, 'Ω') + '   ,   I = ' + withUnit(Ip, 'A') },
+        { k: 'الناتج', v: 'R(توالي) = ' + withUnit(Rs, 'Ω') + '   ,   R(توازي) = ' + withUnit(Rp, 'Ω'), res: true }
+      ],
+      viz: { type: 'bars', title: 'المقاومة المكافئة', items: [{ label: 'توالي', value: Rs, unit: 'Ω' }, { label: 'توازي', value: Rp, unit: 'Ω' }] },
+      cap: 'المكافئة على التوازي دايمًا أصغر من أصغر مقاومة فيهم.'
+    };
+  }
+};
+
+SOLVERS.capacitors = {
+  branch: 'phy', title: 'المكثفات',
+  desc: 'مكثفين وجهد: تطلع السعة المكافئة على التوالي والتوازي، والشحنة، والطاقة المخزنة.',
+  fields: [
+    { k: 'C1', label: 'السعة الأولى', unit: 'µF', def: 4 },
+    { k: 'C2', label: 'السعة التانية', unit: 'µF', def: 6 },
+    { k: 'V', label: 'فرق الجهد', unit: 'V', def: 10 }
+  ],
+  calc: function(v){
+    var C1 = num(v.C1), C2 = num(v.C2), V = num(v.V);
+    var Cs = (C1 * C2) / (C1 + C2), Cp = C1 + C2;
+    var Q = Cp * 1e-6 * V, E = 0.5 * Cp * 1e-6 * V * V;
+    return {
+      steps: [
+        { k: 'توالي', v: 'C = C₁C₂ / (C₁ + C₂) = ' + withUnit(Cs, 'µF') },
+        { k: 'توازي', v: 'C = C₁ + C₂ = ' + withUnit(Cp, 'µF') },
+        { k: 'الشحنة والطاقة', v: 'Q = C V = ' + withUnit(Q, 'C') + '   ,   E = ½ C V² = ' + withUnit(E, 'J') },
+        { k: 'الناتج', v: 'C(توازي) = ' + withUnit(Cp, 'µF') + '   ,   C(توالي) = ' + withUnit(Cs, 'µF'), res: true }
+      ],
+      viz: { type: 'bars', title: 'السعة المكافئة', items: [{ label: 'توازي', value: Cp, unit: 'µF' }, { label: 'توالي', value: Cs, unit: 'µF' }] },
+      cap: 'الشحنة والطاقة محسوبين على التوصيل التوازي (السعة الكبيرة).'
+    };
+  }
+};
+
+SOLVERS.waves = {
+  branch: 'phy', title: 'الموجات والصوت',
+  desc: 'التردد والطول الموجي: تطلع سرعة الموجة والزمن الدوري.',
+  fields: [
+    { k: 'f', label: 'التردد', unit: 'Hz', def: 440 },
+    { k: 'l', label: 'الطول الموجي', unit: 'm', def: 0.78 }
+  ],
+  calc: function(v){
+    var f = num(v.f), l = num(v.l);
+    var vv = f * l, T = 1 / f;
+    return {
+      steps: [
+        { k: 'القانون', v: 'v = f λ   ,   T = 1 / f' },
+        { k: 'التعويض', v: 'v = (' + fmt(f) + ')(' + fmt(l) + ') = ' + withUnit(vv, 'm/s') },
+        { k: 'الزمن الدوري', v: 'T = ' + withUnit(T, 's') },
+        { k: 'الناتج', v: 'v = ' + withUnit(vv, 'm/s'), res: true }
+      ],
+      viz: { type: 'bars', title: 'سرعة الموجة والزمن الدوري', items: [{ label: 'v', value: vv, unit: 'm/s' }, { label: 'T', value: T, unit: 's' }] },
+      cap: 'سرعة الصوت في الهوا حوالي 343 m/s عند 20 °م.'
+    };
+  }
+};
+
+SOLVERS.lens = {
+  branch: 'phy', title: 'العدسة الرقيقة والمرآة',
+  desc: 'بُعد الجسم والبُعد البؤري: تطلع بُعد الصورة والتكبير ونوع الصورة.',
+  fields: [
+    { k: 'u', label: 'بُعد الجسم', unit: 'cm', def: 30 },
+    { k: 'f', label: 'البُعد البؤري', unit: 'cm', def: 10 }
+  ],
+  calc: function(v){
+    var u = num(v.u), f = num(v.f);
+    var inv = 1 / f - 1 / u, vv = 1 / inv, m = -vv / u;
+    var real = vv > 0, inverted = m < 0;
+    return {
+      steps: [
+        { k: 'القانون', v: '1/f = 1/v + 1/u   ,   m = −v / u' },
+        { k: 'التعويض', v: '1/v = 1/' + fmt(f) + ' − 1/' + fmt(u) + ' = ' + fmt(inv) },
+        { k: 'الصورة', v: 'v = ' + withUnit(vv, 'cm') + '   ,   m = ' + fmt(m) },
+        { k: 'الناتج', v: 'v = ' + withUnit(vv, 'cm') + '   (' + (real ? 'صورة حقيقية' : 'صورة تقديرية') + (inverted ? ' مقلوبة' : ' معتدلة') + ')', res: true }
+      ],
+      viz: { type: 'bars', title: 'بُعد الصورة والتكبير', items: [{ label: 'v', value: vv, unit: 'cm' }, { label: 'm', value: m, unit: '' }] },
+      cap: 'إشارة v الموجبة معناها صورة حقيقية على الناحية التانية للعدسة.'
+    };
+  }
+};
+
+SOLVERS.gravity = {
+  branch: 'phy', title: 'قانون الجذب العام',
+  desc: 'كتلتين والمسافة بينهم: تطلع قوة التجاذب، وعجلة الجذب على سطح الجسم التاني.',
+  fields: [
+    { k: 'm1', label: 'الكتلة الأولى', unit: 'kg', def: 6e24 },
+    { k: 'm2', label: 'الكتلة التانية', unit: 'kg', def: 70 },
+    { k: 'r', label: 'المسافة بينهم', unit: 'm', def: 6.4e6 }
+  ],
+  calc: function(v){
+    var m1 = num(v.m1), m2 = num(v.m2), r = num(v.r);
+    var F = GG * m1 * m2 / (r * r), g = GG * m1 / (r * r);
+    return {
+      steps: [
+        { k: 'القانون', v: 'F = G m₁ m₂ / r²   ,   g = G m₁ / r²' },
+        { k: 'التعويض', v: 'F = (6.674×10⁻¹¹)(' + fmt(m1) + ')(' + fmt(m2) + ') / (' + fmt(r) + ')²' },
+        { k: 'العجلة', v: 'g = ' + withUnit(g, 'm/s²') },
+        { k: 'الناتج', v: 'F = ' + withUnit(F, 'N'), res: true }
+      ],
+      viz: { type: 'bars', title: 'القوة وعجلة الجذب', items: [{ label: 'F', value: F, unit: 'N' }, { label: 'g', value: g, unit: 'm/s²' }] },
+      cap: 'لو حطيت كتلة الأرض ونصف قطرها، g بتطلع حوالي 9.8 m/s².'
+    };
+  }
+};
+
+SOLVERS.efield = {
+  branch: 'phy', title: 'المجال الكهربي',
+  desc: 'شحنة وقوة: تطلع شدة المجال الكهربي، والجهد على مسافة معينة.',
+  fields: [
+    { k: 'q', label: 'الشحنة', unit: 'C', def: 2e-6 },
+    { k: 'F', label: 'القوة', unit: 'N', def: 0.004 },
+    { k: 'd', label: 'المسافة', unit: 'm', def: 0.1 }
+  ],
+  calc: function(v){
+    var q = num(v.q), F = num(v.F), d = num(v.d);
+    var E = F / q, V = E * d;
+    return {
+      steps: [
+        { k: 'القانون', v: 'E = F / q   ,   V = E d' },
+        { k: 'التعويض', v: 'E = ' + fmt(F) + ' / ' + fmt(q) + ' = ' + withUnit(E, 'N/C') },
+        { k: 'الجهد', v: 'V = (' + fmt(E) + ')(' + fmt(d) + ') = ' + withUnit(V, 'V') },
+        { k: 'الناتج', v: 'E = ' + withUnit(E, 'N/C') + '   ,   V = ' + withUnit(V, 'V'), res: true }
+      ],
+      viz: { type: 'bars', title: 'المجال والجهد', items: [{ label: 'E', value: E, unit: 'N/C' }, { label: 'V', value: V, unit: 'V' }] },
+      cap: 'المجال الكهربي كمية متجهة، اتجاهه في اتجاه القوة على شحنة موجبة.'
+    };
+  }
+};
+
+/* ---------------- MATHS ---------------- */
+SOLVERS.quadratic = {
+  branch: 'math', title: 'حل معادلة من الدرجة التانية',
+  desc: 'اكتب a و b و c في المعادلة ax² + bx + c = 0، وتطلع الجذور والمميز ورأس المنحنى.',
+  fields: [
+    { k: 'a', label: 'معامل x²', unit: 'a', def: 1 },
+    { k: 'b', label: 'معامل x', unit: 'b', def: -3 },
+    { k: 'c', label: 'الحد الثابت', unit: 'c', def: 2 }
+  ],
+  calc: function(v){
+    var a = num(v.a), b = num(v.b), c = num(v.c);
+    if (a === 0) return { steps: [{ k: 'مش معادلة تانية', v: 'لو a = 0 تبقى معادلة خطية: x = −c/b = ' + fmt(-c / b), res: true }], viz: null, cap: '' };
+    var D = b * b - 4 * a * c;
+    var xv = -b / (2 * a), yv = a * xv * xv + b * xv + c;
+    var steps = [
+      { k: 'القانون', v: 'x = (−b ± √(b² − 4ac)) / 2a' },
+      { k: 'المميز', v: 'Δ = b² − 4ac = (' + fmt(b) + ')² − 4(' + fmt(a) + ')(' + fmt(c) + ') = ' + fmt(D) }
+    ];
+    var roots;
+    if (D > 0){
+      var r1 = (-b + Math.sqrt(D)) / (2 * a), r2 = (-b - Math.sqrt(D)) / (2 * a);
+      roots = 'x₁ = ' + fmt(r1) + '   ,   x₂ = ' + fmt(r2);
+      steps.push({ k: 'التعويض', v: 'x = (' + fmt(-b) + ' ± √' + fmt(D) + ') / ' + fmt(2 * a) });
+      steps.push({ k: 'الناتج', v: roots + '   (جذرين حقيقيين مختلفين)', res: true });
+    } else if (D === 0){
+      roots = 'x = ' + fmt(-b / (2 * a));
+      steps.push({ k: 'الناتج', v: roots + '   (جذر حقيقي مكرر)', res: true });
+    } else {
+      var re = -b / (2 * a), im = Math.sqrt(-D) / (2 * a);
+      roots = 'x = ' + fmt(re) + ' ± ' + fmt(Math.abs(im)) + 'i';
+      steps.push({ k: 'الناتج', v: roots + '   (جذرين مركبين مترافقين)', res: true });
+    }
+    steps.push({ k: 'رأس المنحنى', v: 'x = −b/2a = ' + fmt(xv) + '   ,   y = ' + fmt(yv) });
+    return {
+      steps: steps,
+      viz: { type: 'plot', coefs: [c, b, a], marks: D >= 0 ? [(-b + Math.sqrt(Math.max(D, 0))) / (2 * a), (-b - Math.sqrt(Math.max(D, 0))) / (2 * a)] : [] },
+      cap: 'المنحنى بيقطع المحور الأفقي عند الجذور، والرأس هو أعلى أو أقل نقطة فيه.'
+    };
+  }
+};
+
+SOLVERS.linear2 = {
+  branch: 'math', title: 'حل معادلتين خطيتين',
+  desc: 'اكتب معاملات المعادلتين: a₁x + b₁y = c₁ و a₂x + b₂y = c₂.',
+  fields: [
+    { k: 'a1', label: 'a₁', unit: 'x', def: 2 },
+    { k: 'b1', label: 'b₁', unit: 'y', def: 3 },
+    { k: 'c1', label: 'c₁', unit: '=', def: 12 },
+    { k: 'a2', label: 'a₂', unit: 'x', def: 4 },
+    { k: 'b2', label: 'b₂', unit: 'y', def: -1 },
+    { k: 'c2', label: 'c₂', unit: '=', def: 10 }
+  ],
+  calc: function(v){
+    var a1 = num(v.a1), b1 = num(v.b1), c1 = num(v.c1), a2 = num(v.a2), b2 = num(v.b2), c2 = num(v.c2);
+    var D = a1 * b2 - a2 * b1;
+    if (D === 0){
+      var same = (a1 * c2 - a2 * c1) === 0 && (b1 * c2 - b2 * c1) === 0;
+      return { steps: [{ k: 'المحدد', v: 'Δ = a₁b₂ − a₂b₁ = 0' }, { k: 'الناتج', v: same ? 'المعادلتين نفس المعادلة: عدد لا نهائي من الحلول' : 'المعادلتين متوازيتين: مفيش حل', res: true }], viz: null, cap: '' };
+    }
+    var x = (c1 * b2 - c2 * b1) / D, y = (a1 * c2 - a2 * c1) / D;
+    return {
+      steps: [
+        { k: 'المحدد', v: 'Δ = a₁b₂ − a₂b₁ = ' + fmt(D) },
+        { k: 'القانون', v: 'x = (c₁b₂ − c₂b₁)/Δ   ,   y = (a₁c₂ − a₂c₁)/Δ' },
+        { k: 'التعويض', v: 'x = ((' + fmt(c1) + ')(' + fmt(b2) + ') − (' + fmt(c2) + ')(' + fmt(b1) + ')) / ' + fmt(D) },
+        { k: 'الناتج', v: 'x = ' + fmt(x) + '   ,   y = ' + fmt(y), res: true }
+      ],
+      viz: { type: 'bars', title: 'قيم x و y', items: [{ label: 'x', value: x, unit: '' }, { label: 'y', value: y, unit: '' }] },
+      cap: 'الحل ده هو نقطة تقاطع الخطين على الرسم.'
+    };
+  }
+};
+
+SOLVERS.derivative = {
+  branch: 'math', title: 'مشتقة كثيرة حدود عند نقطة',
+  desc: 'اكتب معاملات كثيرة الحدود من أعلى أس لأس صفر مفصولة بفاصلة، واكتب قيمة x.',
+  fields: [
+    { k: 'p', label: 'المعاملات (من أعلى أس)', unit: 'مثال: 3, 0, -2, 1', def: '3, 0, -2, 1', type: 'text' },
+    { k: 'x', label: 'قيمة x', unit: 'x', def: 2 }
+  ],
+  calc: function(v){
+    var cs = parseCoefs(String(v.p));
+    if (!cs) return { steps: [{ k: 'خطأ', v: 'المعاملات مش مقروءة. اكتبها زي: 3, 0, -2, 1', res: true }], viz: null, cap: '' };
+    var asc = cs.slice().reverse();
+    var x0 = num(v.x);
+    var d = polyDeriv(asc);
+    var val = polyEval(d, x0), fx = polyEval(asc, x0);
+    return {
+      steps: [
+        { k: 'الدالة', v: 'f(x) = ' + polyStr(asc) },
+        { k: 'المشتقة', v: 'f′(x) = ' + polyStr(d) },
+        { k: 'التعويض', v: 'f′(' + fmt(x0) + ') = ' + fmt(val) },
+        { k: 'قيمة الدالة', v: 'f(' + fmt(x0) + ') = ' + fmt(fx) },
+        { k: 'الناتج', v: 'f′(' + fmt(x0) + ') = ' + fmt(val), res: true }
+      ],
+      viz: { type: 'plot', coefs: asc, marks: [x0] },
+      cap: 'ميل المماس عند النقطة دي بيساوي قيمة المشتقة.'
+    };
+  }
+};
+
+SOLVERS.integral = {
+  branch: 'math', title: 'تكامل كثيرة حدود',
+  desc: 'اكتب المعاملات من أعلى أس لأس صفر، وحدود التكامل. سيب الحدين فاضيين لو عايز التكامل غير المحدود.',
+  fields: [
+    { k: 'p', label: 'المعاملات (من أعلى أس)', unit: 'مثال: 3, 0, -2', def: '3, 0, -2', type: 'text' },
+    { k: 'a', label: 'الحد الأدنى', unit: 'a', def: 0 },
+    { k: 'b', label: 'الحد الأعلى', unit: 'b', def: 2 }
+  ],
+  calc: function(v){
+    var cs = parseCoefs(String(v.p));
+    if (!cs) return { steps: [{ k: 'خطأ', v: 'المعاملات مش مقروءة. اكتبها زي: 3, 0, -2', res: true }], viz: null, cap: '' };
+    var asc = cs.slice().reverse();
+    var F = polyInteg(asc);
+    var a = num(v.a), b = num(v.b);
+    var steps = [
+      { k: 'الدالة', v: 'f(x) = ' + polyStr(asc) },
+      { k: 'التكامل', v: '∫ f(x) dx = ' + polyStr(F) + ' + C' }
+    ];
+    if (isFinite(a) && isFinite(b)){
+      var Fb = polyEval(F, b), Fa = polyEval(F, a), val = Fb - Fa;
+      steps.push({ k: 'التعويض', v: 'F(' + fmt(b) + ') − F(' + fmt(a) + ') = ' + fmt(Fb) + ' − ' + fmt(Fa) });
+      steps.push({ k: 'الناتج', v: '∫ من ' + fmt(a) + ' لـ ' + fmt(b) + ' = ' + fmt(val), res: true });
+      return { steps: steps, viz: { type: 'plot', coefs: asc, area: [a, b] }, cap: 'المساحة المظللة هي قيمة التكامل المحدد.' };
+    }
+    steps.push({ k: 'الناتج', v: '∫ f(x) dx = ' + polyStr(F) + ' + C', res: true });
+    return { steps: steps, viz: { type: 'plot', coefs: asc }, cap: '' };
+  }
+};
+
+SOLVERS.limit = {
+  branch: 'math', title: 'النهايات',
+  desc: 'نهاية دالة كسرية عند نقطة: اكتب معاملات البسط والمقام من أعلى أس لأس صفر.',
+  fields: [
+    { k: 'p', label: 'معاملات البسط', unit: 'مثال: 1, -1', def: '1, -1', type: 'text' },
+    { k: 'q', label: 'معاملات المقام', unit: 'مثال: 1, -1', def: '1, -1', type: 'text' },
+    { k: 'x', label: 'النقطة', unit: 'x →', def: 1 }
+  ],
+  calc: function(v){
+    var P = parseCoefs(String(v.p)), Q = parseCoefs(String(v.q));
+    if (!P || !Q) return { steps: [{ k: 'خطأ', v: 'اكتب المعاملات زي: 1, -1', res: true }], viz: null, cap: '' };
+    var p = P.slice().reverse(), q = Q.slice().reverse();
+    var x0 = num(v.x);
+    var pn = polyEval(p, x0), qn = polyEval(q, x0);
+    var steps = [{ k: 'الدالة', v: '( ' + polyStr(p) + ' ) / ( ' + polyStr(q) + ' )' }];
+    var val, note = '';
+    if (Math.abs(qn) > 1e-12){
+      val = pn / qn;
+      steps.push({ k: 'التعويض المباشر', v: 'البسط = ' + fmt(pn) + '   ,   المقام = ' + fmt(qn) });
+      steps.push({ k: 'الناتج', v: 'النهاية = ' + fmt(val), res: true });
+    } else if (Math.abs(pn) > 1e-12){
+      steps.push({ k: 'المقام صفر', v: 'المقام = 0 والبسط ≠ 0، النهاية غير موجودة (بتقرب من ±∞)' });
+      steps.push({ k: 'الناتج', v: 'النهاية غير موجودة', res: true });
+      val = null;
+    } else {
+      var h = 1e-5, L = polyEval(p, x0 + h) / polyEval(q, x0 + h), R = polyEval(p, x0 - h) / polyEval(q, x0 - h);
+      val = (L + R) / 2;
+      steps.push({ k: '0 / 0', v: 'البسط والمقام صفرين عند النقطة، فالتحليل أو قاعدة لوبيتال هي الطريقة.' });
+      steps.push({ k: 'قيمة تقريبية', v: 'من اليمين ' + fmt(L, 6) + ' ومن الشمال ' + fmt(R, 6) });
+      steps.push({ k: 'الناتج', v: 'النهاية ≈ ' + fmt(val, 6), res: true });
+      note = 'القيمة تقريبية من الاتجاهين. في ورقة الإجابة حلّل البسط والمقام واختصر، أو استخدم لوبيتال.';
+    }
+    if (note) steps.push({ k: 'ملاحظة', v: note, note: true });
+    return { steps: steps, viz: { type: 'plot', coefs: p, marks: [x0] }, cap: '' };
+  }
+};
+
+SOLVERS.arithmetic = {
+  branch: 'math', title: 'المتتابعة الحسابية',
+  desc: 'الحد الأول والأساس وعدد الحدود: تطلع الحد النوني ومجموع أول n حد.',
+  fields: [
+    { k: 'a1', label: 'الحد الأول', unit: 'a₁', def: 3 },
+    { k: 'd', label: 'الأساس', unit: 'd', def: 4 },
+    { k: 'n', label: 'عدد الحدود', unit: 'n', def: 10 }
+  ],
+  calc: function(v){
+    var a1 = num(v.a1), d = num(v.d), n = num(v.n);
+    var an = a1 + (n - 1) * d, Sn = n / 2 * (2 * a1 + (n - 1) * d);
+    return {
+      steps: [
+        { k: 'القانون', v: 'aₙ = a₁ + (n − 1) d   ,   Sₙ = n/2 (2a₁ + (n − 1)d)' },
+        { k: 'الحد النوني', v: 'aₙ = ' + fmt(a1) + ' + (' + fmt(n) + ' − 1)(' + fmt(d) + ') = ' + fmt(an) },
+        { k: 'المجموع', v: 'Sₙ = ' + fmt(n) + '/2 (2(' + fmt(a1) + ') + (' + fmt(n) + ' − 1)(' + fmt(d) + '))' },
+        { k: 'الناتج', v: 'aₙ = ' + fmt(an) + '   ,   Sₙ = ' + fmt(Sn), res: true }
+      ],
+      viz: { type: 'bars', title: 'الحد النوني والمجموع', items: [{ label: 'aₙ', value: an, unit: '' }, { label: 'Sₙ', value: Sn, unit: '' }] },
+      cap: 'المتتابعة الحسابية الفرق بين أي حدين متتاليين فيها ثابت.'
+    };
+  }
+};
+
+SOLVERS.geometric = {
+  branch: 'math', title: 'المتتابعة الهندسية',
+  desc: 'الحد الأول والأساس وعدد الحدود: تطلع الحد النوني والمجموع، ومجموع مالانهاية لو |r| < 1.',
+  fields: [
+    { k: 'a1', label: 'الحد الأول', unit: 'a₁', def: 2 },
+    { k: 'r', label: 'الأساس', unit: 'r', def: 3 },
+    { k: 'n', label: 'عدد الحدود', unit: 'n', def: 5 }
+  ],
+  calc: function(v){
+    var a1 = num(v.a1), r = num(v.r), n = num(v.n);
+    var an = a1 * Math.pow(r, n - 1);
+    var Sn = Math.abs(r - 1) < 1e-12 ? a1 * n : a1 * (Math.pow(r, n) - 1) / (r - 1);
+    var steps = [
+      { k: 'القانون', v: 'aₙ = a₁ r^(n−1)   ,   Sₙ = a₁ (rⁿ − 1)/(r − 1)' },
+      { k: 'الحد النوني', v: 'aₙ = (' + fmt(a1) + ')(' + fmt(r) + ')^' + fmt(n - 1) + ' = ' + fmt(an) },
+      { k: 'المجموع', v: 'Sₙ = (' + fmt(a1) + ')((' + fmt(r) + ')^' + fmt(n) + ' − 1)/((' + fmt(r) + ') − 1) = ' + fmt(Sn) }
+    ];
+    var out = 'aₙ = ' + fmt(an) + '   ,   Sₙ = ' + fmt(Sn);
+    if (Math.abs(r) < 1){
+      var Sinf = a1 / (1 - r);
+      steps.push({ k: 'مجموع مالانهاية', v: 'S∞ = a₁ / (1 − r) = ' + fmt(Sinf) });
+      out += '   ,   S∞ = ' + fmt(Sinf);
+    }
+    steps.push({ k: 'الناتج', v: out, res: true });
+    return { steps: steps, viz: { type: 'bars', title: 'الحد النوني والمجموع', items: [{ label: 'aₙ', value: an, unit: '' }, { label: 'Sₙ', value: Sn, unit: '' }] }, cap: 'لو الأساس بين −1 و 1، مجموع الحدود لمالانهاية بيبقى رقم ثابت.' };
+  }
+};
+
+SOLVERS.logs = {
+  branch: 'math', title: 'اللوغاريتمات',
+  desc: 'اكتب الأساس والقيمة: تطلع اللوغاريتم، وتحل المعادلة b^y = x.',
+  fields: [
+    { k: 'b', label: 'الأساس', unit: 'b', def: 2 },
+    { k: 'x', label: 'القيمة', unit: 'x', def: 32 }
+  ],
+  calc: function(v){
+    var b = num(v.b), x = num(v.x);
+    if (!(b > 0) || b === 1 || !(x > 0)) return { steps: [{ k: 'شرط', v: 'لازم b > 0 و b ≠ 1 و x > 0', res: true }], viz: null, cap: '' };
+    var y = Math.log(x) / Math.log(b);
+    return {
+      steps: [
+        { k: 'القانون', v: 'log_b x = ln x / ln b   ,   b^y = x  ⇔  y = log_b x' },
+        { k: 'التعويض', v: 'log_' + fmt(b) + ' ' + fmt(x) + ' = ln(' + fmt(x) + ') / ln(' + fmt(b) + ')' },
+        { k: 'قيم مساعدة', v: 'ln x = ' + fmt(Math.log(x), 6) + '   ,   ln b = ' + fmt(Math.log(b), 6) },
+        { k: 'الناتج', v: 'log_' + fmt(b) + ' ' + fmt(x) + ' = ' + fmt(y, 6) + '   →   ' + fmt(b) + '^' + fmt(y, 6) + ' = ' + fmt(x), res: true }
+      ],
+      viz: { type: 'bars', title: 'اللوغاريتم', items: [{ label: 'log_b x', value: y, unit: '' }, { label: 'ln x', value: Math.log(x), unit: '' }] },
+      cap: 'لو الأساس 10 اللوغاريتم بيبقى لوغاريتم عشري، ولو الأساس e بيبقى ln.'
+    };
+  }
+};
+
+SOLVERS.complex = {
+  branch: 'math', title: 'الأعداد المركبة',
+  desc: 'عددين مركبين a + bi و c + di: تطلع الجمع والطرح والضرب والقسمة والمقياس والسعة.',
+  fields: [
+    { k: 'a', label: 'a (الجزء الحقيقي)', unit: 'z₁', def: 3 },
+    { k: 'b', label: 'b (معامل i)', unit: 'z₁', def: 2 },
+    { k: 'c', label: 'c (الجزء الحقيقي)', unit: 'z₂', def: 1 },
+    { k: 'd', label: 'd (معامل i)', unit: 'z₂', def: -4 }
+  ],
+  calc: function(v){
+    var a = num(v.a), b = num(v.b), c = num(v.c), d = num(v.d);
+    function z(re, im){ return fmt(re) + (im < 0 ? ' − ' : ' + ') + fmt(Math.abs(im)) + 'i'; }
+    var sumR = a + c, sumI = b + d, difR = a - c, difI = b - d;
+    var prR = a * c - b * d, prI = a * d + b * c;
+    var den = c * c + d * d, qR = (a * c + b * d) / den, qI = (b * c - a * d) / den;
+    var mod1 = Math.sqrt(a * a + b * b), arg1 = rad2deg(Math.atan2(b, a));
+    return {
+      steps: [
+        { k: 'z₁ و z₂', v: 'z₁ = ' + z(a, b) + '   ,   z₂ = ' + z(c, d) },
+        { k: 'الجمع والطرح', v: 'z₁ + z₂ = ' + z(sumR, sumI) + '   ,   z₁ − z₂ = ' + z(difR, difI) },
+        { k: 'الضرب', v: 'z₁ z₂ = ' + z(prR, prI) },
+        { k: 'القسمة', v: 'z₁ / z₂ = ' + z(qR, qI) },
+        { k: 'المقياس والسعة', v: '|z₁| = ' + fmt(mod1) + '   ,   θ₁ = ' + fmt(arg1) + '°' },
+        { k: 'الناتج', v: 'z₁ z₂ = ' + z(prR, prI) + '   ,   z₁ / z₂ = ' + z(qR, qI), res: true }
+      ],
+      viz: { type: 'bars', title: 'المقياس والسعة', items: [{ label: '|z₁|', value: mod1, unit: '' }, { label: '|z₂|', value: Math.sqrt(c * c + d * d), unit: '' }] },
+      cap: 'القسمة بضرب البسط والمقام في مرافق المقام.'
+    };
+  }
+};
+
+SOLVERS.triangle = {
+  branch: 'math', title: 'حل المثلث (قانون الجيوب والجيب التمام)',
+  desc: 'ضلعين والزاوية المحصورة بينهم: تطلع الضلع التالت والزاويتين التانيين والمساحة.',
+  fields: [
+    { k: 'a', label: 'الضلع a', unit: 'cm', def: 8 },
+    { k: 'b', label: 'الضلع b', unit: 'cm', def: 6 },
+    { k: 'C', label: 'الزاوية بينهم C', unit: '°', def: 60 }
+  ],
+  calc: function(v){
+    var a = num(v.a), b = num(v.b), C = num(v.C);
+    var c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(deg2rad(C)));
+    var A = rad2deg(Math.asin(Math.max(-1, Math.min(1, a * Math.sin(deg2rad(C)) / c))));
+    var B = 180 - A - C;
+    var area = 0.5 * a * b * Math.sin(deg2rad(C));
+    return {
+      steps: [
+        { k: 'قانون الجيب التمام', v: 'c² = a² + b² − 2ab cos C' },
+        { k: 'التعويض', v: 'c² = ' + fmt(a) + '² + ' + fmt(b) + '² − 2(' + fmt(a) + ')(' + fmt(b) + ') cos ' + fmt(C) + '°' },
+        { k: 'الضلع التالت', v: 'c = ' + withUnit(c, 'cm') },
+        { k: 'قانون الجيوب', v: 'a / sin A = c / sin C  →  A = ' + fmt(A) + '°   ,   B = ' + fmt(B) + '°' },
+        { k: 'المساحة', v: 'Area = ½ a b sin C = ' + withUnit(area, 'cm²') },
+        { k: 'الناتج', v: 'c = ' + withUnit(c, 'cm') + '   ,   A = ' + fmt(A) + '°   ,   B = ' + fmt(B) + '°   ,   Area = ' + withUnit(area, 'cm²'), res: true }
+      ],
+      viz: { type: 'triangle', a: a, b: b, C: C, c: c },
+      cap: 'مجموع زوايا المثلث 180°، والقانون بيشتغل مع أي زاوية محصورة.'
+    };
+  }
+};
+
+SOLVERS.analytic = {
+  branch: 'math', title: 'الهندسة التحليلية: نقطتين',
+  desc: 'إحداثيات نقطتين: تطلع المسافة والمنتصف والميل ومعادلة الخط المستقيم.',
+  fields: [
+    { k: 'x1', label: 'x₁', unit: '', def: 1 },
+    { k: 'y1', label: 'y₁', unit: '', def: 2 },
+    { k: 'x2', label: 'x₂', unit: '', def: 4 },
+    { k: 'y2', label: 'y₂', unit: '', def: 6 }
+  ],
+  calc: function(v){
+    var x1 = num(v.x1), y1 = num(v.y1), x2 = num(v.x2), y2 = num(v.y2);
+    var dx = x2 - x1, dy = y2 - y1;
+    var d = Math.sqrt(dx * dx + dy * dy);
+    var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    var m = dx === 0 ? null : dy / dx;
+    var line = dx === 0 ? 'x = ' + fmt(x1) : 'y = ' + fmt(m) + 'x ' + (y1 - m * x1 >= 0 ? '+ ' : '− ') + fmt(Math.abs(y1 - m * x1));
+    return {
+      steps: [
+        { k: 'المسافة', v: 'd = √((x₂−x₁)² + (y₂−y₁)²) = ' + fmt(d) },
+        { k: 'المنتصف', v: '( (' + fmt(x1) + '+' + fmt(x2) + ')/2 , (' + fmt(y1) + '+' + fmt(y2) + ')/2 ) = (' + fmt(mx) + ' , ' + fmt(my) + ')' },
+        { k: 'الميل', v: dx === 0 ? 'الخط رأسي، الميل غير معرّف' : 'm = Δy / Δx = ' + fmt(m) },
+        { k: 'معادلة الخط', v: line },
+        { k: 'الناتج', v: 'd = ' + fmt(d) + '   ,   الميل = ' + (m === null ? 'غير معرّف' : fmt(m)) + '   ,   ' + line, res: true }
+      ],
+      viz: { type: 'bars', title: 'المسافة والميل', items: [{ label: 'd', value: d, unit: '' }, { label: 'm', value: m === null ? 0 : m, unit: '' }] },
+      cap: 'ميل الخط الموازي للمحور الأفقي صفر، والعمودي عليه غير معرّف.'
+    };
+  }
+};
+
+SOLVERS.binomial = {
+  branch: 'math', title: 'نظرية ذات الحدين',
+  desc: 'اكتب n و k: تطلع معامل الحد، وقيمة التوافيق، وأول حدين في المفكوك.',
+  fields: [
+    { k: 'n', label: 'الأس n', unit: 'n', def: 5 },
+    { k: 'k', label: 'الحد k', unit: 'k', def: 2 }
+  ],
+  calc: function(v){
+    var n = num(v.n), k = num(v.k);
+    if (!(n >= 0) || n % 1 !== 0 || k < 0 || k > n) return { steps: [{ k: 'شرط', v: 'لازم n عدد صحيح موجب، و 0 ≤ k ≤ n', res: true }], viz: null, cap: '' };
+    function C(nn, kk){ var r = 1; for (var i = 1; i <= kk; i++) r = r * (nn - kk + i) / i; return Math.round(r); }
+    var c = C(n, k);
+    return {
+      steps: [
+        { k: 'القانون', v: '(a + b)ⁿ = Σ C(n,k) a^(n−k) b^k' },
+        { k: 'التوافيق', v: 'C(' + fmt(n) + ',' + fmt(k) + ') = ' + fmt(c) },
+        { k: 'الحد', v: 'T(k+1) = ' + fmt(c) + ' a^' + fmt(n - k) + ' b^' + fmt(k) },
+        { k: 'الناتج', v: 'المعامل = ' + fmt(c), res: true }
+      ],
+      viz: { type: 'bars', title: 'معاملات المفكوك', items: (function(){ var arr = []; for (var i = 0; i <= Math.min(n, 6); i++) arr.push({ label: 'C' + i, value: C(n, i), unit: '' }); return arr; })() },
+      cap: 'معاملات المفكوك متماثلة: C(n,k) = C(n, n−k).'
+    };
+  }
+};
+
+SOLVERS.probability = {
+  branch: 'math', title: 'الاحتمالات والتوافيق',
+  desc: 'اكتب n و r: تطلع التباديل والتوافيق. ولو دخّلت عدد الحالات المواتية تطلع الاحتمال.',
+  fields: [
+    { k: 'n', label: 'n (الكل)', unit: 'n', def: 10 },
+    { k: 'r', label: 'r (المختار)', unit: 'r', def: 3 },
+    { k: 'fav', label: 'الحالات المواتية', unit: 'اختياري', def: 4 }
+  ],
+  calc: function(v){
+    var n = num(v.n), r = num(v.r), fav = num(v.fav);
+    if (!(n >= 0) || n % 1 !== 0 || r < 0 || r > n) return { steps: [{ k: 'شرط', v: 'لازم n عدد صحيح موجب و 0 ≤ r ≤ n', res: true }], viz: null, cap: '' };
+    function fact(x){ var p = 1; for (var i = 2; i <= x; i++) p *= i; return p; }
+    var P = fact(n) / fact(n - r), Cc = Math.round(fact(n) / (fact(r) * fact(n - r)));
+    var steps = [
+      { k: 'القانون', v: 'P(n,r) = n!/(n−r)!   ,   C(n,r) = n!/(r!(n−r)!)' },
+      { k: 'التباديل', v: 'P(' + fmt(n) + ',' + fmt(r) + ') = ' + fmt(P) },
+      { k: 'التوافيق', v: 'C(' + fmt(n) + ',' + fmt(r) + ') = ' + fmt(Cc) }
+    ];
+    var pr = NaN;
+    if (isFinite(fav) && fav >= 0){
+      pr = fav / Cc;
+      steps.push({ k: 'الاحتمال', v: 'P = الحالات المواتية / كل الحالات = ' + fmt(fav) + ' / ' + fmt(Cc) + ' = ' + fmt(pr, 4) });
+    }
+    steps.push({ k: 'الناتج', v: 'C(' + fmt(n) + ',' + fmt(r) + ') = ' + fmt(Cc) + (isFinite(pr) ? '   ,   P = ' + fmt(pr, 4) : ''), res: true });
+    return {
+      steps: steps,
+      viz: { type: 'bars', title: 'التباديل والتوافيق', items: [{ label: 'P', value: P, unit: '' }, { label: 'C', value: Cc, unit: '' }] },
+      cap: 'الترتيب بيفرق في التباديل، ومش بيفرق في التوافيق.'
+    };
+  }
+};
+
+SOLVERS.matrix2 = {
+  branch: 'math', title: 'المصفوفة 2×2',
+  desc: 'أربع عناصر المصفوفة: تطلع المحدد والمعكوسة (لو موجودة).',
+  fields: [
+    { k: 'a', label: 'a', unit: 'العنصر 1,1', def: 2 },
+    { k: 'b', label: 'b', unit: 'العنصر 1,2', def: 1 },
+    { k: 'c', label: 'c', unit: 'العنصر 2,1', def: 5 },
+    { k: 'd', label: 'd', unit: 'العنصر 2,2', def: 3 }
+  ],
+  calc: function(v){
+    var a = num(v.a), b = num(v.b), c = num(v.c), d = num(v.d);
+    var det = a * d - b * c;
+    var steps = [
+      { k: 'القانون', v: 'det = a d − b c' },
+      { k: 'التعويض', v: 'det = (' + fmt(a) + ')(' + fmt(d) + ') − (' + fmt(b) + ')(' + fmt(c) + ') = ' + fmt(det) }
+    ];
+    if (Math.abs(det) < 1e-12){
+      steps.push({ k: 'الناتج', v: 'المحدد = 0، فالمصفوفة ليس لها معكوس', res: true });
+      return { steps: steps, viz: { type: 'bars', title: 'المحدد', items: [{ label: 'det', value: det, unit: '' }] }, cap: '' };
+    }
+    var inv = 'A⁻¹ = (1/' + fmt(det) + ') × [ ' + fmt(d) + '  ' + fmt(-b) + ' ; ' + fmt(-c) + '  ' + fmt(a) + ' ]';
+    steps.push({ k: 'المعكوسة', v: inv });
+    steps.push({ k: 'الناتج', v: 'det = ' + fmt(det), res: true });
+    return { steps: steps, viz: { type: 'bars', title: 'المحدد', items: [{ label: 'det', value: det, unit: '' }] }, cap: 'لو المحدد صفر، مفيش معكوس للمصفوفة.' };
+  }
+};
+
+/* ==== PURE END ==== */
+
+/* ---------------- UI ---------------- */
+(function(){
+  'use strict';
+  var branch = 'phy';
+  var current = null;
+  var picker = document.getElementById('picker');
+  var fieldsEl = document.getElementById('fields');
+  var outEl = document.getElementById('out');
+  var msgEl = document.getElementById('msg');
+  var stage = document.getElementById('stage');
+  var capEl = document.getElementById('cap');
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  if ('direction' in ctx) ctx.direction = 'ltr';
+  function ltr(t){ return '\u2066' + t + '\u2069'; }
+  var titleEl = document.getElementById('stitle');
+  var descEl = document.getElementById('sdesc');
+
+  function ids(b){
+    return Object.keys(SOLVERS).filter(function(k){ return SOLVERS[k].branch === b; });
+  }
+
+  function renderPicker(){
+    picker.innerHTML = '';
+    ids(branch).forEach(function(k){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = SOLVERS[k].title;
+      b.setAttribute('data-k', k);
+      if (k === current) b.className = 'on';
+      b.addEventListener('click', function(){ select(k); });
+      picker.appendChild(b);
+    });
+  }
+
+  function select(k){
+    current = k;
+    var s = SOLVERS[k];
+    titleEl.textContent = s.title;
+    descEl.textContent = s.desc;
+    fieldsEl.innerHTML = '';
+    outEl.innerHTML = '';
+    msgEl.textContent = 'اكتب الأرقام، وبعدين اضغط احسب.';
+    capEl.textContent = '';
+    stage.className = 'stage';
+    s.fields.forEach(function(f){
+      var wrap = document.createElement('div');
+      wrap.className = 'f';
+      var lab = document.createElement('label');
+      lab.setAttribute('for', 'in-' + f.k);
+      lab.textContent = f.label;
+      var u = document.createElement('span');
+      u.className = 'u';
+      u.textContent = f.unit || '';
+      var inp = document.createElement('input');
+      inp.id = 'in-' + f.k;
+      inp.setAttribute('data-k', f.k);
+      inp.value = (f.def === undefined ? '' : String(f.def));
+      if (f.type === 'text'){ inp.type = 'text'; inp.setAttribute('inputmode', 'text'); }
+      else { inp.type = 'number'; inp.step = 'any'; inp.setAttribute('inputmode', 'decimal'); }
+      inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') compute(); });
+      wrap.appendChild(lab);
+      wrap.appendChild(inp);
+      wrap.appendChild(u);
+      fieldsEl.appendChild(wrap);
+    });
+    Array.prototype.forEach.call(picker.children, function(b){
+      b.className = (b.getAttribute('data-k') === k) ? 'on' : '';
+    });
+  }
+
+  function compute(){
+    if (!current) return;
+    var s = SOLVERS[current];
+    var vals = {}, bad = [];
+    Array.prototype.forEach.call(fieldsEl.querySelectorAll('input'), function(inp){
+      var k = inp.getAttribute('data-k');
+      var f = s.fields.filter(function(x){ return x.k === k; })[0];
+      var raw = inp.value.trim();
+      inp.className = '';
+      if (f.type === 'text'){
+        if (raw === ''){ inp.className = 'bad'; bad.push(f.label); }
+        vals[k] = raw;
+        return;
+      }
+      if (raw === ''){ vals[k] = ''; return; }
+      var x = Number(raw);
+      if (!isFinite(x)){ inp.className = 'bad'; bad.push(f.label); return; }
+      vals[k] = x;
+    });
+    if (bad.length){
+      msgEl.textContent = 'فيه خانة ناقصة أو مش رقم: ' + bad.join('، ');
+      outEl.innerHTML = '';
+      return;
+    }
+    var r;
+    try { r = s.calc(vals); }
+    catch (e){ outEl.innerHTML = ''; msgEl.textContent = 'فيه خطأ في المدخلات، راجع الأرقام.'; return; }
+    msgEl.textContent = 'اتحسبت.';
+    outEl.innerHTML = '';
+    (r.steps || []).forEach(function(st){
+      var d = document.createElement('div');
+      d.className = 'step' + (st.res ? ' res' : '') + (st.note ? ' note' : '');
+      var k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = st.k;
+      var v = document.createElement('span');
+      v.className = 'v';
+      v.textContent = st.v;
+      d.appendChild(k); d.appendChild(v);
+      outEl.appendChild(d);
+    });
+    capEl.textContent = r.cap || '';
+    if (r.viz) { stage.className = 'stage show'; draw(r.viz); }
+    else { stage.className = 'stage'; }
+  }
+
+  function fit(){
+    var rect = cv.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    cv.width = Math.max(320, Math.round(rect.width * dpr));
+    cv.height = Math.max(200, Math.round(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: rect.width, h: rect.height };
+  }
+
+  function clear(w, h){
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#0d1530';
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  function axes(w, h, pad){
+    ctx.strokeStyle = 'rgba(255,255,255,.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad, h - pad); ctx.lineTo(w - pad, h - pad);
+    ctx.moveTo(pad, pad); ctx.lineTo(pad, h - pad);
+    ctx.stroke();
+  }
+
+  function drawBars(v){
+    var m = fit(), w = m.w, h = m.h;
+    clear(w, h);
+    var items = v.items.filter(function(it){ return isFinite(it.value); });
+    if (!items.length) return;
+    var max = Math.max.apply(null, items.map(function(it){ return Math.abs(it.value); })) || 1;
+    var top = 34, bot = h - 22, gap = 10;
+    var bh = Math.max(10, (bot - top - gap * (items.length - 1)) / items.length);
+    ctx.font = '12px ui-monospace,Consolas,monospace';
+    items.forEach(function(it, i){
+      var y = top + i * (bh + gap);
+      var len = Math.max(2, Math.abs(it.value) / max * (w - 190));
+      ctx.fillStyle = it.value < 0 ? 'rgba(255,143,163,.75)' : 'rgba(127,214,194,.75)';
+      var x0 = 96;
+      ctx.fillRect(x0, y, len, bh);
+      ctx.fillStyle = '#eaf0ff';
+      ctx.textAlign = 'right';
+      ctx.fillText(ltr(it.label), 88, y + bh / 2 + 4);
+      ctx.textAlign = 'left';
+      ctx.fillText(ltr(fmt(it.value) + (it.unit ? ' ' + it.unit : '')), x0 + len + 8, y + bh / 2 + 4);
+    });
+    ctx.fillStyle = '#9fb0d8';
+    ctx.textAlign = 'center';
+    ctx.fillText(ltr(v.title || ''), w / 2, 20);
+  }
+
+  function drawMotion(v){
+    var m = fit(), w = m.w, h = m.h, pad = 38;
+    clear(w, h);
+    var u = v.u, a = v.a, t = v.t;
+    var vf = u + a * t;
+    var lo = Math.min(0, u, vf), hi = Math.max(0, u, vf);
+    if (hi === lo) hi = lo + 1;
+    var X = function(tt){ return pad + (tt / t) * (w - pad - 14); };
+    var Y = function(vv){ return h - pad - ((vv - lo) / (hi - lo)) * (h - pad - 18); };
+    axes(w, h, pad);
+    ctx.fillStyle = 'rgba(255,122,89,.22)';
+    ctx.beginPath();
+    ctx.moveTo(X(0), Y(0));
+    ctx.lineTo(X(0), Y(u));
+    ctx.lineTo(X(t), Y(vf));
+    ctx.lineTo(X(t), Y(0));
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#7fd6c2';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(X(0), Y(u));
+    ctx.lineTo(X(t), Y(vf));
+    ctx.stroke();
+    ctx.fillStyle = '#eaf0ff';
+    ctx.font = '12px ui-monospace,Consolas,monospace';
+    ctx.textAlign = 'left';
+    ctx.textAlign = 'left';
+    ctx.fillText(ltr('v (m/s)'), 8, 16);
+    ctx.textAlign = 'right';
+    ctx.fillText(ltr('t (s)'), w - 10, 16);
+    ctx.fillStyle = '#9fb0d8';
+    ctx.textAlign = 'center';
+    ctx.fillText(ltr('0'), X(0), h - pad + 18);
+    ctx.fillText(ltr(fmt(t)), X(t), h - pad + 18);
+  }
+
+  function drawCircle(v){
+    var m = fit(), w = m.w, h = m.h;
+    clear(w, h);
+    var cx = w / 2, cy = h / 2 + 6, R = Math.min(w, h) * 0.32;
+    ctx.strokeStyle = 'rgba(127,214,194,.85)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,122,89,.9)';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy); ctx.lineTo(cx + R, cy);
+    ctx.stroke();
+    var ax = cx + R * Math.cos(-Math.PI / 3), ay = cy + R * Math.sin(-Math.PI / 3);
+    ctx.fillStyle = '#eaf0ff';
+    ctx.beginPath();
+    ctx.arc(ax, ay, 5, 0, Math.PI * 2);
+    ctx.fill();
+    var tx = -Math.sin(-Math.PI / 3), ty = Math.cos(-Math.PI / 3);
+    ctx.strokeStyle = '#ffd166';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.lineTo(ax + tx * 44, ay + ty * 44);
+    ctx.stroke();
+    ctx.fillStyle = '#9fb0d8';
+    ctx.font = '12px ui-monospace,Consolas,monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(ltr('r = ' + fmt(v.r) + ' m'), cx + R / 2, cy - 8);
+    ctx.fillText(ltr('v = ' + fmt(v.v) + ' m/s'), ax + tx * 56, ay + ty * 56);
+  }
+
+  function drawProjectile(v){
+    var m = fit(), w = m.w, h = m.h, pad = 26;
+    clear(w, h);
+    var u = v.u, th = deg2rad(v.th), h0 = v.h0;
+    var ux = u * Math.cos(th), uy = u * Math.sin(th);
+    var T = (uy + Math.sqrt(uy * uy + 2 * G * h0)) / G;
+    var pts = [], maxY = h0;
+    for (var i = 0; i <= 60; i++){
+      var t = T * i / 60;
+      var x = ux * t, y = h0 + uy * t - 0.5 * G * t * t;
+      if (y < 0) y = 0;
+      pts.push([x, y]);
+      if (y > maxY) maxY = y;
+    }
+    var maxX = ux * T || 1;
+    var X = function(x){ return pad + (x / maxX) * (w - pad * 2); };
+    var Y = function(y){ return h - pad - (y / (maxY || 1)) * (h - pad * 2); };
+    axes(w, h, pad);
+    ctx.strokeStyle = '#7fd6c2';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    pts.forEach(function(p, i){ if (i) ctx.lineTo(X(p[0]), Y(p[1])); else ctx.moveTo(X(p[0]), Y(p[1])); });
+    ctx.stroke();
+    var apex = pts.reduce(function(a, b){ return b[1] > a[1] ? b : a; }, pts[0]);
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.arc(X(apex[0]), Y(apex[1]), 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#9fb0d8';
+    ctx.font = '12px ui-monospace,Consolas,monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(ltr('H = ' + fmt(maxY) + ' m'), X(apex[0]), Y(apex[1]) - 10);
+    ctx.fillText(ltr('R = ' + fmt(maxX) + ' m'), w / 2, h - 8);
+  }
+
+  function drawPlot(v){
+    var m = fit(), w = m.w, h = m.h, pad = 34;
+    clear(w, h);
+    var cs = v.coefs;
+    var xs = [-6, 6];
+    if (v.area) xs = [v.area[0] - 2, v.area[1] + 2];
+    if (v.marks && v.marks.length){
+      var lo = Math.min.apply(null, v.marks), hi = Math.max.apply(null, v.marks);
+      var span = Math.max(4, (hi - lo) * 2 + 2);
+      xs = [lo - span / 2, hi + span / 2];
+    }
+    var ys = [], i, x, y;
+    for (i = 0; i <= 120; i++){
+      x = xs[0] + (xs[1] - xs[0]) * i / 120;
+      ys.push(polyEval(cs, x));
+    }
+    var ymin = Math.min.apply(null, ys), ymax = Math.max.apply(null, ys);
+    if (ymin > 0) ymin = 0;
+    if (ymax < 0) ymax = 0;
+    if (ymax === ymin) ymax = ymin + 1;
+    var X = function(xx){ return pad + ((xx - xs[0]) / (xs[1] - xs[0])) * (w - pad - 12); };
+    var Y = function(yy){ return h - pad - ((yy - ymin) / (ymax - ymin)) * (h - pad - 16); };
+    axes(w, h, pad);
+    if (v.area){
+      ctx.fillStyle = 'rgba(255,122,89,.22)';
+      ctx.beginPath();
+      ctx.moveTo(X(v.area[0]), Y(0));
+      for (i = 0; i <= 60; i++){
+        x = v.area[0] + (v.area[1] - v.area[0]) * i / 60;
+        ctx.lineTo(X(x), Y(polyEval(cs, x)));
+      }
+      ctx.lineTo(X(v.area[1]), Y(0));
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.strokeStyle = '#7fd6c2';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (i = 0; i <= 120; i++){
+      x = xs[0] + (xs[1] - xs[0]) * i / 120;
+      y = polyEval(cs, x);
+      if (i) ctx.lineTo(X(x), Y(y)); else ctx.moveTo(X(x), Y(y));
+    }
+    ctx.stroke();
+    (v.marks || []).forEach(function(mk){
+      if (!isFinite(mk)) return;
+      var yy = polyEval(cs, mk);
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath();
+      ctx.arc(X(mk), Y(yy), 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#eaf0ff';
+      ctx.font = '11px ui-monospace,Consolas,monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(ltr('(' + fmt(mk, 2) + ', ' + fmt(yy, 2) + ')'), X(mk), Y(yy) - 9);
+    });
+  }
+
+  function drawTriangle(v){
+    var m = fit(), w = m.w, h = m.h;
+    clear(w, h);
+    var C = deg2rad(v.C);
+    var P = [[0, 0], [v.a, 0], [v.b * Math.cos(C), v.b * Math.sin(C)]];
+    var xs = P.map(function(p){ return p[0]; }), ys = P.map(function(p){ return p[1]; });
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var pad = 48;
+    var s = Math.min((w - pad * 2) / ((maxX - minX) || 1), (h - pad * 2) / ((maxY - minY) || 1));
+    var X = function(x){ return pad + (x - minX) * s; };
+    var Y = function(y){ return h - pad - (y - minY) * s; };
+    ctx.fillStyle = 'rgba(255,122,89,.14)';
+    ctx.beginPath();
+    ctx.moveTo(X(P[0][0]), Y(P[0][1]));
+    ctx.lineTo(X(P[1][0]), Y(P[1][1]));
+    ctx.lineTo(X(P[2][0]), Y(P[2][1]));
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#7fd6c2';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = '#eaf0ff';
+    ctx.font = '12px ui-monospace,Consolas,monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(ltr('a = ' + fmt(v.a)), (X(P[0][0]) + X(P[1][0])) / 2, Y(0) + 18);
+    ctx.fillText(ltr('b = ' + fmt(v.b)), (X(P[0][0]) + X(P[2][0])) / 2 - 30, (Y(P[0][1]) + Y(P[2][1])) / 2);
+    ctx.fillText(ltr('c = ' + fmt(v.c)), (X(P[1][0]) + X(P[2][0])) / 2 + 30, (Y(P[1][1]) + Y(P[2][1])) / 2);
+  }
+
+  function draw(v){
+    if (!v) return;
+    if (v.type === 'bars') drawBars(v);
+    else if (v.type === 'motion') drawMotion(v);
+    else if (v.type === 'circle') drawCircle(v);
+    else if (v.type === 'projectile') drawProjectile(v);
+    else if (v.type === 'plot') drawPlot(v);
+    else if (v.type === 'triangle') drawTriangle(v);
+  }
+
+  function setTab(b){
+    branch = b;
+    document.getElementById('tab-phy').className = (b === 'phy') ? 'on' : '';
+    document.getElementById('tab-math').className = (b === 'math') ? 'on' : '';
+    current = null;
+    renderPicker();
+    select(ids(b)[0]);
+    compute();
+  }
+
+  document.getElementById('tab-phy').addEventListener('click', function(){ setTab('phy'); });
+  document.getElementById('tab-math').addEventListener('click', function(){ setTab('math'); });
+  document.getElementById('go').addEventListener('click', compute);
+
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(function(){ if (current) compute(); }, 150);
+  });
+
+  var q = (location.search.match(/[?&]s=([A-Za-z0-9_]+)/) || [])[1];
+  if (q && SOLVERS[q]){
+    branch = SOLVERS[q].branch;
+    document.getElementById('tab-phy').className = (branch === 'phy') ? 'on' : '';
+    document.getElementById('tab-math').className = (branch === 'math') ? 'on' : '';
+    renderPicker();
+    select(q);
+    compute();
+  } else {
+    renderPicker();
+    select(ids('phy')[0]);
+    compute();
+  }
+})();
+</script>
+</body>
+</html>

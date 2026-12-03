@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linked List Visualizer</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.L{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:30px 0;min-height:80px}.nd{display:inline-flex;border:2px solid #38bdf8;border-radius:10px;overflow:hidden;animation:pp .3s}.nd b{padding:14px 18px;background:#0ea5e9;color:#fff}.nd u{text-decoration:none;padding:14px 12px;font-size:12px;background:#0f172a;color:#7dd3fc}em{font-style:normal;font-size:24px;color:#38bdf8}@keyframes pp{from{transform:translateY(-14px);opacity:0}}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Linked List Visualizer</h1><p class="sub">ضيف عقدة في الأول أو الآخر أو امسح، وشوف المؤشرات بين العقد بتتغير.</p>
+<div class="row"><input id="v" value="7" style="width:90px"><button id="ah">Add head</button><button id="at">Add tail</button><button id="rh">Remove head</button><button id="rt">Remove tail</button><button id="rv">Reverse</button></div><div id="L" class="L"></div><p id="info" style="opacity:.8"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+let L=['3','8','1'];const el=document.getElementById('L');function r(){el.innerHTML=L.map((v,i)=>'<span class="nd"><b>'+v+'</b><u>'+(i<L.length-1?'next':'null')+'</u></span>'+(i<L.length-1?'<em>&rarr;</em>':'')).join('')||'<span style="opacity:.6">empty list (head = null)</span>';document.getElementById('info').textContent='length = '+L.length+(L.length?'   head = '+L[0]+'   tail = '+L[L.length-1]:'')}
+const v=()=>document.getElementById('v').value||'0';
+document.getElementById('ah').onclick=()=>{if(L.length<9)L.unshift(v());r()};document.getElementById('at').onclick=()=>{if(L.length<9)L.push(v());r()};
+document.getElementById('rh').onclick=()=>{L.shift();r()};document.getElementById('rt').onclick=()=>{L.pop();r()};document.getElementById('rv').onclick=()=>{L.reverse();r()};r()
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rotary Knob Control</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.kw{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}.knob{width:120px;height:120px;border-radius:50%;background:linear-gradient(145deg,#2a3358,#141a33);box-shadow:8px 8px 20px #000a,-4px -4px 14px #3a4580;position:relative;cursor:grab;touch-action:none;outline:none}.knob i{position:absolute;left:50%;top:10px;width:6px;height:26px;margin-left:-3px;border-radius:3px;background:#818cf8;box-shadow:0 0 10px #818cf8}.knob:focus-visible{outline:2px solid #818cf8}b{font-size:26px}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Rotary Knob Control</h1><p class="sub">لف الدايرة بالماوس أو الصباع، والقيمة بتتغير. اضغط على الأسهم من الكيبورد كمان.</p>
+<div class="row" style="justify-content:center;gap:40px"><div class="kw"><div class="knob" id="k1"><i></i></div><b id="v1">0</b><span>Volume</span></div><div class="kw"><div class="knob" id="k2"><i></i></div><b id="v2">0</b><span>Bass</span></div><div class="kw"><div class="knob" id="k3"><i></i></div><b id="v3">0</b><span>Treble</span></div></div><div style="text-align:center"><button id="tone">Play test tone</button></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const ks=[...document.querySelectorAll('.knob')];let ac,osc,g;
+ks.forEach((k,n)=>{let v=+(localStorage['knob'+n]||30);const out=document.getElementById('v'+(n+1));
+function draw(){k.style.transform='rotate('+(-135+v*2.7)+'deg)';out.textContent=Math.round(v);localStorage['knob'+n]=v;if(n==0&&g)g.gain.value=v/200}
+function ang(e){const r=k.getBoundingClientRect();const p=e.touches?e.touches[0]:e;let a=Math.atan2(p.clientY-(r.top+r.height/2),p.clientX-(r.left+r.width/2))*180/Math.PI+90;if(a>180)a-=360;a=Math.max(-135,Math.min(135,a));v=(a+135)/2.7;draw()}
+let on=false;k.addEventListener('pointerdown',e=>{on=true;k.setPointerCapture(e.pointerId);ang(e)});k.addEventListener('pointermove',e=>on&&ang(e));k.addEventListener('pointerup',()=>on=false);
+k.tabIndex=0;k.addEventListener('keydown',e=>{if(e.key=='ArrowUp'||e.key=='ArrowRight')v=Math.min(100,v+2);if(e.key=='ArrowDown'||e.key=='ArrowLeft')v=Math.max(0,v-2);draw()});draw()});
+document.getElementById('tone').onclick=()=>{if(osc){osc.stop();osc=null;return}ac=ac||new AudioContext();osc=ac.createOscillator();g=ac.createGain();g.gain.value=+document.getElementById('v1').textContent/200;osc.frequency.value=220;osc.connect(g).connect(ac.destination);osc.start()}
+</script></body></html>

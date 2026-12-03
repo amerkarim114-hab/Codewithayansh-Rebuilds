@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gradient Border Spinner</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.gb{--ang:0deg;--c1:#22d3ee;--c2:#a855f7;--c3:#f43f5e;background:conic-gradient(from var(--ang),var(--c1),var(--c2),var(--c3),var(--c1));padding:3px;border-radius:20px;max-width:420px;margin:30px auto}.in{background:#0b1020;border-radius:17px;padding:40px 24px;text-align:center}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Gradient Border Spinner</h1><p class="sub">حدود بتلف بألوان متدرجة حوالين الكروت. اختار الألوان والسرعة وانسخ الكود.</p>
+<div class="row"><input type="color" id="a" value="#22d3ee"><input type="color" id="b" value="#a855f7"><input type="color" id="c" value="#f43f5e"><label>Speed <input type="range" id="s" min="1" max="8" value="3"></label></div><div class="gb" id="card"><div class="in"><h2>Spinning border</h2><p>Pure CSS conic gradient with @property.</p></div></div><pre id="cs" style="font-size:12px;white-space:pre-wrap;opacity:.8"></pre>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const g=id=>document.getElementById(id);const card=g('card');let ang=0;
+function f(){ang=(ang+ +g('s').value*.8)%360;card.style.setProperty('--ang',ang+'deg');requestAnimationFrame(f)}
+function up(){card.style.setProperty('--c1',g('a').value);card.style.setProperty('--c2',g('b').value);card.style.setProperty('--c3',g('c').value);g('cs').textContent='background:conic-gradient(from var(--ang),'+g('a').value+','+g('b').value+','+g('c').value+','+g('a').value+');padding:3px;border-radius:20px;'}
+['a','b','c'].forEach(i=>g(i).oninput=up);up();f()
+</script></body></html>

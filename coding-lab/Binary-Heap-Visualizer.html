@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Binary Heap Visualizer</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Binary Heap Visualizer</h1><p class="sub">ضيف أرقام في Min-Heap وشوف الشجرة والمصفوفة، واعمل extract-min.</p>
+<div class="row"><input id="v" type="number" value="10" style="width:90px"><button id="ins">Insert</button><button id="ext">Extract min</button><button id="rnd">Random 7</button><button id="clr">Clear</button></div><canvas id="c" width="900" height="300" style="width:100%;background:#0f172a"></canvas><div id="arr" style="font:15px ui-monospace,monospace;margin-top:8px;word-break:break-all"></div><p id="lg" style="opacity:.8"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+let H=[];const c=document.getElementById('c'),x=c.getContext('2d');
+function up(i){while(i>0){const p=(i-1)>>1;if(H[p]<=H[i])break;[H[p],H[i]]=[H[i],H[p]];i=p}}
+function down(i){for(;;){let l=2*i+1,r=l+1,m=i;if(l<H.length&&H[l]<H[m])m=l;if(r<H.length&&H[r]<H[m])m=r;if(m==i)break;[H[m],H[i]]=[H[i],H[m]];i=m}}
+function draw(){x.clearRect(0,0,900,300);const n=H.length;const pos=i=>{const d=Math.floor(Math.log2(i+1)),k=i+1-(1<<d);return[900*(k+.5)/(1<<d),36+d*62]};
+for(let i=1;i<n;i++){const a=pos((i-1)>>1),b=pos(i);x.strokeStyle='#64748b';x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}
+for(let i=0;i<n;i++){const p=pos(i);x.beginPath();x.arc(p[0],p[1],19,0,7);x.fillStyle=i==0?'#f43f5e':'#6366f1';x.fill();x.fillStyle='#fff';x.font='bold 15px system-ui';x.textAlign='center';x.fillText(H[i],p[0],p[1]+5)}
+document.getElementById('arr').textContent='['+H.join(', ')+']'}
+const lg=document.getElementById('lg');
+document.getElementById('ins').onclick=()=>{if(H.length>=31){lg.textContent='Max 31 nodes';return}H.push(+document.getElementById('v').value);up(H.length-1);lg.textContent='Inserted, sifted up';draw()};
+document.getElementById('ext').onclick=()=>{if(!H.length){lg.textContent='Heap is empty';return}const m=H[0];const l=H.pop();if(H.length){H[0]=l;down(0)}lg.textContent='Extracted '+m;draw()};
+document.getElementById('rnd').onclick=()=>{for(let i=0;i<7&&H.length<31;i++){H.push(Math.floor(Math.random()*90)+1);up(H.length-1)}draw()};
+document.getElementById('clr').onclick=()=>{H=[];draw()};draw()
+</script></body></html>

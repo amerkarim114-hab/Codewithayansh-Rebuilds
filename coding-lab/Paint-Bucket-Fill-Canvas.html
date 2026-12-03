@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paint Bucket Fill Canvas</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Paint Bucket Fill Canvas</h1><p class="sub">ارسم بالماوس وبعدين استخدم الدلو عشان تملى أي مساحة باللون. فيها تراجع Undo.</p>
+<div class="row"><button id="pen">Pen</button><button id="bk">Bucket</button><input type="color" id="co" value="#f43f5e"><label>Size <input type="range" id="sz" min="2" max="30" value="6"></label><button id="un">Undo</button><button id="cl">Clear</button></div><canvas id="c" width="800" height="440" style="width:100%;background:#fff;touch-action:none;cursor:crosshair"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d',{willReadFrequently:true});let mode='pen',dr=false,H=[];x.fillStyle='#fff';x.fillRect(0,0,800,440);
+function snap(){H.push(x.getImageData(0,0,800,440));if(H.length>20)H.shift()}
+function pos(e){const b=c.getBoundingClientRect();return[Math.floor((e.clientX-b.left)*800/b.width),Math.floor((e.clientY-b.top)*440/b.height)]}
+function hex(h){return[1,3,5].map(i=>parseInt(h.substr(i,2),16))}
+function fill(sx,sy,col){const im=x.getImageData(0,0,800,440),d=im.data,i0=(sy*800+sx)*4,t=[d[i0],d[i0+1],d[i0+2]];if(Math.abs(t[0]-col[0])+Math.abs(t[1]-col[1])+Math.abs(t[2]-col[2])<6)return;const ok=i=>Math.abs(d[i]-t[0])+Math.abs(d[i+1]-t[1])+Math.abs(d[i+2]-t[2])<60;const st=[[sx,sy]];while(st.length){const[px,py]=st.pop();let l=px;while(l>=0&&ok((py*800+l)*4))l--;l++;let up=false,dn=false;for(let k=l;k<800&&ok((py*800+k)*4);k++){const i=(py*800+k)*4;d[i]=col[0];d[i+1]=col[1];d[i+2]=col[2];d[i+3]=255;if(py>0){const o=ok(((py-1)*800+k)*4);if(o&&!up)st.push([k,py-1]);up=o}if(py<439){const o=ok(((py+1)*800+k)*4);if(o&&!dn)st.push([k,py+1]);dn=o}}}x.putImageData(im,0,0)}
+c.addEventListener('pointerdown',e=>{const p=pos(e);snap();if(mode=='bk'){fill(p[0],p[1],hex(document.getElementById('co').value))}else{dr=true;x.lineCap='round';x.lineJoin='round';x.strokeStyle=document.getElementById('co').value;x.lineWidth=+document.getElementById('sz').value;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+.1,p[1]);x.stroke()}});
+c.addEventListener('pointermove',e=>{if(!dr)return;const p=pos(e);x.lineTo(p[0],p[1]);x.stroke()});addEventListener('pointerup',()=>dr=false);
+document.getElementById('pen').onclick=()=>mode='pen';document.getElementById('bk').onclick=()=>mode='bk';document.getElementById('un').onclick=()=>{if(H.length)x.putImageData(H.pop(),0,0)};document.getElementById('cl').onclick=()=>{snap();x.fillStyle='#fff';x.fillRect(0,0,800,440)}
+</script></body></html>

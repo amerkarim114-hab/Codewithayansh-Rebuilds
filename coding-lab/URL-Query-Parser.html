@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>URL Query Parser</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+table{border-collapse:collapse;width:100%;margin-top:12px}td{padding:9px 10px;border-bottom:1px solid #fff2;word-break:break-all}td:first-child{opacity:.7;width:130px}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>URL Query Parser</h1><p class="sub">الصق أي لينك وهيتفكك لأجزاءه: البروتوكول والدومين والمسار والـquery params في جدول.</p>
+<input id="u" style="width:100%" value="https://example.com/search/page?q=web+design&lang=ar&page=2#results"><div id="o"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const u=document.getElementById('u'),o=document.getElementById('o');
+function r(){let U;try{U=new URL(u.value.trim())}catch(e){o.innerHTML='<p style="color:#f87171;margin-top:10px">Not a valid URL (include https://)</p>';return}
+const rows=[['Protocol',U.protocol],['Host',U.hostname],['Port',U.port||'(default)'],['Path',U.pathname],['Hash',U.hash||'(none)']];
+const ps=[...U.searchParams.entries()];
+o.innerHTML='<table>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table><h3 style="margin:16px 0 6px">Query params ('+ps.length+')</h3><table>'+(ps.map(p=>'<tr><td>'+esc(p[0])+'</td><td>'+esc(p[1])+'</td></tr>').join('')||'<tr><td colspan=2>none</td></tr>')+'</table>'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+u.oninput=r;r()
+</script></body></html>

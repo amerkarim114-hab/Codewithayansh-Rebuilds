@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typing Rain Game</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Typing Rain Game</h1><p class="sub">كلمات بتنزل زي المطر، اكتبها صح قبل ما توصل الأرض. كل ما تعدي مرحلة بتسرع.</p>
+<div class="row" style="justify-content:space-between"><b>Score <span id="sc">0</span></b><b>Lives <span id="lv">3</span></b><b>Best <span id="bs">0</span></b></div><canvas id="c" width="800" height="380" style="width:100%;background:#050816"></canvas><div class="row"><input id="in" placeholder="Type here and press Enter or Space" style="flex:1" autocomplete="off"><button id="st">Start</button></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const W='code loop array class debug stack queue graph tree hash node bit byte list sort map set json html css api bug fix push pop merge scope logic input event async await token build'.split(' ');const c=document.getElementById('c'),x=c.getContext('2d'),inp=document.getElementById('in');let D=[],sc=0,lv=3,run=false,last=0,sp=0,t=0;const bs=document.getElementById('bs');bs.textContent=localStorage.rainBest||0;
+function over(){run=false;document.getElementById('st').textContent='Play again';if(sc>(+localStorage.rainBest||0)){localStorage.rainBest=sc;bs.textContent=sc}}
+function f(ts){if(!run)return;const dt=Math.min(50,ts-last);last=ts;t+=dt;if(t>Math.max(500,1500-sc*25)){t=0;const w=W[Math.floor(Math.random()*W.length)];D.push({w,x:20+Math.random()*(800-110),y:0})}
+x.fillStyle='#050816';x.fillRect(0,0,800,380);x.font='bold 22px ui-monospace,monospace';
+D.forEach(d=>{d.y+=dt*(.04+sc*.002);const m=inp.value.trim();x.fillStyle=m&&d.w.startsWith(m)?'#fbbf24':'#a5f3fc';x.fillText(d.w,d.x,d.y)});
+const hit=D.filter(d=>d.y>375);if(hit.length){lv-=hit.length;D=D.filter(d=>d.y<=375);document.getElementById('lv').textContent=Math.max(lv,0);if(lv<=0){over();x.fillStyle='#f43f5e';x.font='bold 40px system-ui';x.fillText('Game over',300,190);return}}
+requestAnimationFrame(f)}
+function chk(){const m=inp.value.trim();const i=D.findIndex(d=>d.w==m);if(i>=0){D.splice(i,1);sc++;document.getElementById('sc').textContent=sc}inp.value=''}
+inp.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();chk()}};
+document.getElementById('st').onclick=()=>{D=[];sc=0;lv=3;t=0;document.getElementById('sc').textContent=0;document.getElementById('lv').textContent=3;run=true;last=performance.now();inp.focus();requestAnimationFrame(f)}
+</script></body></html>

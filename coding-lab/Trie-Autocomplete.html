@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trie Autocomplete</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+ul{list-style:none;padding:0;margin:14px 0}li{padding:10px 14px;border-radius:10px;background:#161d3a;margin-bottom:6px;font-size:18px}li b{color:#fbbf24}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Trie Autocomplete</h1><p class="sub">اكتب أول حروف الكلمة وهتشوف الاقتراحات من شجرة Trie. وضيف كلمات جديدة.</p>
+<div class="row"><input id="q" placeholder="Start typing..." style="flex:1" autocomplete="off"><input id="nw" placeholder="Add word" style="width:140px"><button id="ad">Add</button></div><ul id="s"></ul><p id="info" style="opacity:.75"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const root={};let cnt=0;function add(w){w=w.toLowerCase().trim();if(!/^[a-z]+$/.test(w))return false;let n=root;for(const ch of w){n=n[ch]=n[ch]||{}}if(!n.$){n.$=1;cnt++}return true}
+['algorithm','array','binary','bit','byte','cache','class','closure','code','compiler','database','debug','function','graph','hash','heap','integer','iterator','json','kernel','loop','matrix','network','object','pointer','queue','recursion','stack','string','thread','tree','variable'].forEach(add);
+function find(p){let n=root;for(const ch of p){n=n[ch];if(!n)return[]}const o=[];(function w(n,s){if(o.length>=10)return;if(n.$)o.push(s);Object.keys(n).filter(k=>k!='$').sort().forEach(k=>w(n[k],s+k))})(n,p);return o}
+const q=document.getElementById('q'),s=document.getElementById('s'),info=document.getElementById('info');
+function r(){const p=q.value.toLowerCase().trim();const res=p?find(p):[];s.innerHTML=res.map(w=>'<li><b>'+w.slice(0,p.length)+'</b>'+w.slice(p.length)+'</li>').join('')||(p?'<li style="opacity:.6">No match</li>':'');info.textContent='Words in trie: '+cnt}
+q.oninput=r;document.getElementById('ad').onclick=()=>{const i=document.getElementById('nw');info.textContent=add(i.value)?'Added '+i.value:'Letters a-z only';i.value='';setTimeout(r,0)};r()
+</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pie Chart Maker</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.it{display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer}.it span{width:14px;height:14px;border-radius:4px}.it b{margin-left:auto}.it button{padding:2px 8px}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Pie Chart Maker</h1><p class="sub">ضيف أي أرقام بأسماء وهترسم لك Pie chart بنسب مئوية. دوس على القطعة عشان تتحرك.</p>
+<div class="row" style="align-items:flex-start"><canvas id="c" width="420" height="420" style="width:min(100%,420px);background:#0f172a"></canvas><div style="flex:1;min-width:230px"><div class="row"><input id="nm" placeholder="Label" style="width:120px"><input id="vl" type="number" placeholder="Value" style="width:90px"><button id="ad">Add</button></div><div id="ls"></div></div></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+let D=JSON.parse(localStorage.pie||'null')||[['Study',40],['Sleep',30],['Games',15],['Family',15]];let sel=-1;const col=i=>'hsl('+(i*67%360)+' 70% 55%)';const c=document.getElementById('c'),x=c.getContext('2d');
+function draw(){x.clearRect(0,0,420,420);const tot=D.reduce((a,d)=>a+d[1],0);if(!tot)return;let a=-Math.PI/2;D.forEach((d,i)=>{const s=d[1]/tot*6.2832,m=a+s/2,o=i==sel?14:0;x.beginPath();x.moveTo(210+Math.cos(m)*o,210+Math.sin(m)*o);x.arc(210+Math.cos(m)*o,210+Math.sin(m)*o,170,a,a+s);x.closePath();x.fillStyle=col(i);x.fill();if(s>.25){x.fillStyle='#fff';x.font='bold 15px system-ui';x.textAlign='center';x.fillText(Math.round(d[1]/tot*100)+'%',210+Math.cos(m)*(115+o),210+Math.sin(m)*(115+o)+5)}a+=s})}
+function ls(){localStorage.pie=JSON.stringify(D);document.getElementById('ls').innerHTML=D.map((d,i)=>'<div class="it" data-i="'+i+'"><span style="background:'+col(i)+'"></span>'+d[0]+' <b>'+d[1]+'</b><button data-del="'+i+'">x</button></div>').join('');draw()}
+document.getElementById('ad').onclick=()=>{const n=document.getElementById('nm').value.trim().slice(0,16),v=+document.getElementById('vl').value;if(n&&v>0&&D.length<12){D.push([n,v]);document.getElementById('nm').value='';document.getElementById('vl').value='';ls()}};
+document.getElementById('ls').onclick=e=>{if(e.target.dataset.del!=null){D.splice(+e.target.dataset.del,1);sel=-1;ls()}else{const it=e.target.closest('.it');if(it){sel=sel==+it.dataset.i?-1:+it.dataset.i;draw()}}};ls()
+</script></body></html>

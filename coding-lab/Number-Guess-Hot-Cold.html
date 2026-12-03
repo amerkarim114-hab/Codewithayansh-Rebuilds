@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Number Guess Hot Cold</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#pt{position:absolute;top:-6px;width:6px;height:38px;background:#fff;border-radius:3px;transition:left .3s;box-shadow:0 0 8px #000}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Number Guess Hot Cold</h1><p class="sub">خمّن الرقم من 1 لـ100. الصفحة بتقولك سخن أو بارد وبتحسب محاولاتك.</p>
+<div class="row"><input id="g" type="number" min="1" max="100" placeholder="1 - 100" style="width:140px"><button id="go">Guess</button><button id="nw">New game</button></div><div id="th" style="height:26px;border-radius:13px;background:linear-gradient(90deg,#38bdf8,#fbbf24,#ef4444);position:relative;margin:20px 0"><i id="pt"></i></div><p id="m" style="font-size:20px;min-height:30px"></p><p id="h" style="opacity:.7"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+let n,tries,hist;function nw(){n=Math.floor(Math.random()*100)+1;tries=0;hist=[];document.getElementById('m').textContent='Pick a number';document.getElementById('h').textContent='';document.getElementById('pt').style.left='0'}
+function gs(){const v=+document.getElementById('g').value;if(!v||v<1||v>100){document.getElementById('m').textContent='Enter 1 to 100';return}tries++;hist.push(v);const d=Math.abs(v-n);
+document.getElementById('pt').style.left=Math.max(0,100-d)+'%';
+let t=d==0?'Correct in '+tries+' tries':(d<=3?'Burning hot':d<=10?'Hot':d<=25?'Warm':d<=50?'Cold':'Freezing')+(v<n?', go higher':', go lower');document.getElementById('m').textContent=t;document.getElementById('h').textContent='Guesses: '+hist.join(', ');document.getElementById('g').value=''}
+document.getElementById('go').onclick=gs;document.getElementById('g').onkeydown=e=>{if(e.key=='Enter')gs()};document.getElementById('nw').onclick=nw;nw()
+</script></body></html>

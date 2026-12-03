@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aim Trainer</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Aim Trainer</h1><p class="sub">اضرب الأهداف بأسرع ما تقدر في 30 ثانية. بيحسب الدقة ومتوسط زمن الضربة.</p>
+<div class="row" style="justify-content:space-between"><b>Hits <span id="h">0</span></b><b>Accuracy <span id="ac">0</span>%</b><b>Time <span id="tm">30</span></b></div><canvas id="c" width="800" height="400" style="width:100%;background:#050816;cursor:crosshair"></canvas><div class="row" style="justify-content:center"><button id="st">Start</button></div><p id="res" style="text-align:center;font-size:18px;min-height:26px"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let T=null,hits=0,shots=0,tm=30,iv=null,tsum=0,born=0;
+function spawn(){T={x:50+Math.random()*700,y:50+Math.random()*300,r:14+Math.random()*20};born=performance.now()}
+function draw(){x.fillStyle='#050816';x.fillRect(0,0,800,400);if(T){[T.r,T.r*.65,T.r*.3].forEach((r,i)=>{x.beginPath();x.arc(T.x,T.y,r,0,7);x.fillStyle=i%2?'#fff':'#f43f5e';x.fill()})}requestAnimationFrame(draw)}draw();
+c.addEventListener('pointerdown',e=>{if(!iv)return;const b=c.getBoundingClientRect(),px=(e.clientX-b.left)*800/b.width,py=(e.clientY-b.top)*400/b.height;shots++;if(T&&Math.hypot(px-T.x,py-T.y)<=T.r){hits++;tsum+=performance.now()-born;spawn()}document.getElementById('h').textContent=hits;document.getElementById('ac').textContent=Math.round(hits/shots*100)});
+document.getElementById('st').onclick=()=>{clearInterval(iv);hits=0;shots=0;tm=30;tsum=0;document.getElementById('res').textContent='';spawn();iv=setInterval(()=>{tm--;document.getElementById('tm').textContent=tm;if(tm<=0){clearInterval(iv);iv=null;T=null;document.getElementById('res').textContent=hits+' hits, average '+(hits?Math.round(tsum/hits):0)+' ms per target'}},1000)}
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bill Splitter</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.out{font-size:20px;margin:14px 0}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #fff2;text-align:left}label{display:flex;flex-direction:column;font-size:13px;gap:4px}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Bill Splitter</h1><p class="sub">اكتب الحساب والإكرامية وعدد الناس، وهتشوف كل واحد يدفع كام. تقدر تقسم بالتساوي أو تحط حد يدفع أكتر.</p>
+<div class="row"><label>Bill <input id="b" type="number" value="600" min="0"></label><label>Tip % <input id="t" type="number" value="10" min="0" max="100"></label><label>People <input id="n" type="number" value="4" min="1" max="12"></label></div><div id="o" class="out"></div><table id="tb"></table>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const g=id=>document.getElementById(id);let sh=[];
+function calc(){const b=+g('b').value||0,t=+g('t').value||0,n=Math.max(1,Math.min(12,+g('n').value||1));while(sh.length<n)sh.push(1);sh.length=n;const tot=b*(1+t/100),S=sh.reduce((a,c)=>a+c,0);
+g('o').innerHTML='Total with tip <b>'+tot.toFixed(2)+'</b> EGP &nbsp; Tip <b>'+(tot-b).toFixed(2)+'</b>';
+g('tb').innerHTML='<tr><th>Person</th><th>Share weight</th><th>Pays</th></tr>'+sh.map((w,i)=>'<tr><td>Person '+(i+1)+'</td><td><input type="number" min="0" step="0.5" value="'+w+'" data-i="'+i+'" style="width:80px"></td><td><b>'+(S?tot*w/S:0).toFixed(2)+'</b></td></tr>').join('')}
+['b','t','n'].forEach(i=>g(i).oninput=calc);g('tb').oninput=e=>{if(e.target.dataset.i!=null){sh[+e.target.dataset.i]=+e.target.value||0;const f=document.activeElement;const v=f.value,i=f.dataset.i;calc();const nf=g('tb').querySelector('[data-i="'+i+'"]');nf.focus();nf.setSelectionRange&&0}}
+calc()
+</script></body></html>

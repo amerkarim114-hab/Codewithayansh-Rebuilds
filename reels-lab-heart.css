@@ -17,8 +17,17 @@
 .paint canvas{background:#f4f4f2;border:1px solid #c8c8c8;touch-action:none;cursor:crosshair;border-radius:0;max-width:100%}
 .paint .st{display:flex;align-items:center;justify-content:space-between;background:#f0f0f0;border-top:1px solid #cfcfcf;padding:3px 10px;font:400 .62rem/1 "Segoe UI",system-ui,sans-serif;color:#555;direction:ltr}
 .paint .st .grip{width:14px;height:12px;background:repeating-linear-gradient(135deg,#a8a8a8 0 1px,transparent 1px 3px)}
-.lb{display:inline-block;background:#fff;color:#000;font-weight:900;font-size:1.02rem;padding:4px 16px;transform:skewX(-8deg) rotate(-1.2deg);margin:8px 0;direction:ltr;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.lb{display:inline-block;background:#fff;color:#000;font-weight:900;font-size:clamp(1rem,3.9vw,1.6rem);padding:4px 16px;transform:skewX(-8deg) rotate(-1.2deg);margin:8px 0;direction:ltr;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .lb.top{margin-bottom:-12px;position:relative;z-index:2;transform:skewX(-8deg) rotate(-1.6deg)}
 .lb.bot{margin-top:-12px;position:relative;z-index:2;transform:skewX(-8deg) rotate(1.4deg)}
 .ei{vertical-align:-.2em;display:inline-block}
 .cap{margin:8px 0;padding:6px 14px;background:#fff;color:#111;border-radius:8px;display:inline-block;font-weight:800}
+
+body.reelfull{background:#000}
+body.reelfull main{max-width:none;padding:0}
+body.reelfull .frm{min-height:calc(100vh - 52px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 8px;background:#000}
+body.reelfull .frm .card.paint{width:100%;max-width:none;border:0;border-radius:0;margin:0}
+body.reelfull .frm .cvwrap{padding:8px 6px}
+body.reelfull .frm .lb{margin:16px 0}
+body.reelfull .frm .ctl{width:100%;justify-content:center;background:#000;margin:0;padding:10px 8px 0}
+body.reelfull main>.card{max-width:1000px;margin:16px auto}

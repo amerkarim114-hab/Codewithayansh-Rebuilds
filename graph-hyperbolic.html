@@ -183,11 +183,12 @@ footer .tag{color:var(--acc);font-weight:700}
 
   function niceStep(span,target){
     var raw=span/target, e=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/e, m;
-    if(f<1.5)m=1; else if(f<2.4)m=2; else if(f<3.6)m=2.5; else if(f<7.5)m=5; else m=10;
+    if(f<1.5)m=1; else if(f<3.5)m=2; else if(f<7.5)m=5; else m=10;
     return m*e;
   }
   function fmt(v,step){
-    var d=step>=1?0:Math.min(4,Math.max(0,-Math.floor(Math.log10(step)+1e-9)));
+    var d=0,s2=step;
+    while(d<4&&Math.abs(s2-Math.round(s2))>1e-9){ s2*=10; d++; }
     var s=v.toFixed(d);
     if(s==='-0'||s==='-0.0'||s==='-0.00'||s==='-0.000') s=s.slice(1);
     return s;
@@ -241,6 +242,7 @@ footer .tag{color:var(--acc);font-weight:700}
   }
 
   function drawCurve(c){
+    if(!c.on) return;
     var t=curveTip(c); if(t===null) return;
     var xL=invX(-6), xR=Math.min(t,invX(W+6));
     if(xR<=xL) return;
@@ -266,7 +268,7 @@ footer .tag{color:var(--acc);font-weight:700}
   function drawTips(){
     var items=[];
     for(var i=0;i<F.length;i++){
-      var c=F[i], t=curveTip(c); if(t===null) continue;
+      var c=F[i], t=curveTip(c); if(t===null||!c.on) continue;
       var wy=c.f(t); if(!isFinite(wy)) continue;
       var px=X(t), py=Y(wy);
       if(px<-40||px>W+40) continue;
@@ -305,9 +307,12 @@ footer .tag{color:var(--acc);font-weight:700}
         ctx.lineTo(L.x+(L.align==='left'?-3:3),L.y);
         ctx.stroke();
       }
+      ctx.save();
+      ctx.shadowColor='rgba(0,0,0,.9)'; ctx.shadowBlur=6;
       ctx.fillStyle='#ffffff';
       ctx.textAlign=L.align;
       ctx.fillText(L.it.label,L.x,L.y);
+      ctx.restore();
     }
   }
 

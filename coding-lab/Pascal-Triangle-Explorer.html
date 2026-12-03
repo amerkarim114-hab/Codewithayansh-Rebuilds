@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascal Triangle Explorer</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.pc{display:inline-block;text-align:center;border-radius:4px;margin:1px;color:#fff;cursor:pointer}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Pascal Triangle Explorer</h1><p class="sub">مثلث باسكال مع تلوين الأعداد الزوجية/الفردية أو بباقي القسمة. دوس على رقم وشوف مجموع الصف والتوافيق.</p>
+<div class="row"><label>Rows <input type="range" id="n" min="3" max="32" value="16"></label><label>Mod <input type="number" id="md" min="2" max="9" value="2" style="width:70px"></label><b id="info"></b></div><div id="t" style="overflow:auto;text-align:center"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const t=document.getElementById('t');let sel=null;
+function draw(){const n=+document.getElementById('n').value,md=Math.max(2,+document.getElementById('md').value||2);let rows=[[1]];for(let i=1;i<n;i++){const p=rows[i-1],r=[1];for(let j=1;j<i;j++)r.push(p[j-1]+p[j]);r.push(1);rows.push(r)}
+const sz=Math.max(14,Math.min(34,Math.floor(760/n)));t.innerHTML=rows.map((r,i)=>'<div style="white-space:nowrap">'+r.map((v,j)=>'<span class="pc" data-i="'+i+'" data-j="'+j+'" style="width:'+sz+'px;height:'+sz+'px;line-height:'+sz+'px;font-size:'+Math.max(7,sz/2.6)+'px;background:hsl('+(v%md*360/md)+' '+(v%md?65:10)+'% '+(v%md?50:18)+'%)">'+(n<=14?v:'')+'</span>').join('')+'</div>').join('');
+document.getElementById('info').textContent=sel?'Row '+sel[0]+' sum = 2^'+sel[0]+' = '+Math.pow(2,sel[0])+',  C('+sel[0]+','+sel[1]+') = '+rows[sel[0]][sel[1]]:'Tap a cell'}
+t.onclick=e=>{const s=e.target.closest('.pc');if(s){sel=[+s.dataset.i,+s.dataset.j];draw()}};document.getElementById('n').oninput=document.getElementById('md').oninput=draw;draw()
+</script></body></html>

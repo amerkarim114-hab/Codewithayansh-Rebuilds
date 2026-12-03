@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marble Tilt Maze</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Marble Tilt Maze</h1><p class="sub">حرّك الماوس أو الصباع وهتميل اللوحة والكورة تتدحرج. وصّل للفتحة الخضرا وتجنب الحفر.</p>
+<div class="row" style="justify-content:space-between"><b>Level <span id="lv">1</span></b><b>Falls <span id="fl">0</span></b></div><canvas id="c" width="700" height="460" style="width:100%;background:#111827;touch-action:none;cursor:none"></canvas><p style="opacity:.7">Move the pointer: the board tilts toward it.</p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let lv=1,fl=0,b,vx,vy,mx=350,my=230,H,G;
+function init(){b=[60,60];vx=vy=0;G=[640,400];H=[];for(let i=0;i<4+lv*2;i++){let p;do{p=[120+Math.random()*480,40+Math.random()*380]}while(Math.hypot(p[0]-60,p[1]-60)<80||Math.hypot(p[0]-G[0],p[1]-G[1])<70);H.push(p)}document.getElementById('lv').textContent=lv}
+function pos(e){const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;mx=(p.clientX-r.left)*700/r.width;my=(p.clientY-r.top)*460/r.height}c.addEventListener('pointermove',pos);c.addEventListener('pointerdown',pos);
+function f(){vx+=(mx-350)/350*.35;vy+=(my-230)/230*.35;vx*=.985;vy*=.985;b[0]+=vx;b[1]+=vy;if(b[0]<12){b[0]=12;vx*=-.5}if(b[0]>688){b[0]=688;vx*=-.5}if(b[1]<12){b[1]=12;vy*=-.5}if(b[1]>448){b[1]=448;vy*=-.5}
+if(H.some(h=>Math.hypot(h[0]-b[0],h[1]-b[1])<16)){fl++;document.getElementById('fl').textContent=fl;init()}
+if(Math.hypot(G[0]-b[0],G[1]-b[1])<16){lv++;init()}
+x.clearRect(0,0,700,460);x.fillStyle='#22c55e';x.beginPath();x.arc(G[0],G[1],20,0,7);x.fill();x.fillStyle='#000';H.forEach(h=>{x.beginPath();x.arc(h[0],h[1],18,0,7);x.fill();x.strokeStyle='#475569';x.stroke()});
+const g=x.createRadialGradient(b[0]-4,b[1]-4,2,b[0],b[1],12);g.addColorStop(0,'#fff');g.addColorStop(1,'#6366f1');x.fillStyle=g;x.beginPath();x.arc(b[0],b[1],12,0,7);x.fill();requestAnimationFrame(f)}init();f()
+</script></body></html>

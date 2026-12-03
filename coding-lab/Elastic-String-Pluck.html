@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elastic String Pluck</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Elastic String Pluck</h1><p class="sub">اسحب الحبل واسيبه وهيهتز زي الجيتار. غيّر الشد والتخميد.</p>
+<div class="row"><label>Tension <input type="range" id="tn" min="2" max="30" value="12"></label><label>Damping <input type="range" id="dm" min="1" max="30" value="6"></label><label><input type="checkbox" id="snd"> sound</label></div><canvas id="c" width="900" height="300" style="width:100%;background:#0f172a;touch-action:none"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');const N=80;let y=new Array(N).fill(0),v=new Array(N).fill(0),drag=-1,dy=0,ac;
+function pluck(i,h){for(let k=0;k<N;k++){const d=Math.abs(k-i),L=k<i?i:N-1-i;y[k]=h*(k<i?k/Math.max(i,1):(N-1-k)/Math.max(N-1-i,1))}}
+function pos(e){const b=c.getBoundingClientRect();return[(e.clientX-b.left)*900/b.width,(e.clientY-b.top)*300/b.height]}
+c.addEventListener('pointerdown',e=>{const p=pos(e);drag=Math.max(1,Math.min(N-2,Math.round(p[0]/900*(N-1))));dy=p[1]-150});c.addEventListener('pointermove',e=>{if(drag<0)return;dy=pos(e)[1]-150;pluck(drag,dy);v.fill(0)});
+addEventListener('pointerup',()=>{if(drag>=0&&document.getElementById('snd').checked){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=110+document.getElementById('tn').value*8;g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+1.5);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.5)}catch(e){}}drag=-1});
+function f(){const k=document.getElementById('tn').value/100,d=document.getElementById('dm').value/1000;if(drag<0){for(let s=0;s<4;s++){for(let i=1;i<N-1;i++){v[i]+=(y[i-1]+y[i+1]-2*y[i])*k*3;}for(let i=1;i<N-1;i++){v[i]*=1-d;y[i]+=v[i]}}}
+x.clearRect(0,0,900,300);x.strokeStyle='#fbbf24';x.lineWidth=3;x.beginPath();for(let i=0;i<N;i++){const px=i/(N-1)*900;i?x.lineTo(px,150+y[i]):x.moveTo(px,150+y[i])}x.stroke();x.fillStyle='#64748b';x.fillRect(0,140,6,20);x.fillRect(894,140,6,20);requestAnimationFrame(f)}f()
+</script></body></html>

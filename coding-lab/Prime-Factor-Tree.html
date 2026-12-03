@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prime Factor Tree</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Prime Factor Tree</h1><p class="sub">اكتب أي رقم وهترسم له شجرة التحليل لعوامله الأولية، مع الناتج بالأسس.</p>
+<div class="row"><input id="n" type="number" min="2" max="9999999" value="360" style="width:160px"><button id="go">Factor</button><button id="rn">Random</button></div><div id="r" style="font-size:22px;margin:10px 0"></div><canvas id="c" width="860" height="420" style="width:100%;background:#0f172a"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function isP(n){if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true}
+function sm(n){for(let i=2;i*i<=n;i++)if(n%i==0)return i;return n}
+function tree(n){if(isP(n))return{v:n,p:true};const a=sm(n);return{v:n,k:[{v:a,p:true},tree(n/a)]}}
+function w(t){return t.k?t.k.reduce((s,k)=>s+w(k),0):1}
+function go(){const n=Math.floor(+document.getElementById('n').value);x.clearRect(0,0,860,420);if(!(n>=2)){document.getElementById('r').textContent='Enter 2 or more';return}
+const T=tree(n),f={};let m=n;while(m>1){const p=sm(m);f[p]=(f[p]||0)+1;m/=p}document.getElementById('r').textContent=n+' = '+Object.keys(f).map(p=>p+(f[p]>1?'^'+f[p]:'')).join(' x ')+(isP(n)?'  (prime)':'');
+const W=w(T);let cx=0;const dh=Math.min(70,380/Math.max(1,depth(T)));function depth(t){return t.k?1+Math.max(...t.k.map(depth)):0}
+function lay(t,d){if(!t.k){t.x=(cx+.5)*860/W;cx++;t.y=36+d*dh;return}t.k.forEach(k=>lay(k,d+1));t.x=(t.k[0].x+t.k[1].x)/2;t.y=36+d*dh}
+lay(T,0);(function dr(t){if(t.k)t.k.forEach(k=>{x.strokeStyle='#64748b';x.beginPath();x.moveTo(t.x,t.y);x.lineTo(k.x,k.y);x.stroke();dr(k)});x.beginPath();x.arc(t.x,t.y,17,0,7);x.fillStyle=t.p?'#f43f5e':'#6366f1';x.fill();x.fillStyle='#fff';x.font='bold 13px system-ui';x.textAlign='center';x.fillText(t.v,t.x,t.y+4)})(T)}
+document.getElementById('go').onclick=go;document.getElementById('rn').onclick=()=>{document.getElementById('n').value=Math.floor(Math.random()*9990)+10;go()};go()
+</script></body></html>

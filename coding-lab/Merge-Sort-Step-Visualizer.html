@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merge Sort Step Visualizer</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Merge Sort Step Visualizer</h1><p class="sub">شوف الـMerge Sort وهو بيقسم المصفوفة ويدمجها خطوة خطوة، بالأعمدة.</p>
+<div class="row"><button id="rn">New array</button><button id="go">Sort</button><label>Speed <input type="range" id="sp" min="1" max="10" value="6"></label><b id="st"></b></div><canvas id="c" width="900" height="340" style="width:100%;background:#0f172a"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+let A=[],busy=false,hl=[];const c=document.getElementById('c'),x=c.getContext('2d');
+function nw(){A=Array.from({length:32},()=>10+Math.floor(Math.random()*300));hl=[];draw()}
+function draw(){x.clearRect(0,0,900,340);const w=900/A.length;A.forEach((v,i)=>{x.fillStyle=hl.includes(i)?'#f43f5e':'#6366f1';x.fillRect(i*w+2,340-v,w-4,v)})}
+const sl=()=>new Promise(r=>setTimeout(r,320/(+document.getElementById('sp').value)));
+async function ms(l,r){if(r-l<1)return;const m=(l+r)>>1;await ms(l,m);await ms(m+1,r);const L=A.slice(l,m+1),R=A.slice(m+1,r+1);let i=0,j=0,k=l;while(i<L.length||j<R.length){if(j>=R.length||(i<L.length&&L[i]<=R[j]))A[k]=L[i++];else A[k]=R[j++];hl=[k];draw();await sl();k++}}
+document.getElementById('rn').onclick=()=>{if(!busy)nw()};document.getElementById('go').onclick=async()=>{if(busy)return;busy=true;document.getElementById('st').textContent='Sorting';await ms(0,A.length-1);hl=[];draw();document.getElementById('st').textContent='Done';busy=false};nw()
+</script></body></html>

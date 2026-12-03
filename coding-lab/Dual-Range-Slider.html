@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dual Range Slider</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#rg{padding:30px 14px}#tr{position:relative;height:8px;background:#1e293b;border-radius:4px}#fl{position:absolute;height:100%;background:#6366f1;border-radius:4px}#tr i{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #000;cursor:grab;touch-action:none}.it{display:flex;justify-content:space-between;padding:10px 14px;background:#161d3a;border-radius:10px;margin-top:6px}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Dual Range Slider</h1><p class="sub">سلايدر بإيدين لتحديد مدى (من - إلى) بالسعر. بيمنع الإيدين من إنهم يتخطوا بعض.</p>
+<div id="rg"><div id="tr"><div id="fl"></div><i id="a"></i><i id="b"></i></div></div><div class="row" style="justify-content:space-between;font-size:20px"><span>From <b id="va"></b></span><span>To <b id="vb"></b></span></div><div id="ls"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const MIN=0,MAX=5000;let a=800,b=3200;const tr=document.getElementById('tr'),A=document.getElementById('a'),B=document.getElementById('b');const items=[['Notebook',120],['Calculator',350],['Headphones',900],['Keyboard',1400],['Monitor',3200],['Tablet',4300],['Laptop',4800],['Mouse',250],['Desk lamp',600],['Backpack',1100]];
+function r(){const p=v=>(v-MIN)/(MAX-MIN)*100;A.style.left=p(a)+'%';B.style.left=p(b)+'%';document.getElementById('fl').style.cssText='left:'+p(a)+'%;width:'+(p(b)-p(a))+'%';document.getElementById('va').textContent=a+' EGP';document.getElementById('vb').textContent=b+' EGP';
+document.getElementById('ls').innerHTML=items.filter(i=>i[1]>=a&&i[1]<=b).sort((x,y)=>x[1]-y[1]).map(i=>'<div class="it"><span>'+i[0]+'</span><b>'+i[1]+'</b></div>').join('')||'<p style="opacity:.6">Nothing in this range</p>'}
+function drag(el,w){el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);el.onpointermove=ev=>{const bb=tr.getBoundingClientRect();let v=Math.round(((ev.clientX-bb.left)/bb.width*(MAX-MIN)+MIN)/50)*50;v=Math.max(MIN,Math.min(MAX,v));if(w=='a')a=Math.min(v,b-100);else b=Math.max(v,a+100);r()};el.onpointerup=()=>el.onpointermove=null})}
+drag(A,'a');drag(B,'b');r()
+</script></body></html>

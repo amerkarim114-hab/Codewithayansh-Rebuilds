@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slide To Unlock</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#ph{max-width:340px;margin:30px auto;padding:30px 24px;background:linear-gradient(#1e1b4b,#0f172a);border-radius:30px;text-align:center}#tm{font:800 64px system-ui}#lk{opacity:.7;margin-bottom:60px}#sl{position:relative;height:60px;border-radius:30px;background:#ffffff18;display:flex;align-items:center;justify-content:center;overflow:hidden}#sl.ok{background:#16a34a55}#tx{font-size:16px;letter-spacing:1px;opacity:1}#kn{position:absolute;left:4px;top:4px;width:52px;height:52px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:24px;cursor:grab;touch-action:none}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Slide To Unlock</h1><p class="sub">اسحب الزرار لآخر الشريط عشان تفتح. لو سيبته قبل النهاية بيرجع. بتحس بالاهتزاز والصوت.</p>
+<div id="ph"><div id="tm">12:00</div><div id="lk">Locked</div><div id="sl"><span id="tx">slide to unlock</span><div id="kn">&rarr;</div></div></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const sl=document.getElementById('sl'),kn=document.getElementById('kn'),tx=document.getElementById('tx'),lk=document.getElementById('lk');let d=false,sx=0,max=0;
+const t=()=>{const n=new Date();document.getElementById('tm').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};t();setInterval(t,5000);
+kn.addEventListener('pointerdown',e=>{d=true;sx=e.clientX;max=sl.clientWidth-kn.clientWidth-8;kn.setPointerCapture(e.pointerId);kn.style.transition='none'});
+kn.addEventListener('pointermove',e=>{if(!d)return;const p=Math.max(0,Math.min(max,e.clientX-sx));kn.style.transform='translateX('+p+'px)';tx.style.opacity=1-p/max*1.4});
+kn.addEventListener('pointerup',e=>{if(!d)return;d=false;const p=new DOMMatrix(getComputedStyle(kn).transform).m41;if(p>=max*.92){sl.classList.add('ok');lk.textContent='Unlocked';tx.textContent='welcome';kn.style.transform='translateX('+max+'px)';if(navigator.vibrate)navigator.vibrate(40);setTimeout(()=>{sl.classList.remove('ok');lk.textContent='Locked';tx.textContent='slide to unlock';tx.style.opacity=1;kn.style.transition='transform .3s';kn.style.transform=''},2000)}else{kn.style.transition='transform .3s';kn.style.transform='';tx.style.opacity=1}});
+</script></body></html>

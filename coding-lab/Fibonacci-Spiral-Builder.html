@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fibonacci Spiral Builder</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Fibonacci Spiral Builder</h1><p class="sub">زوّد عدد المربعات وشوف الحلزون الذهبي بيتبني، مع الأرقام والنسبة للنسبة الذهبية.</p>
+<div class="row"><label>Squares <input type="range" id="n" min="1" max="14" value="9"></label><b id="info"></b></div><canvas id="c" width="800" height="500" style="width:100%;background:#0f172a"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+function draw(){const n=+document.getElementById('n').value;const F=[1,1];while(F.length<n)F.push(F[F.length-1]+F[F.length-2]);const S=F.slice(0,n);x.clearRect(0,0,800,500);
+let minx=0,miny=0,maxx=0,maxy=0;let px=0,py=0,pw=0,ph=0;const R=[];for(let i=0;i<n;i++){const s=S[i];let X,Y;const d=i%4;if(i==0){X=0;Y=0}else if(d==1){X=px+pw;Y=py}else if(d==2){X=px+pw-s;Y=py+ph}else if(d==3){X=px-s;Y=py+ph-s}else{X=px;Y=py-s}R.push([X,Y,s,d]);px=X;py=Y;pw=s;ph=s;minx=Math.min(minx,X);miny=Math.min(miny,Y);maxx=Math.max(maxx,X+s);maxy=Math.max(maxy,Y+s)}
+const k=Math.min(760/(maxx-minx),460/(maxy-miny));const ox=400-((maxx+minx)/2)*k,oy=250-((maxy+miny)/2)*k;
+R.forEach((r,i)=>{x.fillStyle='hsl('+(i*40)+' 60% 45% / .55)';x.fillRect(ox+r[0]*k,oy+r[1]*k,r[2]*k,r[2]*k);x.strokeStyle='#fff3';x.strokeRect(ox+r[0]*k,oy+r[1]*k,r[2]*k,r[2]*k);if(r[2]*k>18){x.fillStyle='#fff';x.font='bold '+Math.min(22,r[2]*k/2)+'px system-ui';x.textAlign='center';x.fillText(r[2],ox+(r[0]+r[2]/2)*k,oy+(r[1]+r[2]/2)*k+6)}});
+x.strokeStyle='#fbbf24';x.lineWidth=3;x.beginPath();R.forEach((r,i)=>{const s=r[2]*k,X=ox+r[0]*k,Y=oy+r[1]*k;const cs=[[X+s,Y+s,Math.PI,1.5*Math.PI],[X,Y+s,1.5*Math.PI,2*Math.PI],[X,Y,0,.5*Math.PI],[X+s,Y,.5*Math.PI,Math.PI]];const q=cs[[0,1,2,3][(i+0)%4]];x.arc(q[0],q[1],s,q[2],q[3])});x.stroke();x.lineWidth=1;
+document.getElementById('info').textContent=n>1?'F('+n+')/F('+(n-1)+') = '+(S[n-1]/S[n-2]).toFixed(5)+'  (golden ratio 1.61803)':'F(1) = 1'}
+document.getElementById('n').oninput=draw;draw()
+</script></body></html>

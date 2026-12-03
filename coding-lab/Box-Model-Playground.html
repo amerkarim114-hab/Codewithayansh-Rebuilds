@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSS Box Model Playground</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.pg{display:flex;gap:20px;flex-wrap:wrap}#ctl{width:230px;display:flex;flex-direction:column;gap:10px}#ctl label{font-size:13px}#ctl input{width:100%}#stage{flex:1;min-width:280px;overflow:auto;background:#0f172a;border-radius:14px;padding:20px}#mg{background:#f9731655;display:inline-block}#bd{background:#fbbf2433}#pd{background:#22c55e55}#ct{background:#6366f1;color:#fff;text-align:center;padding:20px 0;max-width:100%}
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>CSS Box Model Playground</h1><p class="sub">غيّر margin و border و padding والعرض وشوف الصندوق بيتغير ومعاه الكود.</p>
+<div class="pg"><div id="ctl"></div><div id="stage"><div id="mg"><div id="bd"><div id="pd"><div id="ct">content</div></div></div></div></div></div><pre id="cs" style="font-size:13px"></pre>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const P=[['margin',0,60,30],['border',0,30,6],['padding',0,60,24],['width',60,300,140],['radius',0,60,10]];const ctl=document.getElementById('ctl');
+ctl.innerHTML=P.map(p=>'<label>'+p[0]+' <b id="v_'+p[0]+'">'+p[3]+'</b><input type="range" min="'+p[1]+'" max="'+p[2]+'" value="'+p[3]+'" data-k="'+p[0]+'"></label>').join('');
+function up(){const v={};ctl.querySelectorAll('input').forEach(i=>{v[i.dataset.k]=+i.value;document.getElementById('v_'+i.dataset.k).textContent=i.value});
+const mg=document.getElementById('mg'),bd=document.getElementById('bd'),pd=document.getElementById('pd'),ct=document.getElementById('ct');mg.style.padding=v.margin+'px';bd.style.border=v.border+'px solid #fbbf24';bd.style.borderRadius=v.radius+'px';pd.style.padding=v.padding+'px';ct.style.width=v.width+'px';
+document.getElementById('cs').textContent='.box {\n  margin: '+v.margin+'px;\n  border: '+v.border+'px solid #fbbf24;\n  border-radius: '+v.radius+'px;\n  padding: '+v.padding+'px;\n  width: '+v.width+'px;\n}'}
+ctl.oninput=up;up()
+</script></body></html>

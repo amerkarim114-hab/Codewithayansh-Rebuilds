@@ -11,7 +11,7 @@ render();
 function simpson(f,a,b,n){var h=(b-a)/n,s=f(a)+f(b);for(var k=1;k<n;k++)s+=f(a+k*h)*(k%2?4:2);return s*h/3}
 function num(){var b=+$('bb').value;$('bv').textContent=b;var n=4000;
  var a0=simpson(function(t){return Math.exp(-t)},0,b,n),a1=simpson(function(t){return t*Math.exp(-t)},0,b,n),s=simpson(function(t){return (1+t)*Math.exp(-t)},0,b,n),a2=simpson(function(t){return t*t*Math.exp(-t)},0,b,n);
- $('num').innerHTML='<div class="r">∫ e⁻ᵗ = <b>'+a0.toFixed(6)+'</b> (≈ 1)</div><div class="r">∫ t e⁻ᵗ = <b>'+a1.toFixed(6)+'</b> (≈ 1)</div><div class="r">∫ (1+t) e⁻ᵗ = <b>'+s.toFixed(6)+'</b></div><div class="r">∫ t² e⁻ᵗ = <b>'+a2.toFixed(6)+'</b> (≈ 2)</div><div class="r">الفرق = '+Math.abs(s-a2).toExponential(2)+'</div>'}
+ $('num').innerHTML='<div class="r">∫ e<sup>−t</sup> = <b>'+a0.toFixed(6)+'</b> (≈ 1)</div><div class="r">∫ t e<sup>−t</sup> = <b>'+a1.toFixed(6)+'</b> (≈ 1)</div><div class="r">∫ (1+t) e<sup>−t</sup> = <b>'+s.toFixed(6)+'</b></div><div class="r">∫ t² e<sup>−t</sup> = <b>'+a2.toFixed(6)+'</b> (≈ 2)</div><div class="r">الفرق = '+Math.abs(s-a2).toExponential(2)+'</div>'}
 $('bb').oninput=num;
 var c=$('cv'),g=c.getContext('2d');
 function eu(){var x=+$('xs').value,N=+$('ns').value,re=0,im=0,t=[1,0];
@@ -25,32 +25,35 @@ $('xs').oninput=eu;$('ns').oninput=eu;addEventListener('resize',function(){if(!$
 })();
 
 (function(){
-var rl=document.getElementById('rl');
-function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
-function P(x){return '<span class="pa">'+x+'</span>'}
-var lim='<span class="lim">lim<sub>b→∞</sub></span>';
-var integ='<span class="int">∫<sub>0</sub><sup>b</sup></span>';
-var S1='( 1 + '+fr('ix','1!')+' − '+fr('x²','2!')+' − '+fr('ix³','3!')+' + … )';
+function K(t,d){try{return katex.renderToString(t,{displayMode:!!d,throwOnError:false})}catch(e){return t}}
+document.querySelectorAll('.tx').forEach(function(e){e.innerHTML=K(e.getAttribute('data-tex'))});
+var rl=document.getElementById('rl'),reel=document.getElementById('reel');
+var F=function(a,b){return '\\frac{'+a+'}{'+b+'}'};
+var S1='1-\\frac{x^2}{2!}+\\frac{x^4}{4!}-\\frac{x^6}{6!}+\\cdots',S2='x-\\frac{x^3}{3!}+\\frac{x^5}{5!}-\\frac{x^7}{7!}+\\cdots';
+var SUMS='\\left(\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{(2n)!}x^{2n}\\right)+i\\left(\\sum_{n=0}^{\\infty}\\frac{(-1)^n}{(2n+1)!}x^{2n+1}\\right)';
 var steps=[
- [2000,['Proving &nbsp;1 + 1 = 2']],
- [700,['1 + 1 = 2']],
- [650,['1 + 1']],
- [700,['0! + 1']],
- [700,['Γ(0 + 1) − e<sup>iπ</sup>']],
- [800,['Γ(1) − e<sup>x</sup> = 1 + '+fr('x','1!')+' + '+fr('x²','2!')+' + '+fr('x³','3!')+' + …']],
- [800,['<span class="int">∫<sub>0</sub><sup>∞</sup></span> x e<sup>−x</sup> dx &nbsp;&nbsp; 1 − e<sup>x</sup> = 1 + '+fr('x','1!')+' + '+fr('x²','2!')+' + '+fr('x³','3!')+' + …']],
- [900,[lim+' '+integ+' x e<sup>−x</sup> dx − ( e<sup>ix</sup> = 1 + '+fr('ix','1!')+' − '+fr('x²','2!')+' − '+fr('ix³','3!')+' + …, )']],
- [900,[lim+' '+integ+' −e<sup>−x</sup> dx','− [ ( 1 − '+fr('x²','2!')+' + '+fr('x⁴','4!')+' − '+fr('x⁶','6!')+' + … ) + i ( x − '+fr('x³','3!')+' + '+fr('x⁵','5!')+' − '+fr('x⁷','7!')+' + … ) ]']],
- [900,[lim+' − [ e<sup>−x²</sup> ]<sub>0</sub><sup>b</sup>','− [ ( Σ<sub>n=0</sub><sup>∞</sup> '+fr('(−1)<sup>n</sup>','(2n)!')+' x<sup>2n</sup> ) + i ( Σ<sub>n=0</sub><sup>∞</sup> '+fr('(−1)<sup>n</sup>','(2n+1)!')+' x<sup>2n+1</sup> ) ]']],
- [900,['− [ '+fr('1','e<sup>∞²</sup>')+' − '+fr('1','1')+' ]','− [ ( Σ<sub>n=0</sub><sup>∞</sup> '+fr('(−1)<sup>n</sup>','(2n)!')+' x<sup>2n</sup> ) + i ( Σ<sub>n=0</sub><sup>∞</sup> '+fr('(−1)<sup>n</sup>','(2n+1)!')+' x<sup>2n+1</sup> ) ]']],
- [900,['− [ '+fr('1','e<sup>∞²</sup>')+' − '+fr('1','1')+' ] − [ cos x + i sin x ]']],
- [700,['− ( &nbsp; ) − [ 1 &nbsp; + i &nbsp; ]']],
- [800,['1 − [ −1 ]']],
+ [2000,['\\text{Proving }1+1=2']],
+ [700,['1+1=2']],
+ [650,['1+1']],
+ [700,['0!+1']],
+ [700,['\\Gamma(0+1)-e^{i\\pi}']],
+ [800,['\\Gamma(1)-e^{x}=1+\\frac{x}{1!}+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\cdots']],
+ [800,['\\int_0^\\infty x\\,e^{-x}dx\\quad 1-e^{x}=1+\\frac{x}{1!}+\\frac{x^2}{2!}+\\cdots']],
+ [900,['\\lim_{b\\to\\infty}\\int_0^b x\\,e^{-x}dx-\\left(e^{ix}=1+\\frac{ix}{1!}-\\frac{x^2}{2!}-\\frac{ix^3}{3!}+\\cdots\\right)']],
+ [900,['\\lim_{b\\to\\infty}\\int_0^b -e^{-x}dx','-\\left[\\left('+S1+'\\right)+i\\left('+S2+'\\right)\\right]']],
+ [900,['\\lim_{b\\to\\infty}-\\left[e^{-x^2}\\right]_0^b','-\\left['+SUMS+'\\right]']],
+ [900,['-\\left[\\frac{1}{e^{\\infty^2}}-\\frac{1}{1}\\right]','-\\left['+SUMS+'\\right]']],
+ [900,['-\\left[\\frac{1}{e^{\\infty^2}}-\\frac{1}{1}\\right]-\\left[\\cos x+i\\sin x\\right]']],
+ [700,['-\\left(\\ \\right)-\\left[1\\ +\\ i\\ \\right]']],
+ [800,['1-[-1]']],
  [700,['2']],
- [1800,['<span class="boxed">1 + 1 = 2</span>']]
+ [1800,['\\boxed{1+1=2}']]
 ];
+function fit(){var w=rl.clientWidth;rl.querySelectorAll('.ln').forEach(function(d){d.style.transform='';var k=d.firstChild;var sw=d.scrollWidth;if(sw>w*0.94){d.style.transform='scale('+(w*0.94/sw)+')'}})}
 var timers=[];
-function show(i){rl.innerHTML='';steps[i][1].forEach(function(h,k){var d=document.createElement('div');d.className='ln '+(k?'second':'first');d.innerHTML=h;rl.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})})})}
+function show(i){rl.innerHTML='';steps[i][1].forEach(function(t,k){var d=document.createElement('div');d.className='ln';d.innerHTML='<span class="ink">'+K(t,true)+'</span>';rl.appendChild(d)});
+ rl.querySelectorAll('.ln').forEach(function(d){var s=d.firstChild;s.style.display='inline-block';var w=rl.clientWidth,sw=s.scrollWidth;if(sw>w*0.94)s.style.transform='scale('+(w*0.94/sw)+')'});
+ requestAnimationFrame(function(){requestAnimationFrame(function(){rl.querySelectorAll('.ln').forEach(function(d){d.classList.add('on')})})})}
 function play(){timers.forEach(clearTimeout);timers=[];var t=0;steps.forEach(function(s,i){timers.push(setTimeout(function(){show(i)},t));t+=s[0]});timers.push(setTimeout(play,t+1500))}
 document.getElementById('rr').onclick=play;play();
 })();

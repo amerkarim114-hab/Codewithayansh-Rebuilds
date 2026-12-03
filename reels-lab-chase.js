@@ -1,6 +1,6 @@
 (function(){
 var c=document.getElementById('cv'),g=c.getContext('2d'),d,W,H;
-function size(){d=fitCanvas(c,0.62);W=c.width;H=c.height}
+function size(){d=fitCanvas(c,1.778);W=c.width;H=c.height}
 size();addEventListener('resize',size);
 var X0=-1.6,x=X0,run=true,speed=1,met=0,flash=[],last=performance.now();
 var f1=function(x){return x-Math.sin(x)},f2=function(x){return x-Math.cos(x)};

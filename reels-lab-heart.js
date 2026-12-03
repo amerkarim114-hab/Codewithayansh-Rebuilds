@@ -14,7 +14,7 @@ function frame(now){var t=(now-t0)/1000;
  if(mode==='demo'&&auto&&now-autoT>4800){autoT=now;if(S<5){S++;t0=now}else{S=0;t0=now}}
  g.clearRect(0,0,W,H);g.fillStyle='#f1f1ee';g.fillRect(0,0,W,H);
  if(mode==='demo'){
-  var cx=W/2, cy=H*0.5, s=H*0.47, k=ease(t/1.8);
+  var cx=W/2, cy=H*0.48, s=H*0.54, k=ease(t/1.8);
   cap.textContent=steps[S][0]; tool.textContent='أداة: '+steps[S][1];
   var dark = S>=4;
   var off = S>=2 ? (S===2? ease(t/1.6) : 1) : 0;
@@ -58,7 +58,7 @@ function frame(now){var t=(now-t0)/1000;
   }
  } else { // interactive
   cap.textContent=mode==='draw'?'ارسم الشرخ بالسحب من فوق لتحت':(mode==='split'?'اتكسر':'—');tool.textContent='أداة: '+(mode==='draw'?'قلم':'—');
-  var cx=W/2,cy=H*0.5,s=H*0.42;
+  var cx=W/2,cy=H*0.48,s=H*0.5;
   if(mode==='draw'){g.fillStyle='#d6281f';heartPath(cx,cy,s);g.fill();if(crack.length>1){g.strokeStyle='#f1f1ee';g.lineWidth=s*0.07;g.lineJoin='round';g.lineCap='round';g.beginPath();crack.forEach(function(q,i){i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.stroke()}}
   if(mode==='split'){split=Math.min(1,split+0.025);var e=ease(split);
    var cr=crack;var top=cr[0],bot=cr[cr.length-1];

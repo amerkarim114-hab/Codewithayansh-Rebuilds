@@ -8,3 +8,5 @@
 .frm canvas{border-radius:0}
 .lb{display:inline-block;background:#fff;color:#000;font-weight:900;font-size:1.05rem;padding:3px 14px;transform:skewX(-8deg);margin:10px 0;direction:ltr}
 .lb.top{background:#fff}
+
+.ei{vertical-align:-.2em;display:inline-block}

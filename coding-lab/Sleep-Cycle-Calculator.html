@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sleep Cycle Calculator</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Sleep Cycle Calculator</h1><p class="sub">احسب أحسن وقت تنام فيه أو تصحى، على أساس دورات نوم 90 دقيقة + وقت النوم.</p>
+<div class="row"><input type="time" id="t" value="07:00"><button id="a">أنا عايز أصحى الساعة دي</button></div>
+<div id="r1" style="font-size:17px;line-height:2"></div>
+<div class="row"><input type="time" id="t2" value="23:30"><button id="b">أنا هنام الساعة دي</button></div>
+<div id="r2" style="font-size:17px;line-height:2"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+function fmt(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function bedtimes(){const[hh,mm]=document.getElementById('t').value.split(':').map(Number);
+const wake=new Date();wake.setHours(hh,mm,0,0);const out=[];
+for(let c=6;c>=3;c--){const b=new Date(wake.getTime()-(c*90+15)*60000);out.push(c+' دورات ('+(c*1.5+0.25).toFixed(2)+' ساعة): تنام '+fmt(b))}
+document.getElementById('r1').innerHTML=out.map(x=>'<div>'+x+'</div>').join('')}
+function waketimes(){const[hh,mm]=document.getElementById('t2').value.split(':').map(Number);
+const bed=new Date();bed.setHours(hh,mm,0,0);const out=[];
+for(let c=3;c<=6;c++){const w=new Date(bed.getTime()+(c*90+15)*60000);out.push(c+' دورات: تصحى '+fmt(w))}
+document.getElementById('r2').innerHTML=out.map(x=>'<div>'+x+'</div>').join('')}
+document.getElementById('a').onclick=bedtimes;document.getElementById('b').onclick=waketimes;bedtimes();waketimes()
+</script></body></html>

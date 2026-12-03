@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game of Life</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Game of Life</h1><p class="sub">لعبة الحياة لكونواي: ارسم خلايا ودوس Step أو شغّلها، وشوف الأنماط بتتوالد.</p>
+<div class="row"><button id="st">Step</button><button id="pl">Play</button><button id="cl">Clear</button><button id="rn">Random</button><b id="g">Gen 0</b></div>
+<canvas id="c" width="600" height="400" style="width:100%;background:#0f172a;border-radius:12px"></canvas>
+<p class="sub">دوس على الشبكة عشان تحيي أو تموّت خلية.</p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const C=document.getElementById('c'),X=C.getContext('2d');const CS=10,W=C.width/CS,H=C.height/CS;
+let G=Array.from({length:H},()=>Array(W).fill(0)),gen=0,tm=null;
+function draw(){X.fillStyle='#0f172a';X.fillRect(0,0,C.width,C.height);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(G[y][x]){X.fillStyle='#4ade80';X.fillRect(x*CS+1,y*CS+1,CS-2,CS-2)}
+document.getElementById('g').textContent='Gen '+gen}
+function step(){const N=G.map((r,y)=>r.map((v,x)=>{let n=0;
+for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;n+=G[(y+dy+H)%H][(x+dx+W)%W]}
+return v?(n===2||n===3?1:0):(n===3?1:0)}));G=N;gen++;draw()}
+C.onclick=e=>{const r=C.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)*C.width/r.width/CS),y=Math.floor((e.clientY-r.top)*C.height/r.height/CS);
+if(G[y])G[y][x]=G[y][x]?0:1;draw()};
+document.getElementById('st').onclick=step;
+document.getElementById('pl').onclick=e=>{if(tm){clearInterval(tm);tm=null;e.target.textContent='Play'}else{tm=setInterval(step,140);e.target.textContent='Pause'}};
+document.getElementById('cl').onclick=()=>{G=G.map(r=>r.map(()=>0));gen=0;draw()};
+document.getElementById('rn').onclick=()=>{G=G.map(r=>r.map(()=>Math.random()<.28?1:0));gen=0;draw()};
+G=G.map(r=>r.map(()=>Math.random()<.25?1:0));draw()
+</script></body></html>

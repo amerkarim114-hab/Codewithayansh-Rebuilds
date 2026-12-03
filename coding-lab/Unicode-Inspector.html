@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unicode Inspector</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Unicode Inspector</h1><p class="sub">اكتب أي حرف وشوف كوده: الـcode point، الهيكس، البايتات UTF-8، والـHTML entity.</p>
+<input id="i" value="أ" style="font-size:34px;width:100%;text-align:center">
+<div id="o" style="margin-top:12px;font-size:17px;line-height:2.1"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+function run(){const t=document.getElementById('i').value;const o=document.getElementById('o');
+if(!t){o.innerHTML='';return}
+const out=[];[...t].forEach(ch=>{const cp=ch.codePointAt(0);
+const utf8=[...new TextEncoder().encode(ch)].map(b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+out.push('<div style="padding:8px;border-bottom:1px solid #8882"><b style="font-size:26px">'+ch+'</b> &nbsp; '+
+'U+'+cp.toString(16).toUpperCase().padStart(4,'0')+' &nbsp;|&nbsp; dec '+cp+' &nbsp;|&nbsp; UTF-8: '+utf8+' &nbsp;|&nbsp; HTML: &amp;#'+cp+'; &nbsp;|&nbsp; JS: \\u'+cp.toString(16).toUpperCase().padStart(4,'0')+'</div>')});
+o.innerHTML=out.join('')}
+document.getElementById('i').oninput=run;run()
+</script></body></html>

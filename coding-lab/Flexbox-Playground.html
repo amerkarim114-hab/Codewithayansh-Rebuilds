@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flexbox Playground</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Flexbox Playground</h1><p class="sub">اتعلم فليكس بوكس باللعب: غيّر الاتجاه والمحاذاة والمسافات وشوف الكود جاهز.</p>
+<div class="row"><select id="fd"><option>row</option><option>column</option><option>row-reverse</option><option>column-reverse</option></select>
+<select id="jc"><option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select>
+<select id="ai"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option></select>
+<select id="wr"><option>nowrap</option><option>wrap</option></select></div>
+<div class="row"><label>Gap <input type="range" id="gp" min="0" max="40" value="10"></label><b id="gv">10</b></div>
+<div id="pv" style="height:240px;background:#e2e8f0;border-radius:16px;padding:10px;display:flex"></div>
+<pre id="cd" style="background:#fff;border:1px solid #8884;border-radius:12px;padding:12px;font-size:13px;margin-top:10px"></pre>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const pv=document.getElementById('pv');
+for(let i=1;i<=5;i++){const d=document.createElement('div');d.textContent=i;
+d.style.cssText='background:#6366f1;color:#fff;border-radius:10px;padding:14px 20px;font-weight:800;min-width:46px;text-align:center';pv.appendChild(d)}
+function run(){const fd=document.getElementById('fd').value,jc=document.getElementById('jc').value,ai=document.getElementById('ai').value,
+wr=document.getElementById('wr').value,gp=document.getElementById('gp').value;
+document.getElementById('gv').textContent=gp;
+pv.style.flexDirection=fd;pv.style.justifyContent=jc;pv.style.alignItems=ai;pv.style.flexWrap=wr;pv.style.gap=gp+'px';
+document.getElementById('cd').textContent='.container {\n  display: flex;\n  flex-direction: '+fd+';\n  justify-content: '+jc+';\n  align-items: '+ai+';\n  flex-wrap: '+wr+';\n  gap: '+gp+'px;\n}'}
+document.querySelectorAll('select,input').forEach(i=>i.oninput=run);run()
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N Queens Solver</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>N Queens Solver</h1><p class="sub">حل مشكلة الوزراء: حط N وزراء على رقعة شطرنج من غير ما يهددوا بعض، وشوف الحل بيتحسب.</p>
+<div class="row"><label>N <input type="number" id="n" value="8" min="4" max="12" style="width:70px"></label><button id="go">Solve</button><b id="s"></b></div>
+<div id="b" style="margin:12px auto;width:max-content"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+document.getElementById('go').onclick=()=>{const n=Math.min(12,Math.max(4,+document.getElementById('n').value||8));
+const cols=new Set(),d1=new Set(),d2=new Set();const pos=[];let sols=0,first=null;
+function solve(r){if(r===n){sols++;if(!first)first=pos.slice();return}
+for(let c=0;c<n;c++){if(cols.has(c)||d1.has(r-c)||d2.has(r+c))continue;
+cols.add(c);d1.add(r-c);d2.add(r+c);pos.push(c);solve(r+1);pos.pop();cols.delete(c);d1.delete(r-c);d2.delete(r+c)}}
+solve(0);
+document.getElementById('s').textContent=sols?sols+' حل، وده أول واحد:':'مفيش حل';
+const bd=document.getElementById('b');bd.innerHTML='';
+if(!first){bd.textContent='';return}
+const sz=Math.min(42,Math.floor(420/n));
+for(let r=0;r<n;r++){const row=document.createElement('div');row.style.display='flex';
+for(let c=0;c<n;c++){const d=document.createElement('div');
+d.style.cssText='width:'+sz+'px;height:'+sz+'px;background:'+((r+c)%2?'#c7d2fe':'#fff')+';display:flex;align-items:center;justify-content:center;font-size:'+(sz*.7)+'px';
+if(first[r]===c)d.textContent='Q';row.appendChild(d)}bd.appendChild(row)}};
+document.getElementById('go').click()
+</script></body></html>

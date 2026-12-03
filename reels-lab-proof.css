@@ -4,13 +4,12 @@
 #num .r,#eu .r{padding:2px 0}
 
 .reel{position:relative;background:#000;border-radius:0;border:0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:14px;padding:10px}
-.rl{color:#f8f8f8;text-align:center;direction:ltr;font-family:"Cambria Math","STIX Two Math",Cambria,"Times New Roman",serif;text-shadow:0 0 10px rgba(255,255,255,.7),0 0 26px rgba(255,255,255,.25);width:100%;font-size:clamp(.8rem,2.7vw,1.6rem)}
-.rl .ln{opacity:0;transition:opacity .45s;margin:.3em 0;white-space:nowrap}
+.rl{color:#fff;text-align:center;direction:ltr;width:100%;font-size:clamp(1.05rem,3.6vw,2.3rem);text-shadow:0 0 12px rgba(255,255,255,.75),0 0 30px rgba(255,255,255,.3)}
+.rl .ln{opacity:0;transition:opacity .4s;margin:.25em 0;white-space:nowrap;overflow:visible}
 .rl .ln.on{opacity:1}
-.rl .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.85em;line-height:1.15}
-.rl .fr>span:first-child{border-bottom:1px solid #f8f8f8;padding:0 .2em}
-.rl .int{font-size:1.5em;vertical-align:middle}
-.rl .lim{font-size:1em}
-.rl sub,.rl sup{font-size:.6em}
-.rl .boxed{display:inline-block;padding:.5em 1.4em;border:2px solid #f8f8f8;box-shadow:0 0 18px rgba(255,255,255,.5),inset 0 0 14px rgba(255,255,255,.2);font-size:1.2em}
+.rl .ink{transform-origin:center}
+.rl .katex{font-size:1em;color:#fff}
+.rl .katex-display{margin:0}
+.rl .boxed{border:2px solid #fff}
 .rbtn{position:absolute;left:8px;bottom:8px;font-size:.75rem;opacity:.6;background:#000;color:#fff;border-color:#333}
+.math.tx .katex,.tx .katex{font-size:1.1em}

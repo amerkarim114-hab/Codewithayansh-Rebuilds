@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pong Game</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1020;color:#e8ecff;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#a5b4fc}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Pong Game</h1><p class="sub">بونج ضد الكمبيوتر: حرّك الماوس أو صباعك، اللي يوصل 5 الأول يكسب.</p>
+<div class="row"><b>You <span id="y">0</span> : <span id="pc">0</span> PC</b><button id="st">Start</button></div>
+<canvas id="c" width="600" height="360" style="width:100%;background:#0f172a"></canvas>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let py=140,ai=140,b,ys=0,ps=0,run=false,tm;
+function serve(dir){b={px:300,py:180,vx:4.2*dir,vy:(Math.random()*4-2)}}
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();py=Math.max(0,Math.min(280,(e.clientY-r.top)*360/r.height-40))});
+function step(){b.px+=b.vx;b.py+=b.vy;if(b.py<6||b.py>354)b.vy=-b.vy;
+if(b.px<26&&b.py>py&&b.py<py+80&&b.vx<0){b.vx=-b.vx*1.03;b.vy=(b.py-(py+40))/8}
+if(b.px>574&&b.py>ai&&b.py<ai+80&&b.vx>0){b.vx=-b.vx*1.03;b.vy=(b.py-(ai+40))/8}
+const tgt=b.py-40;ai+=Math.max(-3.4,Math.min(3.4,(tgt-ai)*.09));ai=Math.max(0,Math.min(280,ai));
+if(b.px<-10){ps++;document.getElementById('pc').textContent=ps;chk()||serve(1)}
+if(b.px>610){ys++;document.getElementById('y').textContent=ys;chk()||serve(-1)}
+draw()}
+function chk(){if(ys>=5||ps>=5){clearInterval(tm);run=false;draw();
+x.fillStyle='#e8ecff';x.font='700 30px system-ui';x.textAlign='center';x.fillText(ys>=5?'You win!':'PC wins',300,180);x.textAlign='left';return true}return false}
+function draw(){x.fillStyle='#0f172a';x.fillRect(0,0,600,360);x.setLineDash([6,8]);x.strokeStyle='#334155';x.beginPath();x.moveTo(300,0);x.lineTo(300,360);x.stroke();x.setLineDash([]);
+x.fillStyle='#e8ecff';x.fillRect(12,py,10,80);x.fillStyle='#f43f5e';x.fillRect(578,ai,10,80);
+x.beginPath();x.arc(b.px,b.py,7,0,7);x.fillStyle='#fbbf24';x.fill()}
+document.getElementById('st').onclick=()=>{ys=0;ps=0;document.getElementById('y').textContent=0;document.getElementById('pc').textContent=0;serve(1);clearInterval(tm);run=true;tm=setInterval(step,16)};
+b={px:300,py:180,vx:0,vy:0};draw()
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Multiplication Table Quiz</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Multiplication Table Quiz</h1><p class="sub">اختبر نفسك في جدول الضرب: اختار الجدول أو خلط، 10 أسئلة والوقت بيعد.</p>
+<div class="row"><select id="tb"><option value="0">خلط (2-12)</option></select><button id="st">Start</button><b id="sc"></b></div>
+<p id="q" style="font:800 40px ui-monospace,monospace;min-height:52px"></p>
+<div id="an" class="row"></div><p id="m" style="font-size:20px;font-weight:700"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const sel=document.getElementById('tb');for(let i=2;i<=12;i++){const o=document.createElement('option');o.value=i;o.textContent='جدول '+i;sel.appendChild(o)}
+let qi=0,ok=0,t0;const Q=document.getElementById('q'),A=document.getElementById('an'),M=document.getElementById('m');
+function ask(){if(qi>=10){M.textContent='خلصت! '+ok+'/10 في '+Math.round((Date.now()-t0)/1000)+' ثانية';Q.textContent='';A.innerHTML='';return}
+const tb=+sel.value;const a=tb||2+Math.floor(Math.random()*11),b=2+Math.floor(Math.random()*11);qi++;
+Q.textContent=a+' x '+b+' = ?';A.innerHTML='';document.getElementById('sc').textContent='Question '+qi+'/10';
+const opts=new Set([a*b]);while(opts.size<4){const w=a*b+Math.floor(Math.random()*21)-10;if(w>0)opts.add(w)}
+[...opts].sort(()=>Math.random()-.5).forEach(v=>{const bt=document.createElement('button');bt.textContent=v;bt.style.cssText='width:80px;height:56px;font-size:22px;font-weight:700';
+bt.onclick=()=>{if(v===a*b){ok++;M.textContent='صح'}else M.textContent='غلط، الإجابة '+a*b;setTimeout(ask,500)};A.appendChild(bt)})}
+document.getElementById('st').onclick=()=>{qi=0;ok=0;t0=Date.now();M.textContent='';ask()}
+</script></body></html>

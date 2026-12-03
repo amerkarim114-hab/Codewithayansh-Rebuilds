@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word Counter Pro</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Word Counter Pro</h1><p class="sub">عداد كلمات وحروف وجمل وفقرات لحظي، مع تقدير زمن القراءة وأكثر كلمة اتكررت.</p>
+<textarea id="i" rows="8" style="width:100%" placeholder="اكتب أو الصق النص هنا...">البرمجة مش بس كتابة كود، البرمجة تفكير وحل مشاكل. كل مشروع صغير بيعلمك حاجة جديدة، وكل غلطة بتخليك أحسن.</textarea>
+<div id="s" class="row" style="gap:16px"></div><p id="top" class="sub"></p>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const I=document.getElementById('i'),S=document.getElementById('s'),T=document.getElementById('top');
+function run(){const t=I.value;const words=(t.trim().match(/\S+/g)||[]);const sents=(t.match(/[.!؟?]+/g)||[]).length;
+const paras=t.trim()?t.trim().split(/\n\s*\n/).length:0;
+const mins=Math.max(1,Math.round(words.length/200));
+S.innerHTML='<b>Words '+words.length+'</b><b>Chars '+t.length+'</b><b>No spaces '+t.replace(/\s/g,'').length+'</b><b>Sentences '+sents+'</b><b>Paragraphs '+paras+'</b><b>Read ~'+mins+' min</b>';
+const F={};let mx=0,mt='';for(const w of words.map(w=>w.toLowerCase().replace(/[^\w\u0600-\u06FF]/g,''))){if(!w)continue;F[w]=(F[w]||0)+1;if(F[w]>mx){mx=F[w];mt=w}}
+T.textContent=mx>1?'أكثر كلمة اتكررت: '+mt+' ('+mx+' مرة)':''}
+I.oninput=run;run()
+</script></body></html>

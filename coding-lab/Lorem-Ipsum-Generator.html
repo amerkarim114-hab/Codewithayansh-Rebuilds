@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lorem Ipsum Generator</title><style>
+*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+input[type=color]{padding:2px;width:48px;height:38px}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;opacity:.6}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:14px;margin-bottom:14px;max-width:760px}.wrap{max-width:980px;margin:0 auto}
+button{padding:9px 14px;border:0;border-radius:10px;background:#4f46e5;color:#fff;font:600 14px system-ui;cursor:pointer}button:hover{filter:brightness(1.1)}
+input,select{padding:9px 11px;border:1px solid #8884;border-radius:10px;font:inherit;background:#fff;color:#111}
+canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Lorem Ipsum Generator</h1><p class="sub">نص تجريبي جاهز للتصميمات: اختار عدد الفقرات أو الكلمات، عربي أو إنجليزي، وانسخ.</p>
+<div class="row"><select id="lg"><option value="en">English</option><option value="ar">عربي</option></select>
+<label>Paragraphs <input type="number" id="n" value="3" min="1" max="10" style="width:70px"></label><button id="go">Generate</button><button id="cp">Copy</button></div>
+<div id="o" style="line-height:1.9;background:#fff;border:1px solid #8884;border-radius:12px;padding:16px"></div>
+</div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
+const EN='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat'.split(' ');
+const AR='هذا نص تجريبي يستخدم في التصميم والطباعة لملء المساحات الفارغة قبل وضع المحتوى الحقيقي يساعد المصمم على رؤية الشكل النهائي للصفحة دون تشتيت الانتباه بالمعنى'.split(' ');
+function go(){const W=document.getElementById('lg').value==='ar'?AR:EN;const n=Math.min(10,Math.max(1,+document.getElementById('n').value||1));const ps=[];
+for(let p=0;p<n;p++){const len=30+Math.floor(Math.random()*40);const w=[];for(let i=0;i<len;i++)w.push(W[Math.floor(Math.random()*W.length)]);
+let s=w.join(' ');s=s[0].toUpperCase()+s.slice(1)+'.';ps.push('<p style="margin-bottom:12px">'+s+'</p>')}
+document.getElementById('o').innerHTML=ps.join('')}
+document.getElementById('go').onclick=go;document.getElementById('cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('o').textContent)};go()
+</script></body></html>

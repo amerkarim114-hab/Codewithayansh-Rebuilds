@@ -32,3 +32,7 @@ input[type=range]{accent-color:var(--acc)}
 .about h2{margin-top:0}
 .about .tag{color:var(--acc);font-weight:700}
 footer{text-align:center;color:var(--mut);padding:24px;font-size:.9rem}
+
+h1,.lead{padding-inline:2px;overflow-wrap:anywhere}
+.tile .em{color:var(--acc2);line-height:0;margin-bottom:6px}
+.em svg{display:block}

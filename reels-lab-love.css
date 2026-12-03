@@ -1,1 +1,7 @@
-/* love */
+.reelwrap{position:relative;max-width:440px;margin:0 auto;background:#000}
+.reelwrap canvas{border-radius:0;border:0;background:#000}
+.snd{position:absolute;top:10px;left:10px;font-size:.8rem;background:rgba(0,0,0,.6);color:#fff;border-color:#333;direction:rtl}
+.snd.on{background:#ffd045;color:#000;border-color:#ffd045}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;direction:ltr}
+.chips button{font-size:.8rem;padding:3px 10px;font-family:ui-monospace,monospace}
+.chips button.on{background:#ff88bc;color:#000;border-color:#ff88bc}

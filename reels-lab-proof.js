@@ -23,3 +23,34 @@ function eu(){var x=+$('xs').value,N=+$('ns').value,re=0,im=0,t=[1,0];
  g.strokeStyle='#ff7a59';g.lineWidth=2*d;g.beginPath();pts.forEach(function(p,k){var X=cx+p[0]*sc,Y=cy-p[1]*sc;k?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();g.fillStyle='#fff';var p=pts[pts.length-1];g.beginPath();g.arc(cx+p[0]*sc,cy-p[1]*sc,5*d,0,7);g.fill();g.fillStyle='#7fd6c2';g.beginPath();g.arc(cx+Math.cos(x)*sc,cy-Math.sin(x)*sc,4*d,0,7);g.fill()}
 $('xs').oninput=eu;$('ns').oninput=eu;addEventListener('resize',function(){if(!$('pc').hidden)eu()});
 })();
+
+(function(){
+var rl=document.getElementById('rl');
+function fr(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+function P(x){return '<span class="pa">'+x+'</span>'}
+var lim='<span class="lim">lim<sub>b→∞</sub></span>';
+var integ='<span class="int">∫<sub>0</sub><sup>b</sup></span>';
+var S1='( 1 + '+fr('ix','1!')+' − '+fr('x²','2!')+' − '+fr('ix³','3!')+' + … )';
+var steps=[
+ [2000,['Proving &nbsp;1 + 1 = 2']],
+ [700,['1 + 1 = 2']],
+ [650,['1 + 1']],
+ [700,['0! + 1']],
+ [700,['Γ(0 + 1) − e<sup>iπ</sup>']],
+ [800,['Γ(1) − e<sup>x</sup> = 1 + '+fr('x','1!')+' + '+fr('x²','2!')+' + '+fr('x³','3!')+' + …']],
+ [800,['<span class="int">∫<sub>0</sub><sup>∞</sup></span> x e<sup>−x</sup> dx &nbsp;&nbsp; 1 − e<sup>x</sup> = 1 + '+fr('x','1!')+' + '+fr('x²','2!')+' + '+fr('x³','3!')+' + …']],
+ [900,[lim+' '+integ+' x e<sup>−x</sup> dx − ( e<sup>ix</sup> = 1 + '+fr('ix','1!')+' − '+fr('x²','2!')+' − '+fr('ix³','3!')+' + …, )']],
+ [900,[lim+' '+integ+' −e<sup>−x</sup> dx','− [ ( 1 − '+fr('x²','2!')+' + '+fr('x⁴','4!')+' − '+fr('x⁶','6!')+' + … ) + i ( x − '+fr('x³','3!')+' + '+fr('x⁵','5!')+' − '+fr('x⁷','7!')+' + … ) ]']],
+ [900,[lim+' − [ e<sup>−x²</sup> ]<sub>0</sub><sup>b</sup>','− [ ( Σ<sub>n=0</sub><sup>∞</sup> '+fr('(−1)<sup>n</sup>','(2n)!')+' x<sup>2n</sup> ) + i ( Σ<sub>n=0</sub><sup>∞</sup> '+fr('(−1)<sup>n</sup>','(2n+1)!')+' x<sup>2n+1</sup> ) ]']],
+ [900,['− [ '+fr('1','e<sup>∞²</sup>')+' − '+fr('1','1')+' ]','− [ ( Σ<sub>n=0</sub><sup>∞</sup> '+fr('(−1)<sup>n</sup>','(2n)!')+' x<sup>2n</sup> ) + i ( Σ<sub>n=0</sub><sup>∞</sup> '+fr('(−1)<sup>n</sup>','(2n+1)!')+' x<sup>2n+1</sup> ) ]']],
+ [900,['− [ '+fr('1','e<sup>∞²</sup>')+' − '+fr('1','1')+' ] − [ cos x + i sin x ]']],
+ [700,['− ( &nbsp; ) − [ 1 &nbsp; + i &nbsp; ]']],
+ [800,['1 − [ −1 ]']],
+ [700,['2']],
+ [1800,['<span class="boxed">1 + 1 = 2</span>']]
+];
+var timers=[];
+function show(i){rl.innerHTML='';steps[i][1].forEach(function(h,k){var d=document.createElement('div');d.className='ln '+(k?'second':'first');d.innerHTML=h;rl.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})})})}
+function play(){timers.forEach(clearTimeout);timers=[];var t=0;steps.forEach(function(s,i){timers.push(setTimeout(function(){show(i)},t));t+=s[0]});timers.push(setTimeout(play,t+1500))}
+document.getElementById('rr').onclick=play;play();
+})();

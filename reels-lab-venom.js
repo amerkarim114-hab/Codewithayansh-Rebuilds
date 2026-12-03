@@ -15,9 +15,9 @@ st.addEventListener('touchend',function(){mouse.in=false});
 st.addEventListener('touchmove',move,{passive:true});
 
 // droplets that hang off the edge of the button and reach toward the pointer
-var N=5,dr=[];
+var N=4,dr=[];
 for(var i=0;i<N;i++)dr.push({x:0,y:0,vx:0,vy:0,px:0,py:0,
- f:(i/(N-1)-0.5)*0.78,          // spread along the edge
+ f:(i/(N-1)-0.5)*0.55,          // spread along the edge
  len:26+Math.random()*34,       // how far it hangs out
  r:3.6+Math.random()*2.8,
  ph:Math.random()*6.28,
@@ -43,7 +43,7 @@ function frame(now){
  // hang each droplet off the outline, near its own spread angle
  for(var i=0;i<N;i++){
   var q=dr[i];
-  var a2=ang+q.f*0.9;
+  var a2=ang+q.f*0.62;
   var e=edgePoint(R,a2);
   var wob=Math.sin(now/300+q.ph)*0.35+Math.sin(now/170+q.ph*2)*0.15;
   var len=q.len*d*(0.2+2.2*reach)*(1+wob*0.5);
@@ -57,8 +57,8 @@ function frame(now){
  g.fillStyle='#08080a'; g.strokeStyle='#08080a'; g.lineCap='round'; g.lineJoin='round';
  for(var i=0;i<N;i++){
   var q=dr[i];
-  var mx=(q.ex+q.x)/2+Math.sin(now/240+q.ph)*16*d, my=(q.ey+q.y)/2+Math.cos(now/210+q.ph)*16*d;
-  var w1=Math.max(3.4*d,q.r*d*3.4), w2=Math.max(2.2*d,q.r*d*1.9);
+  var mx=(q.ex+q.x)/2+Math.sin(now/240+q.ph)*9*d, my=(q.ey+q.y)/2+Math.cos(now/210+q.ph)*9*d;
+  var w1=Math.max(2.4*d,q.r*d*2.3), w2=Math.max(1.1*d,q.r*d*0.9);
   var steps=10;
   for(var s2=0;s2<steps;s2++){
    var u0=s2/steps,u1=(s2+1)/steps;
@@ -66,7 +66,7 @@ function frame(now){
    g.lineWidth=w1+(w2-w1)*u0;
    g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
   }
-  g.beginPath();g.arc(q.x,q.y,q.r*d*(0.9+0.9*reach),0,7);g.fill();
+  g.beginPath();g.arc(q.x,q.y,q.r*d*(0.55+0.65*reach),0,7);g.fill();
  }
  // loose drops that break off
  if(reach>0.25&&now-lastSpawn>260){lastSpawn=now;

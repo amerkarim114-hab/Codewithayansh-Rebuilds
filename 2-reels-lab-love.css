@@ -1,0 +1,15 @@
+html,body{background:#000}
+main.stage{max-width:none;padding:0;margin:0;display:flex;justify-content:center}
+.reelwrap{position:relative;width:min(100vw,calc((100vh - 52px)*0.5625));background:#000;margin:0 auto}
+.reelwrap canvas{display:block;width:100%;border-radius:0;border:0;background:#000}
+.snd{position:absolute;top:8px;left:8px;font-size:.8rem;background:rgba(0,0,0,.6);color:#fff;border-color:#333;direction:rtl}
+.snd.on{background:#ffd045;color:#000;border-color:#ffd045}
+.chips{position:absolute;left:0;right:0;bottom:2%;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;padding:0 6px;direction:ltr}
+.chips button{font-size:.7rem;padding:2px 8px;font-family:ui-monospace,monospace;background:rgba(0,0,0,.7)}
+.chips button.on{background:#ff88bc;color:#000;border-color:#ff88bc}
+
+.fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;z-index:0}
+.fbp{width:72%;aspect-ratio:1/1.05;background:#02080e;border:2px solid #17303a;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#20dbff;font-family:Tajawal,system-ui,sans-serif}
+.fbp b{font-size:1.4rem;color:#ff88bc}
+.fbp span{font-size:1rem;color:#ffd045;direction:ltr}
+.reelwrap canvas{position:relative;z-index:1}

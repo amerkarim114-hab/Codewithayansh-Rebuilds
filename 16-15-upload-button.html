@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload Button | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,sans-serif}
+.upload{position:relative;width:112px;height:112px;border-radius:50%;background:linear-gradient(160deg,#16233f,#0d1626);border:2px solid #2d5fa8;
+  box-shadow:0 0 26px 6px rgba(45,120,220,.28),inset 0 0 18px rgba(90,170,255,.25);cursor:pointer;overflow:hidden;display:grid;place-items:center;transition:box-shadow .4s}
+.upload:hover{box-shadow:0 0 34px 10px rgba(45,120,220,.42),inset 0 0 22px rgba(90,170,255,.3)}
+.water{position:absolute;left:-20%;bottom:0;width:140%;height:0;background:linear-gradient(180deg,#3fa9ff,#1a6fd4);transition:height .5s ease;
+  border-radius:44% 44% 0 0/12px 12px 0 0}
+.water:after{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background:radial-gradient(circle at 20% 50%,#8fd2ff 2px,transparent 3px),radial-gradient(circle at 70% 30%,#8fd2ff 2px,transparent 3px);background-size:34px 12px;animation:wave 2.2s linear infinite;opacity:.7}
+@keyframes wave{to{transform:translateX(34px)}}
+.doc{position:relative;z-index:2;width:26px;height:32px;border:2.5px solid #dbe7ff;border-radius:3px;transition:.35s}
+.doc:before{content:"";position:absolute;right:-2.5px;top:-2.5px;width:9px;height:9px;background:#0d1626;border-left:2.5px solid #dbe7ff;border-bottom:2.5px solid #dbe7ff;border-radius:0 2px 0 2px}
+.arrow{position:absolute;z-index:3;opacity:0;transform:translateY(-10px);transition:.35s;color:#fff;font-size:30px;line-height:1}
+.upload.full .arrow{opacity:1;transform:none}
+.upload.full .doc{opacity:0;transform:translateY(10px)}
+.bubbles{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bub{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.65);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-120px);opacity:0}}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#c9cdd4}
+</style></head>
+<body>
+<div class="upload" id="up">
+  <div class="water" id="water"></div>
+  <div class="bubbles" id="bubbles"></div>
+  <div class="doc"></div>
+  <div class="arrow">↓</div>
+</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var up=document.getElementById('up'),water=document.getElementById('water'),bubbles=document.getElementById('bubbles'),pct=0,timer=null;
+function makeBubbles(){
+  bubbles.innerHTML='';
+  for(var i=0;i<7;i++){
+    var b=document.createElement('div');b.className='bub';
+    b.style.left=(15+Math.random()*70)+'%';
+    b.style.animationDuration=(1.6+Math.random()*1.4)+'s';
+    b.style.animationDelay=(Math.random()*1.2)+'s';
+    b.style.width=b.style.height=(3+Math.random()*5)+'px';
+    bubbles.appendChild(b);
+  }
+}
+up.addEventListener('click',function(){
+  if(up.classList.contains('full')){up.classList.remove('full');pct=0;water.style.height='0';bubbles.innerHTML='';return;}
+  if(timer)return;
+  makeBubbles();
+  timer=setInterval(function(){
+    pct+=6;water.style.height=Math.min(100,pct)+'%';
+    if(pct>=100){clearInterval(timer);timer=null;up.classList.add('full');setTimeout(function(){bubbles.innerHTML='';},1500);}
+  },90);
+});
+</script>
+</body></html>

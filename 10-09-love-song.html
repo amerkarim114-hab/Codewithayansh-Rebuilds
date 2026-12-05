@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Love Song Heart | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 20%,#3a2a63 0%,#221a3f 40%,#120f24 75%,#0b0918 100%);font-family:'Segoe UI',Tahoma,sans-serif;color:#fff}
+.stars{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.7;animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.15}}
+.player{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:min(420px,86vw);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:6}
+.play{width:34px;height:34px;border-radius:50%;border:none;background:#ff3b5c;color:#fff;font-size:13px;cursor:pointer;display:grid;place-items:center}
+.meta{flex:1;min-width:0}
+.meta .t{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin-top:7px;cursor:pointer;position:relative}
+.bar .fill{height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#ff3b5c,#ff8aa0)}
+.time{font-size:10px;opacity:.6;margin-top:4px}
+.heart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:170px;cursor:pointer;z-index:4;filter:drop-shadow(0 0 26px rgba(255,60,90,.75))}
+.heart svg{width:100%;height:100%}
+.heart.pulse{animation:pulse .7s ease}
+@keyframes pulse{40%{transform:translate(-50%,-50%) scale(1.16)}}
+.phrase{position:absolute;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);
+  font-size:14px;white-space:nowrap;backdrop-filter:blur(6px);animation:drift linear forwards;z-index:3;pointer-events:none}
+@keyframes drift{from{opacity:0;transform:translateY(20px) scale(.94)}12%{opacity:1}80%{opacity:1}to{opacity:0;transform:translateY(-90px) scale(1)}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd0d8;pointer-events:none;z-index:5;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:rgba(255,255,255,.28);z-index:9}
+</style></head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="player">
+  <button class="play" id="play">▶</button>
+  <div class="meta">
+    <div class="t">I dedicate this song to you 🎵</div>
+    <div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+    <div class="time"><span id="cur">0:00</span> / <span id="dur">0:24</span></div>
+  </div>
+</div>
+<div class="heart" id="heart">
+  <svg viewBox="0 0 100 90"><defs><radialGradient id="hg" cx="40%" cy="35%"><stop offset="0" stop-color="#ff8fa3"/><stop offset="55%" stop-color="#ff2d55"/><stop offset="100%" stop-color="#c1123a"/></radialGradient></defs>
+  <path d="M50 86S6 58 6 32C6 15 20 6 32 6c8 0 15 4 18 11 3-7 10-11 18-11 12 0 26 9 26 26 0 26-44 54-44 54z" fill="url(#hg)"/></svg>
+</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var stars=document.getElementById('stars');
+for(var i=0;i<120;i++){var s=document.createElement('div');s.className='star';var z=Math.random()*2+1;s.style.width=z+'px';s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';stars.appendChild(s);}
+var PHRASES=['Your smile lights up my life 🌟','Our love is forever 🧡','By your side, I\'m happy 🌸','With you, time stops ⏱️','With you everything is magic ✨','You\'re my endless song 🎶','You\'re my favorite refuge 🫶','You\'re my home and my adventure 🧭'];
+var heart=document.getElementById('heart');
+function createPhrase(){
+  var el=document.createElement('div');el.className='phrase';
+  el.textContent=PHRASES[Math.floor(Math.random()*PHRASES.length)];
+  var w=Math.min(innerWidth-40,320);
+  var x=20+Math.random()*(innerWidth-w-40), y=innerHeight*0.42+Math.random()*innerHeight*0.34;
+  el.style.left=Math.max(16,x)+'px';el.style.top=y+'px';
+  el.style.animationDuration=(4.5+Math.random()*2)+'s';
+  document.body.appendChild(el);
+  setTimeout(function(){el.remove()},7000);
+}
+function createParticlesBurst(){
+  var r=heart.getBoundingClientRect();
+  for(var i=0;i<14;i++){
+    var p=document.createElement('div');p.className='spark';
+    p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';
+    p.style.setProperty('--dx',((Math.random()-0.5)*220)+'px');
+    p.style.setProperty('--dy',((Math.random()-0.5)*220)+'px');
+    document.body.appendChild(p);setTimeout(function(){p.remove()},1000);
+  }
+}
+heart.addEventListener('click',function(){
+  heart.classList.add('pulse');setTimeout(function(){heart.classList.remove('pulse')},700);
+  createParticlesBurst();createPhrase();
+});
+setInterval(function(){if(document.querySelectorAll('.phrase').length<4)createPhrase();},3200);
+var ctx=null,playing=false,startAt=0,elapsed=0,DUR=24,raf=null;
+var notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,493.88,587.33,739.99,587.33,523.25,659.25,783.99,1046.5];
+function playNote(freq,t,dur){
+  var o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.13,t+0.04);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+0.02);
+}
+function schedule(from){
+  var beat=0.75, t=ctx.currentTime+0.05;
+  for(var i=0;i<32;i++){
+    var when=(i*beat)-from;
+    if(when+beat<0)continue;
+    playNote(notes[i%notes.length],t+Math.max(0,when),beat*0.9);
+    if(i%4===0)playNote(notes[i%notes.length]/2,t+Math.max(0,when),beat*1.6);
+  }
+}
+function fmt(s){var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x;}
+var fill=document.getElementById('fill'),cur=document.getElementById('cur'),playBtn=document.getElementById('play');
+function tick(){
+  if(!playing)return;
+  elapsed=(performance.now()-startAt)/1000;
+  if(elapsed>=DUR){stop();elapsed=0;startAt=performance.now();return;}
+  fill.style.width=(elapsed/DUR*100)+'%';cur.textContent=fmt(elapsed);
+  raf=requestAnimationFrame(tick);
+}
+function stop(){playing=false;playBtn.textContent='▶';cancelAnimationFrame(raf);if(ctx){ctx.close();ctx=null;}}
+playBtn.addEventListener('click',function(){
+  if(playing){stop();return;}
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  startAt=performance.now()-elapsed*1000;playing=true;playBtn.textContent='❚❚';
+  schedule(elapsed);tick();
+});
+document.getElementById('bar').addEventListener('click',function(e){
+  var r=this.getBoundingClientRect();
+  elapsed=Math.max(0,Math.min(0.99,(e.clientX-r.left)/r.width))*DUR;
+  fill.style.width=(elapsed/DUR*100)+'%';cur.textContent=fmt(elapsed);
+  if(playing){stop();ctx=new (window.AudioContext||window.webkitAudioContext)();startAt=performance.now()-elapsed*1000;playing=true;playBtn.textContent='❚❚';schedule(elapsed);tick();}
+});
+</script>
+</body></html>

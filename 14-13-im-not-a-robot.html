@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I'm not a robot | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#f9f9f9;display:flex;align-items:center;justify-content:center;font-family:'Roboto','Segoe UI',Arial,sans-serif}
+.widget{width:302px;height:76px;background:#f9f9f9;border:1px solid #d3d3d3;border-radius:3px;box-shadow:0 0 4px 1px rgba(0,0,0,.08);
+  display:flex;align-items:center;padding:0 12px;user-select:none}
+.box{width:28px;height:28px;border:2px solid #c1c1c1;border-radius:2px;background:#fff;cursor:pointer;position:relative;flex:0 0 auto}
+.box:hover{border-color:#b2b2b2}
+.box .tick{position:absolute;left:6px;top:1px;width:8px;height:15px;border:solid #0f9d58;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .18s cubic-bezier(.2,1.4,.5,1)}
+.box.checked .tick{transform:rotate(45deg) scale(1)}
+.box .spin{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:2.5px solid #d9d9d9;border-top-color:#4285f4;border-radius:50%;opacity:0;transition:opacity .2s}
+.box.loading .spin{opacity:1;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.label{margin-left:12px;font-size:14px;color:#000;flex:1}
+.right{display:flex;flex-direction:column;align-items:center;gap:2px}
+.right .brandmark{font-size:8px;color:#9b9b9b;text-align:center;line-height:1.25}
+.right .brandmark b{display:block;color:#555;font-size:9px;font-weight:500;letter-spacing:.2px}
+.logo{width:32px;height:32px}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#c4c4c4}
+</style></head>
+<body>
+<div class="widget">
+  <div class="box" id="box"><div class="spin"></div><div class="tick"></div></div>
+  <div class="label">I'm not a robot</div>
+  <div class="right">
+    <svg class="logo" viewBox="0 0 48 48">
+      <path d="M24 6a18 18 0 0 1 15.6 9" fill="none" stroke="#1c3aa9" stroke-width="6"/>
+      <path d="M42 6v11h-11" fill="none" stroke="#1c3aa9" stroke-width="6"/>
+      <path d="M42 24a18 18 0 0 1-9 15.6" fill="none" stroke="#4285f4" stroke-width="6"/>
+      <path d="M42 42H31v-11" fill="none" stroke="#4285f4" stroke-width="6"/>
+      <path d="M24 42A18 18 0 0 1 8.4 33" fill="none" stroke="#ababab" stroke-width="6"/>
+      <path d="M6 42V31h11" fill="none" stroke="#ababab" stroke-width="6"/>
+      <path d="M6 24A18 18 0 0 1 15 8.4" fill="none" stroke="#ababab" stroke-width="6"/>
+      <path d="M6 6h11v11" fill="none" stroke="#ababab" stroke-width="6"/>
+    </svg>
+    <div class="brandmark"><b>reCAPTCHA</b>Privacy - Terms</div>
+  </div>
+</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var box=document.getElementById('box');
+box.addEventListener('click',function(){
+  if(box.classList.contains('checked')||box.classList.contains('loading'))return;
+  box.classList.add('loading');
+  setTimeout(function(){box.classList.remove('loading');box.classList.add('checked');},1400);
+});
+</script>
+</body></html>

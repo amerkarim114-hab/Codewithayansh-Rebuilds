@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost Switch On | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 120%,#12233d 0%,#0b1626 45%,#070d16 100%);font-family:'Segoe UI',Tahoma,sans-serif;transition:background .5s}
+body.on{background:radial-gradient(circle at 50% 120%,#1d3355 0%,#0d1a2c 45%,#080f1a 100%)}
+.lamp{position:absolute;left:50%;top:0;width:70px;height:26px;margin-left:-35px;background:linear-gradient(#243049,#151d2e);border-radius:0 0 14px 14px;box-shadow:0 4px 18px rgba(0,0,0,.6);z-index:3}
+.lamp .bulb{position:absolute;left:50%;bottom:-9px;width:16px;height:14px;margin-left:-8px;border-radius:50%;background:#2a3446;transition:.4s}
+body.on .lamp .bulb{background:#fff6c9;box-shadow:0 0 26px 10px rgba(255,238,160,.75)}
+.beam{position:absolute;left:50%;top:22px;width:760px;height:700px;margin-left:-380px;background:linear-gradient(180deg,rgba(255,245,196,.85),rgba(255,240,170,.22) 55%,rgba(255,240,170,0));
+  clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);opacity:0;transition:opacity .45s;z-index:1;filter:blur(1px)}
+body.on .beam{opacity:1}
+.cord{position:absolute;left:50%;top:22px;width:2px;height:150px;margin-left:-1px;background:linear-gradient(#c9c2a6,#8d8straight);background:#cfc9ae;z-index:4;cursor:pointer}
+.cord:after{content:"";position:absolute;left:-5px;bottom:-12px;width:12px;height:12px;border-radius:50%;background:#d8d2b8;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.cord.pull{animation:pull .5s ease}
+@keyframes pull{50%{height:190px}}
+.ghost{position:absolute;left:50%;top:52%;width:120px;height:150px;margin:-75px 0 0 -60px;background:#fffdf3;border-radius:60px 60px 8px 8px;opacity:0;transform:scale(.85);transition:.5s .1s;z-index:2;
+  box-shadow:0 0 40px rgba(255,255,255,.25)}
+body.on .ghost{opacity:1;transform:scale(1);animation:float 2.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) scale(1.02)}}
+.ghost .eye{position:absolute;top:44px;width:18px;height:22px;border-radius:50%;background:#1a1a1a}
+.ghost .eye.l{left:28px}.ghost .eye.r{right:28px}
+.ghost .mouth{position:absolute;left:50%;top:78px;width:34px;height:44px;margin-left:-17px;background:#c62828;border-radius:6px 6px 16px 16px;border:3px solid #1a1a1a}
+.msg{position:absolute;left:calc(50% + 60px);top:190px;color:#fff;font-weight:800;font-size:20px;letter-spacing:2px;line-height:1.35;z-index:5;user-select:none}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#42536b;z-index:9}
+</style></head>
+<body>
+<div class="lamp"><div class="bulb"></div></div>
+<div class="beam"></div>
+<div class="cord" id="cord"></div>
+<div class="ghost"><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>
+<div class="msg" id="msg">TURN ME<br>ON!</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var on=false,cord=document.getElementById('cord'),msg=document.getElementById('msg');
+function toggle(){
+  on=!on;
+  document.body.classList.toggle('on',on);
+  msg.innerHTML=on?'TURN ME<br>OFF!':'TURN ME<br>ON!';
+  cord.classList.remove('pull'); void cord.offsetWidth; cord.classList.add('pull');
+}
+cord.addEventListener('click',toggle);
+document.addEventListener('click',function(e){ if(e.target===cord)return; });
+</script>
+</body></html>

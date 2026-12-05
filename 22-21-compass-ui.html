@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compass UI | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 42%,#2a2118 0%,#171310 45%,#0b0908 100%);display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,sans-serif;overflow:hidden}
+.wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.compass{position:relative;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle at 34% 26%,#e8c987,#b98f45 42%,#8a6526 70%,#5d431a 100%);
+  padding:13px;
+  box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 2px 4px rgba(255,255,255,.45),inset 0 -3px 8px rgba(0,0,0,.5);}
+.bezel{position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
+.face{position:relative;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#25201b,#15110e 72%,#0a0806);
+  box-shadow:inset 0 6px 22px rgba(0,0,0,.85),inset 0 -2px 10px rgba(0,0,0,.6);
+  overflow:hidden}
+.ticks{position:absolute;inset:0}
+.tick{position:absolute;left:50%;top:0;width:1px;height:100%;transform-origin:50% 50%}
+.tick span{position:absolute;left:50%;top:7px;width:1px;height:6px;background:rgba(232,201,135,.35)}
+.tick.big span{top:5px;width:2px;height:11px;background:rgba(232,201,135,.85);margin-left:-.5px}
+.tick.mid span{height:8px;background:rgba(232,201,135,.55)}
+.num{position:absolute;inset:0;font-size:9px;color:rgba(232,201,135,.9);letter-spacing:1px}
+.num span{position:absolute;left:50%;top:0;width:0;height:100%;transform-origin:0 50%}
+.num b{position:absolute;left:0;top:22px;transform:translateX(-50%);font-weight:600;white-space:nowrap}
+.dia{position:absolute;left:50%;top:34px;width:6px;height:6px;margin-left:-3px;background:rgba(232,201,135,.9);transform:rotate(45deg)}
+.rose{position:absolute;inset:0;display:grid;place-items:center}
+.star{position:relative;width:230px;height:230px}
+.star i{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
+.p-needle{position:absolute;inset:0;display:grid;place-items:center;transition:transform 1.15s cubic-bezier(.3,1.15,.35,1)}
+.needle{position:relative;width:12px;height:216px;transform:translateY(-4px)}
+.needle .n{position:absolute;left:0;top:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:108px solid #d93a3a;filter:drop-shadow(0 0 8px rgba(217,58,58,.55))}
+.needle .s{position:absolute;left:0;bottom:0;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:108px solid #e8e4dc;filter:drop-shadow(0 0 6px rgba(255,255,255,.3))}
+.needle:before{content:"";position:absolute;left:50%;top:50%;width:3px;height:100%;margin:-50% 0 0 -1.5px;background:linear-gradient(transparent,rgba(0,0,0,.35),transparent);z-index:-1}
+.cap{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#f4dfa8,#b98f45 60%,#6d4d1c);box-shadow:0 2px 8px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.4)}
+.glare{position:absolute;inset:0;border-radius:50%;background:linear-gradient(140deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.02) 34%,transparent 55%);pointer-events:none}
+.read{display:flex;align-items:baseline;gap:8px;color:#e8c987;font-size:11px;letter-spacing:4px}
+.read b{font-family:'Courier New',monospace;font-size:26px;letter-spacing:2px;color:#fff;font-weight:700;text-shadow:0 0 16px rgba(232,201,135,.5)}
+.read em{font-style:normal;color:#8a7a5c;font-size:10px}
+.hint{color:#5c5140;font-size:9px;letter-spacing:3px}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#5c5140}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="compass">
+    <div class="bezel"></div>
+    <div class="face">
+      <div class="ticks" id="ticks"></div>
+      <div class="num" id="nums"></div>
+      <div class="rose"><div class="star" id="star"></div></div>
+      <div class="p-needle" id="needle"><div class="needle"><div class="n"></div><div class="s"></div></div></div>
+      <div class="cap"></div>
+      <div class="glare"></div>
+    </div>
+  </div>
+  <div class="read"><b id="deg">000</b><em>°</em><span id="card">N</span></div>
+  <div class="hint">ENG AMER KARIM</div>
+</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+/* ticks + numerals */
+var ticks=document.getElementById('ticks'),nums=document.getElementById('nums');
+for(var i=0;i<72;i++){
+  var t=document.createElement('div');
+  t.className='tick'+(i%6===0?' big':(i%3===0?' mid':''));
+  t.style.transform='rotate('+(i*5)+'deg)';
+  t.appendChild(document.createElement('span'));
+  ticks.appendChild(t);
+}
+var labels=['N','30','60','E','120','150','S','210','240','W','300','330'];
+for(var j=0;j<12;j++){
+  var s=document.createElement('span');
+  s.style.transform='rotate('+(j*30)+'deg)';
+  var b=document.createElement('b');
+  b.textContent=labels[j];
+  b.style.transform='translateX(-50%) rotate('+(-j*30)+'deg)';
+  if(labels[j].length===1){b.style.color='#f4dfa8';b.style.fontSize='13px';b.style.top='19px';}
+  s.appendChild(b);nums.appendChild(s);
+}
+/* diamond markers at the 45s */
+[45,135,225,315].forEach(function(a){
+  var d=document.createElement('div');d.className='dia';
+  d.style.transform='rotate('+a+'deg) translateY(0)';
+  var holder=document.createElement('div');
+  holder.style.cssText='position:absolute;inset:0;transform:rotate('+a+'deg)';
+  var dot=document.createElement('div');
+  dot.style.cssText='position:absolute;left:50%;top:36px;width:6px;height:6px;margin-left:-3px;background:rgba(232,201,135,.9);transform:rotate(45deg)';
+  holder.appendChild(dot);nums.appendChild(holder);
+});
+/* four-point star rose (gold) + four minor points */
+(function(){
+  var star=document.getElementById('star');
+  function spike(deg,len,w,color,z){
+    var h=document.createElement('div');
+    h.style.cssText='position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate('+deg+'deg)';
+    var p=document.createElement('div');
+    p.style.cssText='position:absolute;left:-'+w/2+'px;top:-'+len+'px;width:0;height:0;'+
+      'border-left:'+(w/2)+'px solid transparent;border-right:'+(w/2)+'px solid transparent;border-bottom:'+len+'px solid '+color+';z-index:'+z;
+    h.appendChild(p);star.appendChild(h);
+  }
+  spike(45,78,30,'rgba(232,201,135,.16)',1);
+  spike(135,78,30,'rgba(232,201,135,.16)',1);
+  spike(225,78,30,'rgba(232,201,135,.16)',1);
+  spike(315,78,30,'rgba(232,201,135,.16)',1);
+  spike(0,104,44,'rgba(232,201,135,.30)',2);
+  spike(90,104,44,'rgba(232,201,135,.16)',2);
+  spike(180,104,44,'rgba(232,201,135,.30)',2);
+  spike(270,104,44,'rgba(232,201,135,.16)',2);
+})();
+/* needle swings to a random bearing */
+var needle=document.getElementById('needle'),deg=document.getElementById('deg'),card=document.getElementById('card');
+var cards=[[337.5,'N'],[22.5,'NE'],[67.5,'E'],[112.5,'SE'],[157.5,'S'],[202.5,'SW'],[247.5,'W'],[292.5,'NW']];
+var cur=0,turn=0;
+function nameFor(d){for(var i=cards.length-1;i>=0;i--){if(d>=cards[i][0])return cards[i][1];}return 'N';}
+function go(){
+  var target=Math.floor(Math.random()*360);
+  var delta=((target-cur)+360)%360;
+  turn+=delta;
+  needle.style.transform='rotate('+turn+'deg)';
+  cur=target;
+  var from=turn-delta,start=null;
+  (function step(ts){
+    var now=(typeof ts==='number'&&!isNaN(ts))?ts:Date.now();
+    if(start===null)start=now;
+    var k=Math.min(1,(now-start)/1150);
+    var e=1-Math.pow(1-k,3);
+    var v=Math.round(from+delta*e);
+    var shown=((v%360)+360)%360;
+    deg.textContent=('00'+shown).slice(-3);
+    card.textContent=nameFor(shown);
+    if(k<1)requestAnimationFrame(step);
+  })();
+}
+go();setInterval(go,2600);
+</script>
+</body></html>

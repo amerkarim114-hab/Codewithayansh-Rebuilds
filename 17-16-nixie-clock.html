@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tube Clock | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 35%,#241a12 0%,#120d09 45%,#080605 100%);display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,sans-serif;overflow:hidden}
+.clock{position:relative;width:320px;height:440px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;user-select:none}
+.pipe{position:absolute;border:9px solid #4a4f57;border-radius:26px;background:transparent;box-shadow:inset 0 0 6px rgba(255,255,255,.12)}
+.pipe.a{inset:0 26px 60px 26px;border-radius:70px 70px 12px 12px;border-color:#4d535c}
+.pipe.b{left:8px;right:8px;bottom:40px;height:130px;border-radius:0 0 26px 26px;border-top:none}
+.base{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:230px;height:44px;border-radius:14px;background:linear-gradient(#2b2f36,#15181c);box-shadow:0 10px 24px rgba(0,0,0,.7)}
+.tube{position:relative;width:150px;height:290px;margin-bottom:44px;border-radius:75px 75px 22px 22px;
+  background:radial-gradient(60% 50% at 50% 30%,rgba(255,170,60,.16),rgba(40,20,10,.55) 60%,rgba(10,8,6,.9));
+  border:2px solid rgba(120,130,150,.35);box-shadow:inset 0 0 26px rgba(255,150,40,.12),0 0 40px rgba(0,0,0,.6);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:.4s}
+.tube:before{content:"";position:absolute;inset:6px;border-radius:inherit;background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 7px),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 7px);opacity:.5}
+.dig{font-family:'Courier New',monospace;font-size:52px;font-weight:700;line-height:1;letter-spacing:3px;color:#ff9a2e;opacity:.14;transition:.4s;
+  text-shadow:none;position:relative;z-index:2}
+.on .dig{opacity:1;text-shadow:0 0 8px #ff9a2e,0 0 22px rgba(255,120,20,.8),0 0 44px rgba(255,90,10,.45)}
+.on .tube{box-shadow:inset 0 0 40px rgba(255,150,40,.35),0 0 60px rgba(255,110,20,.35);border-color:rgba(255,160,70,.5)}
+.on .glow{opacity:1}
+.glow{position:absolute;left:50%;bottom:20px;width:520px;height:230px;transform:translateX(-50%);pointer-events:none;opacity:0;transition:.6s;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(255,130,30,.42),rgba(255,110,20,.10) 45%,transparent 75%);filter:blur(6px)}
+.small{position:absolute;right:16px;top:34px;font-size:13px;color:#ff9a2e;opacity:.2;font-family:'Courier New',monospace}
+.on .small{opacity:.95;text-shadow:0 0 10px rgba(255,140,30,.9)}
+.hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);color:#4a4038;font-size:12px}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#3a332c}
+</style></head>
+<body>
+<div class="clock on" id="clock">
+  <div class="glow"></div>
+  <div class="pipe a"></div>
+  <div class="pipe b"></div>
+  <div class="tube">
+    <div class="dig" id="h">88</div>
+    <div class="dig" id="m">88</div>
+    <div class="dig" id="s">88</div>
+  </div>
+  <div class="small" id="ap">PM</div>
+  <div class="base"></div>
+</div>
+<div class="hint">click the tube to switch it on or off</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var clock=document.getElementById('clock'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s'),ap=document.getElementById('ap');
+function pad(n){return n<10?'0'+n:''+n;}
+function tick(){
+  if(!clock.classList.contains('on'))return;
+  var d=new Date();
+  var hh=d.getHours(),mm=d.getMinutes(),ss=d.getSeconds();
+  var h12=hh%12; if(h12===0)h12=12;
+  h.textContent=pad(h12);m.textContent=pad(mm);s.textContent=pad(ss);
+  ap.textContent=hh>=12?'PM':'AM';
+}
+clock.addEventListener('click',function(){clock.classList.toggle('on');tick();});
+tick();setInterval(tick,1000);
+</script>
+</body></html>

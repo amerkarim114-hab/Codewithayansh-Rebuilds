@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixelated Bat Animation | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,sans-serif}
+canvas{width:160px;height:160px;image-rendering:pixelated}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#c9c9c9}
+</style></head>
+<body>
+<canvas id="bat" width="32" height="32"></canvas>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var cv=document.getElementById('bat'),g=cv.getContext('2d');
+function px(x,y){if(x>=0&&x<32&&y>=0&&y<32)g.fillRect(x,y,1,1);}
+function noise(x,y,s){var v=Math.sin(x*12.9898+y*78.233+s*37.719)*43758.5453;return v-Math.floor(v);}
+var PHASES=[-6,-3.6,-1.2,1.2,3.6,6];
+function drawBat(f){
+  g.clearRect(0,0,32,32);g.fillStyle='#1c1c1c';
+  var lift=PHASES[f];
+  // body
+  for(var y=12;y<=22;y++){px(15,y);px(16,y);}
+  // head
+  for(var y=9;y<=12;y++){px(14,y);px(15,y);px(16,y);px(17,y);}
+  // ears
+  px(13,7);px(13,8);px(14,8);px(18,7);px(18,8);px(17,8);
+  // feet
+  px(14,23);px(17,23);
+  // wings
+  for(var side=-1;side<=1;side+=2){
+    var shoulderY=12;
+    for(var i=1;i<=12;i++){
+      var x=15+side*i;
+      var frac=i/12;
+      var tipY=shoulderY+lift*frac*1.6;
+      var top=Math.round(shoulderY+ (tipY-shoulderY)*frac - (1-frac)*1.2);
+      var thick=Math.round(1+(7*(1-frac)) + (i%3===0?1:0));
+      for(var yy=top; yy<=top+thick; yy++){
+        if(noise(x,yy,f)>0.10) px(x,yy);
+      }
+    }
+    // wing tip claw
+    px(15+side*13, Math.round(shoulderY+lift*1.5));
+  }
+}
+var frame=0,last=0;
+function loop(t){ if(t-last>66){last=t;frame=(frame+1)%6;drawBat(frame);} requestAnimationFrame(loop); }
+drawBat(0);requestAnimationFrame(loop);
+</script>
+</body></html>

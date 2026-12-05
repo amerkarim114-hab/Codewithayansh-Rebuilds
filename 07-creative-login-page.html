@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creative Login Page | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#ffd400;display:flex;align-items:center;justify-content:center;font-family:'Poppins','Segoe UI',Tahoma,sans-serif;overflow:hidden}
+.stage{position:relative;width:100%;max-width:900px;height:520px;display:flex;align-items:center;justify-content:center;gap:40px}
+.boy{width:150px;height:220px;animation:walk 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.card{width:300px;background:#fffdf2;border-radius:14px;padding:22px;box-shadow:0 18px 40px rgba(120,90,0,.25);animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card h2{margin:0 0 2px;font-size:20px;color:#2b2b2b}
+.card p.sub{margin:0 0 16px;font-size:11px;color:#8a8a8a}
+label{display:block;font-size:10px;letter-spacing:1px;color:#7a7a7a;margin:10px 0 4px}
+input{width:100%;padding:10px 12px;border:1px solid #eee5c9;border-radius:8px;background:#fff;font-size:13px;outline:none}
+input:focus{border-color:#f0c400;box-shadow:0 0 0 3px rgba(240,196,0,.18)}
+.log{width:100%;margin-top:16px;padding:11px;border:none;border-radius:8px;background:#ffd400;font-weight:700;color:#3a2c00;cursor:pointer}
+.log:hover{background:#f5c800}
+.row{display:flex;justify-content:space-between;margin-top:12px;font-size:11px;color:#8a8a8a}
+.row a{color:#8a8a8a;text-decoration:none}
+.row a:hover{color:#3a2c00}
+.err{color:#c0392b;font-size:11px;height:14px;margin-top:8px}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:rgba(80,60,0,.35)}
+</style></head>
+<body>
+<div class="stage">
+  <div class="boy">
+    <svg viewBox="0 0 150 220" width="150" height="220">
+      <g stroke="#2b2b2b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="78" cy="46" r="26" fill="#f6c9a0"/>
+        <path d="M52 44c2-20 20-30 34-24 10 4 16 12 17 22-8-6-22-8-34-4-6 2-11 4-17 6z" fill="#2b2b2b"/>
+        <circle cx="70" cy="48" r="2.6" fill="#2b2b2b" stroke="none"/>
+        <circle cx="88" cy="48" r="2.6" fill="#2b2b2b" stroke="none"/>
+        <path d="M72 58c4 4 9 4 13 0" fill="none"/>
+        <rect x="70" y="70" width="16" height="10" fill="#f6c9a0" stroke="none"/>
+        <path d="M58 80h40l6 46H52z" fill="#ffffff"/>
+        <path d="M64 80l14 12 14-12" fill="none"/>
+        <path d="M58 86l-20 26" fill="none"/>
+        <path d="M98 86l18 22" fill="none"/>
+        <circle cx="36" cy="114" r="6" fill="#f6c9a0"/>
+        <circle cx="118" cy="110" r="6" fill="#f6c9a0"/>
+        <path d="M24 118h24l-3 22H27z" fill="#cfd8e3"/>
+        <path d="M24 118c6-8 18-8 24 0" fill="none"/>
+        <path d="M52 126h52l4 22H74l-4-12-4 12H48z" fill="#3a2c00"/>
+        <path d="M66 148v34M88 148v34" fill="none"/>
+        <path d="M58 184h18M80 184h18" fill="none"/>
+      </g>
+    </svg>
+  </div>
+  <form class="card" id="form" autocomplete="off">
+    <h2>Welcome back</h2>
+    <p class="sub">sign in to continue</p>
+    <label>USERNAME</label>
+    <input id="u" placeholder="Enter your username" required>
+    <label>PASSWORD</label>
+    <input id="p" type="password" placeholder="Enter your password" required>
+    <div class="err" id="err"></div>
+    <button class="log" type="submit">Log in</button>
+    <div class="row"><a href="#">Forgot password?</a><a href="#">Sign up</a></div>
+  </form>
+</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var u=document.getElementById('u').value.trim(),p=document.getElementById('p').value;
+  var err=document.getElementById('err');
+  if(!u||!p){err.textContent='fill both fields first';return;}
+  err.style.color='#137333';err.textContent='signed in as '+u;
+});
+</script>
+</body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete Button UI | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#000;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,sans-serif;overflow:hidden}
+.stage{position:relative;width:420px;height:420px}
+.file{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:96px;height:118px;background:#f7f7fb;border-radius:6px;box-shadow:0 10px 26px rgba(255,255,255,.08);transition:.5s cubic-bezier(.4,1.3,.5,1)}
+.file:before{content:"";position:absolute;right:0;top:0;border-width:0 22px 22px 0;border-style:solid;border-color:transparent #d9d9e3 transparent transparent;border-radius:0 6px 0 0}
+.file .tag{position:absolute;left:8px;top:8px;background:#e33;color:#fff;font-size:8px;padding:2px 5px;border-radius:3px}
+.file .name{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:10px;color:#8a8a97}
+.face{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:44px;height:26px}
+.face .e{position:absolute;top:0;width:7px;height:7px;border-radius:50%;background:#333}
+.face .e.l{left:2px}.face .e.r{right:2px}
+.face .m{position:absolute;left:50%;top:14px;width:18px;height:8px;margin-left:-9px;border-bottom:3px solid #333;border-radius:0 0 10px 10px}
+.bin{position:absolute;left:50%;bottom:40px;transform:translateX(-50%) translateY(120px);width:120px;height:130px;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.bin.show{transform:translateX(-50%) translateY(0)}
+.bin .body{position:absolute;left:0;bottom:0;width:120px;height:104px;background:linear-gradient(#f0455f,#c62a43);border-radius:10px 10px 16px 16px;box-shadow:0 12px 30px rgba(240,69,95,.35)}
+.bin .lid{position:absolute;left:-6px;top:0;width:132px;height:16px;border-radius:8px;background:linear-gradient(#ff5f78,#d1304a);transform-origin:10% 100%;transition:transform .35s}
+.bin.open .lid{transform:rotate(-32deg)}
+.bin .eye{position:absolute;top:36px;width:13px;height:13px;border-radius:50%;background:#fff}
+.bin .eye.l{left:26px}.bin .eye.r{right:26px}
+.bin .eye:after{content:"";position:absolute;left:4px;top:4px;width:5px;height:5px;border-radius:50%;background:#1a1a1a}
+.bin .mouth{position:absolute;left:50%;top:60px;width:30px;height:16px;margin-left:-15px;border-radius:0 0 16px 16px;background:#fff}
+.bin .arm{position:absolute;left:-18px;top:40px;width:24px;height:9px;border-radius:5px;background:#e03a55;transform-origin:100% 50%;transition:.35s}
+.bin.open .arm{transform:rotate(-70deg)}
+.btn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#f0455f;border:none;border-radius:26px;padding:14px 34px;color:#fff;font-size:13px;font-weight:600;letter-spacing:1px;cursor:pointer;box-shadow:0 10px 26px rgba(240,69,95,.35)}
+.btn:hover{background:#ff5b74}
+.crunch{position:absolute;left:50%;top:170px;transform:translate(-50%,0) rotate(-6deg);font-family:'Arial Black',sans-serif;font-size:30px;color:#ffd23f;opacity:0;transition:.25s;text-shadow:2px 2px 0 #b8860b}
+.crunch.show{opacity:1;transform:translate(-50%,-10px) rotate(-6deg) scale(1.1)}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#3a3a3a}
+</style></head>
+<body>
+<div class="stage">
+  <div class="file" id="file">
+    <div class="tag">PDF</div>
+    <div class="face"><div class="e l"></div><div class="e r"></div><div class="m"></div></div>
+    <div class="name">report.pdf</div>
+  </div>
+  <div class="crunch" id="crunch">CRUNCH!</div>
+  <div class="bin" id="bin"><div class="lid"></div><div class="body"><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div><div class="arm"></div></div>
+  <button class="btn" id="btn">🗑 delete</button>
+</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var bin=document.getElementById('bin'),file=document.getElementById('file'),cr=document.getElementById('crunch'),btn=document.getElementById('btn');
+var busy=false;
+btn.addEventListener('click',function(){
+  if(busy)return;busy=true;
+  bin.classList.add('show');
+  setTimeout(function(){bin.classList.add('open');},250);
+  setTimeout(function(){
+    file.style.transform='translateX(-50%) translate(0px,60px) scale(.35)';
+    file.style.opacity='0';
+    cr.classList.add('show');
+  },750);
+  setTimeout(function(){bin.classList.remove('open');cr.classList.remove('show');},1600);
+  setTimeout(function(){bin.classList.remove('show');},2600);
+  setTimeout(function(){file.style.transform='translateX(-50%)';file.style.opacity='1';busy=false;},3000);
+});
+</script>
+</body></html>

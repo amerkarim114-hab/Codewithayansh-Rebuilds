@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clock Modern Way | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(circle at 50% 45%,#2a2a2a 0%,#1b1b1b 55%,#151515 100%);display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,sans-serif;overflow:hidden}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#5c5c5c}
+.dial{position:relative;width:min(78vmin,540px);height:min(78vmin,540px)}
+.ring{position:absolute;inset:0;border-radius:50%}
+.tick{position:absolute;left:50%;top:50%;font-size:11px;color:#8a8a8a;letter-spacing:1px;white-space:nowrap}
+.date .tick{font-size:1.9vmin;color:#6f6f6f}
+.date .tick.on{color:#e0463c;font-weight:700}
+.month .tick{font-size:2.1vmin;color:#6f6f6f}
+.month .tick.on{color:#3d7bf0;font-weight:700}
+.dayname .tick{font-size:2.1vmin;color:#6f6f6f}
+.dayname .tick.on{color:#48b25a;font-weight:700}
+.hello{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);font-size:2.6vmin;letter-spacing:7px;color:#d0d0d0}
+.arc{position:absolute;inset:16%;border-radius:50%;border:12px solid rgba(255,255,255,.05);clip-path:polygon(50% 50%,100% 0,100% 100%,0 100%)}
+.arc2{position:absolute;inset:30%;border-radius:50%;border:16px solid rgba(255,255,255,.085);clip-path:polygon(50% 50%,0 0,100% 0,100% 100%)}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px;background:#f2f2f2}
+.hour{width:6px;height:21%;margin-left:-3px}
+.minute{width:4px;height:30%;margin-left:-2px}
+.second{width:2px;height:35%;margin-left:-1px;background:#fff}
+.cap{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#242424;border:2px solid #f2f2f2;z-index:5}
+.cap:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#f2f2f2}
+.avatar{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#f2f2f2;opacity:.10}
+</style></head>
+<body>
+<div class="dial">
+  <div class="ring date" id="dateRing"></div>
+  <div class="ring month" id="monthRing"></div>
+  <div class="ring dayname" id="daynameRing"></div>
+  <div class="arc"></div><div class="arc2"></div>
+  <div class="hello">HELLO</div>
+  <div class="avatar"></div>
+  <div class="hand hour" id="hours"></div>
+  <div class="hand minute" id="minutes"></div>
+  <div class="hand second" id="seconds"></div>
+  <div class="cap"></div>
+</div>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var MONTHS=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+var DAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+function build(el,items,radius){
+  var S=document.querySelector('.dial').clientWidth;
+  radius=radius*S;
+  items.forEach(function(txt,i){
+    var a=(i/items.length)*Math.PI*2-Math.PI/2;
+    var d=document.createElement('div');
+    d.className='tick';
+    d.style.transform='translate('+(Math.cos(a)*radius)+'px,'+(Math.sin(a)*radius)+'px) rotate('+(a*180/Math.PI+90)+'deg) translate(-50%,-50%)';
+    d.innerHTML='<span>'+txt+'</span>';
+    d.dataset.i=i; el.appendChild(d);
+  });
+}
+var dateItems=[];for(var i=1;i<=31;i++)dateItems.push(i<10?'0'+i:''+i);
+build(document.getElementById('dateRing'),dateItems,0.445);
+build(document.getElementById('monthRing'),MONTHS,0.345);
+build(document.getElementById('daynameRing'),DAYS,0.248);
+function mark(sel,i){var n=document.querySelector(sel+' .tick[data-i="'+i+'"]');if(n)n.classList.add('on');}
+var now=new Date();
+mark('.date',now.getDate()-1);mark('.month',now.getMonth());mark('.dayname',now.getDay());
+function clockRotation(){
+  function tick(){
+    var date=new Date();
+    var seconds=date.getSeconds();
+    var minutes=date.getMinutes();
+    var hours=date.getHours();
+    var secondsRotation=seconds*6;
+    var minutesRotation=minutes*6;
+    var hoursRotation=(hours%12)*30+minutes/2;
+    document.getElementById('seconds').style.transform='rotate('+secondsRotation+'deg)';
+    document.getElementById('minutes').style.transform='rotate('+minutesRotation+'deg)';
+    document.getElementById('hours').style.transform='rotate('+hoursRotation+'deg)';
+  }
+  tick(); setInterval(tick,1000);
+}
+clockRotation();
+</script>
+</body></html>

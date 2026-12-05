@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Download Button UI | Eng Amer Karim</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#f7f9fc;display:flex;align-items:center;justify-content:center;font-family:'Segoe UI',Tahoma,sans-serif}
+.btn{position:relative;width:300px;height:56px;border-radius:28px;border:none;background:#1a73e8;color:#fff;font-size:16px;font-weight:600;cursor:pointer;
+  box-shadow:0 10px 24px rgba(26,115,232,.32);transition:background .25s,box-shadow .25s;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.btn.running{background:#fff;color:#111;box-shadow:0 6px 18px rgba(0,0,0,.12);border:1.5px solid #d7dbe3;justify-content:flex-start;padding:0 22px 0 16px}
+.btn .label{transition:.2s}
+.btn .track{position:absolute;inset:0;display:none}
+.btn.running .track{display:block}
+.btn.running .label{display:none}
+.walker{position:absolute;top:50%;left:16px;transform:translateY(-50%);font-size:20px;transition:left .1s linear}
+.pct{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:600;color:#333}
+.bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#e8f0fe,#d2e3fc);width:0;transition:width .1s linear}
+.done{position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:8px;background:#e6f4ea;color:#137333;font-weight:600}
+.btn.finished .done{display:flex}
+.brand{position:fixed;left:16px;bottom:12px;font-size:11px;letter-spacing:3px;color:#b3b9c4}
+</style></head>
+<body>
+<button class="btn" id="btn">
+  <span class="label">Download</span>
+  <span class="track"><span class="bar" id="bar"></span><span class="walker" id="walker">🚶</span><span class="pct" id="pct">0%</span></span>
+  <span class="done">✓ Downloaded</span>
+</button>
+<div class="brand">ENG AMER KARIM</div>
+<script>
+var btn=document.getElementById('btn'),bar=document.getElementById('bar'),walker=document.getElementById('walker'),pct=document.getElementById('pct');
+var running=false;
+btn.addEventListener('click',function(){
+  if(running)return;
+  if(btn.classList.contains('finished')){btn.classList.remove('finished');return;}
+  running=true;btn.classList.add('running');
+  var p=0;
+  var t=setInterval(function(){
+    p+=Math.random()*4+1.4;
+    if(p>100)p=100;
+    bar.style.width=p+'%';
+    pct.textContent=Math.round(p)+'%';
+    walker.style.left=(14+(p/100)*(btn.clientWidth-90))+'px';
+    if(p>=100){
+      clearInterval(t);
+      setTimeout(function(){
+        btn.classList.add('finished');
+        setTimeout(function(){btn.classList.remove('running','finished');running=false;bar.style.width='0';pct.textContent='0%';walker.style.left='16px';},1400);
+      },260);
+    }
+  },90);
+});
+</script>
+</body></html>

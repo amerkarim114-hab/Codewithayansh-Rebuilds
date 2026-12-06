@@ -12,7 +12,7 @@ function num(){var b=+$('bb').value;$('bv').textContent=b;var n=4000;
  var a0=simpson(function(t){return Math.exp(-t)},0,b,n),a1=simpson(function(t){return t*Math.exp(-t)},0,b,n),s=simpson(function(t){return (1+t)*Math.exp(-t)},0,b,n),a2=simpson(function(t){return t*t*Math.exp(-t)},0,b,n);
  $('num').innerHTML='<div class="r">∫ e<sup>−t</sup> = <b>'+a0.toFixed(6)+'</b> (≈ 1)</div><div class="r">∫ t e<sup>−t</sup> = <b>'+a1.toFixed(6)+'</b> (≈ 1)</div><div class="r">∫ (1+t) e<sup>−t</sup> = <b>'+s.toFixed(6)+'</b></div><div class="r">∫ t² e<sup>−t</sup> = <b>'+a2.toFixed(6)+'</b> (≈ 2)</div><div class="r">الفرق = '+Math.abs(s-a2).toExponential(2)+'</div>'}
 $('bb').oninput=num;
-var c=$('cv'),g=c.getContext('2d');
+var c=$('cv'),g=c.getContext('2d');if(!$('xs')||!$('ns')){c.style.display='none';return}
 function eu(){var x=+$('xs').value,N=+$('ns').value,re=0,im=0,t=[1,0];
  var pts=[[0,0]];re=1;im=0;pts=[[1,0]];var term=[1,0];
  for(var n=1;n<N;n++){var nr=-term[1]*x/n,ni=term[0]*x/n;term=[nr,ni];re+=nr;im+=ni;pts.push([re,im])}
@@ -20,7 +20,7 @@ function eu(){var x=+$('xs').value,N=+$('ns').value,re=0,im=0,t=[1,0];
  $('eu').innerHTML='<div class="r">cos x = '+Math.cos(x).toFixed(5)+' &nbsp; sin x = '+Math.sin(x).toFixed(5)+'</div><div class="r">المتسلسلة بـ '+N+' حد: ('+re.toFixed(5)+') + ('+im.toFixed(5)+')i</div><div class="r">|e^{ix}|² (متسلسلة) = '+mod.toFixed(5)+' ، cos²x+sin²x = '+(Math.cos(x)*Math.cos(x)+Math.sin(x)*Math.sin(x)).toFixed(5)+'</div><div class="r"><b>1 + 1 = '+(2*(Math.cos(x)*Math.cos(x)+Math.sin(x)*Math.sin(x))).toFixed(5)+'</b></div>';
  var d=fitCanvas(c,1),W=c.width,sc=W/2/1.6,cx=W/2,cy=W/2;g.clearRect(0,0,W,W);g.strokeStyle='#24325f';g.lineWidth=d;g.beginPath();g.moveTo(0,cy);g.lineTo(W,cy);g.moveTo(cx,0);g.lineTo(cx,W);g.stroke();g.strokeStyle='#4fd8ff';g.beginPath();g.arc(cx,cy,sc,0,7);g.stroke();
  g.strokeStyle='#ff7a59';g.lineWidth=2*d;g.beginPath();pts.forEach(function(p,k){var X=cx+p[0]*sc,Y=cy-p[1]*sc;k?g.lineTo(X,Y):g.moveTo(X,Y)});g.stroke();g.fillStyle='#fff';var p=pts[pts.length-1];g.beginPath();g.arc(cx+p[0]*sc,cy-p[1]*sc,5*d,0,7);g.fill();g.fillStyle='#7fd6c2';g.beginPath();g.arc(cx+Math.cos(x)*sc,cy-Math.sin(x)*sc,4*d,0,7);g.fill()}
-$('xs').oninput=eu;$('ns').oninput=eu;addEventListener('resize',function(){if(!$('pc').hidden)eu()});
+$('xs').oninput=eu;$('ns').oninput=eu;addEventListener('resize',function(){var p=$('pc');if(p&&!p.hidden&&$('xs'))eu()});
 })();
 
 (function(){

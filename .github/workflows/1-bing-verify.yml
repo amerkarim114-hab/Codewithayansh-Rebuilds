@@ -1,0 +1,21 @@
+name: Add Bing verification file
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write BingSiteAuth.xml
+        run: |
+          printf '%s\n' '<?xml version="1.0"?>' '<users>' '  <user>4392355554BCEFE5F5E1CEA317021EEF</user>' '</users>' > BingSiteAuth.xml
+          cat BingSiteAuth.xml
+      - name: Commit
+        run: |
+          git config user.name "amerkarim114-hab"
+          git config user.email "amerkarim114-hab@users.noreply.github.com"
+          git add BingSiteAuth.xml
+          git commit -m "Add Bing site verification file" || echo "nothing to commit"
+          git push

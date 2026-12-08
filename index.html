@@ -74,6 +74,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 [data-theme=light] body::before{background:linear-gradient(180deg,rgba(246,243,236,.86),rgba(246,243,236,.93)),url(amer-bg.jpg) center top/cover no-repeat}
 .hero{background:linear-gradient(180deg,rgba(15,26,51,.25),rgba(15,26,51,.85)),url(amer-bg.jpg) center 18%/cover no-repeat}
 [data-theme=light] .hero{background:linear-gradient(180deg,rgba(246,243,236,.35),rgba(246,243,236,.9)),url(amer-bg.jpg) center 18%/cover no-repeat}
+body::before{background-image:linear-gradient(180deg,rgba(15,26,51,.80),rgba(15,26,51,.90)),url(amer-bg.webp)}
+[data-theme=light] body::before{background-image:linear-gradient(180deg,rgba(246,243,236,.86),rgba(246,243,236,.93)),url(amer-bg.webp)}
+.hero{background-image:linear-gradient(180deg,rgba(15,26,51,.25),rgba(15,26,51,.85)),url(amer-bg.webp)}
+[data-theme=light] .hero{background-image:linear-gradient(180deg,rgba(246,243,236,.35),rgba(246,243,236,.9)),url(amer-bg.webp)}
 .wr-grp{margin:34px 0 14px;color:var(--gold);font-size:20px}
 .wr-d{position:relative}
 .wr-t{display:inline-block;margin-bottom:10px;padding:2px 12px;border:1px solid var(--ln);border-radius:999px;color:var(--mut);font-size:13px}
@@ -86,7 +90,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 <body>
 <a class="skip" href="#projects">تخطي إلى المشاريع</a>
 <header class="top" id="top">
-<a class="brand" href="#home" aria-label="Eng. Amer Karim"><span class="logo"><img src="amer.jpg" alt="Eng. Amer Karim" width="36" height="36"></span><span>Eng. Amer Karim</span></a>
+<a class="brand" href="#home" aria-label="Eng. Amer Karim"><span class="logo"><img src="amer-264.jpg" alt="Eng. Amer Karim" width="36" height="36" decoding="async"></span><span>Eng. Amer Karim</span></a>
 <button id="theme" type="button" aria-pressed="false" aria-label="تبديل الوضع الداكن والفاتح" title="الوضع الفاتح / الداكن">☀</button>
 <button id="langbtn" type="button" aria-pressed="false" aria-label="Switch to English" title="English">EN</button>
 <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -111,7 +115,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 
 <section class="sec" id="about">
 <h2>أنا مين؟</h2>
-<figure class="photo" id="photo"><img src="amer.jpg" width="132" height="132" alt="Eng. Amer Karim - م. عامر كريم"><figcaption>Eng. Amer Karim</figcaption></figure>
+<figure class="photo" id="photo"><img src="amer-264.jpg" width="132" height="132" alt="Eng. Amer Karim - م. عامر كريم" decoding="async"><figcaption>Eng. Amer Karim</figcaption></figure>
 <div class="grid2">
 <p class="big">أنا <strong>بشمهندس عامر كريم</strong>، من مصر. بحب أبني حاجات من الصفر وأشوفها بتشتغل قدامي: موقع، لعبة، تجربة علمية، أو فكرة صغيرة تفرّح حد.</p>
 <p>بفكر زي المهندس: أي فكرة لازم تتبني صح لحد آخرها. عشان كده كل مشروع هنا كامل ويشتغل بجد، مش شكل بس.</p>
@@ -905,10 +909,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 <p><span class="en">Eng. Amer Karim</span> · موقع بشمهندس عامر كريم</p>
 <p class="small">صُنع بحب. <a href="#top">للأعلى ↑</a> · <a href="privacy.html">الخصوصية</a></p>
 </footer>
-<script src="projects.js"></script>
+<script src="projects.js" defer></script>
 <button id="top-btn" aria-label="ارجع لأول الصفحة" title="ارجع لأول الصفحة">↑</button>
-<script src="app.js"></script>
-<script src="eco.js"></script>
+<script src="app.js" defer></script>
+<script src="eco.js" defer></script>
 <script src="pwa.js" defer></script>
 </body>
  </html>

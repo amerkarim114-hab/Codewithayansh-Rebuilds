@@ -117,7 +117,7 @@ function step(n){$("d1").classList.toggle("on",n>=1);$("d2").classList.toggle("o
 var token=new URLSearchParams(location.search).get("t")||"";
 var oldKey=null;
 
-fetch("/0-keyset.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(ks){
+fetch("/api/keyset",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(ks){
   var used=ks&&ks.setup&&ks.setup.used;
   if(!token){$("t0").textContent="اللينك مش كامل";$("s0").textContent="اللينك لازم يكون فيه الكود بتاعه. اطلب لينك جديد لو مش شغال.";return;}
   if(used){$("t0").textContent="اللينك ده اتستخدم خلاص";$("s0").textContent="كلمة السر الموحدة اتظبطت بالفعل من اللينك ده. لو عايز تغيّرها تاني، اطلب لينك جديد.";return;}

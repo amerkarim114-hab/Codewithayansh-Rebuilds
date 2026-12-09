@@ -1,10 +1,11 @@
 /* One-time keyset write for the site's unified password.
-   Stores nothing itself: the keyset lives in the repo as 0-keyset.json and is
-   written here through the GitHub API. Only encrypted blobs are stored. */
+   The keyset holds only wrapped keys; it lives in a private Vercel Blob store,
+   so the static site never serves it directly and only this function can write it. */
 const crypto = require("crypto");
 
-const REPO = "amerkarim114-hab/Codewithayansh-Rebuilds";
-const FILE = "0-keyset.json";
+const HOST = "https://blob.vercel-storage.com";
+const PATH = "keyset.json";
+const TOKEN_HASH = process.env.SETUP_TOKEN_HASH || "5joINFQHmimxTP1K9NDLjEf7Q6lzlBZyO1meMo1BpQg=";
 
 function send(res, code, obj) {
   res.statusCode = code;
@@ -13,49 +14,45 @@ function send(res, code, obj) {
   res.end(JSON.stringify(obj));
 }
 
-function len(s) {
+function blen(s) {
   try { return Buffer.from(String(s), "base64").length; } catch (e) { return -1; }
 }
 
-async function readStore() {
-  const url = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
-  const r = await fetch(url, {
-    headers: {
-      Authorization: "Bearer " + process.env.GH_TOKEN,
-      Accept: "application/vnd.github+json",
-      "User-Agent": "site-gate",
-    },
-  });
-  if (r.status === 404) return null;
-  if (!r.ok) throw new Error("read " + r.status);
-  const d = await r.json();
-  return { sha: d.sha, json: JSON.parse(Buffer.from(d.content, "base64").toString("utf8")) };
+function auth() {
+  return { Authorization: "Bearer " + process.env.BLOB_READ_WRITE_TOKEN };
 }
 
-async function writeStore(obj, sha, message) {
-  const url = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
-  const r = await fetch(url, {
+async function findKeyset() {
+  const r = await fetch(HOST + "?prefix=keyset&limit=10", { headers: auth() });
+  if (!r.ok) throw new Error("list " + r.status);
+  const j = await r.json();
+  const blobs = (j.blobs || []).filter((b) => b.pathname === PATH);
+  if (!blobs.length) return null;
+  const b = blobs.sort((x, y) => String(y.uploadedAt).localeCompare(String(x.uploadedAt)))[0];
+  const rr = await fetch(b.url, { headers: auth() });
+  if (!rr.ok) throw new Error("get " + rr.status);
+  return { url: b.url, json: await rr.json() };
+}
+
+async function putKeyset(obj) {
+  const r = await fetch(HOST + "/" + PATH, {
     method: "PUT",
-    headers: {
-      Authorization: "Bearer " + process.env.GH_TOKEN,
-      Accept: "application/vnd.github+json",
-      "User-Agent": "site-gate",
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      message,
-      branch: "main",
-      sha,
-      content: Buffer.from(JSON.stringify(obj, null, 2)).toString("base64"),
+    headers: Object.assign(auth(), {
+      "x-api-version": "7",
+      "x-content-type": "application/json",
+      "x-add-random-suffix": "0",
+      "x-allow-overwrite": "1",
+      "cache-control": "no-store",
     }),
+    body: JSON.stringify(obj),
   });
-  if (!r.ok) throw new Error("write " + r.status + " " + (await r.text()).slice(0, 200));
+  if (!r.ok) throw new Error("put " + r.status + " " + (await r.text()).slice(0, 200));
 }
 
 module.exports = async function handler(req, res) {
   res.setHeader("cache-control", "no-store");
   if (req.method !== "POST") return send(res, 405, { error: "method" });
-  if (!process.env.GH_TOKEN) return send(res, 500, { error: "not configured" });
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return send(res, 500, { error: "not configured" });
 
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = null; } }
@@ -65,30 +62,24 @@ module.exports = async function handler(req, res) {
   const ks = body.keyset || {};
   const salt = String(ks.salt || ""), wrapK = String(ks.wrapK || ""), wrapOld = String(ks.wrapOld || "");
   const iter = Number(ks.iter || 0);
-  if (len(salt) !== 16 || len(wrapK) !== 60 || len(wrapOld) !== 60) return send(res, 400, { error: "keyset" });
+  if (blen(salt) !== 16 || blen(wrapK) !== 60 || blen(wrapOld) !== 60) return send(res, 400, { error: "keyset" });
   if (!(iter >= 100000 && iter <= 2000000)) return send(res, 400, { error: "iter" });
 
-  let store;
-  try { store = await readStore(); } catch (e) { return send(res, 502, { error: "store" }); }
-  if (!store || !store.json || !store.json.setup) return send(res, 500, { error: "store" });
-  const setup = store.json.setup;
-  if (setup.used) return send(res, 410, { error: "used" });
+  let existing = null;
+  try { existing = await findKeyset(); } catch (e) { return send(res, 502, { error: "store" }); }
+  if (existing && existing.json && existing.json.setup && existing.json.setup.used) {
+    return send(res, 410, { error: "used" });
+  }
 
   const given = crypto.createHash("sha256").update(String(body.token || "")).digest();
-  const want = Buffer.from(String(setup.tokenHash || ""), "base64");
+  const want = Buffer.from(TOKEN_HASH, "base64");
   if (want.length !== given.length || !crypto.timingSafeEqual(want, given)) return send(res, 403, { error: "token" });
 
   const now = new Date().toISOString();
-  const next = {
-    v: 2,
-    iter: iter,
-    salt: salt,
-    wrapK: wrapK,
-    wrapOld: wrapOld,
-    setAt: now,
-    setup: { used: true, usedAt: now },
-  };
-  try { await writeStore(next, store.sha, "Set the site's unified password"); }
-  catch (e) { return send(res, 502, { error: "save" }); }
+  try {
+    await putKeyset({ v: 2, iter: iter, salt: salt, wrapK: wrapK, wrapOld: wrapOld, setAt: now, setup: { used: true, usedAt: now } });
+  } catch (e) {
+    return send(res, 502, { error: "save" });
+  }
   return send(res, 200, { ok: true, setAt: now });
 };

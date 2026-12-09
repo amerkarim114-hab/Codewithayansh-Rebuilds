@@ -17,7 +17,7 @@ function deriveKey(pass){
   });
 }
 
-var KS_URL="/0-keyset.json", ksCache;
+var KS_URL="/api/keyset", ksCache;
 function getKeyset(){
   if(ksCache!==undefined)return Promise.resolve(ksCache);
   return fetch(KS_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){ksCache=j;return j;});

@@ -180,11 +180,6 @@ function buildRanking(){
   rankOf={};
   ranked.forEach(function(si,i){ rankOf[si]=i+1; });
 }
-function rankLine(si){
-  var s=META.schools[si], ms=(META.minSeat||[])[si];
-  var out=(ms!=null?"أول رقم جلوس <b>"+ar(ms)+"</b> · ":"");
-  return out+"<b>"+ar(s.c)+"</b> طالب";
-}
 function renderSchools(){
   buildRanking();
   var box=$("slist"); box.innerHTML="";
@@ -201,7 +196,6 @@ function renderSchools(){
     head.appendChild(el("span","srk",ar(idx+1)));
     var main=el("span","smain");
     main.appendChild(el("span","snm",s.n));
-    var st=el("span","sst"); st.innerHTML=rankLine(si); main.appendChild(st);
     head.appendChild(main);
     var chev=el("span","schev");
     chev.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';

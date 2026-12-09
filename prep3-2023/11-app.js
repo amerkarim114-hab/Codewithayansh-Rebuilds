@@ -235,7 +235,7 @@ function syncTabs(){
   }
   var sub=document.querySelector(".sub2"); if(sub) sub.textContent=SECS[CUR].sub;
   var h=$("hint");
-  if(h) h.textContent = MODE==="all" ? "بتبحث في كل المحافظات مع بعض — كل نتيجة مكتوب جنبها محافظتها" : (META ? ("البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس") : ("بنجهّز نتيجة "+SECS[CUR].label+"…"));
+  if(h) h.textContent = MODE==="all" ? "بتبحث في كل المحافظات مع بعض — كل نتيجة مكتوب جنبها محافظتها" : (META ? ("البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب"+(SECS[CUR].serial?" (الأرقام هنا تسلسل مش جلوس)":" أو رقم الجلوس")) : ("بنجهّز نتيجة "+SECS[CUR].label+"…"));
 }
 function wireTabs(){
   var tabs=document.querySelectorAll("[data-gov]");

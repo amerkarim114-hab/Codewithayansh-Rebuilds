@@ -755,8 +755,11 @@ function boot(){
     for(var i=0;i<LENS.length;i++){ OFF.push(o); o+=LENS[i]; }
     start();
   }).catch(function(){
-    var g=$("gerr");
-    if(g){ g.textContent="مش قادر أحمّل البيانات. حدّث الصفحة."; g.hidden=false; }
+    var w=document.querySelector(".wrap")||document.body;
+    var p=document.createElement("p");
+    p.className="empty";
+    p.textContent="مش قادر أحمّل البيانات. حدّث الصفحة.";
+    w.insertBefore(p,w.firstChild);
   });
 }
 document.addEventListener("DOMContentLoaded",boot);

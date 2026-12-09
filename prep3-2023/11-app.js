@@ -64,7 +64,8 @@ var SECS={
   bs:{id:"bs",label:"بني سويف",sub:"نتيجة الشهادة الإعدادية 2023 — بني سويف، كل مدرسة بطلابها كاملين.",meta:"8-meta-bs.bin?d=2026-12-09h",data:"7-data-bs.jpg?d=2026-12-09h"},
   sg:{id:"sg",label:"سوهاج",sub:"نتيجة الشهادة الإعدادية 2023 — سوهاج، كل مدرسة بطلابها كاملين.",meta:"8-meta-sg.bin?d=2026-12-09i",data:"7-data-sg.jpg?d=2026-12-09i"},
   bh:{id:"bh",label:"البحيرة",sub:"نتيجة الشهادة الإعدادية 2023 — البحيرة، كل مدرسة بطلابها كاملين.",meta:"8-meta-bh.bin?d=2026-12-09j",data:"7-data-bh.jpg?d=2026-12-09j"},
-  mt:{id:"mt",label:"مطروح",sub:"نتيجة الشهادة الإعدادية 2023 — مطروح، كل مدرسة بطلابها كاملين.",meta:"8-meta-mt.bin?d=2026-12-09m",data:"7-data-mt.jpg?d=2026-12-09m"}
+  mt:{id:"mt",label:"مطروح",sub:"نتيجة الشهادة الإعدادية 2023 — مطروح، كل مدرسة بطلابها كاملين.",meta:"8-meta-mt.bin?d=2026-12-09m",data:"7-data-mt.jpg?d=2026-12-09m"},
+  dm:{id:"dm",label:"دمياط",sub:"نتيجة الشهادة الإعدادية 2023 — دمياط، كل مدرسة بطلابها كاملين.",meta:"8-meta-dm.bin?d=2026-12-09n",data:"7-data-dm.jpg?d=2026-12-09n"}
 };
 var CUR="cairo";
 function metaUrl(){ return SECS[CUR].meta; }
@@ -226,7 +227,7 @@ function syncTabs(){
   }
   var sub=document.querySelector(".sub2"); if(sub) sub.textContent=SECS[CUR].sub;
   var h=$("hint");
-  if(h) h.textContent = META ? ("البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس") : ("بنجهّز نتيجة "+SECS[CUR].label+"…");
+  if(h) h.textContent = MODE==="all" ? "بتبحث في كل المحافظات مع بعض — كل نتيجة مكتوب جنبها محافظتها" : (META ? ("البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس") : ("بنجهّز نتيجة "+SECS[CUR].label+"…"));
 }
 function wireTabs(){
   var tabs=document.querySelectorAll("[data-gov]");

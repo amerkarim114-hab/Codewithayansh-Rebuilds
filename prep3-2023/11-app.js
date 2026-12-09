@@ -56,13 +56,28 @@ var DK=null, META=null, OFF=[], LENS=[], fullData=null;
 var chunkCache=new Map(), tokCache=new Map();
 var schools=[];
 
+/* ---------- sections: one dataset per governorate ---------- */
+var SECS={
+  cairo:{id:"cairo",label:"القاهرة والقليوبية",sub:"نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.",meta:"8-meta.bin?d=2026-12-09f",data:"7-data.bin?d=2026-12-09f"},
+  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09f",data:"7-data-dk.bin?d=2026-12-09f"}
+};
+var CUR="cairo";
+function metaUrl(){ return SECS[CUR].meta; }
+function dataUrl(){ return SECS[CUR].data; }
+function resetData(){
+  META=null; LENS=[]; OFF=[]; fullData=null; IDX=null; schools=[]; openSi=null;
+  chunkCache=new Map(); tokCache=new Map(); seatCache=new Map(); schoolLists=new Map();
+  ranked=[]; rankOf={};
+}
+
+
 /* ---------- chunk fetch (HTTP Range on one encrypted container) ---------- */
 function chunkBuf(i){
   if(chunkCache.has(i)) return Promise.resolve(chunkCache.get(i));
   var off=OFF[i], len=LENS[i];
   var done=function(buf){ if(buf.byteLength!==len) throw new Error("short chunk"); chunkCache.set(i,buf); return buf; };
   if(fullData) return Promise.resolve(done(fullData.slice(off,off+len)));
-  return fetch("7-data.bin?d=2026-12-09e",{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
+  return fetch(dataUrl(),{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
     if(r.status===206) return r.arrayBuffer().then(done);
     if(r.status===200){
       return r.arrayBuffer().then(function(all){ fullData=all; return done(all.slice(off,off+len)); });
@@ -131,7 +146,7 @@ function unlock(pass){
       return importAes(DK,["decrypt"]);
     }).then(function(k){
       DK=k;
-      return getBuf("8-meta.bin?d=2026-12-09e");
+      return getBuf(metaUrl());
     }).then(function(mb){
       return decryptBuf(DK,mb);
     }).then(function(plain){
@@ -168,6 +183,30 @@ function start(){
   $("cmpopen").onclick=function(){ show("view-compare"); fillCompareSelects(); window.scrollTo({top:0}); };
   $("cback").onclick=function(){ show("view-schools"); window.scrollTo({top:0}); };
   $("cmpgo").onclick=runCompare;
+  var tabs=document.querySelectorAll("[data-gov]");
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].onclick=function(){ var id=this.getAttribute("data-gov"); if(id!==CUR) switchSection(id); };
+  }
+  syncTabs();
+}
+function syncTabs(){
+  var tabs=document.querySelectorAll("[data-gov]");
+  for(var i=0;i<tabs.length;i++){
+    var on=tabs[i].getAttribute("data-gov")===CUR;
+    tabs[i].classList.toggle("on",on);
+    tabs[i].setAttribute("aria-selected",on?"true":"false");
+  }
+  var sub=document.querySelector(".sub2"); if(sub) sub.textContent=SECS[CUR].sub;
+  var h=$("hint");
+  if(h) h.textContent="البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس";
+}
+function switchSection(id){
+  if(!SECS[id]||id===CUR) return;
+  CUR=id; resetData();
+  $("q").value=""; show("view-schools"); window.scrollTo({top:0});
+  $("st-total").textContent="…"; $("st-schools").textContent="…";
+  $("slist").innerHTML=""; $("slist-c").textContent="";
+  boot();
 }
 
 /* ---------- schools ranked by their results, each opening in place ---------- */
@@ -306,7 +345,7 @@ function startIndexBuild(){
   var nt=META.ntChunks, base=META.schools.length;
   var names=[], norms=[], seats=[], scs=[], sis=[], seatMap=new Map();
   var pos=0;
-  fetch("7-data.bin?d=2026-12-09e",{credentials:"same-origin"}).then(function(r){
+  fetch(dataUrl(),{credentials:"same-origin"}).then(function(r){
     if(!r.ok) throw new Error("data "+r.status);
     return r.arrayBuffer();
   }).then(function(all){
@@ -815,7 +854,7 @@ function runCompare(){
 
 /* ---------- boot: the page is open, nothing to unlock ---------- */
 function boot(){
-  getBuf("8-meta.bin?d=2026-12-09e").then(function(buf){
+  getBuf(metaUrl()).then(function(buf){
     META=JSON.parse(dec.decode(buf));
     LENS=META.lens;
     OFF=[]; var o=0;

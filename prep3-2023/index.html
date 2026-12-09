@@ -48,6 +48,10 @@ a{color:inherit}
 .head h1{font-size:clamp(22px,5vw,33px);margin:0 0 10px;line-height:1.45;color:#33260f}
 .head h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%,#ffd88f 62%)}
 .head .sub2{color:#836b52;font-size:15px;margin:0 auto;max-width:540px;line-height:1.8}
+.govtabs{display:flex;gap:8px;margin:16px 0 0;justify-content:center;flex-wrap:wrap}
+.gtab{border:2px solid #f2e0c9;background:#fff;color:#5b4222;border-radius:999px;padding:9px 20px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(190,140,60,.08);transition:transform .12s}
+.gtab:hover{transform:translateY(-1px)}
+.gtab.on{background:linear-gradient(135deg,#f2994a,#e2653c);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(226,101,60,.28)}
 .stats2{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none;justify-content:center}
 .stats2 li{border-radius:999px;padding:8px 15px;font-size:14px;font-weight:500;color:#5b4222;background:#fff;border:1px solid #f2e0c9;box-shadow:0 3px 10px rgba(190,140,60,.08)}
 .stats2 li:nth-child(1){background:#fff3f0;border-color:#ffd3c8;color:#a4442c}
@@ -162,6 +166,10 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
       <div class="head" id="hero">
         <h1>دفعة التاريخ – <em>تالتة إعدادي 2023</em></h1>
         <p class="sub2">نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.</p>
+        <div class="govtabs" role="tablist" aria-label="المحافظة">
+          <button type="button" class="gtab on" data-gov="cairo" role="tab" aria-selected="true">القاهرة والقليوبية</button>
+          <button type="button" class="gtab" data-gov="dak" role="tab" aria-selected="false">الدقهلية</button>
+        </div>
         <ul class="stats2">
           <li>الطلاب <b id="st-total">—</b></li>
           <li>المدارس <b id="st-schools">—</b></li>
@@ -208,5 +216,5 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
     <p class="foot">الصفحة دي مش ظاهرة في محركات البحث، واللينك لوحده هو اللي يوصلها.</p>
   </div>
 </div>
-<script src="11-app.js?v=2026-12-09y"></script>
+<script src="11-app.js?v=2026-12-09z"></script>
 </body></html>

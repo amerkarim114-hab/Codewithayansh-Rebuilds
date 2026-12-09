@@ -154,6 +154,10 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
   .shero{padding:16px}
   .row{padding:10px 12px}
 }
+.smodes{display:flex;gap:8px;margin:12px 0 4px}
+.smodes button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:10px 8px;border-radius:12px;border:1px solid #f2e0c9;background:#fffdf8;color:#836b52;cursor:pointer}
+.smodes button.on{background:#fff1d2;border-color:#e2c79b;color:#8a5a00;box-shadow:0 2px 8px rgba(180,120,40,.12)}
+.gov{display:inline-block;font-size:11.5px;font-weight:700;color:#8a5a00;background:#fff1d2;border:1px solid #e2c79b;border-radius:8px;padding:1px 6px;margin-inline-end:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -190,6 +194,10 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
           <input id="q" type="search" inputmode="search" placeholder="اكتب اسم الطالب أو رقم الجلوس…" autocomplete="off" aria-label="ابحث بالاسم أو رقم الجلوس">
           <button class="clr" id="clr" type="button">مسح</button>
         </div>
+        <div class="smodes" id="smodes" role="group" aria-label="نطاق البحث">
+          <button type="button" data-mode="sec" class="on">جوه المحافظة</button>
+          <button type="button" data-mode="all">كل المحافظات</button>
+        </div>
         <p class="hint" id="hint">اكتب اسم الطالب، أو رقم الجلوس زي 46334 — البحث في كل المدارس</p>
       </div>
 
@@ -223,5 +231,5 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
     <p class="foot">الصفحة دي مش ظاهرة في محركات البحث، واللينك لوحده هو اللي يوصلها.</p>
   </div>
 </div>
-<script src="11-app.js?v=2026-12-09z12"></script>
+<script src="11-app.js?v=2026-12-09z13"></script>
 </body></html>

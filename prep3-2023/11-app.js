@@ -188,6 +188,8 @@ function start(){
   var t=null;
   $("q").addEventListener("input",function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ doSearch(v); },90); });
   $("clr").onclick=function(){ $("q").value=""; show("view-schools"); $("q").focus(); };
+  var mbs=document.querySelectorAll("#smodes button");
+  for(var mi=0;mi<mbs.length;mi++){ mbs[mi].onclick=function(){ setMode(this.getAttribute("data-mode")); }; }
   $("cmpopen").onclick=function(){ show("view-compare"); fillCompareSelects(); window.scrollTo({top:0}); };
   $("cback").onclick=function(){ show("view-schools"); window.scrollTo({top:0}); };
   $("cmpgo").onclick=runCompare;
@@ -209,6 +211,7 @@ function loadTotals(){
     return fetch(SECS[k].meta,{credentials:"same-origin"}).then(function(r){ return r.json(); }).catch(function(){ return null; });
   })).then(function(ms){
     var stu=0, sch=0, ok=ms.length>0;
+    ms.forEach(function(m,mi){ if(m&&m.schools&&m.lens) GMETA[ids[mi]]=m; });
     ms.forEach(function(m){ if(!m||typeof m.total!=="number"||!m.schools||!m.schools.length){ ok=false; return; } stu+=m.total; sch+=m.schools.length; });
     if(ok) TOTALS={stu:stu, sch:sch};
     paintTotals();
@@ -470,8 +473,8 @@ function fastSearch(raw,seq){
 
 function doSearch(q){
   var raw=(q||"").trim();
-  var ul=$("rows");
   if(!raw){ show("view-schools"); return; }
+  if(MODE==="all"){ globalSearch(raw); return; }
   show("view-results");
   $("rh").firstChild.nodeValue="النتائج ";
   /* shard search: one small slice of the file per word, not the whole 9-16 MB container */
@@ -579,7 +582,7 @@ function legacySearch(q){
   var toks=nq.split(" ").filter(function(t){ return t.length>=2; });
   if(!toks.length){ show("view-schools"); return; }
   /* every word must be a whole word in the index, except the last one: that is the word he is still typing */
-  Promise.all(toks.map(function(t,i){ return idsForToken(t, i===toks.length-1); })).then(function(lists){
+  Promise.all(toks.map(function(t){ return idsForToken(t, true); })).then(function(lists){
     if(seq!==searchSeq) return;
     if(lists.some(function(l){ return !l.length; })){ return empty("مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."); }
     lists.sort(function(a,b){ return a.length-b.length; });
@@ -614,6 +617,213 @@ function legacySearch(q){
     ul.innerHTML="";
     ul.appendChild(el("li","empty",msg));
   }
+}
+
+/* ---------- one search across every governorate ---------- */
+var GMETA={}, MODE="sec", gSeq=0;
+function gMetaReady(){
+  var ks=Object.keys(SECS);
+  for(var i=0;i<ks.length;i++){ if(!GMETA[ks[i]]) return false; }
+  return true;
+}
+function waitMeta(){
+  return new Promise(function(res){
+    var t=0;
+    (function chk(){ if(gMetaReady()||t++>50) return res(); setTimeout(chk,100); })();
+  });
+}
+function gCtx(k){
+  var m=GMETA[k]; if(!m||!m.lens) return null;
+  if(!m.__off){ var off=[],o=0; for(var i=0;i<m.lens.length;i++){ off.push(o); o+=m.lens[i]; } m.__off=off; }
+  if(!m.__cache) m.__cache=new Map();
+  return {k:k,m:m,url:SECS[k].data,off:m.__off,cache:m.__cache};
+}
+function gChunk(ctx,ch){
+  var hit=ctx.cache.get(ch); if(hit) return Promise.resolve(hit);
+  var off=ctx.off[ch], len=ctx.m.lens[ch];
+  var p=fetch(ctx.url,{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
+    if(r.status!==206&&r.status!==200) throw new Error("chunk "+r.status);
+    return r.arrayBuffer().then(function(b){ return b.byteLength===len?b:b.slice(off,off+len); });
+  }).then(function(buf){ if(buf.byteLength!==len) throw new Error("short chunk"); ctx.cache.set(ch,buf); return buf; });
+  ctx.cache.set(ch,p);
+  return p;
+}
+function gTokMap(ctx,shard){
+  return gChunk(ctx,shard.ch).then(function(buf){ return parseTokShard(buf); });
+}
+function gIdsForToken(ctx,tok){
+  var hi=tok+"\uffff", shards=[];
+  for(var i=0;i<ctx.m.tok.length;i++){ var s=ctx.m.tok[i]; if(s.k===tok[0] && s.hi>=tok && s.lo<=hi) shards.push(s); }
+  if(!shards.length) return Promise.resolve([]);
+  return Promise.all(shards.map(function(s){ return gTokMap(ctx,s); })).then(function(maps){
+    var ids=[];
+    maps.forEach(function(m){
+      m.forEach(function(list,tk){
+        if(tk.lastIndexOf(tok,0)!==0) return;
+        for(var j=0;j<list.length;j++) ids.push(list[j]);
+      });
+    });
+    return ids;
+  });
+}
+function gSeatMap(ctx,seat){
+  var g=Math.floor(seat/5000), best=null;
+  for(var i=0;i<ctx.m.seat.length;i++){ if(ctx.m.seat[i].g===g){ best=ctx.m.seat[i]; break; } }
+  if(!best) best=ctx.m.seat[0];
+  if(!best) return Promise.resolve(null);
+  return gChunk(ctx,best.ch).then(function(buf){ return parseSeatShard(buf); });
+}
+function gRecords(ctx,ids){
+  var ns=ctx.m.ntSize, base=ctx.m.schools.length, need={};
+  ids.forEach(function(id){ need[base+Math.floor(id/ns)]=true; });
+  var keys=Object.keys(need).map(Number);
+  return Promise.all(keys.map(function(ch){
+    return gChunk(ctx,ch).then(function(buf){ return {ch:ch,recs:parseNameChunk(buf)}; });
+  })).then(function(parts){
+    var map={};
+    parts.forEach(function(p){ map[p.ch]=p.recs; });
+    var out=[];
+    ids.forEach(function(id){
+      var recs=map[base+Math.floor(id/ns)];
+      if(recs){ var r=recs[id%ns]; if(r) out.push(r); }
+    });
+    return out;
+  });
+}
+function gRow(r,k){
+  var m=GMETA[k], li=el("li","row");
+  var left=el("div");
+  var head=el("div","n");
+  head.appendChild(el("span","gov",SECS[k].label));
+  head.appendChild(document.createTextNode(r.name));
+  left.appendChild(head);
+  var mm=el("div","m");
+  if(r.seat>0) mm.appendChild(document.createTextNode("جلوس "+ar(r.seat)));
+  if(r.si!=null&&m&&m.schools[r.si]){
+    if(r.seat>0) mm.appendChild(document.createTextNode(" · "));
+    var a=el("a",null,m.schools[r.si].n);
+    a.href="#";
+    a.onclick=function(ev){ ev.preventDefault(); openInSection(k,r.si); };
+    mm.appendChild(a);
+  }
+  left.appendChild(mm);
+  li.appendChild(left);
+  li.appendChild(el("div","sc",r.score>=1000?fmtScore(r.score):(fmtScore(r.score)+" / 280")));
+  return li;
+}
+function openInSection(k,si){
+  if(k===CUR){ revealSchool(si); return; }
+  switchSection(k);
+  var tries=0;
+  (function wait(){
+    var card=document.querySelector('.scard[data-si="'+si+'"]');
+    if(card){ revealSchool(si); return; }
+    if(++tries>100) return;
+    setTimeout(wait,100);
+  })();
+}
+function globalSearch(raw){
+  var seq=++gSeq, ul=$("rows"), rawq=(raw||"").trim();
+  if(!rawq){ show("view-schools"); return; }
+  show("view-results");
+  $("rh").firstChild.nodeValue="النتائج في كل المحافظات ";
+  $("rc").textContent="";
+  window.scrollTo({top:0});
+  var nq=norm(rawq);
+  var isSeat=/^[0-9]{3,6}$/.test(nq);
+  var toks=nq.split(" ").filter(function(t){ return t.length>=2; });
+  if(!isSeat&&!toks.length){
+    ul.innerHTML="";
+    ul.appendChild(el("li","empty","اكتب حرفين على الأقل من الاسم، أو رقم الجلوس."));
+    return;
+  }
+  ul.innerHTML="<li class='loading'>بيدوّر في كل المحافظات…</li>";
+  waitMeta().then(function(){
+    if(seq!==gSeq) return;
+    var ks=Object.keys(SECS).filter(function(k){ return GMETA[k]; });
+    if(isSeat) seatAll(ks,parseInt(nq,10),seq,ul);
+    else nameAll(ks,toks,nq,seq,ul);
+  });
+}
+function seatAll(ks,seat,seq,ul){
+  Promise.all(ks.map(function(k){
+    var ctx=gCtx(k); if(!ctx) return Promise.resolve([]);
+    return gSeatMap(ctx,seat).then(function(m){
+      if(!m||!m.has(seat)) return [];
+      return gRecords(ctx,[m.get(seat)]).then(function(recs){
+        return recs.map(function(r){ return {k:k,r:r}; });
+      });
+    }).catch(function(){ return []; });
+  })).then(function(parts){
+    if(seq!==gSeq) return;
+    var hits=[];
+    parts.forEach(function(p){ hits=hits.concat(p); });
+    ul.innerHTML="";
+    if(!hits.length){
+      ul.appendChild(el("li","empty","مفيش طالب برقم الجلوس "+ar(seat)+" في أي محافظة."));
+      return;
+    }
+    var frag=document.createDocumentFragment();
+    hits.forEach(function(h){ frag.appendChild(gRow(h.r,h.k)); });
+    ul.appendChild(frag);
+    $("rc").textContent=hits.length>1?("(نفس الرقم في "+ar(hits.length)+" محافظات)"):"(نتيجة واحدة)";
+  });
+}
+function nameAll(ks,toks,nq,seq,ul){
+  Promise.all(ks.map(function(k){
+    var ctx=gCtx(k); if(!ctx) return Promise.resolve({k:k,ids:[],total:0});
+    return Promise.all(toks.map(function(t){ return gIdsForToken(ctx,t); })).then(function(lists){
+      if(lists.some(function(l){ return !l.length; })) return {k:k,ids:[],total:0};
+      lists.sort(function(a,b){ return a.length-b.length; });
+      var base=lists[0], others=lists.slice(1), out=[];
+      for(var i=0;i<base.length;i++){
+        var id=base[i], ok=true;
+        for(var j=0;j<others.length;j++){ if(others[j].indexOf(id)<0){ ok=false; break; } }
+        if(ok) out.push(id);
+      }
+      return {k:k,ids:out,total:out.length};
+    }).catch(function(){ return {k:k,ids:[],total:0}; });
+  })).then(function(parts){
+    if(seq!==gSeq) return;
+    var total=0;
+    parts.forEach(function(p){ total+=p.total; });
+    var CAP=60;
+    Promise.all(parts.map(function(p){
+      if(!p.ids.length) return Promise.resolve({k:p.k,recs:[]});
+      var ctx=gCtx(p.k);
+      return gRecords(ctx,p.ids.slice(0,CAP)).then(function(recs){ return {k:p.k,recs:recs}; }).catch(function(){ return {k:p.k,recs:[]}; });
+    })).then(function(got){
+      if(seq!==gSeq) return;
+      var rows=[];
+      got.forEach(function(g){ g.recs.forEach(function(r){ rows.push({k:g.k,r:r}); }); });
+      ul.innerHTML="";
+      if(!rows.length){
+        ul.appendChild(el("li","empty","مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."));
+        return;
+      }
+      rows.forEach(function(o){ o.exact=norm(o.r.name)===nq?0:1; });
+      rows.sort(function(a,b){
+        return a.exact-b.exact || (a.r.seat||0)-(b.r.seat||0) || (a.k<b.k?-1:1);
+      });
+      var shown=rows.slice(0,120);
+      var frag=document.createDocumentFragment();
+      shown.forEach(function(o){ frag.appendChild(gRow(o.r,o.k)); });
+      ul.appendChild(frag);
+      $("rc").textContent="("+ar(total)+" نتيجة"+(total>shown.length?" · بيان أول "+ar(shown.length):"")+")";
+    });
+  });
+}
+function setMode(m){
+  MODE=(m==="all")?"all":"sec";
+  var bs=document.querySelectorAll("#smodes button");
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on",bs[i].getAttribute("data-mode")===MODE);
+  var q=$("q");
+  if(q) q.placeholder=MODE==="all"?"ابحث في كل المحافظات: اسم الطالب أو رقم الجلوس…":"اكتب اسم الطالب أو رقم الجلوس…";
+  var h=$("hint");
+  if(h) h.textContent=MODE==="all"
+    ? "بتبحث في كل المحافظات مع بعض — كل نتيجة مكتوب جنبها محافظتها"
+    : (META?("البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس"):("بنجهّز نتيجة "+SECS[CUR].label+"…"));
+  if(q&&q.value.trim()) doSearch(q.value);
 }
 
 /* ---------- PDF download: drawn here in the browser, no print dialog ---------- */

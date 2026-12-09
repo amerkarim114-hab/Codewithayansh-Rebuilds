@@ -216,9 +216,8 @@ function syncTabs(){
   }
   var sub=document.querySelector(".sub2"); if(sub) sub.textContent=SECS[CUR].sub;
   var h=$("hint");
-  if(h) h.textContent="البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس";
+  if(h) h.textContent = META ? ("البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس") : ("بنجهّز نتيجة "+SECS[CUR].label+"…");
 }
-var SWITCHING=false;
 function wireTabs(){
   var tabs=document.querySelectorAll("[data-gov]");
   for(var ti=0;ti<tabs.length;ti++){
@@ -228,8 +227,7 @@ function wireTabs(){
   }
 }
 function switchSection(id){
-  if(!SECS[id]||id===CUR||SWITCHING) return;
-  SWITCHING=true;
+  if(!SECS[id]||id===CUR) return;
   CUR=id; resetData();
   syncTabs();
   $("q").value="";
@@ -889,19 +887,20 @@ function runCompare(){
 
 /* ---------- boot: the page is open, nothing to unlock ---------- */
 function boot(scrollAfter){
+  var sec=CUR;
   getBuf(metaUrl()).then(function(buf){
+    if(sec!==CUR) return;
     META=JSON.parse(dec.decode(buf));
     LENS=META.lens;
     OFF=[]; var o=0;
     for(var i=0;i<LENS.length;i++){ OFF.push(o); o+=LENS[i]; }
     start();
-    SWITCHING=false;
     if(scrollAfter) setTimeout(function(){
       var box=$("slist");
       if(box) window.scrollTo({top:Math.max(0,box.getBoundingClientRect().top+window.scrollY-92),behavior:"smooth"});
     },120);
   }).catch(function(){
-    SWITCHING=false;
+    if(sec!==CUR) return;
     var w=document.querySelector(".wrap")||document.body;
     var p=document.createElement("p");
     p.className="empty";

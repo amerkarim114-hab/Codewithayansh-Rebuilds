@@ -30,7 +30,7 @@ function deriveWith(pass,saltB64,iter){
 /* One password for the whole site: it unwraps the site key, and the site key unwraps the key the older files were made with. Changing the password re-wraps only; no file is re-encrypted. */
 function resolveOldKey(pass){
   return getKeyset().then(function(ks){
-    if(!ks||!ks.wrapK||!ks.wrapOld)return deriveKey(pass);
+    if(!ks||!ks.wrapK||!ks.wrapOld)return Promise.reject(new Error("keyset"));
     return deriveWith(pass,ks.salt,ks.iter).then(function(kekBits){
       return crypto.subtle.importKey("raw",kekBits,{name:"AES-GCM"},false,["decrypt"]).then(function(kek){
         return decryptBuf(kek,b64ToBuf(ks.wrapK));

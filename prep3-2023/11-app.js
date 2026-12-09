@@ -38,7 +38,7 @@ function deriveWith(pass,saltB64,iter){
 /* Same one-password scheme as the site gate: the password unwraps the site key, which unwraps the key this archive was encrypted with. */
 function resolveOldKey(pass){
   return getKeyset().then(function(ks){
-    if(!ks||!ks.wrapK||!ks.wrapOld)return deriveKek(pass);
+    if(!ks||!ks.wrapK||!ks.wrapOld)return Promise.reject(new Error("keyset"));
     return deriveWith(pass,ks.salt,ks.iter).then(function(kekBits){
       return importAes(kekBits,["decrypt"]).then(function(kek){
         return decryptBuf(kek,b64ToBuf(ks.wrapK));

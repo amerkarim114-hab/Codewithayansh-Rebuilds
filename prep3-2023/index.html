@@ -91,6 +91,46 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
 .loading{color:#836b52;padding:22px 4px;font-size:15px;text-align:center}
 .foot{margin-top:36px;color:#836b52;font-size:12px;text-align:center;line-height:1.9}
 [hidden]{display:none!important}
+.secrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ghost{border:1px solid #f0d5b0;background:#fff;color:#8a5f00;border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ghost:hover{border-color:#e9b463;background:#fffaf1}
+.pbtn{margin-inline-start:auto;border:1px solid #eeb15a;background:linear-gradient(135deg,#ffd79a,#f7bd63);color:#5b3d00;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.pbtn:hover{filter:brightness(1.03)}
+.cmpform{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;background:#fff;border:1px solid #f2e0c9;border-radius:16px;padding:14px}
+.cmpform label{display:grid;gap:6px;font-size:13px;color:#836b52;font-weight:700}
+.cmpform select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #f0ddc2;background:#fffdf9;color:#33260f;font:inherit;font-size:14px}
+.gobtn{border:0;border-radius:12px;padding:12px 20px;font:inherit;font-size:15px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#f2994a,#e2653c);box-shadow:0 8px 18px rgba(226,101,60,.25)}
+.cmpout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cmpcard{background:#fff;border:1px solid #f2e0c9;border-radius:18px;padding:16px;box-shadow:0 10px 24px rgba(190,140,60,.1)}
+.cmpcard h3{margin:0 0 4px;font-size:17px;line-height:1.5;color:#33260f}
+.cmpcard .sub{color:#836b52;font-size:13px;margin:0 0 12px}
+.cmpcard dl{margin:0;display:grid;gap:9px}
+.cmpcard .kv{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px dashed #f4e6d1;padding-bottom:7px}
+.cmpcard .kv:last-child{border-bottom:0;padding-bottom:0}
+.cmpcard dt{color:#836b52;font-size:13.5px}
+.cmpcard dd{margin:0;font-weight:800;font-size:15px;color:#33260f}
+.cmpcard .win{color:#1f6d5a}
+.cmpcard .win::after{content:" ✓";font-size:12px}
+.cmpcard .top{font-size:12.5px;color:#836b52;margin-top:10px;line-height:1.6}
+.cmpempty{grid-column:1/-1;color:#836b52;text-align:center;padding:26px 0;font-size:15px}
+#printsheet{display:none}
+#printsheet.preview{display:block;position:fixed;inset:0;z-index:9999;background:#fff;overflow:auto;padding:18px;color:#000}
+.pshead{border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:10px}
+.pshead h1{font-size:18pt;margin:0 0 4px;color:#000}
+.pshead p{margin:0;font-size:10pt;color:#333}
+.pstable{width:100%;border-collapse:collapse;font-size:10.5pt}
+.pstable th,.pstable td{border:1px solid #999;padding:4px 6px;text-align:right;color:#000}
+.pstable th{background:#eee;font-weight:700}
+.psfoot{margin-top:10px;font-size:9pt;color:#555}
+@media print{
+  @page{size:A4;margin:12mm 10mm}
+  html,body{background:#fff!important}
+  #gate,#app{display:none!important}
+  #printsheet{display:block!important;position:static;padding:0}
+  .pstable thead{display:table-header-group}
+  .pstable tr{page-break-inside:avoid}
+}
+@media(max-width:700px){.cmpout{grid-template-columns:1fr}.cmpform{grid-template-columns:1fr}}
 @media(max-width:560px){
   .wrap{padding:0 12px 60px}
   .sbar{top:53px}
@@ -139,7 +179,10 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
 
 
     <section id="view-schools">
-      <h2 class="sec2">المدارس <small id="slist-c"></small></h2>
+      <div class="secrow">
+        <h2 class="sec2">المدارس <small id="slist-c"></small></h2>
+        <button class="ghost" id="cmpopen" type="button">⇄ قارن مدرستين</button>
+      </div>
       <div id="slist"></div>
     </section>
 
@@ -149,6 +192,17 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
       <ul class="rows" id="rows"></ul>
     </section>
 
+    <section id="view-compare" hidden>
+      <button class="back" id="cback" type="button">→ كل المدارس</button>
+      <h2 class="sec2">قارن مدرستين</h2>
+      <div class="cmpform">
+        <label>المدرسة الأولى<select id="cmpA"></select></label>
+        <label>المدرسة التانية<select id="cmpB"></select></label>
+        <button class="gobtn" id="cmpgo" type="button">قارن</button>
+      </div>
+      <div id="cmpout" class="cmpout"></div>
+    </section>
+
     <section id="view-school" hidden>
       <button class="back" id="sback" type="button">→ كل المدارس</button>
       <div class="shero">
@@ -156,6 +210,7 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
         <div class="meta">
           <span class="badge" id="sh-count">—</span>
           <span>مرتبين زي ما هما في الكشف</span>
+          <button class="pbtn" id="printbtn" type="button">🖨 طباعة / حفظ PDF</button>
         </div>
       </div>
       <ul class="rows" id="srows"></ul>
@@ -164,5 +219,16 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
     <p class="foot">البيانات محمية ومشفّرة، وبتتفتح بكلمة السر بس. الصفحة دي مش ظاهرة في محركات البحث.</p>
   </div>
 </div>
-<script src="11-app.js?v=2026-12-09b"></script>
+<div id="printsheet" dir="rtl">
+  <header class="pshead">
+    <h1 id="ps-school"></h1>
+    <p id="ps-sub"></p>
+  </header>
+  <table class="pstable">
+    <thead><tr><th>#</th><th>رقم الجلوس</th><th>اسم الطالب</th><th>المجموع</th></tr></thead>
+    <tbody id="ps-body"></tbody>
+  </table>
+  <p class="psfoot" id="ps-foot"></p>
+</div>
+<script src="11-app.js?v=2026-12-09c"></script>
 </body></html>

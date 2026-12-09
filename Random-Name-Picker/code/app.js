@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);$('#b').onclick=()=>{const n=$('#t').value.split('\n').filter(x=>x.trim());let i=0;const h=setInterval(()=>{$('#o').textContent=n[Math.random()*n.length|0];if(++i>15){clearInterval(h)}},70)};

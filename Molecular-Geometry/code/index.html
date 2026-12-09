@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MOLECULE — real molecular geometry in 3D · Amer Karim</title>
+<meta name="description" content="Six real molecules built from measured bond lengths and angles: water, methane, ammonia, carbon dioxide, benzene and sulfur hexafluoride. Ball and stick in 3D, with every bond angle computed from the coordinates. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D molecular model"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">MOLECULE</b><span data-i18n="tagline">Real molecular geometry · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The geometry</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Molecule</h2>
+  <p class="sub" data-i18n="panelSub">Six molecules built from their measured bond lengths and angles, not from a model file. Every angle under the model is computed from the coordinates you are looking at.</p>
+  <div class="mols" id="mols" role="group" aria-label="Molecules">
+    <button class="mol" data-mol="water" aria-pressed="true">H₂O<small data-i18n="mWater">water</small></button>
+    <button class="mol" data-mol="methane" aria-pressed="false">CH₄<small data-i18n="mMethane">methane</small></button>
+    <button class="mol" data-mol="ammonia" aria-pressed="false">NH₃<small data-i18n="mAmmonia">ammonia</small></button>
+    <button class="mol" data-mol="co2" aria-pressed="false">CO₂<small data-i18n="mCo2">carbon dioxide</small></button>
+    <button class="mol" data-mol="benzene" aria-pressed="false">C₆H₆<small data-i18n="mBenzene">benzene</small></button>
+    <button class="mol" data-mol="sf6" aria-pressed="false">SF₆<small data-i18n="mSf6">sulfur hexafluoride</small></button>
+  </div>
+  <label class="field"><span data-i18n="atomSize">Atom size</span><output id="outAtom">1.00</output>
+    <input id="rngAtom" type="range" min="0.4" max="1.8" step="0.05" value="1" />
+  </label>
+  <label class="field"><span data-i18n="bondSize">Bond thickness</span><output id="outBond">1.00</output>
+    <input id="rngBond" type="range" min="0.3" max="2" step="0.05" value="1" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="spin">Rotate</button>
+    <button class="pill" id="btnLabels" aria-pressed="true" data-i18n="labels">Labels</button>
+    <button class="pill" id="btnSpace" aria-pressed="false" data-i18n="space">Ball and stick</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stAtoms">—</b><span data-i18n="statAtoms">atoms</span></div>
+    <div class="stat"><b id="stBonds">—</b><span data-i18n="statBonds">bonds</span></div>
+    <div class="stat"><b id="stMass">—</b><span data-i18n="statMass">mass</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+  <div id="angles"></div>
+  <div id="legend"></div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Where the shapes come from</h3>
+    <p data-i18n="aboutP1">A molecule's shape is not chosen, it is measured. Each model here is built from the published bond length and bond angle: water at <code>0.9584 Å</code> and <code>104.45°</code>, methane at <code>1.087 Å</code> with the tetrahedral <code>109.47°</code>, benzene as a flat hexagon with <code>1.39 Å</code> carbons and <code>120°</code> corners.</p>
+    <p data-i18n="aboutP2">The angles printed under the controls are not typed in. They are computed from the three coordinates of each pair of bonds, using the dot product of the two bond vectors, so if the geometry is wrong the number shows it.</p>
+    <p data-i18n="aboutP3">The colours follow the CPK convention used in chemistry: hydrogen white, carbon grey, oxygen red, nitrogen blue, fluorine pale green, sulfur yellow. Ball-and-stick keeps the atoms small so the bonds and the shape stay visible; turn it off for space-filling, where each atom is drawn at its van der Waals radius.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

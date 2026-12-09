@@ -1,0 +1,4 @@
+document.querySelectorAll('.lb').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')});
+b.addEventListener('click',e=>{const r=b.getBoundingClientRect(),d=document.createElement('i');d.className='rip';d.style.cssText=`left:${e.clientX-r.left-30}px;top:${e.clientY-r.top-30}px;width:60px;height:60px`;b.appendChild(d);setTimeout(()=>d.remove(),700)})});
+t.onclick=()=>document.body.classList.toggle('dark');setInterval(()=>{if(!document.hidden&&!window.__u)document.body.classList.toggle('dark')},6000);t.addEventListener('click',()=>window.__u=1);
+const q=new URLSearchParams(location.search);if(q.get('demo')){document.body.classList.add('dark');const b=document.querySelectorAll('.lb')[1];b.style.setProperty('--mx','60%');b.style.setProperty('--my','50%');b.classList.add('x')}

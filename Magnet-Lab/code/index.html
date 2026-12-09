@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MAGNET LAB — magnetic effects of electric current in 3D · Amer Karim</title>
+<meta name="description" content="A 3D lab on the magnetic effects of current: solenoid field lines from the Biot-Savart law, the force on a current-carrying rod, two solved problems, a step-by-step solver and a simulation. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<canvas id="stage" aria-label="3D magnetic field"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>MAGNET LAB</b><span>Magnetic effects of current · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">Solenoid</h2>
+  <p class="sub" id="hSub">A coil carrying current makes a magnetic field. The lines are traced from the Biot-Savart law summed over every turn. Change the current, the turns and the length. The drawing is to scale: the coil radius is 2 cm.</p>
+  <div class="row"><button class="pill" id="bSol" aria-pressed="true">Solenoid</button><button class="pill" id="bRod" aria-pressed="false">Rod on rails</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field"><span>Current I (amperes)</span><output id="oI">3</output><input id="rI" type="range" min="1" max="10" step="0.5" value="3" /></label>
+  <div id="gSol"><label class="field"><span>Number of turns N</span><output id="oN">20</output><input id="rN" type="range" min="4" max="24" step="1" value="20" /></label>
+  <label class="field"><span>Length L (metres)</span><output id="oL">0.25</output><input id="rL" type="range" min="0.1" max="0.4" step="0.05" value="0.25" /></label></div>
+  <div id="gRod" style="display:none"><label class="field"><span>Magnetic field B (tesla)</span><output id="oB">0.5</output><input id="rB" type="range" min="0.1" max="1" step="0.1" value="0.5" /></label></div>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">B long formula (mT)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">B Biot-Savart (mT)</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">turns per metre</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Magnetism mathematics lab">
+ <div class="box">
+  <h3>Magnetic effects of current: fields, forces and Biot-Savart</h3>
+  <p>A moving charge makes a magnetic field, and a magnetic field pushes on moving charge. The page computes the field of your solenoid three ways (the long-solenoid formula, the exact finite formula, and a numerical Biot-Savart sum over every turn) and the motion of the rod from F = B I l, and shows how closely they agree.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your setup, checked</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">B = &mu;0 N I / L &nbsp; F = B I l &nbsp; F = q v B &nbsp; r = m v / (q B)<br>B = &mu;0 I / (2&pi;r) &nbsp; F/l = &mu;0 I1 I2 / (2&pi;d)</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers. The constant &mu;0 = 4&pi; &times; 10&#8315;&#8311; T m/A is filled in for you.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<script type="module" src="app.module.js"></script>
+<!--code-block-js-5-->
+
+<a id="colablink" href="https://colab.research.google.com/drive/1i4ro57E8z6zfonPZh3xPbLO6KMRTJzqr" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

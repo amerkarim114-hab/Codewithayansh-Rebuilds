@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>$('#t').value.replace(/[a-z]/gi,c=>{const b=c<'a'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+(+$('#k').value%26+26))%26+b)}))()}catch(e){$('#o').textContent='-'}}['t','k'].forEach(i=>$('#'+i).oninput=run);run();

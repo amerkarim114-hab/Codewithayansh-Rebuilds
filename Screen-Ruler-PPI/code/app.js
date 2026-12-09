@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>(Math.hypot($('#w').value,$('#h').value)/$('#s').value).toFixed(1)+' PPI')()}catch(e){$('#o').textContent='-'}}['w','h','s'].forEach(i=>$('#'+i).oninput=run);run();

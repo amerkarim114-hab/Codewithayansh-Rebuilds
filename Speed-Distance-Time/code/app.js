@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const v=$('#d').value/$('#t').value;return v.toFixed(1)+' km/h<br>'+(v/3.6).toFixed(2)+' m/s'})()}catch(e){$('#o').textContent='-'}}['d','t'].forEach(i=>$('#'+i).oninput=run);run();

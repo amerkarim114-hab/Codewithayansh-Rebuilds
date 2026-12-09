@@ -1,0 +1,1 @@
+h.onmousemove=e=>{h.style.setProperty('--x',e.clientX+'px');h.style.setProperty('--y',e.clientY+'px')}

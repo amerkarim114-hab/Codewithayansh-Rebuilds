@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ATOM — hydrogen orbitals in 3D, energy levels and solver · Amer Karim</title>
+<meta name="description" content="Hydrogen electron orbitals rendered as point clouds sampled from the real wavefunctions: 1s, 2s, 2p, 3s, 3p, 3d and 4f. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D hydrogen orbital"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">ATOM</b><span data-i18n="tagline">Hydrogen orbitals · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: atom lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The physics</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Atom lab">
+ <div class="box">
+  <h3>Atom lab: energy levels and the light of hydrogen</h3>
+  <p>The 3D orbitals show where the electron is likely to be. This lab shows how much energy each level has and what happens when the electron jumps. It uses the Bohr model values for hydrogen: Ry = 13.6057 eV, hc = 1239.84 eV&middot;nm, Bohr radius a<sub>0</sub> = 0.05292 nm.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Levels and jumps</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">E<sub>n</sub> = &minus;13.6 eV / n&sup2; &nbsp; &Delta;E = Ry (1/n<sub>f</sub>&sup2; &minus; 1/n<sub>i</sub>&sup2;) &nbsp; &lambda; = hc / &Delta;E</div>
+    <p>An electron in an atom can only have certain energies, the levels n = 1, 2, 3 and so on. The ground state n = 1 has the lowest energy, &minus;13.6 eV. Zero is a free electron. To move up, the atom must absorb a photon with exactly the energy difference. When the electron falls, the atom emits a photon with that same energy, and the energy sets the colour.</p>
+    <p>Jumps that end on n = 2 are the Balmer series and give the visible lines. Jumps that end on n = 1 are the Lyman series in the ultraviolet.</p>
+    <label class="field"><span>Start level n<sub>i</sub></span><output id="o1i"></output><input id="s1i" type="range" min="2" max="7" step="1" value="3"></label>
+    <label class="field"><span>End level n<sub>f</sub></span><output id="o1f"></output><input id="s1f" type="range" min="1" max="6" step="1" value="2"></label>
+    <div class="row"><button class="pill" data-j="3,2">Red line (3 to 2)</button><button class="pill" data-j="4,2">Blue-green (4 to 2)</button><button class="pill" data-j="2,1">Lyman alpha (2 to 1)</button></div>
+  </div><div>
+    <canvas role="img" aria-label="عرض تفاعلي ثلاثي الأبعاد" id="c1" width="520" height="380"></canvas>
+    <div class="out"><div>Photon energy &Delta;E<b id="o1E"></b></div><div>Wavelength &lambda;<b id="o1L"></b></div><div>Series<b id="o1S"></b></div><div>Region of the spectrum<b id="o1R"></b></div></div>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 id="orbTitle" data-i18n="panelTitle">Orbital</h2>
+  <p class="sub" id="orbSub" data-i18n="panelSub">Each cloud is sampled from the real hydrogen wavefunction. Blue and red are the two signs of the wavefunction, not two different electrons.</p>
+  <div class="orbitals" id="orbitals" role="group" aria-label="Orbitals">
+    <button class="orb" data-orb="1s" aria-pressed="false">1s</button>
+    <button class="orb" data-orb="2s" aria-pressed="false">2s</button>
+    <button class="orb" data-orb="2p" aria-pressed="false">2p</button>
+    <button class="orb" data-orb="3s" aria-pressed="false">3s</button>
+    <button class="orb" data-orb="3p" aria-pressed="false">3p</button>
+    <button class="orb" data-orb="3dz2" aria-pressed="true">3d z²</button>
+    <button class="orb" data-orb="3dxy" aria-pressed="false">3d xy</button>
+    <button class="orb" data-orb="4f" aria-pressed="false">4f</button>
+  </div>
+  <label class="field"><span data-i18n="points">Points</span><output id="outPoints">60,000</output>
+    <input id="rngPoints" type="range" min="10000" max="150000" step="10000" value="60000" />
+  </label>
+  <label class="field"><span data-i18n="size">Point size</span><output id="outSize">1.2</output>
+    <input id="rngSize" type="range" min="0.4" max="3.6" step="0.2" value="1.2" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnSlice" aria-pressed="false" data-i18n="slice">Cut-away</button>
+    <button class="pill" id="btnReset" data-i18n="reset">Reset view</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stPoints">60,000</b><span data-i18n="statPoints">points</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+    <div class="stat"><b id="stNodes">0</b><span data-i18n="statNodes">radial nodes</span></div>
+    <div class="stat"><b id="stExtent">8.0</b><span data-i18n="statExtent">extent a₀</span></div>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--pos)"></i><span data-i18n="legPos">ψ positive</span></span>
+    <span><i class="dot" style="background:var(--neg)"></i><span data-i18n="legNeg">ψ negative</span></span>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">What you are looking at</h3>
+    <p data-i18n="aboutP1">An electron in a hydrogen atom has no path. What it has is a wavefunction ψ, and |ψ|² is the chance of finding it at a point. These clouds are that chance, made visible: points are scattered by rejection sampling, so denser regions are places the electron is more likely to be found.</p>
+    <p data-i18n="aboutP2">The colours are the sign of ψ. Where it changes sign the density falls to zero: that surface is a node. Radial nodes come from the radius and increase with the principal quantum number; angular nodes come from the shape and are the flat or conical surfaces you can see in the p, d and f clouds.</p>
+    <p data-i18n="aboutP3">The functions used here are the exact non-relativistic hydrogen solutions in Bohr radii, with the angular parts written in Cartesian form. Nothing is pre-rendered and no texture is loaded: the cloud is rebuilt in the browser every time you change the orbital or the point count.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<a id="colablink" href="https://colab.research.google.com/drive/1gXpVmgekohvrK9iy6yb6Ie1bML8MMGS6" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

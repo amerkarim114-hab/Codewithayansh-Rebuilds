@@ -1,0 +1,5 @@
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=0;const R=(a,b)=>a+Math.random()*(b-a),PI=Math.PI;
+function heart(x,y,s){g.beginPath();g.moveTo(x,y+s*.3);g.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);g.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);g.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);g.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);g.closePath()}
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}(function f(){fn();T++;requestAnimationFrame(f)})()}
+const P=Array.from({length:700},()=>{const t=R(0,2*PI);return{t,d:R(-.12,.12),p:R(0,6)}});
+loop(()=>{g.fillStyle='#120806';g.fillRect(0,0,W,H);const S=Math.min(W,H)/38;P.forEach(q=>{const t=q.t+T*.001,x=16*Math.sin(t)**3,y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));const k=1+q.d;g.globalAlpha=.3+.7*Math.abs(Math.sin(T*.06+q.p));g.fillStyle=Math.sin(q.p*9)>.3?'#ffe08a':'#ffb62e';const r=1+2*Math.abs(Math.sin(T*.05+q.p*3));g.fillRect(W/2+x*S*k-r/2,H/2+y*S*k-r/2+S*2,r,r)});g.globalAlpha=1});

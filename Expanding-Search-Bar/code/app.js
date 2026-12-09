@@ -1,0 +1,1 @@
+s.querySelector('b').onclick=()=>s.classList.toggle('o')

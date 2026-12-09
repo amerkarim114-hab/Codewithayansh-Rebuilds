@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Text Diff Checker</title><link rel="stylesheet" href="effects.css"></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Text Diff Checker</h1><p class="sub">Paste two versions of a text. The tool compares them line by line with a longest common subsequence and shows what was added and removed.</p><div class="grid g2"><div class=card><label>Original</label><textarea id=a class=mono style="min-height:200px">Physics notes
+Force = mass x acceleration
+Energy is conserved
+Units: newton, joule</textarea></div><div class=card><label>Changed</label><textarea id=b class=mono style="min-height:200px">Physics notes
+Force = mass x acceleration
+Energy is always conserved
+Power = work / time
+Units: newton, joule</textarea></div></div><div class=card style="margin-top:14px"><div class=row><b id=sum></b><label style="flex:0;white-space:nowrap"><input type=checkbox id=ws style="width:auto"> ignore whitespace</label></div><div id=out class=mono style="margin-top:8px"></div></div></div><div class="credit">Original idea. Code written by Amer Karim.</div><script src="app.js"></script></body></html>

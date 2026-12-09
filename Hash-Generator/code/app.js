@@ -1,0 +1,10 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+const AL=['SHA-1','SHA-256','SHA-384','SHA-512'];let buf=null;const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function run(){const data=buf||new TextEncoder().encode($('#tx').value);const ex=$('#ex').value.trim().toLowerCase();$('#info').textContent=data.byteLength+' bytes hashed'+(buf?' (file)':' (text)');let h='';for(const a of AL){const d=hex(await crypto.subtle.digest(a,data));const mt=ex&&d==ex;h+='<label>'+a+(mt?' <span class=ok>matches expected</span>':'')+'</label><div class=mono style="word-break:break-all;background:'+(mt?'#dcfce7':'#f1f5f9')+';padding:8px;border-radius:8px">'+d+'</div>'}
+$('#res').innerHTML=h+(ex&&!h.includes('matches')?'<p class=bad style="margin-top:10px">No algorithm produced the expected hash.</p>':'')}
+$('#tx').oninput=()=>{buf=null;run()};$('#ex').oninput=run;$('#fi').onchange=async e=>{const f=e.target.files[0];if(f){buf=await f.arrayBuffer();run()}};run();

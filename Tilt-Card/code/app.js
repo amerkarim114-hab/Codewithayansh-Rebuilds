@@ -1,0 +1,1 @@
+const c=document.getElementById("c");document.onmousemove=e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;c.style.transform="rotateX("+(-y*40)+"deg) rotateY("+(x*40)+"deg)"}

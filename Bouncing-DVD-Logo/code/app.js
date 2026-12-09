@@ -1,0 +1,4 @@
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=0;const R=(a,b)=>a+Math.random()*(b-a),PI=Math.PI;
+function heart(x,y,s){g.beginPath();g.moveTo(x,y+s*.3);g.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);g.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);g.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);g.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);g.closePath()}
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}(function f(){fn();T++;requestAnimationFrame(f)})()}
+let x=100,y=100,vx=3,vy=2.4,h=0;loop(()=>{g.fillStyle='#000';g.fillRect(0,0,W,H);x+=vx;y+=vy;if(x<0||x>W-160){vx*=-1;h+=50}if(y<0||y>H-80){vy*=-1;h+=50}g.fillStyle=`hsl(${h},90%,60%)`;g.fillRect(x,y,160,80);g.fillStyle='#000';g.font='900 32px system-ui';g.fillText('AMER',x+30,y+50)})

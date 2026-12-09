@@ -1,0 +1,1 @@
+let on=0,p=30;b.onclick=()=>{on=!on;cv.classList.toggle('on',on);b.textContent=on?'Pause':'Play'};setInterval(()=>{if(on){p=(p+.4)%100;i.style.width=p+'%'}},50)

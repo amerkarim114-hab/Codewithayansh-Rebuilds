@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEPLER LAB: the three laws of planetary motion, simulator and solver · Amer Karim</title>
+<meta name="description" content="Interactive Kepler lab: ellipse and focus, equal areas in equal times, T² = a³, a step-by-step solver and simulations. Built with HTML, CSS and JavaScript by Amer Karim.">
+<link rel="stylesheet" href="effects.css"></head><body>
+<header><div class="mark">AK</div><div><h1>KEPLER LAB</h1><p>The three laws of planetary motion · Amer Karim</p></div>
+<div class="nav"><a href="https://amerkarim114-hab.github.io/Orrery-3D/">Orrery 3D</a><a href="https://amerkarim114-hab.github.io/Gravity-Sandbox/">Gravity Sandbox</a></div></header>
+<main>
+<section class="card">
+ <canvas id="sim" width="900" height="560" aria-label="Kepler orbit simulation"></canvas>
+ <label>Planet <select id="pl"></select></label>
+ <label>Eccentricity e (what-if, 0 = circle): <b id="ev"></b></label><input type="range" id="es" min="0" max="0.9" step="0.005">
+ <label>Time interval for the swept areas, fraction of the period: <b id="dv"></b></label><input type="range" id="ds" min="0.02" max="0.25" step="0.01" value="0.08">
+ <label>Animation speed: <b id="sv"></b></label><input type="range" id="ss" min="0.2" max="4" step="0.1" value="1">
+ <div class="out"><div>Distance r<b id="rO"></b></div><div>Speed v (vis-viva)<b id="vO"></b></div><div>Orbit period T<b id="tO"></b></div>
+ <div>Area A (near Sun)<b id="a1"></b></div><div>Area B (far from Sun)<b id="a2"></b></div><div>A / B<b id="ab"></b></div></div>
+ <p id="note"></p>
+ <h2>T² / a³ FOR THE EIGHT PLANETS</h2><table id="tab"></table>
+</section>
+<section class="card">
+ <h2>LAW 1: THE ORBIT IS AN ELLIPSE</h2>
+ <div class="law">r = a(1 − e²) / (1 + e·cos θ) &nbsp; q = a(1 − e) &nbsp; Q = a(1 + e)</div>
+ <p>Every planet moves on an ellipse with the Sun at one focus. a is the semi-major axis (half of the longest width). e measures how stretched the ellipse is: 0 is a circle. The closest point is perihelion q and the farthest is aphelion Q. The second focus (small white dot) is empty.</p>
+ <h2>LAW 2: EQUAL AREAS IN EQUAL TIMES</h2>
+ <div class="law">dA/dt = ½ r² dθ/dt = L / (2m) = constant</div>
+ <p>The line from the Sun to the planet sweeps equal areas in equal times. Near the Sun the line is short, so the planet must move fast. Far away it moves slowly. This is conservation of angular momentum. The two wedges in the picture have the same area, shown above as A / B = 1.</p>
+ <h2>LAW 3: THE HARMONIC LAW</h2>
+ <div class="law">T² = (4π² / GM) · a³ &nbsp; (years and AU: T² = a³)</div>
+ <p>The square of the period is proportional to the cube of the semi-major axis. The table compares T from the law with the observed period for each planet.</p>
+ <h2>SOLVE YOUR OWN QUESTION</h2>
+ <p>Pick a law, pick the unknown, enter the numbers you know. You get the steps, the units and a simulation drawn with your numbers.</p>
+ <div id="svbox"></div>
+</section></main>
+<footer>Built by Amer Karim · HTML, CSS and JavaScript (Canvas 2D). Orbital elements are standard J2000 values; the Python notebook recomputes the same laws.</footer>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3--><a id="colablink" href="https://colab.research.google.com/drive/1LypFj4pBfjlg18UJ4esr-861klG1rwI6" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body></html>

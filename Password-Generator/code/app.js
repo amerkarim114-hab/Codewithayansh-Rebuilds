@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){const s='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*';let r='';const a=new Uint32Array($('#l').value);crypto.getRandomValues(a);a.forEach(x=>r+=s[x%s.length]);$('#o').textContent=r}$('#g').onclick=run;run();

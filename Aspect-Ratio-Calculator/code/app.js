@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const g=(a,b)=>b?g(b,a%b):a,d=g($('#w').value,$('#h').value);return $('#w').value/d+':'+$('#h').value/d+'<br>'+$('#n').value+' x '+Math.round($('#n').value*$('#h').value/$('#w').value)})()}catch(e){$('#o').textContent='-'}}['w','h','n'].forEach(i=>$('#'+i).oninput=run);run();

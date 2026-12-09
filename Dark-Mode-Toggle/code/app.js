@@ -1,0 +1,1 @@
+const t=document.getElementById("t"),m=document.getElementById("m");t.onchange=()=>{m.classList.toggle("d",t.checked);document.getElementById("w").textContent=t.checked?"evening":"morning"};if(location.search.includes("demo")){t.checked=true;t.onchange()}

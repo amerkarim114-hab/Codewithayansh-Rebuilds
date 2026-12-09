@@ -1,0 +1,1 @@
+const s=document.getElementById('s');for(let i=0;i<12;i++){const e=document.createElement('i');e.style.transform='rotate('+i*30+'deg)';e.style.animationDelay=(-1.2+i*.1)+'s';s.appendChild(e)}

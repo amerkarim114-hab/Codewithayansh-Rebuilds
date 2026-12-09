@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const P=+$('#a').value,r=$('#r').value/1200,n=$('#y').value*12,m=r?P*r/(1-(1+r)**-n):P/n;return m.toFixed(2)+' / month<br><small>total '+(m*n).toFixed(0)+'</small>'})()}catch(e){$('#o').textContent='-'}}['a','r','y'].forEach(i=>$('#'+i).oninput=run);run();

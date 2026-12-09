@@ -1,0 +1,16 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+const sample='# My notes\n\nWrite **bold**, *italic* and `code`.\n\n## List\n- First item\n- Second item\n\n1. One\n2. Two\n\n> A quote to remember\n\n[A link](https://example.com)\n\n---\n```\nlet x = 1;\n```';
+function md(t){const lines=t.replace(/\r/g,'').split('\n');let o='',i=0;const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target=_blank rel=noopener>$1</a>');
+while(i<lines.length){const l=lines[i];let m;if(/^```/.test(l)){let b=[];i++;while(i<lines.length&&!/^```/.test(lines[i]))b.push(lines[i++]);i++;o+='<pre style="background:#0b1020;color:#e2e8f0;padding:10px;border-radius:8px;overflow:auto">'+esc(b.join('\n'))+'</pre>';continue}
+if(m=l.match(/^(#{1,6})\s+(.*)/)){o+='<h'+m[1].length+'>'+inl(m[2])+'</h'+m[1].length+'>';i++;continue}if(/^---+$/.test(l)){o+='<hr>';i++;continue}
+if(/^>\s?/.test(l)){let b=[];while(i<lines.length&&/^>\s?/.test(lines[i]))b.push(lines[i++].replace(/^>\s?/,''));o+='<blockquote style="border-left:4px solid #6366f1;padding-left:10px;color:#475569">'+inl(b.join(' '))+'</blockquote>';continue}
+if(/^[-*]\s+/.test(l)){o+='<ul style="padding-left:22px">';while(i<lines.length&&/^[-*]\s+/.test(lines[i]))o+='<li>'+inl(lines[i++].replace(/^[-*]\s+/,''))+'</li>';o+='</ul>';continue}
+if(/^\d+\.\s+/.test(l)){o+='<ol style="padding-left:22px">';while(i<lines.length&&/^\d+\.\s+/.test(lines[i]))o+='<li>'+inl(lines[i++].replace(/^\d+\.\s+/,''))+'</li>';o+='</ol>';continue}
+if(!l.trim()){i++;continue}let b=[];while(i<lines.length&&lines[i].trim()&&!/^(#|>|```|[-*]\s|\d+\.\s|---)/.test(lines[i]))b.push(lines[i++]);o+='<p>'+inl(b.join(' '))+'</p>'}return o}
+const S=$('#src');S.value=load('t',sample);function up(){save('t',S.value);$('#out').innerHTML=md(S.value);$('#wc').textContent=(S.value.trim()?S.value.trim().split(/\s+/).length:0)+' words'}S.oninput=up;up();
+$('#cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('#out').innerHTML);$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html><meta charset=utf-8><body>'+$('#out').innerHTML],{type:'text/html'}));a.download='notes.html';a.click()};

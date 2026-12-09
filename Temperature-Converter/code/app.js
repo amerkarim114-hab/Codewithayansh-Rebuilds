@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const c=+$('#v').value;return (c*9/5+32).toFixed(1)+' F<br>'+(c+273.15).toFixed(2)+' K'})()}catch(e){$('#o').textContent='-'}}['v'].forEach(i=>$('#'+i).oninput=run);run();

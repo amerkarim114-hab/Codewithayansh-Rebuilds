@@ -1,0 +1,13 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function sieve(n){const s=new Uint8Array(n+1).fill(1);s[0]=s[1]=0;for(let i=2;i*i<=n;i++)if(s[i])for(let j=i*i;j<=n;j+=i)s[j]=0;return s}
+function divs(n){let c=0;for(let i=1;i*i<=n;i++)if(n%i==0)c+=i*i==n?1:2;return c}
+function run(){const N=+$('#sz').value,s0=Math.max(1,+$('#st').value|0),md=$('#md').value;$('#sv').textContent=$('#sv2').textContent=N;const c=$('#cv');const side=Math.min(c.parentElement.clientWidth-32,640);const g=fit(c,side,side);const cell=side/N;const max=s0+N*N+2;const P=sieve(max);g.fillStyle='#0b1020';g.fillRect(0,0,side,side);let x=(N-1)/2,y=(N-1)/2,dx=1,dy=0,seg=1,left=1,turn=0,cnt=0,pc=0,twin=0;c._m=[];
+for(let k=0;k<N*N;k++){const v=s0+k;const p=P[v];if(p)pc++;if(p&&P[v+2]||p&&P[v-2])twin++;if(md=='d'){const d=divs(v);g.fillStyle='hsl('+Math.max(0,260-d*14)+',80%,'+(25+Math.min(d,12)*4)+'%)';g.fillRect(x*cell,y*cell,cell+.5,cell+.5)}else if(p){g.fillStyle=md=='t'&&(P[v+2]||P[v-2])?'#f472b6':'#34d399';g.fillRect(x*cell,y*cell,Math.max(1,cell-(cell>4?1:0)),Math.max(1,cell-(cell>4?1:0)))}c._m[Math.round(y)*N+Math.round(x)]=v;x+=dx;y+=dy;if(--left==0){[dx,dy]=[-dy,dx];if(++turn%2==0)seg++;left=seg}}
+$('#info').innerHTML='Numbers shown: '+s0+' to '+(s0+N*N-1)+'<br>Primes found: <b>'+pc+'</b> ('+(100*pc/(N*N)).toFixed(1)+'%)<br>Primes with a twin: '+twin+'<br>Click the grid to inspect a number.';c._N=N}
+$('#cv').onclick=e=>{const c=$('#cv'),r=c.getBoundingClientRect(),N=c._N,i=Math.floor((e.clientY-r.top)/r.height*N),j=Math.floor((e.clientX-r.left)/r.width*N),v=c._m[i*N+j];if(!v)return;const f=[];let m=v;for(let d=2;d*d<=m;d++)while(m%d==0){f.push(d);m/=d}if(m>1)f.push(m);$('#info').innerHTML+='<br><br><b>'+v+'</b>: '+(f.length==1&&f[0]==v?'prime':v==1?'neither prime nor composite':v+' = '+f.join(' x '))};
+['sz','st','md'].forEach(i=>$('#'+i).oninput=run);addEventListener('resize',run);run();

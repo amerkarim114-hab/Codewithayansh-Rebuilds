@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const t=$('#t').value.trim();return (t?t.split(/\s+/).length:0)+' words<br>'+t.length+' chars<br>'+(t.split(/[.!?]+/).length-1)+' sentences'})()}catch(e){$('#o').textContent='-'}}['t'].forEach(i=>$('#'+i).oninput=run);run();

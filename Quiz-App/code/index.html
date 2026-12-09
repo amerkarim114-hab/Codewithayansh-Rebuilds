@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim | Quiz App</title>
+<meta name="description" content="A timed HTML quiz built by Amer Karim with plain HTML, CSS and JavaScript: nine questions, a countdown per question, instant scoring and a best-score record.">
+<meta name="author" content="Amer Karim">
+<meta name="theme-color" content="#0075ff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amer Karim | Quiz App">
+<meta property="og:description" content="Nine HTML questions, twenty seconds each, scored in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230075ff'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='34' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="quiz-app" id="app">
+
+  <header class="site-topbar">
+    <span class="site-brand">Amer Karim</span>
+    <span class="site-sub">Quiz App</span>
+  </header>
+
+  <header class="quiz-info">
+    <div class="category">Category: <span id="category">HTML</span></div>
+    <div class="count">Questions Count: <span id="questionsCount">-</span></div>
+  </header>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <section class="quiz-area" id="quizArea" aria-live="polite">
+    <h1 class="question-title" id="questionTitle">Loading questions…</h1>
+  </section>
+
+  <form class="answers-area" id="answersArea" aria-labelledby="questionTitle"></form>
+
+  <button class="submit" id="submitBtn" type="button" disabled>Submit Answer</button>
+
+  <div class="bullets">
+    <div class="spans" id="bullets" aria-hidden="true"></div>
+    <div class="count-down" id="countDown" role="timer" aria-live="off">00:20</div>
+  </div>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <p class="hint" id="hint">Tip: press 1&ndash;4 to pick an answer, Enter to submit.</p>
+
+</main>
+
+<noscript>
+  <p class="noscript">This quiz needs JavaScript enabled.</p>
+</noscript>
+
+<script src="../app.js"></script>
+</body>
+</html>

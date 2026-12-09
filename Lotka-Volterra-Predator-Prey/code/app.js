@@ -1,0 +1,11 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function run(){const a=+$('#a').value,b=+$('#b').value,c=+$('#c').value,d=+$('#d').value;$('#av').textContent=a;$('#bv').textContent=b;$('#cv2').textContent=c;$('#dv').textContent=d;let x=+$('#x0').value,y=+$('#y0').value;const dt=.002,T=40;const P=[];const f=(x,y)=>[a*x-b*x*y,c*x*y-d*y];for(let t=0;t<T;t+=dt){const k1=f(x,y),k2=f(x+dt/2*k1[0],y+dt/2*k1[1]),k3=f(x+dt/2*k2[0],y+dt/2*k2[1]),k4=f(x+dt*k3[0],y+dt*k3[1]);x+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);y+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);if(Math.round(t/dt)%50==0)P.push([t,x,y])}
+const mx=Math.max(...P.map(p=>p[1])),my=Math.max(...P.map(p=>p[2])),m=Math.max(mx,my)*1.05;let g=fit($('#ts'),null,220),W=$('#ts').W;g.fillStyle='#fff';g.fillRect(0,0,W,220);[['#16a34a',1],['#dc2626',2]].forEach(([col,k])=>{g.strokeStyle=col;g.lineWidth=2;g.beginPath();P.forEach(p=>g.lineTo(p[0]/T*(W-10)+5,215-p[k]/m*205));g.stroke()});g.fillStyle='#16a34a';g.fillText('prey',8,14);g.fillStyle='#dc2626';g.fillText('predators',50,14);
+g=fit($('#ph'),null,220);W=$('#ph').W;g.fillStyle='#fff';g.fillRect(0,0,W,220);g.strokeStyle='#6366f1';g.beginPath();P.forEach(p=>g.lineTo(p[1]/m*(W-10)+5,215-p[2]/m*205));g.stroke();g.fillStyle='#111';g.fillText('phase plane: prey (x) vs predators (y)',8,14);
+$('#info').innerHTML='Equilibrium: prey = '+(d/c).toFixed(1)+', predators = '+(a/b).toFixed(1)+'<br>Prey peak: '+mx.toFixed(1)+'<br>Predator peak: '+my.toFixed(1)}
+$$('input').forEach(e=>e.oninput=run);run();

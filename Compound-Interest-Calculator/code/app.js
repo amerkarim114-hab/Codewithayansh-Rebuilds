@@ -1,0 +1,11 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function calc(){const P=+$('#p').value,M=+$('#m').value,r=+$('#r').value/100,Y=Math.max(1,Math.min(60,+$('#y').value)),f=+$('#f').value;let bal=P,dep=P;const rows=[];const steps=12;for(let y=1;y<=Y;y++){for(let k=0;k<12;k++){const per=r/f;if(f>=12){bal=bal*(1+r/12)+M}else{bal+=M}if(f<12&&(k+1)%(12/f)==0)bal*=1+per;dep+=M}rows.push([y,dep,bal-dep,bal])}
+const L=rows[rows.length-1];$('#out').innerHTML='Final balance: <b style="font-size:24px">'+fmt(L[3],2)+'</b><br>Total deposited: '+fmt(L[1],2)+'<br>Interest earned: <span class=ok>'+fmt(L[2],2)+'</span><br>Interest share: '+(100*L[2]/L[3]).toFixed(1)+'%';
+$('#tb').innerHTML='<tr><th>Year<th>Deposited<th>Interest<th>Balance</tr>'+rows.map(x=>'<tr><td>'+x[0]+'<td>'+fmt(x[1],0)+'<td>'+fmt(x[2],0)+'<td>'+fmt(x[3],0)).join('');
+const g=fit($('#cv'),$('#cv').parentElement.clientWidth-36,240),W=g.canvas.W,H=240,mx=L[3];g.clearRect(0,0,W,H);rows.forEach((x,i)=>{const bw=(W-20)/rows.length,xx=10+i*bw,h1=x[1]/mx*(H-20),h2=x[2]/mx*(H-20);g.fillStyle='#6366f1';g.fillRect(xx,H-10-h1,bw-2,h1);g.fillStyle='#22c55e';g.fillRect(xx,H-10-h1-h2,bw-2,h2)});g.fillStyle='#1e1b4b';g.fillText('blue: deposits, green: interest',12,14)}
+$$('input,select').forEach(e=>e.oninput=calc);calc();

@@ -1,0 +1,1 @@
+if(location.search.includes("demo"))document.querySelectorAll("input")[1].click()

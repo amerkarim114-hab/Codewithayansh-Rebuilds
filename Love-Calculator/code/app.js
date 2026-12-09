@@ -1,0 +1,6 @@
+const $=i=>document.getElementById(i);const LB=['Worth a try','Good match','Great chemistry','Soulmates'];
+function score(a,b){const k=[a,b].map(s=>s.trim().toLowerCase()).sort().join('+');let h=0;for(const ch of k)h=(Math.imul(h,31)+ch.charCodeAt(0))>>>0;return 50+h%51}
+function go(){const a=$('a').value||'Myra',b=$('b').value||'Kabir',s=score(a,b);$('s1').style.display='none';$('s2').style.display='block';$('nm').textContent=a+' + '+b;$('lb').textContent='';$('again').style.display='none';let t0=performance.now();
+(function f(n){const p=Math.min(1,(n-t0)/2200),v=Math.round(s*p);$('pc').textContent=v;$('lq').setAttribute('transform','translate(0 '+(-95*v/100)+')');if(p<1)requestAnimationFrame(f);else{$('hw').classList.add('beat');$('lb').textContent=LB[Math.min(3,Math.floor((s-50)/13))].toUpperCase();$('again').style.display='block';for(let i=0;i<30;i++){const e=document.createElement('div');e.className='p';e.textContent='\u2665';e.style.left=innerWidth/2+(Math.random()-.5)*200+'px';e.style.top=innerHeight/2+'px';e.style.setProperty('--x',(Math.random()-.5)*160+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}})(t0)}
+$('go').onclick=go;$('again').onclick=()=>{$('s2').style.display='none';$('s1').style.display='block';$('hw').classList.remove('beat')};
+$('a').value='Myra';$('b').value='Kabir';

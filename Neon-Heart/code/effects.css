@@ -1,0 +1,4 @@
+html,body{margin:0;height:100%;background:#05000f;overflow:hidden;color:#cbb8ff;font-family:system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+.brand{position:fixed;top:16px;left:20px;font-weight:700;letter-spacing:.12em;font-size:14px;color:#e8e0ff}
+.hint{position:fixed;bottom:12px;width:100%;text-align:center;font-size:12px;color:#7d6fa8}a{color:#b9a6ff}

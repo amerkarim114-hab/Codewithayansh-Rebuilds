@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WAVE — Chladni figures, plate frequency and solver · Amer Karim</title>
+<meta name="description" content="A 3D Chladni plate: sand grains migrate to the nodal lines of a real standing-wave solution as you change the mode. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D Chladni plate"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">WAVE</b><span data-i18n="tagline">Chladni plate · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: plate lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The physics</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Plate lab">
+ <div class="box">
+  <h3>Plate lab: how fast does a plate have to shake?</h3>
+  <p>The 3D plate shows the pattern. This lab gives the physics behind the number: the resonance frequency of a real thin square plate of a chosen material, size and thickness (simply supported edges, thin plate theory). The same mode numbers m and n draw the sand pattern in the 3D scene.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Plate and sand</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">D = E h&sup3; / (12 (1 &minus; &nu;&sup2;)) &nbsp; f = (&pi;/2) &radic;(D/&rho;h) (m&sup2; + n&sup2;) / L&sup2; &nbsp; &lambda; = 2L / &radic;(m&sup2; + n&sup2;)</div>
+    <p>A plate bends, and it resists bending with the stiffness D. A thin plate can only ring at special frequencies. Each one is a standing wave with m half-waves one way and n the other, and the frequency grows with m&sup2; + n&sup2;. At that frequency, parts of the plate swing and the lines between them stay still. Sand is thrown off the swinging parts and collects on the still lines, the nodal lines.</p>
+    <label class="field"><span>Material (typical values)</span><select id="s1mat"></select></label>
+    <label class="field"><span>Mode m</span><output id="o1m"></output><input id="s1m" type="range" min="1" max="8" step="1" value="3"></label>
+    <label class="field"><span>Mode n</span><output id="o1n"></output><input id="s1n" type="range" min="1" max="8" step="1" value="2"></label>
+    <label class="field"><span>Side length L</span><output id="o1L"></output><input id="s1L" type="range" min="10" max="40" step="1" value="20"></label>
+    <label class="field"><span>Thickness h</span><output id="o1h"></output><input id="s1h" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+  </div><div>
+    <canvas role="img" aria-label="عرض تفاعلي ثلاثي الأبعاد" id="c1" width="520" height="420"></canvas>
+    <div class="out"><div>Stiffness D<b id="o1D"></b></div><div>Resonance frequency f<b id="o1f"></b></div><div>Wavelength &lambda;<b id="o1w"></b></div><div>Bending-wave speed v<b id="o1v"></b></div></div>
+    <p id="o1note"></p>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Mode</h2>
+  <p class="sub" data-i18n="panelSub">A square plate driven at one of its resonant modes. The sand slides off the moving parts and piles up where the plate stands still.</p>
+  <div class="modes" id="modes" role="group" aria-label="Modes">
+    <button class="mode" data-m="1" data-n="2" aria-pressed="false">1,2</button>
+    <button class="mode" data-m="2" data-n="3" aria-pressed="true">2,3</button>
+    <button class="mode" data-m="3" data-n="4" aria-pressed="false">3,4</button>
+    <button class="mode" data-m="4" data-n="5" aria-pressed="false">4,5</button>
+    <button class="mode" data-m="2" data-n="5" aria-pressed="false">2,5</button>
+    <button class="mode" data-m="5" data-n="6" aria-pressed="false">5,6</button>
+    <button class="mode" data-m="6" data-n="7" aria-pressed="false">6,7</button>
+    <button class="mode" data-m="3" data-n="7" aria-pressed="false">3,7</button>
+  </div>
+  <label class="field"><span data-i18n="m">Mode m</span><output id="outM">2</output>
+    <input id="rngM" type="range" min="1" max="9" step="1" value="2" />
+  </label>
+  <label class="field"><span data-i18n="n">Mode n</span><output id="outN">3</output>
+    <input id="rngN" type="range" min="1" max="9" step="1" value="3" />
+  </label>
+  <label class="field"><span data-i18n="amp">Amplitude</span><output id="outAmp">0.22</output>
+    <input id="rngAmp" type="range" min="0.05" max="0.45" step="0.01" value="0.22" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSym" aria-pressed="true" data-i18n="sym">Symmetric</button>
+    <button class="pill" id="btnStrike" data-i18n="strike">Strike the plate</button>
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stMode">2,3</b><span data-i18n="statMode">mode</span></div>
+    <div class="stat"><b id="stNodes">4</b><span data-i18n="statNodes">nodal lines</span></div>
+    <div class="stat"><b id="stSettled">0%</b><span data-i18n="statSettled">settled</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Why the sand makes a pattern</h3>
+    <p data-i18n="aboutP1">A plate driven at a resonant frequency does not move as a whole. It divides into regions that swing one way, regions that swing the other, and lines between them that do not move at all. Those lines are the nodes.</p>
+    <p data-i18n="aboutP2">Sand does not gather at the loudest part, it gathers at the quietest. The moving surface throws the grains off; the still lines keep them. So the figure you see is a map of where the plate is not moving, which is why it looks nothing like the vibration itself.</p>
+    <p data-i18n="aboutP3">The displacement here is <code>z = A[cos(nπx)cos(mπy) + cos(mπx)cos(nπy)]</code> on a square of side 2, the standing-wave solution for a free square plate in its symmetric family. The grains follow the downhill direction of |z|, computed numerically, so they settle onto the zero set of that function rather than onto a drawing of it.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<a id="colablink" href="https://colab.research.google.com/drive/1LzcsQNB38vJQ31NSyYB5DPy7ALWHIeIx" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

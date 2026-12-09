@@ -1,0 +1,4 @@
+const K=['C','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];const k=document.getElementById('k'),d=document.getElementById('d');let cur='0',acc=null,op=null,fresh=false;K.forEach(t=>{const b=document.createElement('button');b.textContent=t;if('÷×−+='.includes(t))b.className='op';b.onclick=()=>press(t);k.appendChild(b)});
+function calc(a,b,o){return o=='+'?a+b:o=='−'?a-b:o=='×'?a*b:b?a/b:NaN}
+function press(t){if(/\d/.test(t)){cur=(cur=='0'||fresh)?t:cur+t;fresh=false}else if(t=='.'){if(!cur.includes('.'))cur+='.'}else if(t=='C'){cur='0';acc=op=null}else if(t=='⌫'){cur=cur.length>1?cur.slice(0,-1):'0'}else if(t=='±'){cur=String(-cur)}else if(t=='%'){cur=String(cur/100)}else{if(op&&!fresh)acc=calc(acc,parseFloat(cur),op);else acc=parseFloat(cur);cur=String(+acc.toFixed(10));op=t=='='?null:t;fresh=true}d.textContent=cur}
+if(location.search.includes('demo')){['1','2','×','3','+','4'].forEach(press);}

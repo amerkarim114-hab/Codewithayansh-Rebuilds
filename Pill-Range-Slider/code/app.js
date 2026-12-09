@@ -1,0 +1,1 @@
+r.oninput=()=>{v.textContent=r.value;r.style.setProperty('--p',r.value+'%')};r.oninput()

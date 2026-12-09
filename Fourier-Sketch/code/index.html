@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fourier Sketch | AMER KARIM</title><link rel="stylesheet" href="effects.css"></head><body>
+<header>AMER KARIM</header><canvas id="c"></canvas>
+<div class="panel"><h2>Fourier Sketch</h2><div>Draw any shape. A chain of spinning circles (a discrete Fourier transform) redraws it.</div>
+<label>Circles used: <span id="nv">64</span> of <span id="nt">0</span></label><input id="n" type="range" min="1" max="200" value="64">
+<label>Speed</label><input id="sp" type="range" min="1" max="30" value="8">
+<div><button data-p="heart">Heart</button><button data-p="star">Star</button><button data-p="inf">Infinity</button><button data-p="note" class="alt">Trefoil</button><button id="clr" class="alt">Clear</button></div></div>
+<div class="hint" id="h">Draw with mouse or finger</div>
+<script src="app.js"></script></body></html>

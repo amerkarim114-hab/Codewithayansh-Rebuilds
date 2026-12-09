@@ -1,0 +1,8 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#12161c;font-family:system-ui;color:#fff;overflow:hidden}
+.brand{position:fixed;left:18px;top:12px;font-weight:800;letter-spacing:3px;font-size:15px;z-index:9}.credit{position:fixed;left:18px;bottom:10px;font-size:12px;color:#9aa;z-index:9}
+h1{position:fixed;top:10px;width:100%;text-align:center;margin:0;font-size:26px}h1 b{color:#a6e22e}
+#w{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(94vw,1000px);aspect-ratio:2/1;border:3px solid #fff;border-radius:6px;overflow:hidden;background:#5c94fc}canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+#hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;background:#000;color:#fff;padding:6px 16px;font:700 14px monospace}
+#ov{position:absolute;inset:0;background:#000b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}#ov h2{font-size:40px;margin:0;color:#e4521b;text-shadow:3px 3px #000;letter-spacing:4px}#ov p{margin:0;line-height:2}
+button{border:0;background:#e4521b;color:#fff;padding:10px 22px;font-weight:800;border-radius:6px;cursor:pointer}
+.tc{position:absolute;bottom:8px;display:none;gap:8px}.tc button{width:60px;height:50px;opacity:.7}@media(pointer:coarse){.tc{display:flex}}

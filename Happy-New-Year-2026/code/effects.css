@@ -1,0 +1,7 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a0a5c;font-family:"Comic Sans MS",system-ui,cursive}canvas{position:fixed;inset:0}
+.brand{position:fixed;left:18px;top:12px;z-index:9;font:800 15px system-ui;letter-spacing:3px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:9;font:12px system-ui;color:#aac}
+#num{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);font:700 min(22vw,200px) system-ui;color:#8fb4ff;letter-spacing:6px;display:flex;overflow:hidden;height:1.1em;line-height:1.1em;z-index:3;transition:filter .3s}
+.d{display:block;height:1.1em;overflow:hidden;width:.62em;text-align:center}.d span{display:block;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+#hny{position:fixed;left:50%;top:22%;transform:translate(-50%,0) scale(.3);font-size:min(9vw,84px);color:#ff9ad8;opacity:0;transition:all 1s;text-shadow:0 0 18px #ff5ac4;z-index:3;white-space:nowrap}.on #hny{opacity:1;transform:translate(-50%,0)}
+#bl{position:fixed;left:50%;top:6%;width:44px;height:52px;margin-left:-22px;border-radius:50%;background:#ffe14d;z-index:3;transition:.2s;box-shadow:0 0 20px #ffe14d}#bl:after{content:"";position:absolute;left:21px;top:52px;width:2px;height:90px;background:#ffe14d}.pop #bl{transform:scale(2.4);opacity:0}
+#re{position:fixed;right:16px;top:12px;z-index:9;border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}

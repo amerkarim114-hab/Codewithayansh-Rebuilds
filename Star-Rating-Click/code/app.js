@@ -1,0 +1,1 @@
+const S=[...r.children];S.forEach((s,i)=>s.onclick=()=>{S.forEach((x,j)=>x.classList.toggle('on',j<=i));t.textContent=['Poor','Fair','Good','Great','Excellent'][i]})

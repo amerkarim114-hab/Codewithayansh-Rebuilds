@@ -1,0 +1,4 @@
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=0;const R=(a,b)=>a+Math.random()*(b-a),PI=Math.PI;
+function heart(x,y,s){g.beginPath();g.moveTo(x,y+s*.3);g.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);g.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);g.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);g.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);g.closePath()}
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}(function f(){fn();T++;requestAnimationFrame(f)})()}
+loop(()=>{const n=12,s=Math.max(W,H)/n;for(let i=0;i<n*2;i++)for(let j=0;j<n;j++){g.fillStyle=`hsl(${300+((i*7+j*13+Math.floor(T/12))%5)*14},80%,${35+((i+j+Math.floor(T/12))%2)*20}%)`;g.fillRect(i*s,j*s,s,s)}g.fillStyle='#fff';const b=Math.abs(Math.sin(T*.07))*H*.3;heart(W/2,H*.55-b,80+b*.2);g.fill()})

@@ -1,0 +1,14 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+let D=load('d',[['Unit of force','Newton (N)'],['pH of a neutral solution','7 at 25 C'],['Powerhouse of the cell','Mitochondria'],['Derivative of sin x','cos x'],['Speed of light','3 x 10^8 m/s'],['Chemical symbol of sodium','Na']].map((x,i)=>({f:x[0],b:x[1],box:1,due:0,id:i})));let cur=null,shown=false;const GAP=[0,1,2,4,8,16];let tick=load('tick',0);
+function pick(){const due=D.filter(x=>x.due<=tick);if(!due.length){cur=null;return}due.sort((a,b)=>a.box-b.box);cur=due[0]}
+function draw(){pick();$('#boxes').innerHTML=[1,2,3,4,5].map(n=>'Box '+n+' (review every '+GAP[n]+' rounds): <b>'+D.filter(x=>x.box==n).length+'</b>').join('<br>');$('#due').textContent=D.length+' cards, '+D.filter(x=>x.due<=tick).length+' due now';const c=$('#card');
+if(!D.length){c.textContent='Add your first card';$('#ctl').innerHTML='';return}if(!cur){c.innerHTML='All caught up!<br><small class=muted>Start the next round to bring more cards back</small>';$('#ctl').innerHTML='<button id=nr>Next round</button>';$('#nr').onclick=()=>{tick++;save('tick',tick);draw()};return}
+c.textContent=shown?cur.b:cur.f;c.style.color=shown?'#047857':'#1e1b4b';$('#ctl').innerHTML=shown?'<button class=red id=no>I missed it</button><button id=yes style="background:#059669">I knew it</button>':'<button id=show>Show answer</button>';
+if(shown){$('#yes').onclick=()=>{cur.box=Math.min(5,cur.box+1);cur.due=tick+GAP[cur.box];fin()};$('#no').onclick=()=>{cur.box=1;cur.due=tick+1;fin()}}else $('#show').onclick=()=>{shown=true;draw()}}
+function fin(){shown=false;save('d',D);draw()}$('#card').onclick=()=>{if(cur){shown=!shown;draw()}};
+$('#add').onclick=()=>{const f=$('#f').value.trim(),b=$('#b').value.trim();if(!f||!b)return;D.push({f,b,box:1,due:tick,id:Date.now()});$('#f').value=$('#b').value='';save('d',D);draw()};$('#reset').onclick=()=>{D.forEach(x=>{x.box=1;x.due=tick});save('d',D);draw()};draw();

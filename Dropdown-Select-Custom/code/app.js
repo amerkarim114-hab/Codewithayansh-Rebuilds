@@ -1,0 +1,1 @@
+bt.onclick=()=>dd.classList.toggle('o');document.querySelectorAll('li').forEach(l=>l.onclick=()=>{bt.textContent=l.textContent;dd.classList.remove('o')})

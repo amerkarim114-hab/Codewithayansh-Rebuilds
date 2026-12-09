@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>Math.max(1,Math.ceil($('#t').value.trim().split(/\s+/).length/220))+' min read')()}catch(e){$('#o').textContent='-'}}['t'].forEach(i=>$('#'+i).oninput=run);run();

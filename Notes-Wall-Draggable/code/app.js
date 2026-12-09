@@ -1,0 +1,1 @@
+document.querySelectorAll('.n').forEach(e=>{e.onpointerdown=ev=>{const ox=ev.clientX-e.offsetLeft,oy=ev.clientY-e.offsetTop;e.setPointerCapture(ev.pointerId);e.onpointermove=m=>{e.style.left=m.clientX-ox+'px';e.style.top=m.clientY-oy+'px'};e.onpointerup=()=>e.onpointermove=null}})

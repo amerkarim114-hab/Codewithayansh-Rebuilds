@@ -1,0 +1,1 @@
+const m=document.getElementById('main');function z(){m.classList.remove('z');void m.offsetWidth;m.classList.add('z')}document.getElementById('sc').onclick=z;document.getElementById('go').onclick=z;if(location.search.includes('z'))m.classList.add('z')

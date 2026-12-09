@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CHAOS — the double pendulum · Amer Karim</title>
+<meta name="description" content="A double pendulum integrated live, nine times over, from starting angles a thousandth of a radian apart. Watch the copies agree, then disagree completely. Real equations of motion, energy readout, 3D trails. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D double pendulum"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">CHAOS</b><span data-i18n="tagline">The double pendulum · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The equations</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Nine pendulums</h2>
+  <p class="sub" data-i18n="panelSub">The same pendulum released nine times, each start a thousandth of a radian apart. They move together at first, then fall apart completely. Every copy is integrated live from the real equations of motion.</p>
+  <label class="field"><span data-i18n="mass1">Top mass</span><output id="outM1">1.0</output>
+    <input id="rngM1" type="range" min="0.3" max="3" step="0.1" value="1" />
+  </label>
+  <label class="field"><span data-i18n="mass2">Bottom mass</span><output id="outM2">1.0</output>
+    <input id="rngM2" type="range" min="0.3" max="3" step="0.1" value="1" />
+  </label>
+  <label class="field"><span data-i18n="len1">Top rod</span><output id="outL1">1.00</output>
+    <input id="rngL1" type="range" min="0.4" max="1.6" step="0.05" value="1" />
+  </label>
+  <label class="field"><span data-i18n="len2">Bottom rod</span><output id="outL2">1.00</output>
+    <input id="rngL2" type="range" min="0.4" max="1.6" step="0.05" value="1" />
+  </label>
+  <label class="field"><span data-i18n="angle">Release angle</span><output id="outA">120°</output>
+    <input id="rngA" type="range" min="20" max="179" step="1" value="120" />
+  </label>
+  <label class="field"><span data-i18n="gravity">Gravity</span><output id="outG">9.81</output>
+    <input id="rngG" type="range" min="1" max="20" step="0.1" value="9.81" />
+  </label>
+  <label class="field"><span data-i18n="damp">Damping</span><output id="outD">0.00</output>
+    <input id="rngD" type="range" min="0" max="0.5" step="0.01" value="0" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnRelease" data-i18n="release">Release</button>
+    <button class="pill" id="btnPause" aria-pressed="false" data-i18n="pause">Pause</button>
+    <button class="pill" id="btnTrails" aria-pressed="true" data-i18n="trails">Trails</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stE">—</b><span data-i18n="statE">energy</span></div>
+    <div class="stat"><b id="stDrift">—</b><span data-i18n="statDrift">drift</span></div>
+    <div class="stat"><b id="stSpread">—</b><span data-i18n="statSpread">spread</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+  <div id="note"></div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Why nine copies, not one</h3>
+    <p data-i18n="aboutP1">A double pendulum has two angles and two angular speeds, and its motion is governed by a pair of coupled equations with no closed-form solution. The app integrates them with a fourth-order Runge–Kutta step, 480 steps per simulated second, so the motion you see is computed, not keyframed.</p>
+    <p data-i18n="aboutP2">Chaos is not randomness. The nine copies start a thousandth of a radian apart, which is smaller than any measurement error you could avoid in real life. For the first seconds they are indistinguishable; the gap then doubles every fraction of a second until the copies are doing completely different things. That exponential growth of a tiny difference is the definition of a chaotic system, and the spread reading at the bottom measures it.</p>
+    <p data-i18n="aboutP3">With damping at zero the total energy is constant, and the drift reading is how far the integrator has wandered from the energy it started with. Raise the damping and the pendulum bleeds energy into the air and settles, which is what a real one does.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

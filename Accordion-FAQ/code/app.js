@@ -1,0 +1,1 @@
+document.querySelectorAll(".q button").forEach(b=>b.onclick=()=>{const q=b.parentNode,o=q.classList.contains("open");document.querySelectorAll(".q").forEach(x=>x.classList.remove("open"));if(!o)q.classList.add("open")})

@@ -1,0 +1,1 @@
+const b=document.getElementById("b");document.onmousemove=e=>{const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy);if(d<200){b.style.transform="translate("+dx*.35+"px,"+dy*.35+"px)"}else b.style.transform=""};

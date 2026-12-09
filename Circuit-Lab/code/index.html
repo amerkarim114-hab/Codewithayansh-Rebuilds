@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CIRCUIT LAB — Ohm's law, series and parallel in 3D · Amer Karim</title>
+<meta name="description" content="A 3D electric circuit lab: series and parallel resistors with electrons flowing, Ohm's law, power and Kirchhoff checks, two solved problems, a step-by-step solver and a simulation. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D circuit"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>CIRCUIT LAB</b><span>Ohm, series, parallel · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2>The circuit</h2>
+  <p class="sub">A battery drives current through two resistors. Electrons drift from the negative terminal to the positive one (the arrows of conventional current point the other way). Change the voltage and the resistors and watch the current and the glow change.</p>
+  <div class="row"><button class="pill" id="bSeries" aria-pressed="true">Series</button><button class="pill" id="bPar" aria-pressed="false">Parallel</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field"><span>Battery voltage V (volts)</span><output id="oV">12</output><input id="rV" type="range" min="1" max="24" step="1" value="12" /></label>
+  <label class="field"><span>Resistor R1 (ohms)</span><output id="oR1">4</output><input id="rR1" type="range" min="1" max="20" step="1" value="4" /></label>
+  <label class="field"><span>Resistor R2 (ohms)</span><output id="oR2">8</output><input id="rR2" type="range" min="1" max="20" step="1" value="8" /></label>
+  <div class="stats">
+    <div class="stat"><b id="stRt">-</b><span>total R (ohm)</span></div>
+    <div class="stat"><b id="stI">-</b><span>battery current (A)</span></div>
+    <div class="stat"><b id="stP">-</b><span>power (W)</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Circuit mathematics lab">
+ <div class="box">
+  <h3>Circuit lab: Ohm's law, series, parallel, power and Kirchhoff</h3>
+  <p>Current is the flow of charge. Voltage pushes it, resistance holds it back. Ohm's law links the three. The page solves the circuit in two ways (the formulas, and a separate Kirchhoff node check) and shows that they agree.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your circuit, checked</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">V = I &times; R &nbsp; P = V &times; I = I&sup2;R &nbsp; series: R = R1 + R2 &nbsp; parallel: 1/R = 1/R1 + 1/R2</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a circuit drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<script type="module" src="app.module.js"></script>
+<!--code-block-js-5-->
+
+<a id="colablink" href="https://colab.research.google.com/drive/1CeckFEOre5mmj-F6hYSIX2jY_WFYF7rI" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

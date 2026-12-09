@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>INDUCTION LAB — Faraday, Lenz and motional emf in 3D · Amer Karim</title>
+<meta name="description" content="A 3D electromagnetic induction lab: a magnet moving through a coil and a rod on rails, Faraday's law and Lenz's law with live flux and emf traces, two solved problems, a step-by-step solver and a simulation. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<canvas id="stage" aria-label="3D induction"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>INDUCTION LAB</b><span>Faraday and Lenz · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">Magnet and coil</h2>
+  <p class="sub" id="hSub">A small magnet swings through a coil. The flux through the coil changes, so an emf appears: emf = -N dΦ/dt (Faraday). The blue trace is the flux, the amber trace is the emf. More turns or a faster magnet give a bigger emf.</p>
+  <div class="row"><button class="pill" id="bMag" aria-pressed="true">Magnet and coil</button><button class="pill" id="bRod" aria-pressed="false">Rod on rails</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <div id="gMag"><label class="field"><span>Turns N</span><output id="oN">100</output><input id="rN" type="range" min="10" max="200" step="10" value="100" /></label>
+  <label class="field"><span>Swing frequency f (hertz)</span><output id="oF">1</output><input id="rF" type="range" min="0.5" max="3" step="0.5" value="1" /></label></div>
+  <div id="gRod" style="display:none"><label class="field"><span>Rod speed v (m/s)</span><output id="oV">2</output><input id="rV" type="range" min="0.5" max="5" step="0.5" value="2" /></label>
+  <label class="field"><span>Magnetic field B (tesla)</span><output id="oB">0.5</output><input id="rB" type="range" min="0.1" max="1" step="0.1" value="0.5" /></label></div>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">peak emf (mV)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">emf now (mV)</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">peak flux (µWb)</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Flux and emf traces"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Induction mathematics lab">
+ <div class="box">
+  <h3>Electromagnetic induction: Faraday, Lenz and motional emf</h3>
+  <p>A changing magnetic flux through a circuit induces an emf. Faraday's law gives its size, Lenz's law gives its direction: the induced current opposes the change that makes it. The page computes the emf in two ways and checks that they agree, and checks that energy is conserved in the rod circuit.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your setup, checked</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">emf = &minus;N d&Phi;/dt &nbsp; &Phi; = B A &nbsp; emf = B l v &nbsp; I = emf / R<br>emf = &minus;L dI/dt &nbsp; Vs/Vp = Ns/Np</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<script type="module" src="app.module.js"></script>
+<!--code-block-js-5-->
+
+<a id="colablink" href="https://colab.research.google.com/drive/1C0bY4lgQ0uJzcJgVeJp8FQ0NMsHsdf3g" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

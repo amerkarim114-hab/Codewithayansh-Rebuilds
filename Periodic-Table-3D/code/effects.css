@@ -1,0 +1,7 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0a0f14;font-family:system-ui}
+.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}.hint{position:fixed;top:14px;width:100%;text-align:center;font-size:13px;color:#99a;z-index:5}
+body{background:#0a0f14;overflow:hidden}#v{position:fixed;inset:0;perspective:1800px;overflow:hidden}#w{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.el{position:absolute;width:84px;height:104px;margin:-52px 0 0 -42px;border:1px solid rgba(120,255,190,.35);background:rgba(20,70,50,.55);color:#bfffdc;text-align:center;font-family:monospace;box-shadow:0 0 10px rgba(80,255,170,.25);transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.el b{display:block;font-size:30px;margin-top:20px}.el i{position:absolute;left:5px;top:3px;font-size:11px;font-style:normal;color:#9fd}.el small{display:block;font-size:9.5px;margin-top:4px}
+#bar{position:fixed;top:44px;width:100%;display:flex;gap:8px;justify-content:center;z-index:50}#bar button{background:#17303a;color:#cfe;border:1px solid #3a6;border-radius:4px;padding:6px 14px;font-size:14px;cursor:pointer}#bar button:hover{background:#2a6}
+h1{position:fixed;left:0;width:100%;bottom:34px;text-align:center;color:#fff;font:italic 600 26px system-ui;margin:0;z-index:5}

@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);const Z=['Africa/Cairo','Europe/London','America/New_York','Asia/Tokyo','Australia/Sydney'];setInterval(f=>{$('#o').innerHTML=Z.map(z=>'<div class=row style=justify-content:space-between><b>'+z.split('/')[1].replace('_',' ')+'</b><span>'+new Date().toLocaleTimeString('en-GB',{timeZone:z})+'</span></div>').join('')},500);

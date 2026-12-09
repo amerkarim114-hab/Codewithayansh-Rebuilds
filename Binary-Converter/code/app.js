@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const n=+$('#v').value|0;return 'bin '+n.toString(2)+'<br>oct '+n.toString(8)+'<br>hex '+n.toString(16).toUpperCase()})()}catch(e){$('#o').textContent='-'}}['v'].forEach(i=>$('#'+i).oninput=run);run();

@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const d=new Date($('#d').value),n=new Date();let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),dd=n.getDate()-d.getDate();if(dd<0){m--;dd+=30}if(m<0){y--;m+=12}return y+'y '+m+'m '+dd+'d'})()}catch(e){$('#o').textContent='-'}}['d'].forEach(i=>$('#'+i).oninput=run);run();

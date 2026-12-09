@@ -1,0 +1,1 @@
+const m=document.getElementById("m");document.getElementById("t").onclick=()=>m.classList.toggle("o");if(location.search.includes("demo"))setTimeout(()=>m.classList.add("o"),100)

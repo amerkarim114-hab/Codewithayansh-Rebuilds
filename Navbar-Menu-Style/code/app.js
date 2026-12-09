@@ -1,0 +1,1 @@
+const a=[...document.querySelectorAll('#mn a')];function sel(i){a.forEach((x,k)=>x.classList.toggle('on',k==i))}a.forEach((x,i)=>x.onclick=()=>sel(i));let k=0;setInterval(()=>{k=(k+1)%5;sel(k)},1800);

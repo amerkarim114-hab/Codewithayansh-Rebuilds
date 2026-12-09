@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CLOCK — a 3D escapement you can wind · Amer Karim</title>
+<meta name="description" content="A working clock movement in 3D: a five-wheel gear train, a Graham deadbeat escapement and a pendulum, built to real tooth ratios so the minute hand turns once an hour. Wind it, watch it tick. Three.js and WebGL by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header>
+  <div class="mark">AK</div>
+  <div class="titles">
+    <h1>CLOCK</h1>
+    <p>A 3D escapement you can wind · Amer Karim</p>
+  </div>
+</header>
+
+<div class="topright">
+  <button class="chip" id="btnAbout">The movement</button>
+</div>
+
+<div id="hud">
+  <h2>THE MOVEMENT</h2>
+  <p>Five wheels, real tooth counts, one pendulum. The barrel drives the centre wheel, which drives the third, the fourth and the escape wheel; the anchor lets exactly one tooth go per beat. The ratio works out to one turn of the minute hand an hour.</p>
+  <div class="row">
+    <button class="pill" id="btnWind">Wind</button>
+    <button class="pill" id="btnRun" aria-pressed="true">Running</button>
+    <button class="pill" id="btnSlow" aria-pressed="false">Slow motion</button>
+    <button class="pill" id="btnSpin" aria-pressed="true">Turn slowly</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stTime">--:--:--</b><span>TIME ON THE DIAL</span></div>
+    <div class="stat"><b id="stBeats">0</b><span>BEATS</span></div>
+    <div class="stat"><b id="stAmp">0&deg;</b><span>PENDULUM</span></div>
+    <div class="stat"><b id="stFps">0</b><span>FPS</span></div>
+    <div class="bar"><i id="stPower"></i></div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap">
+  <div class="sheet">
+    <h3>How the movement works</h3>
+    <p>A clock is a machine for counting swings. The pendulum swings once every two seconds, so it passes the middle twice a second: that is the beat. Each beat, the anchor rocks and lets one tooth of the escape wheel slip past, and the whole train moves forward by that one tooth. Everything else is gearing.</p>
+    <h4>THE TRAIN</h4>
+    <table>
+      <tr><td>Barrel wheel</td><td id="tbBarrel">80 teeth</td></tr>
+      <tr><td>Centre wheel / pinion</td><td id="tbCenter">64 / 8</td></tr>
+      <tr><td>Third wheel / pinion</td><td id="tbThird">60 / 8</td></tr>
+      <tr><td>Fourth wheel / pinion</td><td id="tbFourth">50 / 10</td></tr>
+      <tr><td>Escape wheel / pinion</td><td id="tbEscape">15 / 10</td></tr>
+      <tr><td>Beats per minute</td><td id="tbBeats">60</td></tr>
+      <tr><td>Escape wheel turns</td><td id="tbEscRev">4 per minute</td></tr>
+      <tr><td>Centre wheel turns</td><td id="tbCenRev">1 per hour</td></tr>
+    </table>
+    <p>The escape wheel has 15 teeth and turns four times a minute, which is 60 teeth a minute, which is 60 beats a minute, which is one beat a second. Working back through 8, 6 and 5 to one, the centre arbor turns once in sixty minutes. That is the minute hand.</p>
+    <h4>THE ESCAPEMENT</h4>
+    <p>A Graham deadbeat: two pallet faces on the anchor, each catching a tooth, holding the train still between beats. Unlike a recoil escapement the wheel never runs backwards, so the hands never shudder. The pendulum gets its push from the same tooth it releases, which is why it keeps going.</p>
+    <h4>WINDING</h4>
+    <p>Wind adds power to the barrel. Power falls a little with every beat and the pendulum's swing shrinks with it; at zero the movement stops, exactly as a real clock does when it runs down. Press Wind again to bring it back.</p>
+    <button class="pill close" id="btnClose">Close</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

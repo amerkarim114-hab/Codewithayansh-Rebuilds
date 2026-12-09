@@ -1,0 +1,1 @@
+const W=['Build things.','Break things.','Learn fast.'];let w=0,i=0,d=0;setInterval(()=>{const s=W[w];if(!d){h.textContent=s.slice(0,++i);if(i==s.length)d=1}else{h.textContent=s.slice(0,--i);if(!i){d=0;w=(w+1)%W.length}}},90)

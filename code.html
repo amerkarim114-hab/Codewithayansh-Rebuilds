@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كود كل مشروع — HTML و JavaScript و C++ · Eng Amer Karim</title>
+<meta name="description" content="كود كل مشروع من مشاريع Eng Amer Karim كامل بأربع لغات: صفحة HTML، ملف CSS للمؤثرات، ملف JavaScript، ونسخة ++C تشتغل في الطرفية. 500 مشروع.">
+<style>
+:root{--bg:#070b10;--panel:#0d141d;--line:rgba(255,255,255,.10);--ink:#eef6ff;--muted:#93a4b8;--a1:#22d3ee;--a2:#fbbf24;--a3:#f472b6;--font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"Cascadia Code",Consolas,"Courier New",monospace}
+html[data-theme="light"]{--bg:#eef3f8;--panel:#fff;--line:rgba(10,25,40,.12);--ink:#0b1a26;--muted:#54677a}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(34,211,238,.14),transparent 60%),radial-gradient(900px 500px at 10% 10%,rgba(244,114,182,.10),transparent 55%),var(--bg);color:var(--ink);font-family:var(--font);min-height:100vh}
+a{color:var(--a1)}
+header{padding:34px 20px 10px;text-align:center}
+h1{margin:0 0 8px;font-size:clamp(22px,4vw,36px);letter-spacing:.2px}
+h1 span{background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 auto;max-width:760px;line-height:1.8;font-size:15px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:18px auto 6px;max-width:1000px;padding:0 16px}
+input[type=search]{flex:1 1 320px;min-width:220px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px;font-family:var(--font)}
+input[type=search]:focus{outline:none;border-color:var(--a1);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:8px 16px 0;max-width:1000px;margin:0 auto}
+.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;cursor:pointer;transition:.18s}
+.chip:hover{color:var(--ink);border-color:var(--a1)}
+.chip.on{background:linear-gradient(90deg,rgba(34,211,238,.22),rgba(251,191,36,.18));color:var(--ink);border-color:rgba(34,211,238,.55)}
+.count{color:var(--muted);font-size:13px;padding:14px 0 0;text-align:center}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 15px;transition:.2s}
+.card:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.4);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card h3{margin:0 0 4px;font-size:16px;word-break:break-word}
+.card p{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.6;min-height:34px}
+.files{display:flex;gap:6px;flex-wrap:wrap}
+.f{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer}
+.f:hover{color:#04121a;background:linear-gradient(90deg,var(--a1),var(--a2));border-color:transparent}
+.f.cpp:hover{background:linear-gradient(90deg,#a78bfa,var(--a3))}
+.open{margin-inline-start:auto;font-size:12px;text-decoration:none;color:var(--a1);align-self:center}
+#viewer{position:fixed;inset:0;background:rgba(3,7,12,.82);backdrop-filter:blur(6px);display:none;z-index:50;padding:20px}
+#viewer.on{display:block}
+.sheet{max-width:1080px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.sheet header{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);text-align:start}
+.sheet header h2{margin:0;font-size:15px;font-family:var(--mono);word-break:break-all;flex:1}
+.btn{font-size:12.5px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--a1);color:var(--a1)}
+pre{margin:0;padding:16px;overflow:auto;flex:1;font-family:var(--mono);font-size:12.5px;line-height:1.55;direction:ltr;text-align:left;background:#050a0f;color:#cfe3f5;white-space:pre}
+html[data-theme="light"] pre{background:#0b1a26;color:#dbeafe}
+.tabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font-family:var(--mono);font-size:12px;padding:6px 11px;border-radius:9px;border:1px solid var(--line);cursor:pointer;color:var(--muted)}
+.tab.on{color:#04121a;background:linear-gradient(90deg,var(--a1),var(--a2));border-color:transparent}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>كود كل مشروع <span>HTML · JavaScript · C++</span></h1>
+  <p class="sub">كل مشروع من مشاريعي هنا بكوده الكامل: صفحة <b>HTML</b>، ملف <b>CSS</b> فيه المؤثرات، ملف <b>JavaScript</b> فيه المنطق، ونسخة <b>++C</b> بتشتغل في الطرفية بنفس المعادلات. اضغط على اسم الملف تشوفه وتنزّله.</p>
+</header>
+<div class="bar"><input id="q" type="search" placeholder="دوّر باسم المشروع… (مثال: heart، clock، calculator)" autocomplete="off"></div>
+<div class="chips" id="chips"></div>
+<p class="count" id="count"></p>
+<main id="grid"></main>
+<footer>Eng Amer Karim — <a href="./">الموقع</a> · <a href="https://github.com/amerkarim114-hab/Codewithayansh-Rebuilds" target="_blank" rel="noopener">GitHub</a></footer>
+<div id="viewer"><div class="sheet">
+  <header><h2 id="vname">—</h2><button class="btn" id="copy">نسخ</button><button class="btn" id="dl">تنزيل</button><button class="btn" id="close">إغلاق ✕</button></header>
+  <div class="tabs" id="tabs"></div>
+  <pre id="src">…</pre>
+</div></div>
+<script>
+const FAM={curve:'منحنيات رياضية',particles:'جزيئات ومؤثرات',loader:'حركة تحميل',calc:'حسابات ومعادلات',physics:'محاكاة فيزيائية',sim:'خوارزميات',data:'رسوم بيانية',text:'أدوات نصوص',clock:'ساعة ووقت',ui:'واجهات وعناصر',game:'ألعاب'};
+let DATA=[], cur=null, curFile=null;
+const grid=document.getElementById('grid'), chips=document.getElementById('chips'), q=document.getElementById('q'), countEl=document.getElementById('count');
+function card(m){
+  const d=document.createElement('article'); d.className='card';
+  const h=document.createElement('h3'); h.textContent=m.slug; d.appendChild(h);
+  const p=document.createElement('p'); p.textContent=(FAM[m.family]||'')+(m.desc?(' · '+m.desc):''); d.appendChild(p);
+  const f=document.createElement('div'); f.className='files';
+  m.files.forEach(file=>{
+    const b=document.createElement('button'); b.className='f'+(file.lang==='cpp'?' cpp':''); b.textContent=file.label+' · '+(file.size>1024?(file.size/1024).toFixed(1)+'KB':file.size+'B');
+    b.onclick=()=>show(m,file); f.appendChild(b);
+  });
+  const a=document.createElement('a'); a.className='open'; a.href=m.slug+'/code/index.html'; a.target='_blank'; a.rel='noopener'; a.textContent='افتح المشروع ↗'; f.appendChild(a);
+  d.appendChild(f); return d;
+}
+function render(){
+  const term=(q.value||'').trim().toLowerCase();
+  const fam=document.querySelector('.chip.on')?.dataset.fam||'all';
+  const list=DATA.filter(m=>(fam==='all'||m.family===fam)&&(!term||m.slug.toLowerCase().includes(term)||(m.title||'').toLowerCase().includes(term)));
+  grid.innerHTML=''; const frag=document.createDocumentFragment();
+  list.slice(0,300).forEach(m=>frag.appendChild(card(m))); grid.appendChild(frag);
+  countEl.textContent=list.length+' مشروع'+(list.length>300?' (بيظهر أول 300، استخدم البحث)':'');
+}
+function chipsInit(){
+  const fams=[['all','الكل'],...Object.entries(FAM)];
+  fams.forEach(([k,v])=>{const c=document.createElement('button');c.className='chip'+(k==='all'?' on':'');c.dataset.fam=k;c.textContent=v;
+    c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');render();};chips.appendChild(c);});
+}
+async function show(m,file){
+  cur=m; curFile=file;
+  document.getElementById('vname').textContent=m.slug+' / '+file.name;
+  const tabs=document.getElementById('tabs'); tabs.innerHTML='';
+  m.files.forEach(f=>{const t=document.createElement('button');t.className='tab'+(f===file?' on':'');t.textContent=f.label;
+    t.onclick=()=>show(m,f);tabs.appendChild(t);});
+  document.getElementById('viewer').classList.add('on');
+  const pre=document.getElementById('src'); pre.textContent='…';
+  try{const r=await fetch(file.path,{cache:'no-store'}); pre.textContent=await r.text();}catch(e){pre.textContent='مش قادر أحمّل الملف: '+e;}
+}
+document.getElementById('close').onclick=()=>document.getElementById('viewer').classList.remove('on');
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById('src').textContent);document.getElementById('copy').textContent='اتنسخ ✓';setTimeout(()=>document.getElementById('copy').textContent='نسخ',1500);}catch(e){}};
+document.getElementById('dl').onclick=()=>{const b=new Blob([document.getElementById('src').textContent],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=cur.slug+'__'+curFile.name;a.click();URL.revokeObjectURL(a.href);};
+q.oninput=render;
+fetch('code-library.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d;chipsInit();render();}).catch(e=>{countEl.textContent='مش قادر أحمّل قائمة المشاريع: '+e;});
+</script>
+</body>
+</html>

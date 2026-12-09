@@ -1,0 +1,12 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+let n=4,P,sel=-1,moves=0,timer=0;const cv=$('#cv');function reset(){clearTimeout(timer);n=+$('#n').value;$('#nv').textContent=n;P=[Array.from({length:n},(_,i)=>n-i),[],[]];sel=-1;moves=0;draw()}
+function draw(){const g=fit(cv,cv.parentElement.clientWidth-32,340),W=cv.W,H=cv.H;g.fillStyle='#fff';g.fillRect(0,0,W,H);const dh=Math.min(24,(H-60)/n);for(let p=0;p<3;p++){const x=W*(p+.5)/3;g.fillStyle='#94a3b8';g.fillRect(x-4,40,8,H-60);g.fillRect(x-W/7,H-22,W/3.5,8);P[p].forEach((d,i)=>{const w=24+d*(W/3.4-30)/n;g.fillStyle=`hsl(${d*360/n*.8+220},70%,${p==sel&&i==P[p].length-1?'70%':'55%'})`;const y=H-22-(i+1)*dh-(p==sel&&i==P[p].length-1?18:0);g.beginPath();g.roundRect(x-w/2,y,w,dh-2,6);g.fill()})}
+const min=2**n-1;$('#st').innerHTML='Moves: <b>'+moves+'</b> (minimum '+min+')'+(P[2].length==n?' <span class=ok><b>Solved'+(moves==min?' perfectly!':'!')+'</b></span>':'')}
+function move(a,b){if(!P[a].length)return false;const d=P[a][P[a].length-1];if(P[b].length&&P[b][P[b].length-1]<d)return false;P[a].pop();P[b].push(d);moves++;return true}
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),p=Math.floor((e.clientX-r.left)/r.width*3);if(sel<0){if(P[p].length)sel=p}else{if(p!=sel)move(sel,p);sel=-1}draw()};
+$('#sv').onclick=()=>{reset();const L=[];(function h(k,a,b,c){if(!k)return;h(k-1,a,c,b);L.push([a,b]);h(k-1,c,b,a)})(n,0,2,1);let i=0;const t=()=>{if(i<L.length){move(...L[i++]);draw();timer=setTimeout(t,Math.max(40,3000/L.length))}};t()};$('#n').oninput=reset;$('#rs').onclick=reset;addEventListener('resize',draw);reset();

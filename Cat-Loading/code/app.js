@@ -1,0 +1,3 @@
+const D=document.getElementById('dots');for(let i=0;i<30;i++)D.appendChild(document.createElement('i'));const dots=D.children,cat=document.getElementById('cat'),pct=document.getElementById('pct'),box=document.getElementById('t');let p=0,hold=0;
+function f(){if(hold>0){hold--;if(!hold){p=0}}else{p+=.0035+Math.sin(p*9)*.0015;if(p>=1){p=1;hold=60}}const w=box.clientWidth-110;cat.style.left=(p*w)+'px';pct.textContent=Math.round(p*100)+'%';for(let i=0;i<30;i++)dots[i].classList.toggle('on',i/30<p);requestAnimationFrame(f)}
+document.getElementById('re').onclick=()=>{p=0;hold=0};const w0=+new URLSearchParams(location.search).get('p');if(w0)p=w0/100;f();

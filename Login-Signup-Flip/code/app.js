@@ -1,0 +1,1 @@
+const b=document.getElementById('box');document.getElementById('g2').onclick=()=>b.classList.add('s');document.getElementById('g1').onclick=()=>b.classList.remove('s');let s=0;setInterval(()=>{b.classList.toggle('s')},3500);

@@ -1,0 +1,1 @@
+function m(){const h=Math.random()*360;pl.innerHTML=[0,1,2,3,4].map(i=>{const c=`hsl(${(h+i*30)%360},${60+i*5}%,${35+i*9}%)`;return `<div style=background:${c}>${c}</div>`}).join('')}addEventListener('keydown',m);pl.onclick=m;m()

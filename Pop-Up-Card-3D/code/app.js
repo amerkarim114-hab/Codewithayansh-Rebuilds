@@ -1,0 +1,1 @@
+const c=document.getElementById('cd');c.onclick=()=>c.classList.toggle('o');if(location.search.includes('demo'))c.classList.add('o');

@@ -1,0 +1,3 @@
+for(let i=0;i<6;i++){const b=document.createElement('div');b.className='bl';b.style.cssText=`left:${8+i*16}%;animation-delay:${-i*1.1}s;animation-duration:${5+i%3}s;background:${['#ee6f86','#f6a4b3','#ffc857'][i%3]}`;document.body.appendChild(b)}
+const gift=document.getElementById('gift'),bx=document.getElementById('bx');btn.onclick=()=>{gift.classList.add('on');bx.classList.remove('open');setTimeout(()=>bx.classList.add('open'),400)};document.getElementById('x').onclick=()=>gift.classList.remove('on');
+if(location.search.includes('open'))btn.click()

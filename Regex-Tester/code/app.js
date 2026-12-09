@@ -1,0 +1,10 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function run(){const src=$('#re').value,fl=$('#fl').value,tx=$('#tx').value;let r;try{r=new RegExp(src,fl.includes('g')?fl:fl+'g')}catch(e){$('#msg').innerHTML='<span class=bad>'+esc(e.message)+'</span>';$('#hl').textContent=tx;$('#T').innerHTML='';$('#rs').textContent='';return}
+let out='',last=0,n=0,rows='';for(const m of tx.matchAll(r)){if(m[0]===''){if(n++>500)break;continue}out+=esc(tx.slice(last,m.index))+'<mark style="background:#fde68a;border-radius:3px">'+esc(m[0])+'</mark>';last=m.index+m[0].length;n++;rows+='<tr><td>'+n+'</td><td class=mono>'+esc(m[0])+'</td><td>'+m.index+'</td><td class=mono>'+m.slice(1).map(esc).join(' | ')+'</td></tr>'}
+out+=esc(tx.slice(last));$('#hl').innerHTML=out;$('#T').innerHTML='<tr><th>#</th><th>Match</th><th>At</th><th>Groups</th></tr>'+rows;$('#msg').textContent=n+' match'+(n==1?'':'es');try{$('#rs').textContent=tx.replace(r,$('#rp').value)}catch(e){}}
+['re','fl','tx','rp'].forEach(i=>$('#'+i).oninput=run);run();

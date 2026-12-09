@@ -1,0 +1,1 @@
+const cd=document.getElementById('card');function go(){cd.classList.remove('on');setTimeout(()=>cd.classList.add('on'),400)}go();setInterval(go,5000);

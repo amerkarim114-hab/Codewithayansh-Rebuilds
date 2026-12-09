@@ -1,0 +1,1 @@
+r.oninput=()=>b.style.width=r.value+'%'

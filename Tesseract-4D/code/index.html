@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TESSERACT — n-cubes, 4D counts and solver · Amer Karim</title>
+<meta name="description" content="A 4D polytope viewer: tesseract, 5-cell and 16-cell rotated in four dimensions and projected into 3D, with live control of each rotation plane. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="4D polytope projection"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">TESSERACT</b><span data-i18n="tagline">Four dimensions · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: hypercube lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The geometry</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Hypercube lab">
+ <div class="box">
+  <h3>Hypercube lab: counting the parts of a shape in n dimensions</h3>
+  <p>An n-cube is the square (n = 2), the cube (n = 3) and the tesseract (n = 4) carried on to more dimensions. Its corners are all the points whose coordinates are 0 or 1. Two corners are joined by an edge when they differ in exactly one coordinate. From that one rule you can count every part, and the program does count them on the drawing.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Count the parts</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">corners = 2<sup>n</sup> &nbsp; edges = n &middot; 2<sup>n&minus;1</sup> &nbsp; squares = C(n,2) &middot; 2<sup>n&minus;2</sup> &nbsp; cubes = C(n,3) &middot; 2<sup>n&minus;3</sup></div>
+    <p>A part with k free directions is fixed by choosing which k of the n coordinates may change, C(n,k) ways, and then fixing the other n &minus; k coordinates to 0 or 1, which is 2<sup>n&minus;k</sup> ways. So the number of k-dimensional parts is C(n,k) &middot; 2<sup>n&minus;k</sup>. The tesseract (n = 4) has 16 corners, 32 edges, 24 square faces and 8 cubic cells. The picture is a flat shadow of the n-cube turning in n dimensions.</p>
+    <label class="field"><span>Dimension n</span><output id="o1n"></output><input id="s1n" type="range" min="1" max="6" step="1" value="4"></label>
+    <div class="row"><button class="pill" data-kk="2">Square (2)</button><button class="pill" data-kk="3">Cube (3)</button><button class="pill" data-kk="4">Tesseract (4)</button><button class="pill" data-kk="5">5-cube (5)</button></div>
+  </div><div>
+    <canvas role="img" aria-label="عرض تفاعلي ثلاثي الأبعاد" id="c1" width="520" height="420"></canvas>
+    <div class="out"><div>Corners (counted)<b id="o1v"></b></div><div>Edges (counted in the drawing)<b id="o1e"></b></div><div>Square faces (counted)<b id="o1f"></b></div><div>Cubic cells (counted)<b id="o1c"></b></div></div>
+    <p id="o1note"></p>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Polytope</h2>
+  <p class="sub" data-i18n="panelSub">Each shape is turning in four dimensions. What you see is its shadow in three, and the shadow changes shape as the fourth direction comes round.</p>
+  <div class="polys" id="polys" role="group" aria-label="Polytopes">
+    <button class="poly" data-poly="tesseract" aria-pressed="true">8-cell</button>
+    <button class="poly" data-poly="pentachoron" aria-pressed="false">5-cell</button>
+    <button class="poly" data-poly="cell16" aria-pressed="false">16-cell</button>
+  </div>
+  <label class="field"><span data-i18n="rxy">Rotation XY</span><output id="outXY">0.00</output>
+    <input id="rngXY" type="range" min="-1" max="1" step="0.05" value="0.35" />
+  </label>
+  <label class="field"><span data-i18n="rxw">Rotation XW</span><output id="outXW">0.00</output>
+    <input id="rngXW" type="range" min="-1" max="1" step="0.05" value="0.55" />
+  </label>
+  <label class="field"><span data-i18n="ryw">Rotation YW</span><output id="outYW">0.00</output>
+    <input id="rngYW" type="range" min="-1" max="1" step="0.05" value="0.25" />
+  </label>
+  <label class="field"><span data-i18n="rzw">Rotation ZW</span><output id="outZW">0.00</output>
+    <input id="rngZW" type="range" min="-1" max="1" step="0.05" value="0" />
+  </label>
+  <label class="field"><span data-i18n="dist">4D eye distance</span><output id="outDist">3.2</output>
+    <input id="rngDist" type="range" min="2" max="8" step="0.1" value="3.2" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnDots" aria-pressed="true" data-i18n="vertices">Vertices</button>
+    <button class="pill" id="btnReset" data-i18n="reset">Reset view</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stV">16</b><span data-i18n="statV">vertices</span></div>
+    <div class="stat"><b id="stE">32</b><span data-i18n="statE">edges</span></div>
+    <div class="stat"><b id="stC">8</b><span data-i18n="statC">cells</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Turning something you cannot see</h3>
+    <p data-i18n="aboutP1">A rotation in four dimensions happens in a plane, not around an axis. In three dimensions a plane has one line left over, so we call it the axis of rotation; in four dimensions a plane leaves two directions untouched, so there is no single axis to point at. That is why the sliders here are named by pairs: XY, XW, YW, ZW.</p>
+    <p data-i18n="aboutP2">The projection is a perspective divide in the fourth coordinate: <code>scale = d / (d − w)</code>, applied to x, y and z. A vertex with w near the eye distance is magnified, one on the far side is shrunk, and the whole shape appears to turn inside out as it rotates through the fourth direction.</p>
+    <p data-i18n="aboutP3">The three shapes are the regular polytopes with the smallest coordinates: the 8-cell or tesseract (16 vertices, 32 edges, 8 cubic cells), the 5-cell (5 vertices, 10 edges, 5 tetrahedral cells) and the 16-cell (8 vertices, 24 edges, 16 tetrahedral cells). Every edge is drawn between two vertices that differ in exactly one coordinate for the tesseract, or between any two non-antipodal vertices for the 16-cell.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<a id="colablink" href="https://colab.research.google.com/drive/1n89htFpJdLe22e8CZZw83FQfmm3ofnFD" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

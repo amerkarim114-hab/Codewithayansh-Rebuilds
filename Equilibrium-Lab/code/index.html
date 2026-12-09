@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EQUILIBRIUM LAB — chemical equilibrium and kinetics in 3D · Amer Karim</title>
+<meta name="description" content="A 3D chemical equilibrium lab: molecules reacting to equilibrium, Kc and the reaction quotient, Le Chatelier shifts, dissociation, a step-by-step solver and a simulation. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<canvas id="stage" aria-label="3D reaction vessel"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>EQUILIBRIUM LAB</b><span>chemical equilibrium · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">H2 + I2 <=> 2HI</h2>
+  <p class="sub" id="hSub"></p>
+  <div class="row"><button class="pill" id="bEq" aria-pressed="true">Equilibrium</button><button class="pill" id="bDs" aria-pressed="false">Dissociation</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field" data-m="eq"><span>Kc</span><output id="oK">50</output><input id="rK" type="range" min="1" max="200" step="1" value="50" /></label>
+  <label class="field" data-m="eq"><span>Starting [H2] and [I2] (mol/L)</span><output id="oA">1</output><input id="rA" type="range" min="0.2" max="2" step="0.1" value="1" /></label>
+  <div class="row" data-m="eq"><button class="pill" id="bAH" aria-pressed="false">Add 0.5 mol/L H2</button><button class="pill" id="bAI" aria-pressed="false">Add 0.5 mol/L HI</button><button class="pill" id="bRs" aria-pressed="false">Restart</button></div>
+  <label class="field" data-m="ds"><span>Kc of N2O4 &lt;=&gt; 2NO2 (mol/L)</span><output id="oKd">0.006</output><input id="rKd" type="range" min="0.001" max="0.05" step="0.001" value="0.006" /></label>
+  <label class="field" data-m="ds"><span>Starting [N2O4] (mol/L)</span><output id="oC">0.1</output><input id="rC" type="range" min="0.01" max="1" step="0.01" value="0.1" /></label>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">Q</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">shift</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">time</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Concentration graph"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Chemical equilibrium mathematics lab">
+ <div class="box">
+  <h3>Equilibrium, dissociation and reaction rate, with numbers</h3>
+  <p>In a reversible reaction the forward and backward reactions go on at the same time. At equilibrium their rates are equal, so the concentrations stop changing (although both reactions continue). The equilibrium constant Kc compares products with reactants and depends only on temperature. The reaction quotient Q tells which way a mixture will move. The page computes each number two ways and checks that they agree. R = 8.314462618 J/(mol K) (exact SI value). In the animation the rate constants are illustrative and time is in arbitrary units; Kc, Q and the equilibrium amounts are exact. The Kc values in the sliders and examples are not measurements: use the Kc given in your question.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your jump, checked</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">2. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">K<sub>c</sub> = [HI]&sup2; / ([H<sub>2</sub>][I<sub>2</sub>]) &nbsp; x = a&radic;K<sub>c</sub> / (2 + &radic;K<sub>c</sub>)<br>K<sub>c</sub> = 4&alpha;&sup2;C / (1 &minus; &alpha;) &nbsp; K<sub>p</sub> = K<sub>c</sub>(RT)<sup>&Delta;n</sup></div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers. Energies in eV, wavelengths in nm unless the label says metres.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<script type="module" src="app.module.js"></script>
+<!--code-block-js-5-->
+
+<a id="colablink" href="https://colab.research.google.com/drive/15rtnWbae2NyRIw_WBPr9-QxTDiUwzmkC" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

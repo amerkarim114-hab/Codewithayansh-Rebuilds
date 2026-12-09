@@ -1,0 +1,10 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function run(){const b=+$('#be').value,gm=+$('#ga').value,v=+$('#vc').value/100,N=+$('#pp').value||1e5,D=+$('#dd').value||160;$('#bv').textContent=b;$('#gv').textContent=gm;$('#vv').textContent=Math.round(v*100);let I=Math.max(1,N*1e-4),R=N*v,S=N-I-R;const dt=.1;const pts=[];let peak=0,pd=0;for(let t=0;t<=D;t+=dt){if(Math.abs(t-Math.round(t))<1e-9)pts.push([S,I,R]);const nI=b*S*I/N*dt,nR=gm*I*dt;S-=nI;I+=nI-nR;R+=nR;if(I>peak){peak=I;pd=t}}const R0=b/gm,Reff=R0*(1-v),hit=1-1/R0;
+$('#out').innerHTML='R0 = <b>'+R0.toFixed(2)+'</b>, effective R = <b class='+(Reff>1?'bad':'ok')+'>'+Reff.toFixed(2)+'</b><br>Peak infected: <b>'+fmt(peak,0)+'</b> ('+(100*peak/N).toFixed(1)+'%) on day '+pd.toFixed(0)+'<br>Total ever infected: <b>'+fmt(N-S-N*v,0)+'</b><br>Herd immunity threshold: '+(R0>1?(hit*100).toFixed(0)+'%':'none needed (R0 below 1)');
+const g=fit($('#cv'),null,340),W=$('#cv').W,H=340;g.fillStyle='#fff';g.fillRect(0,0,W,H);[['#2563eb',0],['#dc2626',1],['#16a34a',2]].forEach(([c,k])=>{g.strokeStyle=c;g.lineWidth=2;g.beginPath();pts.forEach((p,i)=>g.lineTo(i/(pts.length-1)*(W-20)+10,H-10-p[k]/N*(H-20)));g.stroke()})}
+$$('input').forEach(e=>e.oninput=run);run();

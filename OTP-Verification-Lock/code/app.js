@@ -1,0 +1,6 @@
+const d=document.getElementById('disc'),ins=[...document.querySelectorAll('#bx input')],gc=document.getElementById('gr'),x=gc.getContext('2d');let ang=0,open=0;
+ins.forEach((i,k)=>i.oninput=()=>{if(i.value&&ins[k+1])ins[k+1].focus()});
+function draw(){x.clearRect(0,0,300,300);x.save();x.translate(150,150);x.rotate(ang);x.fillStyle='#d9a800';for(let k=0;k<24;k++){x.rotate(Math.PI/12);x.fillRect(-6,-148,12,16)}x.restore();x.fillStyle='#ffe033';x.beginPath();x.arc(150,150,70,0,7);x.fill();x.fillStyle='#111';for(let k=0;k<6;k++){const a=k/6*6.28+ang;x.beginPath();x.arc(150+Math.cos(a)*105,150+Math.sin(a)*105,10,0,7);x.fill()}if(open){x.fillStyle='#2ecc71';x.beginPath();x.arc(150,150,40,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=6;x.beginPath();x.moveTo(132,152);x.lineTo(146,166);x.lineTo(170,136);x.stroke()}ang+=.02;requestAnimationFrame(draw)}draw();
+function unlock(){if(open)return;open=1;d.classList.add('ok');setTimeout(()=>{open=0;d.classList.remove('ok');ins.forEach(i=>i.value='')},3200)}
+document.getElementById('bt').onclick=()=>{if(ins.map(i=>i.value).join('')=='123')unlock();else{d.style.transform='translateX(10px)';setTimeout(()=>d.style.transform='',150)}};
+setTimeout(()=>{ins.forEach((i,k)=>i.value=k+1);setTimeout(unlock,600)},1200);

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HELIX — DNA in 3D · Amer Karim</title>
+<meta name="description" content="A DNA double helix you can unwind: real B-DNA geometry (10.5 base pairs per turn, 3.4 A rise, 10 A radius), base pairs coloured by type, a replication fork you can open, and the sequence read out letter by letter. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D DNA double helix"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">HELIX</b><span data-i18n="tagline">DNA in 3D · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The geometry</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">The molecule</h2>
+  <p class="sub" data-i18n="panelSub">B-DNA at its real proportions: 10.5 base pairs per turn, 3.4 Å between pairs, a 10 Å radius. Drag to orbit, and pull the fork slider to unwind it.</p>
+  <div class="presets" id="presets" role="group" aria-label="Presets">
+    <button class="preset" data-preset="b" aria-pressed="true" data-i18n="pB">B-DNA</button>
+    <button class="preset" data-preset="a" aria-pressed="false" data-i18n="pA">A-DNA</button>
+    <button class="preset" data-preset="z" aria-pressed="false" data-i18n="pZ">Z-DNA</button>
+    <button class="preset" data-preset="long" aria-pressed="false" data-i18n="pLong">Long strand</button>
+  </div>
+  <label class="field"><span data-i18n="pairs">Base pairs</span><output id="outPairs">32</output>
+    <input id="rngPairs" type="range" min="8" max="120" step="2" value="32" />
+  </label>
+  <label class="field"><span data-i18n="twist">Pairs per turn</span><output id="outTwist">10.5</output>
+    <input id="rngTwist" type="range" min="6" max="14" step="0.1" value="10.5" />
+  </label>
+  <label class="field"><span data-i18n="rise">Rise per pair</span><output id="outRise">3.4</output>
+    <input id="rngRise" type="range" min="2" max="5" step="0.1" value="3.4" />
+  </label>
+  <label class="field"><span data-i18n="radius">Radius</span><output id="outRad">10.0</output>
+    <input id="rngRad" type="range" min="6" max="14" step="0.2" value="10" />
+  </label>
+  <label class="field"><span data-i18n="fork">Fork</span><output id="outFork">0</output>
+    <input id="rngFork" type="range" min="0" max="24" step="1" value="0" />
+  </label>
+  <label class="field"><span data-i18n="gc">GC content</span><output id="outGC">50%</output>
+    <input id="rngGC" type="range" min="0" max="100" step="5" value="50" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="spin">Rotate</button>
+    <button class="pill" id="btnBases" aria-pressed="true" data-i18n="bases">Base pairs</button>
+    <button class="pill" id="btnLabels" aria-pressed="false" data-i18n="labels">Letters</button>
+    <button class="pill" id="btnNew" data-i18n="reseed">New sequence</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stLen">—</b><span data-i18n="statLen">length</span></div>
+    <div class="stat"><b id="stTurns">—</b><span data-i18n="statTurns">turns</span></div>
+    <div class="stat"><b id="stRungs">—</b><span data-i18n="statRungs">rungs</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+  <div id="seq" aria-live="polite"></div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Why a DNA helix is a helix</h3>
+    <p data-i18n="aboutP1">The two backbones are not drawn as a spiral: each point is placed on a circle of radius <code>r</code>, turned by <code>2π / n</code> for every base pair up the axis, and lifted by <code>rise</code>. Two strands run antiparallel, offset by half a turn, so a rung joining pair <code>i</code> on one strand to pair <code>i</code> on the other always crosses the axis at the same place. That is what makes the groove pattern: a wide major groove and a narrow minor one.</p>
+    <p data-i18n="aboutP2">B-DNA, the form in your cells, has 10.5 pairs per turn, 3.4 Å of rise and a 10 Å radius, which puts one full turn at 35.7 Å. A-DNA is compressed and wider (11 pairs, 2.6 Å, 11.5 Å) and Z-DNA is left-handed, with 12 pairs per turn and a zigzag backbone. The presets set those real numbers.</p>
+    <p data-i18n="aboutP3">A rung is a pair of bases joined by hydrogen bonds: adenine only pairs with thymine (two bonds) and guanine only with cytosine (three). The fork slider opens the strands from one end the way a helicase does during replication, and the strand length, turn count and rung count are all computed from the same numbers that place the atoms.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

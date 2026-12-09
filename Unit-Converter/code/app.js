@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>+($('#v').value*$('#a').value/$('#b').value).toFixed(5))()}catch(e){$('#o').textContent='-'}}['v','a','b'].forEach(i=>$('#'+i).oninput=run);run();

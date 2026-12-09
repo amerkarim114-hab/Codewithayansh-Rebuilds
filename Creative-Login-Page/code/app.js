@@ -1,0 +1,1 @@
+cb.onclick=()=>document.body.classList.add('open');card.onsubmit=e=>{e.preventDefault();msg.textContent='Signed in (demo)'};if(location.search.includes('open'))document.body.classList.add('open');

@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const p=$('#a').value/$('#b').value*100;return p.toFixed(1)+'% <small>'+(p>=90?'A':p>=80?'B':p>=70?'C':p>=60?'D':'F')+'</small>'})()}catch(e){$('#o').textContent='-'}}['a','b'].forEach(i=>$('#'+i).oninput=run);run();

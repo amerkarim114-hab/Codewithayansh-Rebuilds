@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ELECTRONICS LAB — diode, transistor and logic gates in 3D · Amer Karim</title>
+<meta name="description" content="A 3D electronics lab: a PN junction diode with moving charge carriers, a transistor amplifier and switch, logic gates with truth tables, a step-by-step solver and a simulation. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<canvas id="stage" aria-label="3D semiconductor"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>ELECTRONICS LAB</b><span>modern electronics · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">PN junction diode</h2>
+  <p class="sub" id="hSub"></p>
+  <div class="row"><button class="pill" id="bDi" aria-pressed="true">Diode</button><button class="pill" id="bTr" aria-pressed="false">Transistor</button><button class="pill" id="bLg" aria-pressed="false">Gates</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field" data-m="di"><span>Voltage across the diode (V)</span><output id="oV">0.65</output><input id="rV" type="range" min="-0.4" max="0.8" step="0.01" value="0.65" /></label>
+  <label class="field" data-m="tr"><span>Base current Ib (microamps)</span><output id="oB">20</output><input id="rB" type="range" min="0" max="100" step="1" value="20" /></label>
+  <label class="field" data-m="tr"><span>Current gain beta</span><output id="oT">100</output><input id="rT" type="range" min="20" max="300" step="5" value="100" /></label>
+  <label class="field" data-m="lg"><span>Gate type (AND, OR, NAND, NOR, XOR)</span><output id="oG">AND</output><input id="rG" type="range" min="0" max="4" step="1" value="0" /></label>
+  <div class="row" data-m="lg"><button class="pill" id="bA" aria-pressed="false">Input A = 0</button><button class="pill" id="bB" aria-pressed="false">Input B = 0</button></div>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">current (mA)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">state</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">voltage</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Graph of the circuit"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Electronics mathematics lab">
+ <div class="box">
+  <h3>Diode, transistor and logic gates, with numbers</h3>
+  <p>A diode is a PN junction: it lets current pass one way and blocks it the other way, and its current rises very fast (exponentially) with forward voltage. A transistor uses a small base current to control a much larger collector current, so it can amplify or work as a switch. Logic gates combine switches into the rules of AND, OR and NOT. The page computes each number two ways and checks that they agree. Constants: e and k are exact SI values. Assumed model values, stated here so nothing is hidden: diode saturation current 10<sup>-14</sup> A, ideality factor 1, 300 K, silicon drop 0.7 V, transistor circuit with Vcc = 9 V and Rc = 1 kilo-ohm.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your jump, checked</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">2. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">I = I<sub>s</sub> (e<sup>V / (n V<sub>t</sub>)</sup> &minus; 1) &nbsp; V<sub>t</sub> = kT/e<br>I<sub>c</sub> = &beta; I<sub>b</sub> &nbsp; V<sub>ce</sub> = V<sub>cc</sub> &minus; I<sub>c</sub> R<sub>c</sub> &nbsp; V<sub>dc</sub> = 2V<sub>m</sub>/&pi;</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers. Energies in eV, wavelengths in nm unless the label says metres.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<script type="module" src="app.module.js"></script>
+<!--code-block-js-5-->
+
+<a id="colablink" href="https://colab.research.google.com/drive/104mqKIWi369CUMi2oUTFS7aqeSZa9s4t" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

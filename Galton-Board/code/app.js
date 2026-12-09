@@ -1,0 +1,16 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+let balls=[],bins=[],R=10,total=0;const cv=$('#cv');let W,H,g;
+function setup(){R=+$('#rows').value;$('#rv').textContent=R;$('#bv').textContent=$('#bias').value;bins=new Array(R+1).fill(0);balls=[];total=0;g=fit(cv,cv.parentElement.clientWidth-32,520);W=cv.W;H=cv.H}
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+function drop(n){for(let i=0;i<n;i++)balls.push({k:0,r:0,t:-i*.15,x:W/2,y:20,p:+$('#bias').value/100,f:0})}
+function frame(){const top=40,gy=(H-top-170)/R,gx=Math.min(W/(R+2),38);const sp=+$('#sp').value*.03;g.fillStyle='#0b1020';g.fillRect(0,0,W,H);g.fillStyle='#64748b';for(let r=0;r<R;r++)for(let k=0;k<=r;k++){g.beginPath();g.arc(W/2+(k-r/2)*gx,top+r*gy,3,0,7);g.fill()}
+const base=H-10;const bw=gx;const p=+$('#bias').value/100;const mx=Math.max(1,...bins);if(total){g.strokeStyle='#fbbf24';g.lineWidth=2;g.beginPath();for(let k=0;k<=R;k++){const e=C(R,k)*p**k*(1-p)**(R-k)*total;const x=W/2+(k-R/2)*bw,y=base-e/Math.max(mx,1)*150;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+bins.forEach((c,k)=>{const h=c/Math.max(mx,1)*150;g.fillStyle='#818cf8';g.fillRect(W/2+(k-R/2)*bw-bw/2+2,base-h,bw-4,h);g.fillStyle='#e2e8f0';g.font='11px system-ui';g.textAlign='center';if(c)g.fillText(c,W/2+(k-R/2)*bw,base-h-4)});
+balls.forEach(b=>{if(b.done)return;b.t+=sp;if(b.t<0)return;const st=Math.min(R,Math.floor(b.t));if(st>b.f){b.f=st;while(b.k+b.r<st){if(Math.random()<b.p)b.r++;else b.k++}}const f=b.t-Math.floor(b.t),r0=Math.min(b.k+b.r,R),prv=Math.max(0,r0-1);const tx=W/2+(b.r-(b.k+b.r)/2)*gx,ty=top+(b.k+b.r)*gy;if(b.t>=R){b.x=W/2+(b.r-R/2)*gx;b.y=Math.min(base-8,ty+(b.t-R)*80);if(b.y>=base-8-bins[b.r]*0){b.done=true;bins[b.r]++;total++}}else{b.x=tx+(0);b.y=ty}g.fillStyle='#f472b6';g.beginPath();g.arc(b.x,b.y-5,4,0,7);g.fill()});
+balls=balls.filter(b=>!b.done);let mean=0;bins.forEach((c,k)=>mean+=c*k);$('#info').innerHTML='Balls landed: <b>'+total+'</b><br>Mean bin: '+(total?fmt(mean/total,2):'-')+' (expected '+fmt(R*p,2)+')<br><span style="color:#d97706">Yellow line</span> = exact binomial';requestAnimationFrame(frame)}
+$('#go').onclick=()=>drop(100);$('#clr').onclick=setup;$('#rows').oninput=$('#bias').oninput=setup;setup();drop(60);frame();

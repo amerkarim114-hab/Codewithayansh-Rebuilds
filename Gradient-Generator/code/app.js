@@ -1,0 +1,1 @@
+function u(){const v=`linear-gradient(${d.value}deg,${a.value},${b.value})`;pv.style.background=v;cd.textContent='background: '+v+';'}[a,b,d].forEach(x=>x.oninput=u);u()

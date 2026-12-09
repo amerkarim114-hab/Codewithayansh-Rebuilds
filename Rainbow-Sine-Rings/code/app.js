@@ -1,0 +1,4 @@
+const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=0;const R=(a,b)=>a+Math.random()*(b-a),PI=Math.PI;
+function heart(x,y,s){g.beginPath();g.moveTo(x,y+s*.3);g.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);g.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);g.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);g.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);g.closePath()}
+function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}(function f(){fn();T++;requestAnimationFrame(f)})()}
+loop(()=>{g.fillStyle='#0b1220';g.fillRect(0,0,W,H);for(let r=0;r<18;r++){g.strokeStyle=`hsl(${r*20+T},85%,60%)`;g.lineWidth=4;g.beginPath();for(let a=0;a<=PI*2+.05;a+=.05){const R2=40+r*Math.min(W,H)*.025+Math.sin(a*(3+r%4)+T*.04+r)*10;const x=W/2+Math.cos(a)*R2,y=H/2+Math.sin(a)*R2;a?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}})

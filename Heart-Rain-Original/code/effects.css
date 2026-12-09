@@ -1,0 +1,6 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:system-ui,Segoe UI,Arial,sans-serif;overflow:hidden}
+.brand{position:fixed;left:18px;top:12px;z-index:9;font-weight:800;letter-spacing:3px;font-size:15px}
+.credit{position:fixed;left:18px;bottom:10px;z-index:9;font-size:12px;opacity:.75}
+button{border:0;border-radius:20px;padding:8px 14px;font-weight:700;cursor:pointer}body{background:radial-gradient(ellipse at 50% 120%,#5a0f3d,#14040f 70%);color:#ffd9ec}.brand{color:#fff}canvas{position:fixed;inset:0;touch-action:none}
+#in{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:9;display:flex;gap:8px}#in input{background:#2a0b20cc;border:1px solid #ff5fa2;color:#fff;border-radius:20px;padding:9px 16px;outline:0;width:230px}#in button{background:#ff3d8d;color:#fff}
+#big{position:fixed;left:0;right:0;top:34%;text-align:center;font:800 64px Georgia,serif;color:#fff;text-shadow:0 0 30px #ff2d86;z-index:5;pointer-events:none;letter-spacing:2px}

@@ -1,0 +1,4 @@
+let focus=true,left=1500,tot=1500,run=false,iv;const tm=document.getElementById('tm'),pr=document.getElementById('pr'),md=document.getElementById('md'),st=document.getElementById('st');function draw(){tm.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');pr.style.strokeDashoffset=565*(1-left/tot);pr.style.stroke=focus?'#ff6b6b':'#4ecdc4';md.textContent=focus?'FOCUS':'BREAK'}
+function tick(){if(left>0)left--;else sw();draw()}function sw(){focus=!focus;tot=left=focus?1500:300;draw()}
+st.onclick=()=>{run=!run;st.textContent=run?'Pause':'Start';clearInterval(iv);if(run)iv=setInterval(tick,1000)};document.getElementById('rs').onclick=()=>{left=tot;draw()};document.getElementById('sk').onclick=sw;draw();
+setTimeout(()=>{st.click();clearInterval(iv);iv=setInterval(()=>{for(let i=0;i<20;i++)tick()},1000)},800);

@@ -1,0 +1,1 @@
+let last='';function t(){const d=new Date(),s=[d.getHours(),d.getMinutes(),d.getSeconds()].map(x=>String(x).padStart(2,'0')).join('');if(s==last)return;fc.innerHTML=[...s].map((c,i)=>(i&&i%2==0?'<span class=sep>:</span>':'')+`<div class='dg ${last[i]!=c?'f':''}'>${c}</div>`).join('');last=s}setInterval(t,200);t()

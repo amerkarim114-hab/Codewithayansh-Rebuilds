@@ -1,0 +1,1 @@
+const A=[...n.querySelectorAll('a')];function m(a){pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';A.forEach(x=>x.classList.toggle('on',x==a))}A.forEach(a=>a.onclick=()=>m(a));m(A[0])

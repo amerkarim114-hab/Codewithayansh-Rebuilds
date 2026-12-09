@@ -1,0 +1,1 @@
+const b=document.getElementById('box');function sw(x){b.classList.toggle('sg',!!x)}document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>e.preventDefault());if(location.search.includes('sg'))b.classList.add('sg')

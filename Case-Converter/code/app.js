@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);document.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=$('#t').value,k=b.getAttribute('data');$('#o').textContent=k=='u'?t.toUpperCase():k=='l'?t.toLowerCase():k=='t'?t.replace(/\w\S*/g,w=>w[0].toUpperCase()+w.slice(1).toLowerCase()):t.toLowerCase().trim().replace(/\s+/g,'_')});

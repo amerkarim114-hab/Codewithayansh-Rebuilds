@@ -1,0 +1,1 @@
+function s(a){m.classList.toggle('on',a);y.classList.toggle('on',!a);p.textContent=a?'$12':'$99';p.nextElementSibling.textContent=a?'per month':'per year'}m.onclick=()=>s(1);y.onclick=()=>s(0)

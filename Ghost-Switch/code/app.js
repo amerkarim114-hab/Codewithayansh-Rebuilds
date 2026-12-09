@@ -1,0 +1,1 @@
+const sw=document.getElementById('sw'),st=document.getElementById('st');function t(){document.body.classList.toggle('off');st.textContent=document.body.classList.contains('off')?'ON!':'OFF!'}sw.onclick=t;setInterval(t,2200);

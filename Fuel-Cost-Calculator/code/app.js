@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const l=$('#d').value*$('#c').value/100;return l.toFixed(1)+' L<br>'+(l*$('#p').value).toFixed(2)+' cost'})()}catch(e){$('#o').textContent='-'}}['d','c','p'].forEach(i=>$('#'+i).oninput=run);run();

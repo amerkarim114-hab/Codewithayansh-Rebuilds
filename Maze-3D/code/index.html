@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LABYRINTH — a 3D maze you can solve · Amer Karim</title>
+<meta name="description" content="A perfect maze generated in the browser and built in 3D: recursive backtracking, instanced walls, a breadth-first solve drawn as a glowing path, and a camera you can walk through it. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D maze"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">LABYRINTH</b><span data-i18n="tagline">A 3D maze · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The algorithm</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">The maze</h2>
+  <p class="sub" data-i18n="panelSub">Carved by recursive backtracking on a grid of cells, then built in 3D with a wall on every edge the carve never crossed. A perfect maze: exactly one path between any two cells, and no loops.</p>
+  <label class="field"><span data-i18n="size">Size</span><output id="outSize">18</output>
+    <input id="rngSize" type="range" min="8" max="34" step="1" value="18" />
+  </label>
+  <label class="field"><span data-i18n="height">Wall height</span><output id="outH">1.00</output>
+    <input id="rngH" type="range" min="0.3" max="2.5" step="0.05" value="1" />
+  </label>
+  <label class="field"><span data-i18n="seed">Seed</span><output id="outSeed">7</output>
+    <input id="rngSeed" type="range" min="1" max="999" step="1" value="7" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSolve" aria-pressed="false" data-i18n="solve">Solve</button>
+    <button class="pill" id="btnWalk" aria-pressed="false" data-i18n="walk">Walk it</button>
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="spin">Rotate</button>
+    <button class="pill" id="btnNew" data-i18n="newMaze">New maze</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stCells">—</b><span data-i18n="statCells">cells</span></div>
+    <div class="stat"><b id="stWalls">—</b><span data-i18n="statWalls">walls</span></div>
+    <div class="stat"><b id="stPath">—</b><span data-i18n="statPath">path</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Maze mathematics lab">
+ <div class="box">
+  <h3>Maze lab: cells, passages, walls and the shortest way out</h3>
+  <p>A perfect maze is a spanning tree of a grid: every cell is reachable and there is exactly one route between any two cells. That one fact gives exact counting laws. The numbers below are not assumed. The page carves real mazes and counts them.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. The laws, counted</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">cells N = n&sup2; &nbsp; passages E = N &minus; 1 &nbsp; inner walls W = (n &minus; 1)&sup2;</div>
+    <p id="p1note"></p><div id="p1now"></div>
+  </div><div><h3 style="font-size:16px">Formula against a real carved maze</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a maze drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">How the maze is carved</h3>
+    <p data-i18n="aboutP1">Start with every cell walled off. Pick a cell, mark it visited, and walk to a random unvisited neighbour, knocking down the wall between the two and moving on. When a cell has no unvisited neighbours left, step back until one does. That is recursive backtracking, and it produces long winding corridors rather than the short dead ends of a random walk.</p>
+    <p data-i18n="aboutP2">Because every cell is visited exactly once and exactly one wall is removed each time a new cell is entered, the result has <code>cells − 1</code> openings: a tree. A tree has exactly one path between any two cells and no loops, which is what makes the maze perfect.</p>
+    <p data-i18n="aboutP3">The solve is a breadth-first search from the entrance, which finds the shortest path through the corridors. The walk mode flies the camera down that path so you can see the maze from the inside, at eye height.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<!--code-block-js-5-->
+<a id="colablink" href="https://colab.research.google.com/drive/1TzLKwUTYPUrLuKG-KT13EwrzcG2rgzEB" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:56px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

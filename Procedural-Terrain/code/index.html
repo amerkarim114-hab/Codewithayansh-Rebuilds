@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TERRAIN — procedural landscapes in 3D · Amer Karim</title>
+<meta name="description" content="A 3D procedural landscape generator: value-noise fBm heightfields with ridged mountains, sea level, erosion-style colouring and a fly-through camera. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D procedural terrain"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">TERRAIN</b><span data-i18n="tagline">Procedural landscapes · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The noise</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Landscape</h2>
+  <p class="sub" data-i18n="panelSub">Height comes from stacked layers of value noise, not from a model file. Change the seed and you get a new world; drag to orbit and scroll to zoom.</p>
+  <div class="presets" id="presets" role="group" aria-label="Presets">
+    <button class="preset" data-preset="islands" aria-pressed="true" data-i18n="pIslands">Islands</button>
+    <button class="preset" data-preset="mountains" aria-pressed="false" data-i18n="pMountains">Ridged mountains</button>
+    <button class="preset" data-preset="dunes" aria-pressed="false" data-i18n="pDunes">Dunes</button>
+    <button class="preset" data-preset="canyon" aria-pressed="false" data-i18n="pCanyon">Canyon</button>
+  </div>
+  <label class="field"><span data-i18n="seed">Seed</span><output id="outSeed">7</output>
+    <input id="rngSeed" type="range" min="1" max="999" step="1" value="7" />
+  </label>
+  <label class="field"><span data-i18n="octaves">Octaves</span><output id="outOct">5</output>
+    <input id="rngOct" type="range" min="1" max="8" step="1" value="5" />
+  </label>
+  <label class="field"><span data-i18n="freq">Frequency</span><output id="outFreq">2.4</output>
+    <input id="rngFreq" type="range" min="0.6" max="6" step="0.1" value="2.4" />
+  </label>
+  <label class="field"><span data-i18n="amp">Height</span><output id="outAmp">0.55</output>
+    <input id="rngAmp" type="range" min="0.1" max="1.2" step="0.05" value="0.55" />
+  </label>
+  <label class="field"><span data-i18n="sea">Sea level</span><output id="outSea">0.30</output>
+    <input id="rngSea" type="range" min="0" max="0.8" step="0.02" value="0.3" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnWire" aria-pressed="false" data-i18n="wire">Wireframe</button>
+    <button class="pill" id="btnNew" data-i18n="reseed">New world</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stVerts">—</b><span data-i18n="statVerts">vertices</span></div>
+    <div class="stat"><b id="stPeak">—</b><span data-i18n="statPeak">peak</span></div>
+    <div class="stat"><b id="stLand">—</b><span data-i18n="statLand">land</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Terrain mathematics lab">
+ <div class="box">
+  <h3>Terrain lab: octaves, amplitudes, frequencies and height</h3>
+  <p>The landscape is not a model file. Every height is a sum of noise layers called octaves. Each octave has twice the frequency and half the amplitude of the one before. The same seed always gives the same numbers, so the same world. This page uses the same noise code as the 3D view and counts the results.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. The octaves, counted</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">A<sub>k</sub> = p<sup>k</sup> &nbsp; f<sub>k</sub> = f<sub>0</sub> &times; 2<sup>k</sup> &nbsp; S = (1 &minus; p<sup>n</sup>) / (1 &minus; p)</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">Octave table for the current sliders</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a terrain profile drawn with the real noise.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Where the height comes from</h3>
+    <p data-i18n="aboutP1">Value noise puts a random number on a grid and interpolates smoothly between the corners with a cubic curve, so neighbouring cells meet without a crease. One layer of it is too smooth to look like a landscape, so the height is a sum of layers at doubling frequency and halving amplitude, which is fractal Brownian motion.</p>
+    <p data-i18n="aboutP2">Ridged mode folds each layer with <code>1 − |2n − 1|</code> before summing, which turns rounded hills into sharp crests. The sea level cuts the heightfield and everything below it is drawn as water, so the coastline is wherever the surface crosses that plane.</p>
+    <p data-i18n="aboutP3">Colour is a function of height and slope: sand near the water line, grass above it, rock on steep faces, snow near the peak. Every seed produces a different world from the same handful of numbers, and nothing is stored between loads.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<a id="colablink" href="https://colab.research.google.com/drive/1H2tcUi3R5KGdbhl2QFuVGhy-I2Qg_uyZ" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:56px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

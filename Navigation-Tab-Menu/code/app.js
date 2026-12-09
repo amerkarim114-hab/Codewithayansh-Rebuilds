@@ -1,0 +1,1 @@
+const N=['Home','Likes','Add','Profile','Alerts'],b=[...document.querySelectorAll('.nb')];function sel(i){b.forEach((x,k)=>x.classList.toggle('active',k==i));document.getElementById('t').textContent=N[i]}b.forEach((x,i)=>x.onclick=()=>sel(i));let a=0;setInterval(()=>{a=(a+1)%5;sel(a)},1800);

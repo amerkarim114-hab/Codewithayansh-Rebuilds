@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MURMURATION — flocking in 3D · Amer Karim</title>
+<meta name="description" content="A 3D flocking simulation: hundreds of birds steering by separation, alignment and cohesion inside a spatial hash grid, with a hawk you can place and a live order-parameter readout. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D flocking simulation"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">MURMURATION</b><span data-i18n="tagline">Flocking in 3D · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The rules</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">The flock</h2>
+  <p class="sub" data-i18n="panelSub">Every bird follows the same three local rules and nothing else. No leader, no path, no animation baked in advance. Click anywhere in the sky to drop a hawk.</p>
+  <div class="presets" id="presets" role="group" aria-label="Presets">
+    <button class="preset" data-preset="murmuration" aria-pressed="true" data-i18n="pMurm">Murmuration</button>
+    <button class="preset" data-preset="swarm" aria-pressed="false" data-i18n="pSwarm">Loose swarm</button>
+    <button class="preset" data-preset="storm" aria-pressed="false" data-i18n="pStorm">Storm</button>
+    <button class="preset" data-preset="stream" aria-pressed="false" data-i18n="pStream">Stream</button>
+  </div>
+  <label class="field"><span data-i18n="count">Birds</span><output id="outCount">900</output>
+    <input id="rngCount" type="range" min="80" max="1800" step="20" value="900" />
+  </label>
+  <label class="field"><span data-i18n="sep">Separation</span><output id="outSep">1.40</output>
+    <input id="rngSep" type="range" min="0" max="4" step="0.05" value="1.4" />
+  </label>
+  <label class="field"><span data-i18n="ali">Alignment</span><output id="outAli">1.00</output>
+    <input id="rngAli" type="range" min="0" max="4" step="0.05" value="1.0" />
+  </label>
+  <label class="field"><span data-i18n="coh">Cohesion</span><output id="outCoh">1.40</output>
+    <input id="rngCoh" type="range" min="0" max="4" step="0.05" value="1.4" />
+  </label>
+  <label class="field"><span data-i18n="vision">Vision</span><output id="outVis">3.0</output>
+    <input id="rngVis" type="range" min="1.2" max="7" step="0.1" value="3" />
+  </label>
+  <label class="field"><span data-i18n="speed">Speed</span><output id="outSpd">9.0</output>
+    <input id="rngSpd" type="range" min="3" max="20" step="0.5" value="9" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnPause" aria-pressed="false" data-i18n="pause">Pause</button>
+    <button class="pill" id="btnBounds" aria-pressed="false" data-i18n="bounds">Cage</button>
+    <button class="pill" id="btnTrails" aria-pressed="false" data-i18n="trails">Trails</button>
+    <button class="pill" id="btnHawk" aria-pressed="true" data-i18n="hawk">Hawk</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stOrder">—</b><span data-i18n="statOrder">order</span></div>
+    <div class="stat"><b id="stSpeed">—</b><span data-i18n="statSpeed">mean speed</span></div>
+    <div class="stat"><b id="stN">—</b><span data-i18n="statBirds">birds</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+  <div class="bar"><i id="barOrder"></i></div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">Three rules and a hawk</h3>
+    <p data-i18n="aboutP1">Each bird looks only at the neighbours inside its vision radius, and steers by three forces: <code>separation</code> pushes away from birds that are too close, <code>alignment</code> turns it toward the average heading of the group, and <code>cohesion</code> pulls it toward the average position. Nothing else is planned. The shapes you see are what those three local rules produce when hundreds of birds run them at once.</p>
+    <p data-i18n="aboutP2">Neighbours are found with a spatial hash grid: space is cut into cubes the size of the vision radius, so a bird only has to check the 27 cells around it instead of every other bird. That is what keeps a thousand birds at sixty frames a second.</p>
+    <p data-i18n="aboutP3">The <code>order</code> reading is the polarisation of the flock: the length of the average of all the birds' unit heading vectors. One means every bird is flying the same way, near zero means the headings cancel out. Watch it jump when a hawk arrives, and climb back as the flock reforms.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

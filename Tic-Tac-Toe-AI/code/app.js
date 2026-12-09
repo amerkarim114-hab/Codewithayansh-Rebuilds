@@ -1,0 +1,7 @@
+let B=Array(9).fill(''),over=false;const bd=document.getElementById('b'),st=document.getElementById('s');const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];function win(b){for(const l of L)if(b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[0]]==b[l[2]])return l;return null}
+function draw(){bd.innerHTML='';B.forEach((v,i)=>{const d=document.createElement('div');d.className='c '+v.toLowerCase();d.textContent=v;d.onclick=()=>mv(i);bd.appendChild(d)});const w=win(B);if(w){over=true;w.forEach(i=>bd.children[i].classList.add('w'));st.textContent=B[w[0]]=='X'?'You win!':'Computer wins'}else if(B.every(x=>x)){over=true;st.textContent='Draw'}}
+function mm(b,p){const w=win(b);if(w)return b[w[0]]=='O'?1:-1;if(b.every(x=>x))return 0;let best=p=='O'?-9:9;for(let i=0;i<9;i++)if(!b[i]){b[i]=p;const v=mm(b,p=='O'?'X':'O');b[i]='';best=p=='O'?Math.max(best,v):Math.min(best,v)}return best}
+function ai(){let bi=-1,bv=-9;for(let i=0;i<9;i++)if(!B[i]){B[i]='O';const v=mm(B,'X');B[i]='';if(v>bv){bv=v;bi=i}}if(bi>=0)B[bi]='O';draw();if(!over)st.textContent='Your turn (X)'}
+function mv(i){if(over||B[i])return;B[i]='X';draw();if(!over)setTimeout(ai,350)}
+document.getElementById('r').onclick=()=>{B=Array(9).fill('');over=false;st.textContent='Your turn (X)';draw()};draw();
+setTimeout(()=>mv(4),600);

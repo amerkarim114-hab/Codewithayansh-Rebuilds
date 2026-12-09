@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WORLD EXPLORER — a 3D globe of every region · Amer Karim</title>
+<meta name="description" content="A 3D world explorer: spin the globe, click any country, colour by region, population, output per person or density, measure great-circle distances, with a step-by-step solver. Data from Natural Earth. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<canvas id="stage" aria-label="3D reaction vessel"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>WORLD EXPLORER</b><span>globe and map facts · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">World Explorer</h2>
+  <p class="sub" id="hSub">Click a country on the globe.</p>
+  <div class="row"><button class="pill" id="cRg" aria-pressed="true">Region</button><button class="pill" id="cPo" aria-pressed="false">Population</button><button class="pill" id="cGd" aria-pressed="false">GDP per person</button><button class="pill" id="cDn" aria-pressed="false">Density</button></div>
+  <label class="field"><span>Show region</span><select id="sRg" style="width:100%;background:#0b1220;color:#fff;border:1px solid #475569;border-radius:8px;padding:6px"><option>All</option><option>Africa</option><option>Asia</option><option>Europe</option><option>North America</option><option>South America</option><option>Oceania</option><option>Antarctica</option></select></label>
+  <label class="field"><span>Country</span><select id="sCt" style="width:100%;background:#0b1220;color:#fff;border:1px solid #475569;border-radius:8px;padding:6px"></select></label>
+  <div class="row"><button class="pill" id="bPA" aria-pressed="true">Click sets point A</button><button class="pill" id="bPB" aria-pressed="false">Click sets point B</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field"><span>A latitude</span><output id="oPa">30</output><input id="rPa" type="range" min="-90" max="90" step="1" value="30" /></label><label class="field"><span>A longitude</span><output id="oLa">31</output><input id="rLa" type="range" min="-180" max="180" step="1" value="31" /></label><label class="field"><span>B latitude</span><output id="oPb">35</output><input id="rPb" type="range" min="-90" max="90" step="1" value="35" /></label><label class="field"><span>B longitude</span><output id="oLb">139</output><input id="rLb" type="range" min="-180" max="180" step="1" value="139" /></label><label class="field"><span>UTC hour (sun position)</span><output id="oUt">9</output><input id="rUt" type="range" min="0" max="24" step="0.25" value="9" /></label>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">distance (km)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">bearing</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">solar time A | B</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Concentration graph"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Geography mathematics lab">
+ <div class="box">
+  <h3>Distances, areas, time and country numbers</h3>
+  <p>The globe is drawn from country outlines at 1:110,000,000 scale and country numbers (population estimate, GDP, income group, region) from Natural Earth (naturalearthdata.com, public domain). Most population and GDP values are for 2019 and are estimates, so they are not the numbers of today; some countries have other years, and a few small or disputed places are missing or merged. Areas are not in the data: the page measures them from the outlines with the spherical formula, so they are approximate (Egypt comes out 998,994 km2). Distances use a sphere of radius 6371.0088 km (IUGG mean radius), which can differ from the ellipsoid by about 0.5 %. The sun position uses mean solar time and ignores the tilt of the Earth axis.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your jump, checked</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">2. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">d = 2R asin &radic;( sin&sup2;(&Delta;&phi;/2) + cos&phi;1 cos&phi;2 sin&sup2;(&Delta;&lambda;/2) )<br>local time = UTC + &lambda;/15 &nbsp; density = P / A</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers. Energies in eV, wavelengths in nm unless the label says metres.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<!--code-block-js-5-->
+<script type="module" src="app.module.js"></script>
+<!--code-block-js-6-->
+
+<a id="colablink" href="https://colab.research.google.com/drive/183c0_1TcRuIny-u8BsGXv59IcHXIWyBV" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+  </html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KNOT — torus knots, genus, crossings and solver · Amer Karim</title>
+<meta name="description" content="A 3D torus-knot explorer: change the winding numbers and watch a real tube geometry rebuild, with curvature colouring and a length readout. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D torus knot"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">KNOT</b><span data-i18n="tagline">Torus knots · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: knot lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The topology</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Knot lab">
+ <div class="box">
+  <h3>Knot lab: counting what a torus knot is</h3>
+  <p>A torus knot T(p,q) is a closed loop drawn on a doughnut. It winds p times around the axis and q times around the ring of the doughnut. Whole numbers p and q decide everything: how many separate loops there are, how complicated the knot is, and how many crossings it needs. This lab counts them, and checks the count on the picture.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Knot and counts</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">loops = gcd(p, q) &nbsp; genus g = (p &minus; 1)(q &minus; 1) / 2 &nbsp; crossings c = p (q &minus; 1) &nbsp; (p &gt; q &gt; 1)</div>
+    <p>If p and q have no common factor, the curve is one single closed loop, a knot. If they share a factor, the curve splits into gcd(p, q) separate loops linked together. If p or q is 1 the loop is just a plain circle (the unknot). The genus g is the number of handles of the smallest surface the knot can bound, and it is also the smallest number of crossing changes that unties the knot. The crossing number c is the fewest crossings any drawing of the knot needs. The picture on the right is the view from above, where the program counts the crossings it really draws.</p>
+    <label class="field"><span>p (around the axis)</span><output id="o1p"></output><input id="s1p" type="range" min="1" max="8" step="1" value="3"></label>
+    <label class="field"><span>q (around the ring)</span><output id="o1q"></output><input id="s1q" type="range" min="1" max="8" step="1" value="2"></label>
+    <div class="row"><button class="pill" data-kk="3,2">Trefoil (3,2)</button><button class="pill" data-kk="5,2">Cinquefoil (5,2)</button><button class="pill" data-kk="5,3">T(5,3)</button><button class="pill" data-kk="4,2">Two loops (4,2)</button></div>
+  </div><div>
+    <canvas role="img" aria-label="عرض تفاعلي ثلاثي الأبعاد" id="c1" width="520" height="420"></canvas>
+    <div class="out"><div>Separate loops gcd(p, q)<b id="o1g"></b></div><div>Genus g<b id="o1G"></b></div><div>Crossings needed c<b id="o1c"></b></div><div>Crossings in this top view<b id="o1t"></b></div></div>
+    <p id="o1note"></p>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Winding</h2>
+  <p class="sub" data-i18n="panelSub">A torus knot is a single closed loop on the surface of a doughnut that goes p times around the hole and q times through it. Change either number and the knot rebuilds.</p>
+  <div class="knots" id="knots" role="group" aria-label="Knot presets">
+    <button class="knot" data-p="2" data-q="3" aria-pressed="true">2,3</button>
+    <button class="knot" data-p="2" data-q="5" aria-pressed="false">2,5</button>
+    <button class="knot" data-p="3" data-q="4" aria-pressed="false">3,4</button>
+    <button class="knot" data-p="3" data-q="5" aria-pressed="false">3,5</button>
+    <button class="knot" data-p="4" data-q="7" aria-pressed="false">4,7</button>
+    <button class="knot" data-p="5" data-q="6" aria-pressed="false">5,6</button>
+  </div>
+  <label class="field"><span data-i18n="p">p · around the hole</span><output id="outP">2</output>
+    <input id="rngP" type="range" min="1" max="9" step="1" value="2" />
+  </label>
+  <label class="field"><span data-i18n="q">q · through the hole</span><output id="outQ">3</output>
+    <input id="rngQ" type="range" min="1" max="9" step="1" value="3" />
+  </label>
+  <label class="field"><span data-i18n="tube">Tube radius</span><output id="outTube">0.16</output>
+    <input id="rngTube" type="range" min="0.04" max="0.30" step="0.01" value="0.16" />
+  </label>
+  <label class="field"><span data-i18n="radius">Torus radius</span><output id="outR">1.00</output>
+    <input id="rngR" type="range" min="0.5" max="1.6" step="0.05" value="1" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnWire" aria-pressed="false" data-i18n="wire">Wireframe</button>
+    <button class="pill" id="btnCurve" aria-pressed="false" data-i18n="curve">Show curve</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stPQ">2,3</b><span data-i18n="statPQ">p, q</span></div>
+    <div class="stat"><b id="stLen">—</b><span data-i18n="statLen">length</span></div>
+    <div class="stat"><b id="stTris">—</b><span data-i18n="statTris">triangles</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">What makes it a knot</h3>
+    <p data-i18n="aboutP1">Draw a loop on a doughnut that wraps p times around the ring and q times through the hole. If p and q share no factor, the loop closes only after p turns and the result is a single knotted circle. If they share a factor, you get several separate loops instead of one knot, and the page says so.</p>
+    <p data-i18n="aboutP2">The curve used here is <code>x = (R + r·cos(qt/p))·cos t</code>, <code>y = (R + r·cos(qt/p))·sin t</code>, <code>z = r·sin(qt/p)</code>, sampled from t = 0 to 2πp and swept into a tube. The length readout is the summed distance along that polyline, so it grows with both p and q.</p>
+    <p data-i18n="aboutP3">Colour follows the tangent direction, so you can follow the loop with your eye: hue changes as the curve turns, and the seam where the colours meet is where the loop closes. The (p,q) and (q,p) knots are the same knot seen from a different angle.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<a id="colablink" href="https://colab.research.google.com/drive/1yZE6BEeoLpE8LkSbqWHhClfVDkS0k-17" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

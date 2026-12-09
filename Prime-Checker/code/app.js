@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const n=+$('#v').value,f=[];for(let i=1;i<=n;i++)if(n%i==0)f.push(i);return (f.length==2?'Prime':'Not prime')+'<br><small>'+f.join(', ')+'</small>'})()}catch(e){$('#o').textContent='-'}}['v'].forEach(i=>$('#'+i).oninput=run);run();

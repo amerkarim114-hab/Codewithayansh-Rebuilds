@@ -1,0 +1,1 @@
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>cd.style.setProperty('--c',b.style.background))

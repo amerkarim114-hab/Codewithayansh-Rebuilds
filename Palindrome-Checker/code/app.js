@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>{const s=$('#t').value.toLowerCase().replace(/[^a-z0-9]/g,'');return s&&s==[...s].reverse().join('')?'Yes':'No'})()}catch(e){$('#o').textContent='-'}}['t'].forEach(i=>$('#'+i).oninput=run);run();

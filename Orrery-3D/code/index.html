@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ORRERY — the solar system, orbits and planets you can enter · Amer Karim</title>
+<meta name="description" content="An educational 3D orrery: enter each planet, visit Egypt on Earth (Nile, pyramids, Mount Catherine), try Kepler's three laws, weigh yourself on every planet. Built from J2000 orbital elements: eight planets on their real ellipses, Kepler's equation solved every frame, a date you can scrub from 2000 to 2050. Three.js and WebGL by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+<!--code-block-css-2-->
+
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<header>
+  <div class="mark">AK</div>
+  <div class="titles">
+    <h1>ORRERY</h1>
+    <p>The solar system from real orbits · Amer Karim</p>
+  </div>
+</header>
+
+<div class="topright">
+  <button class="chip" id="btnAbout">The orbits</button>
+</div>
+
+<div id="hud">
+  <h2>THE ORRERY</h2>
+  <p>Eight planets on their own ellipses, placed by solving Kepler's equation for the date. Sizes and distances are compressed so everything fits in one view; the angles and the timing are real.</p>
+  <div class="row">
+    <button class="pill" id="btnPlay" aria-pressed="true">Running</button>
+    <button class="pill" id="btnToday">Today</button>
+    <button class="pill" id="btnTrails" aria-pressed="true">Trails</button>
+    <button class="pill" id="btnTop">Top view</button>
+  </div>
+  <input type="range" id="dateRange" min="0" max="18262" value="0" step="1" aria-label="date" />
+  <div class="stats">
+    <div class="stat" style="grid-column:1/-1"><b id="stDate">--</b><span>DATE</span></div>
+    <div class="stat"><b id="stFocus">Sun</b><span>FOCUS</span></div>
+    <div class="stat"><b id="stDist">--</b><span>DISTANCE (AU)</span></div>
+    <div class="stat"><b id="stPeriod">--</b><span>YEAR</span></div>
+    <div class="stat"><b id="stSpeed">--</b><span>DAYS / SEC</span></div>
+  </div>
+  <div class="planets" id="planetButtons"></div>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap">
+  <div class="sheet">
+    <h3>What is real here, and what is not</h3>
+    <p>Each planet carries the mean orbital elements for J2000: semi-major axis, eccentricity, inclination, longitude of the node, argument of perihelion and mean longitude. Every frame the app works out the mean anomaly for the date, solves Kepler's equation for the eccentric anomaly, and turns that into a position on the real ellipse.</p>
+    <h4>REAL</h4>
+    <p>The shape of every orbit, the speed each planet moves along it (faster at perihelion, slower at aphelion), the direction and tilt of each orbit, and the relative timing: Earth laps Mars in about 2.1 years, Jupiter takes 11.86.</p>
+    <h4>COMPRESSED</h4>
+    <p>If drawn to scale, Neptune would sit thirty times further out than Earth and be four times wider than it looks next to the Sun. Planet radii are on a log scale and orbital distances are compressed with the same log curve, so the whole system fits on one screen without losing which orbit is which. The readout gives the true distance in AU.</p>
+    <h4>CHECKED</h4>
+    <p>The Kepler solver leaves a residual under 1e-15. Every planet's computed distance stays inside its perihelion and aphelion, Earth sits at 0.983 AU at J2000, and one full period brings a planet back to the same point within a millionth of an AU.</p>
+    <h4>CONTROLS</h4>
+    <p>Scrub the date, or let it run. Click a planet to follow it and read its distance and its year. Drag to orbit, scroll to zoom.</p>
+    <button class="pill" id="btnClose" style="margin-top:16px">Close</button>
+  </div>
+</div>
+
+<div id="learn">
+  <div class="bar">
+    <button class="chip" id="lnBack">&larr; Back to space</button>
+    <button class="chip" id="lnPlanet" style="display:none">&larr; Back to the planet</button>
+    <button class="chip" id="lnCut" style="display:none">Cutaway</button>
+  </div>
+  <div class="box left" id="lnLeft"></div>
+  <div class="box right" id="lnRight"></div>
+  <div class="readout" id="lnRead">Move the pointer over the ground</div>
+</div>
+<div id="kepler"><div class="kbox">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>KEPLER'S LAWS LAB</h3><button class="pill" id="kClose">Close</button></div>
+  <div class="kgrid">
+    <div>
+      <canvas id="kCanvas" width="520" height="420"></canvas>
+      <label>Planet <select id="kPlanet"></select></label>
+      <label>Eccentricity e (what-if, 0 = circle): <b id="kEv"></b></label>
+      <input type="range" id="kE" min="0" max="0.9" step="0.005" />
+      <label>Time interval, fraction of the period: <b id="kDtv"></b></label>
+      <input type="range" id="kDt" min="0.02" max="0.25" step="0.01" value="0.08" />
+    </div>
+    <div>
+      <h4>LAW 1: THE ORBIT IS AN ELLIPSE</h4>
+      <p>The Sun sits at one focus, not the centre. The white dot is the empty second focus. The planet is always at distance r from the Sun, and r changes between the closest point (perihelion, a(1-e)) and the farthest (aphelion, a(1+e)).</p>
+      <div class="out" id="kL1"></div>
+      <h4>LAW 2: EQUAL AREAS IN EQUAL TIMES</h4>
+      <p>A line from the Sun to the planet sweeps the same area in the same time. The two shaded wedges below are swept in the same time interval, one at perihelion and one at aphelion. The planet moves faster where the wedge is long and thin. Their areas are computed here by adding up many small triangles.</p>
+      <div class="out" id="kL2"></div>
+      <h4>LAW 3: T&sup2; IS PROPORTIONAL TO a&sup3;</h4>
+      <p>With T in years and a in AU, T&sup2;/a&sup3; is 1 for every planet. A planet that is further away has a longer year, and the law says exactly how much longer. The table is computed from the orbital data in this page.</p>
+      <table id="kTable"></table>
+    </div>
+  </div>
+</div></div>
+<div id="solved"><div class="sbox">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h3>TWO SOLVED PROBLEMS</h3><button class="pill" id="sClose">Close</button></div>
+ <p>Both are worked step by step with real numbers, computed by this page from the same constants the orrery uses.</p>
+ <div class="sg"><div id="so1"></div><div id="so2"></div></div>
+ <h3 style="margin-top:16px">SOLVE YOUR OWN QUESTION</h3><p>Choose a law, choose the unknown, enter what you know. You get the formula, the substitution and the result with units, then a simulation drawn with your exact numbers.</p><div id="svbox"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<!--code-block-js-5-->
+
+<a id="colablink" href="https://colab.research.google.com/drive/11lnWvwd-SQsIstjfMRzheWWwtixJvYGf" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

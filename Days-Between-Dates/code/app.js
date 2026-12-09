@@ -1,0 +1,1 @@
+const $=s=>document.querySelector(s);function run(){try{$('#o').innerHTML=(()=>Math.round((new Date($('#b').value)-new Date($('#a').value))/864e5)+' days')()}catch(e){$('#o').textContent='-'}}['a','b'].forEach(i=>$('#'+i).oninput=run);run();

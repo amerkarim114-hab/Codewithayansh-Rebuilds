@@ -1,0 +1,5 @@
+let v='';const sl=document.getElementById('sl'),bl=document.getElementById('blob'),m=document.getElementById('msg');
+function draw(){sl.innerHTML='';for(let i=0;i<6;i++){const d=document.createElement('div');d.className='d';if(v[i])d.textContent=v[i];else d.innerHTML='<div class=dot></div>';sl.appendChild(d)}bl.style.left=(14+Math.min(v.length,5)*73-0)+'px'}
+function done(){if(v=='123456'){document.getElementById('ok').classList.add('on');setTimeout(()=>{document.getElementById('ok').classList.remove('on');v='';draw();m.textContent='Type the code 123456'},2600)}else{m.textContent='Incorrect code';m.style.color='#f55';sl.classList.add('shake');setTimeout(()=>{sl.classList.remove('shake');v='';m.style.color='#a88';m.textContent='Type the code 123456';draw()},700)}}
+addEventListener('keydown',e=>{if(/^\d$/.test(e.key)&&v.length<6){v+=e.key;draw();if(v.length==6)setTimeout(done,350)}else if(e.key=='Backspace'){v=v.slice(0,-1);draw()}});
+(function demo(){let s='145612',i=0;const iv=setInterval(()=>{if(v.length>0&&v!=s.slice(0,i))return clearInterval(iv);if(i<6){v=s.slice(0,++i);draw()}else clearInterval(iv)},500)})();draw();

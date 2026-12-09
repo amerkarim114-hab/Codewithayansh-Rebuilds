@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GRAVITY — N-body sandbox, Newton gravity lab and solver · Amer Karim</title>
+<meta name="description" content="A 3D gravity sandbox: real N-body integration with a figure-eight three-body orbit, binary stars, a disk galaxy and collisions. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D N-body gravity simulation"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">GRAVITY</b><span data-i18n="tagline">N-body sandbox · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: gravity lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The physics</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">System</h2>
+  <p class="sub" data-i18n="panelSub">Every body pulls on every other body. Drag to orbit, scroll to zoom, and change the preset to start a different system.</p>
+  <div class="presets" id="presets" role="group" aria-label="Presets">
+    <button class="preset" data-preset="figure8" aria-pressed="true" data-i18n="pFigure8">Figure-eight three-body</button>
+    <button class="preset" data-preset="binary" aria-pressed="false" data-i18n="pBinary">Binary stars + planets</button>
+    <button class="preset" data-preset="disk" aria-pressed="false" data-i18n="pDisk">Disk galaxy</button>
+    <button class="preset" data-preset="collide" aria-pressed="false" data-i18n="pCollide">Two galaxies colliding</button>
+    <button class="preset" data-preset="cluster" aria-pressed="false" data-i18n="pCluster">Star cluster</button>
+    <button class="preset" data-preset="solar" aria-pressed="false" data-i18n="pSolar">Sun and planets</button>
+  </div>
+  <label class="field"><span data-i18n="bodies">Bodies</span><output id="outBodies">3</output>
+    <input id="rngBodies" type="range" min="20" max="220" step="10" value="60" />
+  </label>
+  <label class="field"><span data-i18n="speed">Time scale</span><output id="outSpeed">1.0×</output>
+    <input id="rngSpeed" type="range" min="0" max="3" step="0.1" value="1" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnPause" aria-pressed="false" data-i18n="pause">Pause</button>
+    <button class="pill" id="btnTrails" aria-pressed="true" data-i18n="trails">Trails</button>
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stBodies">3</b><span data-i18n="statBodies">bodies</span></div>
+    <div class="stat"><b id="stTime">0.0</b><span data-i18n="statTime">time</span></div>
+    <div class="stat"><b id="stEnergy">0.000</b><span data-i18n="statEnergy">total energy</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">What is being integrated</h3>
+    <p data-i18n="aboutP1">Each body accelerates toward every other body with a = G·m·r̂/r², softened at short range so two bodies passing close do not produce an infinite kick. Positions and velocities are advanced with the velocity Verlet integrator, which keeps the total energy of an orbit from drifting away over time the way a simple Euler step does.</p>
+    <p data-i18n="aboutP2">The figure-eight preset is a real periodic solution of the three-body problem, found by Chenciner and Montgomery in 2000: three equal masses chasing each other around one figure-eight curve. It is unstable, so any error in the numbers you see would tear it apart within a few orbits.</p>
+    <p data-i18n="aboutP3">The energy readout is kinetic plus potential, summed over every pair. Watch it while a preset runs: it should stay close to its starting value, and the amount it drifts is a fair measure of how well the integration is doing at the current time scale.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Gravity lab">
+ <div class="box">
+  <h3>Gravity lab: Newton's law of universal gravitation</h3>
+  <p>Three short experiments. Each one uses the real equations and real constants (G = 6.6743&times;10<sup>-11</sup> N&middot;m&sup2;/kg&sup2;, Earth GM = 3.986004&times;10<sup>14</sup> m&sup3;/s&sup2;, Earth radius 6371 km). Change a slider and watch the numbers and the picture follow the law.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. The force law</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Orbits and speed</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. g and weight</button>
+   <button class="tab" data-pane="p4" aria-pressed="false">4. Two solved problems</button>
+   <button class="tab" data-pane="p5" aria-pressed="false">5. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">F = G &middot; m&#8321; &middot; m&#8322; / r&sup2;</div>
+    <p>Every two masses attract each other with equal and opposite forces (Newton's third law). The force grows with the product of the masses and falls with the <b>square</b> of the distance between their centres. This is an inverse-square law: double the distance and the force becomes one quarter.</p>
+    <p>G is tiny, so gravity only becomes noticeable when at least one mass is as large as a planet.</p>
+    <div class="row" id="l1pre"><button class="pill" data-p="em">Earth &ndash; Moon</button><button class="pill" data-p="es">Earth &ndash; Sun</button><button class="pill" data-p="pp">Two people, 1 m apart</button></div>
+    <label class="field"><span>Mass m&#8321;</span><output id="o1m1"></output><input id="s1m1" type="range" min="0" max="31" step="0.01"></label>
+    <label class="field"><span>Mass m&#8322;</span><output id="o1m2"></output><input id="s1m2" type="range" min="0" max="31" step="0.01"></label>
+    <label class="field"><span>Distance r</span><output id="o1r"></output><input id="s1r" type="range" min="-1" max="12" step="0.01"></label>
+  </div><div>
+    <canvas role="img" aria-label="عرض تفاعلي ثلاثي الأبعاد" id="c1" width="520" height="320"></canvas>
+    <div class="out"><div>Force F<b id="o1F"></b></div><div>Acceleration of m&#8321; (F/m&#8321;)<b id="o1a1"></b></div><div>If r is doubled, F becomes<b id="o1F2"></b></div><div>If m&#8321; is doubled, F becomes<b id="o1F3"></b></div></div>
+    <p class="note">The curve shows F against r for the masses you chose. The dot is your current distance. The curve falls as 1/r&sup2;, so it drops steeply at first and then flattens.</p>
+  </div></div></div>
+
+  <div class="pane" id="p2"><div class="cols"><div>
+    <div class="law">v<sub>c</sub> = &radic;(GM / r) &nbsp;&nbsp; v<sub>esc</sub> = &radic;(2GM / r) = &radic;2 &middot; v<sub>c</sub></div>
+    <p>A satellite is a body that keeps falling toward the Earth while moving sideways fast enough to keep missing it. Gravity supplies the centripetal force: GMm/r&sup2; = mv&sup2;/r, which gives the circular-orbit speed v<sub>c</sub>.</p>
+    <p>Launch sideways from the chosen height. At exactly v<sub>c</sub> the path is a circle. Slower and the orbit becomes an ellipse that may hit the ground. Faster gives a longer ellipse. At &radic;2 &middot; v<sub>c</sub> or more the body never returns.</p>
+    <p>Kepler's third law follows: T = 2&pi;&radic;(a&sup3;/GM), so T&sup2; is proportional to a&sup3;.</p>
+    <label class="field"><span>Launch height above ground</span><output id="o2h"></output><input id="s2h" type="range" min="200" max="40000" step="50" value="400"></label>
+    <label class="field"><span>Launch speed / circular speed</span><output id="o2k"></output><input id="s2k" type="range" min="0.5" max="1.6" step="0.01" value="1"></label>
+    <div class="row"><button class="pill" id="b2c">Circular</button><button class="pill" id="b2e">Ellipse (1.2)</button><button class="pill" id="b2x">Escape (&radic;2)</button><button class="pill" id="b2r">Restart</button></div>
+  </div><div>
+    <canvas id="c2" width="520" height="420"></canvas>
+    <div class="out"><div>Circular speed v<sub>c</sub><b id="o2vc"></b></div><div>Escape speed<b id="o2ve"></b></div><div>Circular period<b id="o2T"></b></div><div>Orbit type<b id="o2type"></b></div><div>Eccentricity e<b id="o2e"></b></div><div>Energy per kg (&frac12;v&sup2; &minus; GM/r)<b id="o2E"></b></div></div>
+    <p class="note" id="o2note"></p>
+  </div></div></div>
+
+  <div class="pane" id="p3"><div class="cols"><div>
+    <div class="law">g = GM / (R + h)&sup2; &nbsp;&nbsp; W = m &middot; g</div>
+    <p>The acceleration of gravity is not a fixed number. It is the field strength at your distance from the centre of the Earth. At the surface (h = 0) it is about 9.82 m/s&sup2; with these constants, and it falls as the inverse square of the distance from the centre.</p>
+    <p>Mass is the amount of matter and does not change. Weight is the gravitational force on that mass, so it does change with height.</p>
+    <p>Astronauts on the space station are not beyond gravity: g there is almost 89% of its surface value. They float because they and the station are in free fall together.</p>
+    <label class="field"><span>Height above the surface</span><output id="o3h"></output><input id="s3h" type="range" min="0" max="40000" step="10" value="400"></label>
+    <label class="field"><span>Your mass</span><output id="o3m"></output><input id="s3m" type="range" min="1" max="150" step="1" value="60"></label>
+  </div><div>
+    <canvas id="c3" width="520" height="320"></canvas>
+    <div class="out"><div>g at this height<b id="o3g"></b></div><div>As a share of surface g<b id="o3p"></b></div><div>Weight W = m&middot;g<b id="o3w"></b></div><div>Weight at the surface<b id="o3w0"></b></div></div>
+  </div></div></div>
+  <div class="pane" id="p5"><p>Choose a law, choose what you want to find, type the numbers you know (scientific notation such as 5.972e24 works) and press Solve. You get the formula, the substitution and the result with units, then a simulation that uses your exact numbers.</p><div id="svbox"></div></div>
+  <div class="pane" id="p4"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<a id="colablink" href="https://colab.research.google.com/drive/1pqc5-3amhYimFsdS6Szeg8XK8foVPJXL" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

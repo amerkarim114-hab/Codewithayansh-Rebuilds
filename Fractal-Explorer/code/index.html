@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FRACTAL — 3D fractals, dimension and solver · Amer Karim</title>
+<meta name="description" content="A 3D fractal explorer: 150,000 points forming Sierpinski, Menger and IFS structures you can orbit, morph and inspect. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D fractal point cloud"></canvas>
+<div class="vignette"></div>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span>
+      <b data-i18n="brand">FRACTAL</b>
+      <span data-i18n="tagline">A 3D fractal explorer · Amer Karim</span>
+    </span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang" title="Language">العربية</button>
+  <button class="chip" id="btnTheme" title="Theme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn: fractal lab</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The math</button>
+</header>
+
+<div id="lab" role="dialog" aria-modal="true" aria-label="Fractal lab">
+ <div class="box">
+  <h3>Fractal lab: how big is a fractal?</h3>
+  <p>A fractal is built by a rule: take N copies of the shape, each scaled down by the ratio r, and repeat. The rule gives the fractal dimension, which is not a whole number, and tells how many pieces there are and how much length, area or volume is left after k steps.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Rule and growth</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">N &middot; r<sup>d</sup> = 1 &nbsp; d = ln N / ln(1/r) &nbsp; pieces = N<sup>k</sup> &nbsp; measure = (N r<sup>D</sup>)<sup>k</sup></div>
+    <p>N is the number of copies, r the scale of each copy and d the similarity dimension. A line has d = 1, a square d = 2 and a cube d = 3. A fractal sits between them. After k steps there are N<sup>k</sup> pieces, each r<sup>k</sup> times the original size. The amount of length, area or volume left (D = 1, 2 or 3) is multiplied by N r<sup>D</sup> at each step, so it shrinks to nothing when N r<sup>D</sup> is below 1.</p>
+    <label class="field"><span>Copies N</span><output id="o1N"></output><input id="s1N" type="range" min="2" max="27" step="1" value="8"></label>
+    <label class="field"><span>Scale r = 1 / q</span><output id="o1q"></output><input id="s1q" type="range" min="2" max="6" step="1" value="3"></label>
+    <label class="field"><span>Steps k</span><output id="o1k"></output><input id="s1k" type="range" min="0" max="5" step="1" value="3"></label>
+    <div class="row"><button class="pill" data-p="8,3">Carpet (8, 1/3)</button><button class="pill" data-p="3,2">Triangle (3, 1/2)</button><button class="pill" data-p="4,2">Tetrahedron (4, 1/2)</button><button class="pill" data-p="20,3">Menger sponge (20, 1/3)</button></div>
+  </div><div>
+    <canvas role="img" aria-label="عرض تفاعلي ثلاثي الأبعاد" id="c1" width="520" height="420"></canvas>
+    <div class="out"><div>Dimension d<b id="o1d"></b></div><div>Pieces after k steps<b id="o1p"></b></div><div>Length left (D = 1)<b id="o1l"></b></div><div>Area left (D = 2) / volume left (D = 3)<b id="o1v"></b></div></div>
+    <p id="o1note"></p>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Structure</h2>
+  <p class="sub" data-i18n="panelSub">Pick a fractal, then drag to orbit and scroll to zoom. Every point is computed in the browser.</p>
+
+  <div class="row" id="presets" role="group" aria-label="Fractal presets">
+    <button class="pill" data-structure="sierpinski" aria-pressed="false">Sierpiński</button>
+    <button class="pill" data-structure="menger" aria-pressed="true">Menger</button>
+    <button class="pill" data-structure="ifs" aria-pressed="false">IFS tree</button>
+    <button class="pill" data-structure="sphere" aria-pressed="false">Hollow sphere</button>
+  </div>
+
+  <label class="field"><span data-i18n="points">Points</span><output id="outPoints">120,000</output>
+    <input id="rngPoints" type="range" min="10000" max="200000" step="10000" value="120000" />
+  </label>
+  <label class="field"><span data-i18n="depth">Depth</span><output id="outDepth">3</output>
+    <input id="rngDepth" type="range" min="1" max="5" step="1" value="3" />
+  </label>
+  <label class="field"><span data-i18n="size">Point size</span><output id="outSize">1.4</output>
+    <input id="rngSize" type="range" min="0.4" max="4" step="0.2" value="1.4" />
+  </label>
+
+  <div class="row">
+    <button class="pill" id="btnSpin" aria-pressed="true" data-i18n="autoRotate">Auto-rotate</button>
+    <button class="pill" id="btnReset" data-i18n="reset">Reset view</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="stPoints">120,000</b><span data-i18n="statPoints">points</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+    <div class="stat"><b id="stRadius">1.00</b><span data-i18n="statRadius">radius</span></div>
+    <div class="stat"><b id="stStruct">Sierpiński</b><span data-i18n="statStruct">structure</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="sheet">
+    <h3 id="aboutTitle" data-i18n="aboutTitle">How these shapes are made</h3>
+    <p data-i18n="aboutP1">Nothing here is a model file. Each structure comes from a rule applied again and again, and the points are the places that rule can reach.</p>
+    <p><strong>Sierpiński tetrahedron.</strong> <span data-i18n="aboutSier">Start with the four corners of a tetrahedron. Pick a random corner, move halfway to it, drop a point, repeat. The three-quarter tetrahedron in the middle is never visited.</span></p>
+    <p><strong>Menger sponge.</strong> <span data-i18n="aboutMenger">Cut a cube into 27 smaller cubes, throw away the middle of each face and the very centre, then repeat on the 20 that remain. Its volume tends to zero while its surface area grows without limit.</span></p>
+    <p><strong>IFS tree.</strong> <span data-i18n="aboutIfs">Four affine maps, chosen at random with fixed weights. The attractor of the set is the tree, and the same four numbers always give the same tree.</span></p>
+    <p><strong>Hollow sphere.</strong> <span data-i18n="aboutSphere">The control shape: uniform points on a sphere, used to see how the morph between two attractors behaves.</span></p>
+    <p data-i18n="aboutP2">Morphing interpolates point by point between two sets of equal size, which is why the point count stays fixed while the shape changes. Drag to orbit, scroll to zoom, double-click to reset.</p>
+    <button class="chip close" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context, so the point cloud cannot be drawn. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration turned on.</p>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<a id="colablink" href="https://colab.research.google.com/drive/1dmN9gibMvzwhgQQvqE5ap_auM5jRCvhO" target="_blank" rel="noopener" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

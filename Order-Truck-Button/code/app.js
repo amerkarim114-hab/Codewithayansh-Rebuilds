@@ -1,0 +1,1 @@
+const b=document.getElementById('b');b.onclick=()=>{if(b.classList.contains('go'))return;b.classList.add('go');setTimeout(()=>b.classList.add('fin'),4500);setTimeout(()=>b.classList.remove('go','fin'),9000)};if(location.search.includes('go'))b.click();

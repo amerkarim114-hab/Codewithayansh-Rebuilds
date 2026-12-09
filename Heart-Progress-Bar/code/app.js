@@ -1,0 +1,1 @@
+let v=40;function m(d){v=Math.max(0,Math.min(100,v+d));document.getElementById('f').style.width=v+'%';document.getElementById('hh').style.left=v*4.2+'px';document.getElementById('p').textContent=v+'%'}m(0);

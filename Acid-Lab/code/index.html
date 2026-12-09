@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACID LAB — virtual titration, pH and solver · Amer Karim</title>
+<meta name="description" content="A 3D virtual chemistry lab: titrate an acid with sodium hydroxide, watch the indicator change colour, read the pH and the titration curve, with two solved problems and a step-by-step solver. Built by Amer Karim.">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<canvas id="stage" aria-label="3D titration bench"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">ACID LAB</b><span data-i18n="tagline">Virtual titration · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn" data-i18n="learn">Learn: acids, pH and solver</button>
+  <button class="chip" id="btnAbout" data-i18n="about">About</button>
+</header>
+<div id="meter"><small data-i18n="phmeter">pH meter</small><b id="mPH">1.00</b><em id="mCol">colourless</em></div>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Acids and pH lab">
+ <div class="box">
+  <h3>Acid lab: pH, neutralisation and indicators</h3>
+  <p>pH = &minus;log[H<sup>+</sup>] measures how acidic a solution is. At 25&nbsp;&deg;C water has [H<sup>+</sup>][OH<sup>&minus;</sup>] = K<sub>w</sub> = 1.0&times;10<sup>&minus;14</sup>, so pH + pOH = 14. A titration adds a base of known concentration to an acid until the amounts of acid and base are equal (the equivalence point), and from that volume you find the unknown concentration.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your bench in numbers</button>
+   <button class="tab" data-pane="p2" aria-pressed="false">2. Two solved problems</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">3. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub> &nbsp; pH = &minus;log[H<sup>+</sup>] &nbsp; weak acid: [H<sup>+</sup>] = &radic;(K<sub>a</sub>C) &nbsp; half-equivalence: pH = pK<sub>a</sub></div>
+    <p>These numbers come from the acid, concentrations and indicator you set on the 3D bench. The pH at each point is computed from the exact charge balance of the solution, not from a rule of thumb. An indicator is a good choice when its colour change starts and ends close to the equivalence volume.</p>
+    <p id="p1note"></p>
+  </div><div>
+    <div id="p1table"></div>
+  </div></div></div>
+  <div class="pane" id="p2"><div class="cols"><div id="sp1"></div><div id="sp2"></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">Titration bench</h2>
+  <p class="sub" data-i18n="panelSub">Sodium hydroxide runs from the burette into the acid. The indicator changes colour near the equivalence point, and the curve shows the pH after every drop.</p>
+  <label class="field"><span data-i18n="acid">Acid in the flask</span>
+    <select id="selAcid"><option value="hcl">Hydrochloric acid HCl (strong)</option><option value="hac">Acetic acid CH3COOH (weak, Ka = 1.8e-5)</option></select></label>
+  <label class="field"><span data-i18n="ind">Indicator</span>
+    <select id="selInd"><option value="phph">Phenolphthalein (8.2 - 10.0)</option><option value="mo">Methyl orange (3.2 - 4.4)</option><option value="btb">Bromothymol blue (6.0 - 7.6)</option></select></label>
+  <label class="field"><span data-i18n="ca">Acid concentration</span><output id="oCa"></output><input id="rCa" type="range" min="0.05" max="0.15" step="0.01" value="0.10"></label>
+  <label class="field"><span data-i18n="va">Acid volume (mL)</span><output id="oVa"></output><input id="rVa" type="range" min="10" max="30" step="1" value="25"></label>
+  <label class="field"><span data-i18n="cb">NaOH concentration</span><output id="oCb"></output><input id="rCb" type="range" min="0.10" max="0.20" step="0.01" value="0.10"></label>
+  <div class="btns">
+    <button id="bDrop" data-i18n="drop">+1 drop (0.05 mL)</button><button id="b1">+1 mL</button><button id="b5">+5 mL</button>
+    <button id="bAuto" data-i18n="auto">Run</button><button id="b01">+0.1 mL</button><button id="bReset" data-i18n="reset">Reset</button>
+  </div>
+  <div class="stats"><div><span data-i18n="added">NaOH added</span><b id="sAdd">0.00 mL</b></div><div><span data-i18n="eqv">Equivalence volume</span><b id="sEq">25.00 mL</b></div><div><span data-i18n="hconc">[H+] (mol/L)</span><b id="sH">0.1</b></div><div><span data-i18n="state">State</span><b id="sState">acidic</b></div></div>
+  <canvas id="curve" width="340" height="190" aria-label="Titration curve"></canvas>
+</aside>
+<div id="about" role="dialog" aria-modal="true"><div class="box">
+  <h3 data-i18n="aboutTitle">What you are looking at</h3>
+  <p data-i18n="aboutP1">A titration finds how much acid there is by adding a base of known concentration until the two exactly cancel. The burette is the tall glass tube; the flask holds the acid and a few drops of indicator.</p>
+  <p data-i18n="aboutP2">The pH is computed from the exact charge balance of the solution at 25 C, not drawn by hand. For a strong acid the pH jumps from about 3.7 to 10.3 within 0.2 mL of the equivalence point (0.100 M, 25 mL). For acetic acid the equivalence point sits near pH 8.7, so phenolphthalein suits it and methyl orange does not.</p>
+  <p data-i18n="aboutP3">Constants: Kw = 1.0e-14 at 25 C, Ka(acetic acid) = 1.8e-5, indicator ranges from the CRC Handbook (phenolphthalein 8.2 to 10.0, bromothymol blue 6.0 to 7.6, methyl orange 3.2 to 4.4).</p>
+  <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+</div></div>
+<div id="fallback"><div><h2 data-i18n="fbTitle">This needs WebGL</h2><p data-i18n="fbText">Your browser could not start a 3D context.</p></div></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<script type="module" src="app.module.js"></script>
+<a id="colablink" href="https://colab.research.google.com/drive/1VfdYrki6jnh_iHPPuGa7sJDskPYar3LE" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

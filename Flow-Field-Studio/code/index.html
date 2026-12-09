@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flow Field Studio | AMER KARIM</title><link rel="stylesheet" href="effects.css"></head><body>
+<header>AMER KARIM</header><canvas id="c"></canvas>
+<div class="panel"><h2>Flow Field Studio</h2><div>Thousands of particles ride an invisible flow. Move or touch to bend it.</div>
+<label>Particles: <span id="a1">3000</span></label><input id="np" type="range" min="500" max="8000" step="100" value="3000">
+<label>Flow scale</label><input id="sc" type="range" min="1" max="12" value="4">
+<label>Swirl over time</label><input id="tw" type="range" min="0" max="10" value="3">
+<label>Pointer force</label><input id="pf" type="range" min="-10" max="10" value="5">
+<div><button data-pal="0">Candy</button><button data-pal="1" class="alt">Mint</button><button data-pal="2">Sunset</button><button data-pal="3" class="alt">Ocean</button></div>
+<div><button id="rs" class="alt">Reseed</button><button id="sv">Save PNG</button></div></div>
+<div class="hint">Positive force attracts, negative repels. Click to burst.</div>
+<script src="app.js"></script></body></html>

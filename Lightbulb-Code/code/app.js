@@ -1,0 +1,1 @@
+const b=document.body,w=document.getElementById('w');w.onclick=()=>{b.classList.add('pull');setTimeout(()=>{b.classList.remove('pull');b.classList.toggle('on')},150)};addEventListener('keydown',e=>{if(e.key==' ')w.onclick()});if(location.search.includes('on'))b.classList.add('on')

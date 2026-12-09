@@ -1,0 +1,12 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
+function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+const SYN=29.530588853,REF=Date.UTC(2000,0,6,18,14);const age=d=>{let a=((d-REF)/864e5)%SYN;return a<0?a+SYN:a};
+function name(a){const p=a/SYN;return p<.0339||p>.9661?'New Moon':p<.2161?'Waxing Crescent':p<.2839?'First Quarter':p<.4661?'Waxing Gibbous':p<.5339?'Full Moon':p<.7161?'Waning Gibbous':p<.7839?'Last Quarter':'Waning Crescent'}
+function draw(a){const g=$('#cv').getContext('2d'),R=100,cx=110,cy=110;g.clearRect(0,0,220,220);g.fillStyle='#0f172a';g.beginPath();g.arc(cx,cy,R,0,7);g.fill();const p=a/SYN,k=Math.cos(p*2*Math.PI);g.fillStyle='#fde68a';g.beginPath();if(p<.5){g.arc(cx,cy,R,-Math.PI/2,Math.PI/2);g.ellipse(cx,cy,Math.abs(k)*R,R,0,Math.PI/2,-Math.PI/2,k<0)}else{g.arc(cx,cy,R,Math.PI/2,-Math.PI/2);g.ellipse(cx,cy,Math.abs(k)*R,R,0,-Math.PI/2,Math.PI/2,k<0)}g.fill()}
+function upd(){const[y,m,d]=$('#dt').value.split('-').map(Number);if(!y)return;const t=Date.UTC(y,m-1,d,12);const a=age(t),ill=(1-Math.cos(2*Math.PI*a/SYN))/2;draw(a);$('#out').innerHTML='<b style="font-size:22px">'+name(a)+'</b><br>Age: '+a.toFixed(1)+' days<br>Illumination: '+(ill*100).toFixed(0)+'%<br>Next new moon in '+(SYN-a).toFixed(1)+' days';const ev=[];for(let k=0;k<8;k++){const base=t+((SYN-a)+k*SYN)*864e5;ev.push(['New Moon',base]);ev.push(['Full Moon',base+SYN/2*864e5]);ev.push(['First Quarter',base+SYN/4*864e5])}
+$('#up').innerHTML=ev.filter(e=>e[1]>t).sort((x,y)=>x[1]-y[1]).slice(0,10).map(e=>e[0]+': '+new Date(e[1]).toISOString().slice(0,10)).join('<br>')}
+const n=new Date();$('#dt').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');$('#dt').oninput=upd;upd();

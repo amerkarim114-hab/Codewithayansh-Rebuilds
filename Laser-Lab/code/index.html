@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LASER LAB — population inversion, cavity and beam in 3D · Amer Karim</title>
+<meta name="description" content="A 3D laser lab: pumped atoms, stimulated emission, the mirror cavity, the beam spreading with distance, a step-by-step solver and a simulation. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body>
+<canvas id="stage" aria-label="3D laser"></canvas>
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim"><span class="mark">AK</span><span><b>LASER LAB</b><span>light amplification · Amer Karim</span></span></a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnLearn">Learn &amp; solve</button>
+</header>
+<aside id="hud">
+  <h2 id="hTitle">Laser cavity</h2>
+  <p class="sub" id="hSub"></p>
+  <div class="row"><button class="pill" id="bCv" aria-pressed="true">Cavity</button><button class="pill" id="bBm" aria-pressed="false">Beam</button><button class="pill" id="btnSpin" aria-pressed="true">Rotate</button></div>
+  <label class="field" data-m="cv"><span>Pump: atoms excited (%)</span><output id="oP">80</output><input id="rP" type="range" min="0" max="100" step="1" value="80" /></label>
+  <label class="field"><span>Wavelength (nm)</span><output id="oW">633</output><input id="rW" type="range" min="400" max="1100" step="1" value="633" /></label>
+  <label class="field" data-m="bm"><span>Beam waist radius (mm)</span><output id="oD">1</output><input id="rD" type="range" min="0.2" max="5" step="0.1" value="1" /></label>
+  <label class="field" data-m="bm"><span>Distance (m)</span><output id="oZ">100</output><input id="rZ" type="range" min="1" max="1000" step="1" value="100" /></label>
+  <div class="stats">
+    <div class="stat"><b id="stA">-</b><span id="sA">photon energy (eV)</span></div>
+    <div class="stat"><b id="stB">-</b><span id="sB">N2 / N1</span></div>
+    <div class="stat"><b id="stC">-</b><span id="sC">state</span></div>
+    <div class="stat"><b id="stFps">60</b><span>fps</span></div>
+  </div>
+</aside>
+<canvas id="scope" width="420" height="150" aria-label="Population or beam graph"></canvas>
+<div id="lab" role="dialog" aria-modal="true" aria-label="Laser mathematics lab">
+ <div class="box">
+  <h3>How a laser works, with numbers</h3>
+  <p>A laser has three parts: atoms with two energy levels, a pump that lifts atoms to the upper level so that more are up than down (population inversion), and two mirrors that make the light pass many times. Each passing photon makes an excited atom emit an identical photon (stimulated emission), so the light is amplified, has one wavelength and keeps its direction. The page computes each number two ways and checks that they agree. Constants: h, e and c are exact SI values, k = 1.380649e-23 J/K (NIST CODATA 2018). Idealisations: two levels, equal degeneracy, no losses, ideal Gaussian beam.</p>
+  <div class="tabs" role="group">
+   <button class="tab" data-pane="p1" aria-pressed="true">1. Your jump, checked</button>
+   <button class="tab" data-pane="p3" aria-pressed="false">2. Solver: your own question</button>
+   <button class="tab" id="labClose" style="margin-inline-start:auto">Close</button>
+  </div>
+  <div class="pane on" id="p1"><div class="cols"><div>
+    <div class="law">E = E<sub>2</sub> &minus; E<sub>1</sub> = h c / &lambda; &nbsp; N<sub>2</sub>/N<sub>1</sub> = e<sup>&minus;&Delta;E/kT</sup><br>L = m &lambda; / 2 &nbsp; &theta; = &lambda; / (&pi; w<sub>0</sub>)</div>
+    <p id="p1note"></p>
+  </div><div><h3 style="font-size:16px">The numbers on screen</h3><div id="p1tab"></div></div></div></div>
+  <div class="pane" id="p3"><p>Choose a law, choose what you want to find, type the numbers you know and press Solve. You get the formula, the substitution and the result with units, then a picture drawn with your numbers. Energies in eV, wavelengths in nm unless the label says metres.</p><div id="svbox"></div></div>
+ </div>
+</div>
+
+<div id="fallback"><div><h1>This needs WebGL</h1><p>Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p></div></div>
+<div class="toast" id="toast"></div>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+<script src="app.js"></script>
+<!--code-block-js-2-->
+<!--code-block-js-3-->
+<!--code-block-js-4-->
+<script type="module" src="app.module.js"></script>
+<!--code-block-js-5-->
+
+<a id="colablink" href="https://colab.research.google.com/drive/1a282_-5368cFydKplP2yoq09tXMD35B4" target="_blank" rel="noopener" style="position:fixed;right:12px;top:12px;z-index:99999;background:#111c;color:#fff;font:600 13px system-ui,sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;border:1px solid #fff4">Python notebook (Colab)</a></body>
+</html>

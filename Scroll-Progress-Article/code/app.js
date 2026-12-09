@@ -1,0 +1,1 @@
+onscroll=()=>bar.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'

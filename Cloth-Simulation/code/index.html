@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head><meta name="author" content="Eng. Amer Karim"><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0a1128">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DRAPE — cloth simulation in 3D · Amer Karim</title>
+<meta name="description" content="A cloth simulation you can grab, pin, blow on and tear: verlet particles, structural, shear and bend constraints, wind gusts, a sphere to drape it over, and live stretch and tear readouts. Built by Amer Karim." />
+<link rel="stylesheet" href="effects.css">
+</head>
+<body><noscript><p style="font-family:sans-serif;padding:1rem;color:#fff;background:#0a1128">هذا المشروع يحتاج JavaScript ليعمل. فعّله من إعدادات المتصفح.</p></noscript>
+<canvas id="stage" aria-label="3D cloth simulation"></canvas>
+
+<header>
+  <a class="brand" href="#" aria-label="Amer Karim">
+    <span class="mark">AK</span>
+    <span><b data-i18n="brand">DRAPE</b><span data-i18n="tagline">Cloth in 3D · Amer Karim</span></span>
+  </a>
+  <span class="spacer"></span>
+  <button class="chip" id="btnLang">العربية</button>
+  <button class="chip" id="btnTheme" aria-label="Toggle theme">◐</button>
+  <button class="chip" id="btnAbout" data-i18n="math">The physics</button>
+</header>
+
+<aside id="hud">
+  <h2 data-i18n="panelTitle">The cloth</h2>
+  <p class="sub" data-i18n="panelSub">A grid of particles held together by distance constraints, stepped with verlet integration. Pin it, blow on it, drape it over the ball, or pull hard enough and it tears.</p>
+  <div class="presets" id="presets" role="group" aria-label="Presets">
+    <button class="preset" data-preset="flag" aria-pressed="false" data-i18n="pFlag">Flag</button>
+    <button class="preset" data-preset="curtain" aria-pressed="false" data-i18n="pCurtain">Curtain</button>
+    <button class="preset" data-preset="drape" aria-pressed="true" data-i18n="pDrape">Over the ball</button>
+    <button class="preset" data-preset="free" aria-pressed="false" data-i18n="pFree">Free fall</button>
+  </div>
+  <label class="field"><span data-i18n="wind">Wind</span><output id="outWind">0.55</output>
+    <input id="rngWind" type="range" min="0" max="3" step="0.05" value="0.55" />
+  </label>
+  <label class="field"><span data-i18n="gravity">Gravity</span><output id="outG">9.80</output>
+    <input id="rngG" type="range" min="0" max="25" step="0.2" value="9.8" />
+  </label>
+  <label class="field"><span data-i18n="stiff">Stiffness</span><output id="outIter">4</output>
+    <input id="rngIter" type="range" min="1" max="10" step="1" value="4" />
+  </label>
+  <label class="field"><span data-i18n="tear">Tear at</span><output id="outTear">1.60×</output>
+    <input id="rngTear" type="range" min="1.05" max="3" step="0.05" value="1.6" />
+  </label>
+  <div class="row">
+    <button class="pill" id="btnPause" aria-pressed="false" data-i18n="pause">Pause</button>
+    <button class="pill" id="btnGust" data-i18n="gust">Gust</button>
+    <button class="pill" id="btnTear" aria-pressed="false" data-i18n="tearing">Tearing</button>
+    <button class="pill" id="btnWire" aria-pressed="false" data-i18n="wire">Wireframe</button>
+    <button class="pill" id="btnBall" aria-pressed="true" data-i18n="ball">Ball</button>
+    <button class="pill" id="btnShot" data-i18n="save">Save image</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stP">—</b><span data-i18n="statP">particles</span></div>
+    <div class="stat"><b id="stC">—</b><span data-i18n="statC">constraints</span></div>
+    <div class="stat"><b id="stS">—</b><span data-i18n="statS">stretch</span></div>
+    <div class="stat"><b id="stFps">60</b><span data-i18n="statFps">fps</span></div>
+  </div>
+</aside>
+
+<div id="about" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 data-i18n="aboutTitle">How cloth is simulated</h3>
+    <p data-i18n="aboutP1">Each particle stores its current position and its previous one. Verlet integration moves it by the difference between the two plus the acceleration, which means velocity is never stored: it is the gap between this frame and the last. That makes constraints easy to enforce afterwards, because moving a particle automatically changes its velocity.</p>
+    <p data-i18n="aboutP2">Constraints are rest lengths between particles: structural ones to the neighbours, shear ones across the diagonals, and bend ones two cells apart so the sheet resists folding. Each pass walks every constraint and pushes both ends apart or together until they are the right distance apart again. More passes means a stiffer cloth.</p>
+    <p data-i18n="aboutP3">Wind is a force along one axis with a slow gust on top of it, gravity pulls down, and the ball is a sphere collider that pushes any particle that ends up inside it back to the surface. Tearing compares each constraint to its rest length and deletes it when it is stretched past the threshold, which is why the stretch reading drops when a sheet gives way.</p>
+    <button class="chip" id="btnCloseAbout" data-i18n="close">Close</button>
+  </div>
+</div>
+
+<div id="fallback"><div>
+  <h1 data-i18n="fbTitle">This needs WebGL</h1>
+  <p data-i18n="fbText">Your browser could not start a 3D context. Try a recent Chrome, Firefox, Safari or Edge with hardware acceleration on.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="app.module.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1 @@
+const v=document.getElementById('v'),a=document.getElementById('arm'),b=document.getElementById('b');b.onclick=()=>{const p=v.classList.toggle('p');a.classList.toggle('p',p);b.textContent=p?'PAUSE':'PLAY'};if(location.search.includes('demo'))b.click();

@@ -87,7 +87,7 @@ function ar(n){ return Number(n).toLocaleString("ar-EG"); }
 function fmtScore(s2){ var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
 function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
 function $(id){ return document.getElementById(id); }
-function show(id){ ["view-schools","view-results","view-school"].forEach(function(v){ $(v).hidden=(v!==id); }); }
+function show(id){ ["view-schools","view-results","view-school"].forEach(function(v){ $(v).hidden=(v!==id); }); var h=$("hero"); if(h) h.hidden=(id!=="view-schools"); }
 
 /* ---------- unlock ---------- */
 function unlock(pass){

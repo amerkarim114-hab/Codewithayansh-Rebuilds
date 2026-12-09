@@ -68,9 +68,14 @@ var SECS={
   dm:{id:"dm",label:"دمياط",sub:"نتيجة الشهادة الإعدادية 2023 — دمياط، كل مدرسة بطلابها كاملين.",meta:"8-meta-dm.bin?d=2026-12-09t",data:"7-data-dm.jpg?d=2026-12-09n"},
   lx:{id:"lx",label:"الأقصر",sub:"نتيجة الشهادة الإعدادية 2023 — الأقصر، كل مدرسة بطلابها كاملين.",meta:"8-meta-lx.bin?d=2026-12-09t",data:"7-data-lx.jpg?d=2026-12-09p"},
   sz:{id:"sz",label:"السويس",sub:"نتيجة الشهادة الإعدادية 2023 — السويس، كل مدرسة بطلابها كاملين.",meta:"8-meta-sz.bin?d=2026-12-09t",data:"7-data-sz.jpg?d=2026-12-09q"},
-  mn:{id:"mn",label:"المنيا",sub:"نتيجة الشهادة الإعدادية 2023 — المنيا، كل مدرسة بطلابها كاملين.",meta:"8-meta-mn.bin?d=2026-12-09t",data:"7-data-mn.jpg?d=2026-12-09r"}
+  mn:{id:"mn",label:"المنيا",sub:"نتيجة الشهادة الإعدادية 2023 — المنيا، كل مدرسة بطلابها كاملين.",meta:"8-meta-mn.bin?d=2026-12-09t",data:"7-data-mn.jpg?d=2026-12-09r"},
+  as:{id:"as",label:"أسوان",serial:true,sub:"نتيجة الشهادة الإعدادية 2023 — أسوان. الملف المنشور فيه رقم تسلسلي مش رقم جلوس، والأسماء مقطوعة في المصدر.",meta:"8-meta-as.bin?d=2026-12-09u",data:"7-data-as.jpg?d=2026-12-09u"},
+  is:{id:"is",label:"الإسماعيلية",serial:true,sub:"نتيجة الشهادة الإعدادية 2023 — الإسماعيلية. الملف المنشور فيه رقم تسلسلي مش رقم جلوس.",meta:"8-meta-is.bin?d=2026-12-09u",data:"7-data-is.jpg?d=2026-12-09u"},
+  rs:{id:"rs",label:"البحر الأحمر",sub:"نتيجة الشهادة الإعدادية 2023 — البحر الأحمر، كل مدرسة بطلابها كاملين.",meta:"8-meta-rs.bin?d=2026-12-09u",data:"7-data-rs.jpg?d=2026-12-09u"}
 };
 var CUR="cairo";
+function seatWord(k){ var s=SECS[k||CUR]; return (s&&s.serial)?"تسلسل":"جلوس"; }
+function serialNote(k){ var s=SECS[k||CUR]; return (s&&s.serial)?" — الأرقام هنا تسلسل مش جلوس":""; }
 function metaUrl(){ return SECS[CUR].meta; }
 function dataUrl(){ return SECS[CUR].data; }
 function resetData(){
@@ -360,7 +365,7 @@ function studentRow(r, showSchool){
   var left=el("div");
   left.appendChild(el("div","n",r.name));
   var m=el("div","m");
-  if(r.seat>0) m.appendChild(document.createTextNode("جلوس "+ar(r.seat)));
+  if(r.seat>0) m.appendChild(document.createTextNode(seatWord()+" "+ar(r.seat)));
   if(showSchool && r.si!=null){
     if(r.seat>0) m.appendChild(document.createTextNode(" · "));
     var a=el("a",null,META.schools[r.si].n);
@@ -381,7 +386,7 @@ var PAGE=50;
 
 function updateIdxNote(){
   var h=$("hint"); if(!h) return;
-  h.textContent="المدارس مرتبة حسب أرقام الجلوس. البحث شغال على طول: اكتب أي جزء من الاسم أو رقم الجلوس.";
+  h.textContent="المدارس مرتبة حسب أرقام الجلوس. البحث شغال على طول: اكتب أي جزء من الاسم أو رقم الجلوس."+serialNote();
 }
 function startIndexBuild(){
   if(idxState==="loading"||IDX) return;
@@ -566,6 +571,9 @@ function legacySearch(q){
   window.scrollTo({top:0});
 
   var nq=norm(raw);
+  if(/^[0-9]{1,6}$/.test(nq) && SECS[CUR].serial){
+    return empty("القسم ده أرقامه تسلسل مش جلوس — ابحث بالاسم.");
+  }
   if(/^[0-9]{3,6}$/.test(nq)){
     var seat=parseInt(nq,10);
     seatShard(seatShardFor(seat)).then(function(m){
@@ -766,7 +774,7 @@ function gRow(r,k){
   head.appendChild(document.createTextNode(" "+r.name));
   left.appendChild(head);
   var mm=el("div","m");
-  if(r.seat>0) mm.appendChild(document.createTextNode("جلوس "+ar(r.seat)));
+  if(r.seat>0) mm.appendChild(document.createTextNode(seatWord(k)+" "+ar(r.seat)));
   if(r.si!=null&&m&&m.schools[r.si]){
     if(r.seat>0) mm.appendChild(document.createTextNode(" · "));
     var a=el("a",null,m.schools[r.si].n);
@@ -814,6 +822,7 @@ function globalSearch(raw){
   });
 }
 function seatAll(ks,seat,seq,ul){
+  ks=ks.filter(function(k){ return !SECS[k].serial; });
   Promise.all(ks.map(function(k){
     var ctx=gCtx(k); if(!ctx) return Promise.resolve([]);
     return gSeatMap(ctx,seat).then(function(m){
@@ -880,7 +889,7 @@ function setMode(m){
   var h=$("hint");
   if(h) h.textContent=MODE==="all"
     ? "بتبحث في كل المحافظات مع بعض — كل نتيجة مكتوب جنبها محافظتها"
-    : (META?("البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس"):("بنجهّز نتيجة "+SECS[CUR].label+"…"));
+    : (META?("البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس"+serialNote()):("بنجهّز نتيجة "+SECS[CUR].label+"…"));
   if(q&&q.value.trim()) doSearch(q.value);
 }
 
@@ -944,7 +953,7 @@ function drawPdfPage(ctx, si, list, from, to, pageNo, pageCount, photo){
   ctx.fillStyle="#5b4222"; ctx.font="700 26px Tajawal, system-ui, sans-serif"; ctx.textAlign="center";
   var midY=top+rowH/2;
   ctx.fillText("#", xNum+cNum/2, midY);
-  ctx.fillText("رقم الجلوس", xSeat+cSeat/2, midY);
+  ctx.fillText(SECS[CUR].serial?"التسلسل":"رقم الجلوس", xSeat+cSeat/2, midY);
   ctx.textAlign="right"; ctx.fillText("اسم الطالب", xName+cName-12, midY);
   ctx.textAlign="center"; ctx.fillText("المجموع", xScore+cScore/2, midY);
   var y=top+rowH;

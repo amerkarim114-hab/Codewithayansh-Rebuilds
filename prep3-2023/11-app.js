@@ -526,15 +526,53 @@ function pdfFileName(si){
   return n+" - تالتة إعدادي 2023.pdf";
 }
 function b64Bytes(b64){ var s=atob(b64), a=new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
-function drawPdfPage(ctx, si, list, from, to, pageNo, pageCount){
-  var W=1240, H=1754, M=64;
+var PDFW=1240, PDFH=1754, PDFM=64, PDFROW=46, PDFTOP=330;
+var PDF_PHOTO=null;
+function loadPdfPhoto(){
+  if(PDF_PHOTO) return Promise.resolve(PDF_PHOTO);
+  return new Promise(function(res){
+    var im=new Image();
+    im.onload=function(){ PDF_PHOTO=im; res(im); };
+    im.onerror=function(){ res(null); };
+    im.src="../amer-264.jpg";
+  });
+}
+/* brand band: his photo + the app name and address, on every page */
+function pdfHeader(ctx, photo){
+  var W=PDFW, M=PDFM, top=40, bandH=150;
+  ctx.fillStyle="#fdf1dd"; ctx.fillRect(M, top, W-2*M, bandH);
+  ctx.strokeStyle="#e2c79b"; ctx.lineWidth=2; ctx.strokeRect(M+1, top+1, W-2*M-2, bandH-2);
+  var d=104, cx=W-M-26-d/2, cy=top+bandH/2;
+  if(photo && photo.width){
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, d/2, 0, Math.PI*2); ctx.closePath(); ctx.clip();
+    var sc=Math.max(d/photo.width, d/photo.height), sw=d/sc, sh=d/sc;
+    ctx.drawImage(photo, (photo.width-sw)/2, (photo.height-sh)/2, sw, sh, cx-d/2, cy-d/2, d, d);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, d/2, 0, Math.PI*2); ctx.strokeStyle="#c98a2e"; ctx.lineWidth=3; ctx.stroke();
+  }
+  var rx=cx-d/2-22;
+  ctx.textAlign="right"; ctx.textBaseline="middle";
+  ctx.fillStyle="#33260f"; ctx.font="800 40px Tajawal, system-ui, sans-serif";
+  ctx.fillText("Eng. Amer Karim", rx, cy-21);
+  ctx.fillStyle="#8a5a12"; ctx.font="700 23px Tajawal, system-ui, sans-serif";
+  ctx.fillText("eng-amer-karim.vercel.app", rx, cy+26);
+  ctx.textAlign="left";
+  ctx.fillStyle="#7a3d00"; ctx.font="800 30px Tajawal, system-ui, sans-serif";
+  ctx.fillText("دفعة التاريخ", M+26, cy-20);
+  ctx.fillStyle="#836b52"; ctx.font="600 22px Tajawal, system-ui, sans-serif";
+  ctx.fillText("تالتة إعدادي 2023", M+26, cy+24);
+}
+function drawPdfPage(ctx, si, list, from, to, pageNo, pageCount, photo){
+  var W=PDFW, H=PDFH, M=PDFM;
   ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
   ctx.direction="rtl"; ctx.textBaseline="middle";
-  ctx.fillStyle="#33260f"; ctx.textAlign="center"; ctx.font="700 42px Tajawal, system-ui, sans-serif";
-  ctx.fillText(META.schools[si].n, W/2, M+40);
-  ctx.fillStyle="#836b52"; ctx.font="500 25px Tajawal, system-ui, sans-serif";
-  ctx.fillText("دفعة التاريخ – تالتة إعدادي 2023 · "+ar(list.length)+" طالب · الدرجة النهائية 280", W/2, M+86);
-  var top=M+140, bottom=H-96, rowH=46;
+  pdfHeader(ctx, photo);
+  ctx.fillStyle="#33260f"; ctx.textAlign="center"; ctx.font="700 40px Tajawal, system-ui, sans-serif";
+  ctx.fillText(META.schools[si].n, W/2, 244);
+  ctx.fillStyle="#836b52"; ctx.font="500 24px Tajawal, system-ui, sans-serif";
+  ctx.fillText("دفعة التاريخ – تالتة إعدادي 2023 · "+ar(list.length)+" طالب · الدرجة النهائية 280", W/2, 288);
+  var top=PDFTOP, bottom=H-96, rowH=PDFROW;
   var cNum=90, cSeat=170, cScore=150, cName=W-2*M-cNum-cSeat-cScore;
   var xNum=W-M-cNum, xSeat=xNum-cSeat, xName=xSeat-cName, xScore=M;
   function cell(x,w,y,h,fill){ ctx.fillStyle=fill; ctx.fillRect(x,y,w,h); }
@@ -568,8 +606,10 @@ function drawPdfPage(ctx, si, list, from, to, pageNo, pageCount){
   for(var c=0;c<cols.length;c++){ ctx.moveTo(cols[c],top); ctx.lineTo(cols[c],y); }
   for(var yy=top;yy<=y;yy+=rowH){ ctx.moveTo(M,yy); ctx.lineTo(W-M,yy); }
   ctx.stroke();
-  ctx.fillStyle="#836b52"; ctx.font="500 22px Tajawal, system-ui, sans-serif"; ctx.textAlign="center";
-  ctx.fillText("صفحة "+ar(pageNo)+" من "+ar(pageCount)+" · eng-amer-karim.vercel.app/prep3-2023", W/2, H-52);
+  ctx.strokeStyle="#e2c79b"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(M, H-88); ctx.lineTo(W-M, H-88); ctx.stroke();
+  ctx.fillStyle="#5b4222"; ctx.font="700 23px Tajawal, system-ui, sans-serif"; ctx.textAlign="center";
+  ctx.fillText("صفحة "+ar(pageNo)+" من "+ar(pageCount)+" · Eng. Amer Karim · eng-amer-karim.vercel.app/prep3-2023", W/2, H-52);
 }
 function buildPdf(pages){
   var pw=595.28, ph=841.89, chunks=[], off={}, len=0;
@@ -605,13 +645,15 @@ function downloadPdf(si, btn){
   var label=btn?btn.textContent:"";
   if(btn){ btn.disabled=true; btn.textContent="بيجهّز الملف…"; }
   var finish=function(){ if(btn){ btn.disabled=false; btn.textContent=label; } };
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
+  var fontsReady=(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve());
+  Promise.all([fontsReady, loadPdfPhoto()]).then(function(res){
+    var photo=res[1];
     try{
-      var perPage=31, total=list.length, nPages=Math.max(1,Math.ceil(total/perPage)), pages=[];
+      var perPage=Math.floor((PDFH-96-PDFTOP)/PDFROW), total=list.length, nPages=Math.max(1,Math.ceil(total/perPage)), pages=[];
       for(var p=0;p<nPages;p++){
-        var cv=document.createElement("canvas"); cv.width=1240; cv.height=1754;
+        var cv=document.createElement("canvas"); cv.width=PDFW; cv.height=PDFH;
         var ctx=cv.getContext("2d");
-        drawPdfPage(ctx,si,list,p*perPage,Math.min(total,(p+1)*perPage),p+1,nPages);
+        drawPdfPage(ctx,si,list,p*perPage,Math.min(total,(p+1)*perPage),p+1,nPages,photo);
         pages.push({jpeg:b64Bytes(cv.toDataURL("image/jpeg",0.88).split(",")[1]),w:1240,h:1754});
       }
       var bytes=buildPdf(pages);

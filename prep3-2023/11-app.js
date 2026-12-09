@@ -188,6 +188,26 @@ function start(){
     tabs[ti].onclick=function(){ var id=this.getAttribute("data-gov"); if(id!==CUR) switchSection(id); };
   }
   syncTabs();
+  loadTotals();
+}
+/* ---------- combined total across every section, read from each section's own meta ---------- */
+var TOTALS=null;
+function paintTotals(){
+  var t=$("st-all"); if(!t) return;
+  if(!TOTALS){ t.textContent="\u2026"; return; }
+  t.textContent=ar(TOTALS.stu)+" \u0637\u0627\u0644\u0628 \u00b7 "+ar(TOTALS.sch)+" \u0645\u062f\u0631\u0633\u0629";
+}
+function loadTotals(){
+  if(TOTALS){ paintTotals(); return; }
+  var ids=Object.keys(SECS);
+  Promise.all(ids.map(function(k){
+    return fetch(SECS[k].meta,{credentials:"same-origin"}).then(function(r){ return r.json(); }).catch(function(){ return null; });
+  })).then(function(ms){
+    var stu=0, sch=0, ok=ms.length>0;
+    ms.forEach(function(m){ if(!m||typeof m.total!=="number"||!m.schools||!m.schools.length){ ok=false; return; } stu+=m.total; sch+=m.schools.length; });
+    if(ok) TOTALS={stu:stu, sch:sch};
+    paintTotals();
+  });
 }
 function syncTabs(){
   var tabs=document.querySelectorAll("[data-gov]");

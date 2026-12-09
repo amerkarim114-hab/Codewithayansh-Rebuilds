@@ -15,8 +15,8 @@ function deriveKek(pass){
 }
 function importAes(raw,usage){return crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,usage);}
 function decryptBuf(key,buf){
-  var iv=new Uint8Array(buf,0,12), ct=buf.slice(12);
-  return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,ct);
+  var u=(buf instanceof Uint8Array)?buf:new Uint8Array(buf);
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},key,u.subarray(12));
 }
 function getBuf(url){
   return fetch(url,{credentials:"same-origin"}).then(function(r){

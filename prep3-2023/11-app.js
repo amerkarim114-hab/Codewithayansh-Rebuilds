@@ -61,7 +61,8 @@ var SECS={
   cairo:{id:"cairo",label:"القاهرة والقليوبية",sub:"نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.",meta:"8-meta.bin?d=2026-12-09f",data:"7-data.bin?d=2026-12-09f"},
   dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09f",data:"7-data-dk.bin?d=2026-12-09f"},
   kfs:{id:"kfs",label:"كفر الشيخ",sub:"نتيجة الشهادة الإعدادية 2023 — كفر الشيخ، كل مدرسة بطلابها كاملين.",meta:"8-meta-kfs.bin?d=2026-12-09g",data:"7-data-kfs.bin?d=2026-12-09g"},
-  bs:{id:"bs",label:"بني سويف",sub:"نتيجة الشهادة الإعدادية 2023 — بني سويف، كل مدرسة بطلابها كاملين.",meta:"8-meta-bs.bin?d=2026-12-09h",data:"7-data-bs.bin?d=2026-12-09h"}
+  bs:{id:"bs",label:"بني سويف",sub:"نتيجة الشهادة الإعدادية 2023 — بني سويف، كل مدرسة بطلابها كاملين.",meta:"8-meta-bs.bin?d=2026-12-09h",data:"7-data-bs.bin?d=2026-12-09h"},
+  sg:{id:"sg",label:"سوهاج",sub:"نتيجة الشهادة الإعدادية 2023 — سوهاج، كل مدرسة بطلابها كاملين.",meta:"8-meta-sg.bin?d=2026-12-09i",data:"7-data-sg.bin?d=2026-12-09i"}
 };
 var CUR="cairo";
 function metaUrl(){ return SECS[CUR].meta; }
@@ -129,7 +130,7 @@ function norm(s){
   return s;
 }
 function ar(n){ return Number(n).toLocaleString("ar-EG"); }
-function fmtScore(s2){ var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
+function fmtScore(s2){ if(s2<0) return "غائب"; var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
 function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
 function $(id){ return document.getElementById(id); }
 function show(id){ ["view-schools","view-results","view-compare"].forEach(function(v){ $(v).hidden=(v!==id); }); var h=$("hero"); if(h) h.hidden=(id!=="view-schools"); }
@@ -357,7 +358,7 @@ function studentRow(r, showSchool){
   }
   left.appendChild(m);
   li.appendChild(left);
-  li.appendChild(el("div","sc",fmtScore(r.score)+" / 280"));
+  li.appendChild(el("div","sc",r.score<0?"غائب":(fmtScore(r.score)+" / 280")));
   return li;
 }
 
@@ -826,9 +827,11 @@ function schoolStats(si){
   if(statsCache.has(si)) return Promise.resolve(statsCache.get(si));
   return chunkPlain(META.schools[si].ch).then(function(plain){
     var list=parseSchoolChunk(plain), n=list.length;
-    var sum=0, max=-1, min=Infinity, maxName="", o250=0, o200=0, arr=[];
+    var sum=0, max=-1, min=Infinity, maxName="", o250=0, o200=0, arr=[], m=0;
     for(var i=0;i<n;i++){
       var sc=list[i].score;
+      if(sc<0) continue;
+      m++;
       sum+=sc; arr.push(sc);
       if(sc>max){ max=sc; maxName=list[i].name; }
       if(sc<min) min=sc;
@@ -836,8 +839,8 @@ function schoolStats(si){
       if(sc/2>=200) o200++;
     }
     arr.sort(function(a,b){ return a-b; });
-    var med = n ? (n%2 ? arr[(n-1)/2] : (arr[n/2-1]+arr[n/2])/2) : 0;
-    var st={n:n, max:max<0?0:max, min:n?min:0, avg:n?sum/n:0, med:med, o250:o250, o200:o200, maxName:maxName};
+    var med = m ? (m%2 ? arr[(m-1)/2] : (arr[m/2-1]+arr[m/2])/2) : 0;
+    var st={n:n, scored:m, max:max<0?0:max, min:m?min:0, avg:m?sum/m:0, med:med, o250:o250, o200:o200, maxName:maxName};
     statsCache.set(si,st);
     return st;
   });

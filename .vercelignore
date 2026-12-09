@@ -1,0 +1,4 @@
+# Per-project code folders live in this GitHub repo only.
+# They are excluded from every Vercel deployment, so no visitor can open them.
+**/code/
+*/code/

@@ -25,5 +25,22 @@ g++ -std=c++17 -O2 main.cpp -o dna-helix
 
 A DNA double helix you can unwind: real B-DNA geometry (10.5 base pairs per turn, 3.4 A rise, 10 A radius), base pairs coloured by type, a replication fork you can open, 
 
+
+### Python و Java (نسخ native بمؤثرات المشروع)
+| الملف | إيه فيه |
+|---|---|
+| `main.py` | بايثون بدون أي مكتبات: بيرسم المشهد متحرك في الطرفية بألوان حقيقية (160 عمود × 50 صف). |
+| `Main.java` | جافا (Swing/Java2D): نافذة متحركة بنفس المشهد. |
+
+مشهد النوع ده: **Chem / dna**، بألوان واسم المشروع نفسه. ملحوظة صريحة: دي نسخة native من نفس *نوع* الحركة والشكل (مش نقل سطر بسطر من الجافاسكريبت)، وبتاخد ألوان المشروع وعنوانه.
+
+```bash
+python3 main.py            # متحركة (Ctrl+C توقفها)
+python3 main.py --once     # لقطة واحدة
+python3 main.py --png f.png 4   # حفظ صورة بعد 4 ثواني
+java Main.java             # نافذة متحركة
+java -Djava.awt.headless=true Main.java --png f.png 4
+```
+
 ---
 Eng Amer Karim — https://eng-amer-karim.vercel.app

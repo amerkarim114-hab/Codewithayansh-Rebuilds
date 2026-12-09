@@ -184,10 +184,7 @@ function start(){
   $("cmpopen").onclick=function(){ show("view-compare"); fillCompareSelects(); window.scrollTo({top:0}); };
   $("cback").onclick=function(){ show("view-schools"); window.scrollTo({top:0}); };
   $("cmpgo").onclick=runCompare;
-  var tabs=document.querySelectorAll("[data-gov]");
-  for(var ti=0;ti<tabs.length;ti++){
-    tabs[ti].onclick=function(){ var id=this.getAttribute("data-gov"); if(id!==CUR) switchSection(id); };
-  }
+  wireTabs();
   syncTabs();
   loadTotals();
 }
@@ -221,13 +218,30 @@ function syncTabs(){
   var h=$("hint");
   if(h) h.textContent="البحث شغال في "+ar(META.total)+" طالب في "+SECS[CUR].label+" — اكتب اسم الطالب أو رقم الجلوس";
 }
+var SWITCHING=false;
+function wireTabs(){
+  var tabs=document.querySelectorAll("[data-gov]");
+  for(var ti=0;ti<tabs.length;ti++){
+    if(tabs[ti].getAttribute("data-wired")==="1") continue;
+    tabs[ti].setAttribute("data-wired","1");
+    tabs[ti].onclick=function(){ var id=this.getAttribute("data-gov"); if(id!==CUR) switchSection(id); };
+  }
+}
 function switchSection(id){
-  if(!SECS[id]||id===CUR) return;
+  if(!SECS[id]||id===CUR||SWITCHING) return;
+  SWITCHING=true;
   CUR=id; resetData();
-  $("q").value=""; show("view-schools"); window.scrollTo({top:0});
+  syncTabs();
+  $("q").value="";
+  show("view-schools");
   $("st-total").textContent="…"; $("st-schools").textContent="…";
   $("slist").innerHTML=""; $("slist-c").textContent="";
-  boot();
+  var msg="بنجهّز نتيجة "+SECS[id].label+"…";
+  var h=$("hint"); if(h) h.textContent=msg;
+  var ph=el("div","empty",msg);
+  ph.style.padding="22px 12px"; ph.style.textAlign="center";
+  $("slist").appendChild(ph);
+  boot(true);
 }
 
 /* ---------- schools ranked by their results, each opening in place ---------- */
@@ -874,14 +888,20 @@ function runCompare(){
 }
 
 /* ---------- boot: the page is open, nothing to unlock ---------- */
-function boot(){
+function boot(scrollAfter){
   getBuf(metaUrl()).then(function(buf){
     META=JSON.parse(dec.decode(buf));
     LENS=META.lens;
     OFF=[]; var o=0;
     for(var i=0;i<LENS.length;i++){ OFF.push(o); o+=LENS[i]; }
     start();
+    SWITCHING=false;
+    if(scrollAfter) setTimeout(function(){
+      var box=$("slist");
+      if(box) window.scrollTo({top:Math.max(0,box.getBoundingClientRect().top+window.scrollY-92),behavior:"smooth"});
+    },120);
   }).catch(function(){
+    SWITCHING=false;
     var w=document.querySelector(".wrap")||document.body;
     var p=document.createElement("p");
     p.className="empty";
@@ -889,5 +909,5 @@ function boot(){
     w.insertBefore(p,w.firstChild);
   });
 }
-document.addEventListener("DOMContentLoaded",boot);
+document.addEventListener("DOMContentLoaded",function(){ wireTabs(); boot(); });
 })();

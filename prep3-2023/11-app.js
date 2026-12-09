@@ -58,20 +58,20 @@ var schools=[];
 
 /* ---------- sections: one dataset per governorate ---------- */
 var SECS={
-  cairo:{id:"cairo",label:"القاهرة والقليوبية",sub:"نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.",meta:"8-meta.bin?d=2026-12-09t",data:"7-data.jpg?d=2026-12-09f"},
-  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09t",data:"7-data-dk.jpg?d=2026-12-09k"},
-  kfs:{id:"kfs",label:"كفر الشيخ",sub:"نتيجة الشهادة الإعدادية 2023 — كفر الشيخ، كل مدرسة بطلابها كاملين.",meta:"8-meta-kfs.bin?d=2026-12-09t",data:"7-data-kfs.jpg?d=2026-12-09g"},
-  bs:{id:"bs",label:"بني سويف",sub:"نتيجة الشهادة الإعدادية 2023 — بني سويف، كل مدرسة بطلابها كاملين.",meta:"8-meta-bs.bin?d=2026-12-09t",data:"7-data-bs.jpg?d=2026-12-09h"},
-  sg:{id:"sg",label:"سوهاج",sub:"نتيجة الشهادة الإعدادية 2023 — سوهاج، كل مدرسة بطلابها كاملين.",meta:"8-meta-sg.bin?d=2026-12-09t",data:"7-data-sg.jpg?d=2026-12-09i"},
-  bh:{id:"bh",label:"البحيرة",sub:"نتيجة الشهادة الإعدادية 2023 — البحيرة، كل مدرسة بطلابها كاملين.",meta:"8-meta-bh.bin?d=2026-12-09t",data:"7-data-bh.jpg?d=2026-12-09j"},
-  mt:{id:"mt",label:"مطروح",sub:"نتيجة الشهادة الإعدادية 2023 — مطروح، كل مدرسة بطلابها كاملين.",meta:"8-meta-mt.bin?d=2026-12-09t",data:"7-data-mt.jpg?d=2026-12-09m"},
-  dm:{id:"dm",label:"دمياط",sub:"نتيجة الشهادة الإعدادية 2023 — دمياط، كل مدرسة بطلابها كاملين.",meta:"8-meta-dm.bin?d=2026-12-09t",data:"7-data-dm.jpg?d=2026-12-09n"},
-  lx:{id:"lx",label:"الأقصر",sub:"نتيجة الشهادة الإعدادية 2023 — الأقصر، كل مدرسة بطلابها كاملين.",meta:"8-meta-lx.bin?d=2026-12-09t",data:"7-data-lx.jpg?d=2026-12-09p"},
-  sz:{id:"sz",label:"السويس",sub:"نتيجة الشهادة الإعدادية 2023 — السويس، كل مدرسة بطلابها كاملين.",meta:"8-meta-sz.bin?d=2026-12-09t",data:"7-data-sz.jpg?d=2026-12-09q"},
-  mn:{id:"mn",label:"المنيا",sub:"نتيجة الشهادة الإعدادية 2023 — المنيا، كل مدرسة بطلابها كاملين.",meta:"8-meta-mn.bin?d=2026-12-09t",data:"7-data-mn.jpg?d=2026-12-09r"},
-  as:{id:"as",label:"أسوان",serial:true,sub:"نتيجة الشهادة الإعدادية 2023 — أسوان. الملف المنشور فيه رقم تسلسلي مش رقم جلوس، والأسماء مقطوعة في المصدر.",meta:"8-meta-as.bin?d=2026-12-09u",data:"7-data-as.jpg?d=2026-12-09u"},
-  is:{id:"is",label:"الإسماعيلية",serial:true,sub:"نتيجة الشهادة الإعدادية 2023 — الإسماعيلية. الملف المنشور فيه رقم تسلسلي مش رقم جلوس.",meta:"8-meta-is.bin?d=2026-12-09u",data:"7-data-is.jpg?d=2026-12-09u"},
-  rs:{id:"rs",label:"البحر الأحمر",sub:"نتيجة الشهادة الإعدادية 2023 — البحر الأحمر، كل مدرسة بطلابها كاملين.",meta:"8-meta-rs.bin?d=2026-12-09u",data:"7-data-rs.jpg?d=2026-12-09u"}
+  cairo:{id:"cairo",label:"القاهرة والقليوبية",sub:"نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.",meta:"8-meta.bin?d=2026-12-09v2",data:"7-data.jpg?d=2026-12-09v2"},
+  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09v2",data:"7-data-dk.jpg?d=2026-12-09v2"},
+  kfs:{id:"kfs",label:"كفر الشيخ",sub:"نتيجة الشهادة الإعدادية 2023 — كفر الشيخ، كل مدرسة بطلابها كاملين.",meta:"8-meta-kfs.bin?d=2026-12-09v2",data:"7-data-kfs.jpg?d=2026-12-09v2"},
+  bs:{id:"bs",label:"بني سويف",sub:"نتيجة الشهادة الإعدادية 2023 — بني سويف، كل مدرسة بطلابها كاملين.",meta:"8-meta-bs.bin?d=2026-12-09v2",data:"7-data-bs.jpg?d=2026-12-09v2"},
+  sg:{id:"sg",label:"سوهاج",sub:"نتيجة الشهادة الإعدادية 2023 — سوهاج، كل مدرسة بطلابها كاملين.",meta:"8-meta-sg.bin?d=2026-12-09v2",data:"7-data-sg.jpg?d=2026-12-09v2"},
+  bh:{id:"bh",label:"البحيرة",sub:"نتيجة الشهادة الإعدادية 2023 — البحيرة، كل مدرسة بطلابها كاملين.",meta:"8-meta-bh.bin?d=2026-12-09v2",data:"7-data-bh.jpg?d=2026-12-09v2"},
+  mt:{id:"mt",label:"مطروح",sub:"نتيجة الشهادة الإعدادية 2023 — مطروح، كل مدرسة بطلابها كاملين.",meta:"8-meta-mt.bin?d=2026-12-09v2",data:"7-data-mt.jpg?d=2026-12-09v2"},
+  dm:{id:"dm",label:"دمياط",sub:"نتيجة الشهادة الإعدادية 2023 — دمياط، كل مدرسة بطلابها كاملين.",meta:"8-meta-dm.bin?d=2026-12-09v2",data:"7-data-dm.jpg?d=2026-12-09v2"},
+  lx:{id:"lx",label:"الأقصر",sub:"نتيجة الشهادة الإعدادية 2023 — الأقصر، كل مدرسة بطلابها كاملين.",meta:"8-meta-lx.bin?d=2026-12-09v2",data:"7-data-lx.jpg?d=2026-12-09v2"},
+  sz:{id:"sz",label:"السويس",sub:"نتيجة الشهادة الإعدادية 2023 — السويس، كل مدرسة بطلابها كاملين.",meta:"8-meta-sz.bin?d=2026-12-09v2",data:"7-data-sz.jpg?d=2026-12-09v2"},
+  mn:{id:"mn",label:"المنيا",sub:"نتيجة الشهادة الإعدادية 2023 — المنيا، كل مدرسة بطلابها كاملين.",meta:"8-meta-mn.bin?d=2026-12-09v2",data:"7-data-mn.jpg?d=2026-12-09v2"},
+  as:{id:"as",label:"أسوان",serial:true,sub:"نتيجة الشهادة الإعدادية 2023 — أسوان. الملف المنشور فيه رقم تسلسلي مش رقم جلوس، والأسماء مقطوعة في المصدر.",meta:"8-meta-as.bin?d=2026-12-09v2",data:"7-data-as.jpg?d=2026-12-09v2"},
+  is:{id:"is",label:"الإسماعيلية",serial:true,sub:"نتيجة الشهادة الإعدادية 2023 — الإسماعيلية. الملف المنشور فيه رقم تسلسلي مش رقم جلوس.",meta:"8-meta-is.bin?d=2026-12-09v2",data:"7-data-is.jpg?d=2026-12-09v2"},
+  rs:{id:"rs",label:"البحر الأحمر",sub:"نتيجة الشهادة الإعدادية 2023 — البحر الأحمر، كل مدرسة بطلابها كاملين.",meta:"8-meta-rs.bin?d=2026-12-09v2",data:"7-data-rs.jpg?d=2026-12-09v2"}
 };
 var CUR="cairo";
 function seatWord(k){ var s=SECS[k||CUR]; return (s&&s.serial)?"تسلسل":"جلوس"; }
@@ -121,13 +121,26 @@ function parseNameChunk(buf){
   for(var i=0;i<n;i++){ var name=r.str(), seat=r.varint(), score=r.varint(), si=r.varint(); out[i]={name:name,seat:seat,score:score,si:si}; }
   return out;
 }
-function parseTokShard(buf){
-  var r=new Reader(buf), n=r.varint(), map=new Map();
-  for(var i=0;i<n;i++){
-    var tok=r.str(), c=r.varint(), ids=new Array(c), prev=0;
-    for(var j=0;j<c;j++){ prev+=r.varint(); ids[j]=prev; }
-    map.set(tok,ids);
+function readTokList(r,cnt,B){
+  /* a word's students are stored either as rising gaps or, when the word is common, as a
+     bitmap of every student in the governorate — whichever is smaller on the wire */
+  var ids=[], mode=r.b[r.p++];
+  if(mode===1){
+    var st=r.p;
+    for(var k=0;k<B;k++){
+      var byte=r.b[st+k]; if(!byte) continue;
+      for(var bit=0;bit<8;bit++){ if(byte&(1<<bit)) ids.push(k*8+bit); }
+    }
+    r.p=st+B;
+  }else{
+    var prev=0;
+    for(var j=0;j<cnt;j++){ prev+=r.varint(); ids.push(prev); }
   }
+  return ids;
+}
+function parseTokShard(buf,B){
+  var r=new Reader(buf), n=r.varint(), map=new Map();
+  for(var i=0;i<n;i++){ var tok=r.str(), c=r.varint(); map.set(tok,readTokList(r,c,B)); }
   return map;
 }
 
@@ -157,7 +170,7 @@ function unlock(pass){
   var attempt=function(p){
     return resolveOldKey(p).then(function(kekBits){
       return importAes(kekBits,["decrypt"]).then(function(kek){
-        return getBuf("9-k.bin?d=2026-12-09e").then(function(w){ return decryptBuf(kek,w); });
+        return getBuf("9-k.bin?d=2026-12-09v2").then(function(w){ return decryptBuf(kek,w); });
       });
     }).then(function(dkRaw){
       DK=dkRaw;
@@ -194,6 +207,13 @@ function start(){
   $("st-schools").textContent=ar(schools.length);
   renderSchools();
   setTimeout(function(){ try{ warmSeatShards(); }catch(e){} }, 1200);
+  setTimeout(function(){
+    /* drop shard caches from older data versions so the phone's storage does not fill up */
+    if(!self.caches||!caches.keys) return;
+    var keep={};
+    Object.keys(SECS).forEach(function(k){ keep["prep3-"+dver(SECS[k].data)]=1; keep["prep3-"+dver(SECS[k].meta)]=1; });
+    caches.keys().then(function(ns){ ns.forEach(function(n){ if(n.indexOf("prep3-")===0&&!keep[n]) caches.delete(n); }); }).catch(function(){});
+  }, 8000);
   $("rback").onclick=function(){ $("q").value=""; show("view-schools"); window.scrollTo({top:0}); };
   var t=null;
   $("q").addEventListener("input",function(){
@@ -509,7 +529,7 @@ function findTokShard(tok){
 }
 function tokShard(shard){
   if(tokCache.has(shard.ch)) return Promise.resolve(tokCache.get(shard.ch));
-  return chunkPlain(shard.ch).then(function(p){ var m=parseTokShard(p); tokCache.set(shard.ch,m); return m; });
+  return chunkPlain(shard.ch).then(function(p){ var m=parseTokShard(p,Math.ceil(META.total/8)); tokCache.set(shard.ch,m); return m; });
 }
 var seatCache=new Map();
 function parseSeatShard(buf){
@@ -662,17 +682,18 @@ function gCtx(k){
   return {k:k,m:m,url:SECS[k].data,off:m.__off,cache:m.__cache};
 }
 /* ---------- bytes on the wire, kept across visits in Cache Storage ---------- */
-var SHC="prep3-shards-v1";
+function dver(u){ var m=/[?&]d=([^&]+)/.exec(u); return m?m[1]:"0"; }
 function netBytes(url,range){
   var key=location.origin+"/__p3/"+encodeURIComponent(url+"|"+range);
-  var open=(self.caches&&self.caches.open)?caches.open(SHC).catch(function(){ return null; }):Promise.resolve(null);
+  var cname="prep3-"+dver(url);
+  var open=(self.caches&&self.caches.open)?caches.open(cname).catch(function(){ return null; }):Promise.resolve(null);
   return open.then(function(c){ return c?c.match(key).catch(function(){ return null; }):null; }).then(function(hit){
     if(hit) return hit.arrayBuffer();
     return fetch(url,{credentials:"same-origin",headers:{"Range":range}}).then(function(r){
       if(r.status!==206&&r.status!==200) throw new Error("http "+r.status);
       return r.arrayBuffer().then(function(b){
         if(r.status===206&&b.byteLength<=400000&&self.caches){
-          caches.open(SHC).then(function(c){ return c.put(key,new Response(b,{headers:{"content-type":"application/octet-stream"}})); }).catch(function(){});
+          caches.open(cname).then(function(c){ return c.put(key,new Response(b,{headers:{"content-type":"application/octet-stream"}})); }).catch(function(){});
         }
         return b;
       });
@@ -701,15 +722,11 @@ function gChunk(ctx,ch){
   return p;
 }
 function gTokMap(ctx,shard){
-  return gChunk(ctx,shard.ch).then(function(buf){ return parseTokShard(buf); });
+  return gChunk(ctx,shard.ch).then(function(buf){ return parseTokShard(buf,Math.ceil(ctx.m.total/8)); });
 }
-function parseTokEntries(buf){
+function parseTokEntries(buf,B){
   var r=new Reader(buf), m=new Map();
-  while(r.p<r.b.length){
-    var tok=r.str(), n=r.varint(), ids=[], prev=0;
-    for(var i=0;i<n;i++){ prev+=r.varint(); ids.push(prev); }
-    m.set(tok,ids);
-  }
+  while(r.p<r.b.length){ var tok=r.str(), n=r.varint(); m.set(tok,readTokList(r,n,B)); }
   return m;
 }
 function gRange(ctx,ch,from,to){
@@ -736,7 +753,7 @@ function gIdsForToken(ctx,tok){
     }
     if(i0<0){ jobs.push(gTokMap(ctx,s)); continue; }
     var from=b[i0][1], to=(i1+1<b.length)?b[i1+1][1]:ctx.m.lens[s.ch];
-    jobs.push(gRange(ctx,s.ch,from,to).then(parseTokEntries));
+    jobs.push(gRange(ctx,s.ch,from,to).then(function(b){ return parseTokEntries(b,Math.ceil(ctx.m.total/8)); }));
   }
   if(!jobs.length) return Promise.resolve([]);
   return Promise.all(jobs).then(function(maps){

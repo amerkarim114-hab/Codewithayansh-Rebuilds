@@ -34,8 +34,8 @@ async function findKeyset() {
   return { url: b.url, json: await rr.json() };
 }
 
-async function putKeyset(obj) {
-  const r = await fetch(HOST + "/" + PATH, {
+async function putKeyset(obj, name) {
+  const r = await fetch(HOST + "/" + (name || PATH), {
     method: "PUT",
     headers: Object.assign(auth(), {
       "x-api-version": "7",
@@ -86,6 +86,12 @@ module.exports = async function handler(req, res) {
   } else {
     if (!tokenOk) return send(res, 403, { error: "token" });
     usedAt = new Date().toISOString();
+  }
+
+  if (body.dry) {
+    try { await putKeyset({ v: 2, dry: true, at: new Date().toISOString() }, "keyset-dry.json"); }
+    catch (e) { return send(res, 502, { error: "save", detail: String(e).slice(0, 200) }); }
+    return send(res, 200, { ok: true, dry: true });
   }
 
   const now = new Date().toISOString();

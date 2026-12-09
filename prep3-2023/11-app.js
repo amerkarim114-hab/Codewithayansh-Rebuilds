@@ -1,4 +1,4 @@
-/* دفعة التاريخ – تالتة إعدادي 2023. Encrypted archive, AES-GCM 256, key from PBKDF2-SHA256 (same scheme as the site's private gate). Nothing is sent anywhere. */
+/* دفعة التاريخ – تالتة إعدادي 2023. Open page: the data is served as is, no password. Nothing is sent anywhere. */
 (function(){
 "use strict";
 var SALT_B64="DlRxudi0vvGRYfawv1EF4Q==";
@@ -62,7 +62,7 @@ function chunkBuf(i){
   var off=OFF[i], len=LENS[i];
   var done=function(buf){ if(buf.byteLength!==len) throw new Error("short chunk"); chunkCache.set(i,buf); return buf; };
   if(fullData) return Promise.resolve(done(fullData.slice(off,off+len)));
-  return fetch("7-data.bin?d=2026-12-09c",{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
+  return fetch("7-data.bin?d=2026-12-09d",{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
     if(r.status===206) return r.arrayBuffer().then(done);
     if(r.status===200){
       return r.arrayBuffer().then(function(all){ fullData=all; return done(all.slice(off,off+len)); });
@@ -70,7 +70,7 @@ function chunkBuf(i){
     throw new Error("chunk "+r.status);
   });
 }
-function chunkPlain(i){ return chunkBuf(i).then(function(buf){ return decryptBuf(DK,buf); }); }
+function chunkPlain(i){ return chunkBuf(i); }
 
 /* ---------- binary parsing ---------- */
 function Reader(buf){ this.b=new Uint8Array(buf); this.p=0; }
@@ -124,14 +124,14 @@ function unlock(pass){
   var attempt=function(p){
     return resolveOldKey(p).then(function(kekBits){
       return importAes(kekBits,["decrypt"]).then(function(kek){
-        return getBuf("9-k.bin?d=2026-12-09c").then(function(w){ return decryptBuf(kek,w); });
+        return getBuf("9-k.bin?d=2026-12-09d").then(function(w){ return decryptBuf(kek,w); });
       });
     }).then(function(dkRaw){
       DK=dkRaw;
       return importAes(DK,["decrypt"]);
     }).then(function(k){
       DK=k;
-      return getBuf("8-meta.bin?d=2026-12-09c");
+      return getBuf("8-meta.bin?d=2026-12-09d");
     }).then(function(mb){
       return decryptBuf(DK,mb);
     }).then(function(plain){
@@ -154,7 +154,8 @@ function unlock(pass){
 
 /* ---------- boot ---------- */
 function start(){
-  $("gate").hidden=true; $("app").hidden=false;
+  var g=$("gate"); if(g) g.hidden=true;
+  $("app").hidden=false;
   $("st-total").textContent=ar(META.total);
   schools=META.schools.map(function(s,i){ return {si:i,n:s.n,c:s.c,ch:s.ch}; });
   $("st-schools").textContent=ar(schools.length);
@@ -305,7 +306,7 @@ function startIndexBuild(){
   var nt=META.ntChunks, base=META.schools.length;
   var names=[], norms=[], seats=[], scs=[], sis=[], seatMap=new Map();
   var pos=0;
-  fetch("7-data.bin?d=2026-12-09c",{credentials:"same-origin"}).then(function(r){
+  fetch("7-data.bin?d=2026-12-09d",{credentials:"same-origin"}).then(function(r){
     if(!r.ok) throw new Error("data "+r.status);
     return r.arrayBuffer();
   }).then(function(all){
@@ -745,14 +746,18 @@ function runCompare(){
   });
 }
 
-/* ---------- gate ---------- */
-document.addEventListener("DOMContentLoaded",function(){
-  var form=$("gform");
-  form.addEventListener("submit",function(ev){
-    ev.preventDefault();
-    var v=$("pass").value;
-    if(v) unlock(v);
+/* ---------- boot: the page is open, nothing to unlock ---------- */
+function boot(){
+  getBuf("8-meta.bin?d=2026-12-09d").then(function(buf){
+    META=JSON.parse(dec.decode(buf));
+    LENS=META.lens;
+    OFF=[]; var o=0;
+    for(var i=0;i<LENS.length;i++){ OFF.push(o); o+=LENS[i]; }
+    start();
+  }).catch(function(){
+    var g=$("gerr");
+    if(g){ g.textContent="مش قادر أحمّل البيانات. حدّث الصفحة."; g.hidden=false; }
   });
-  var p=$("pass"); if(p) p.focus();
-});
+}
+document.addEventListener("DOMContentLoaded",boot);
 })();

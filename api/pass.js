@@ -92,7 +92,7 @@ module.exports = async function handler(req, res) {
   try {
     await putKeyset({ v: 2, iter: iter, salt: salt, wrapK: wrapK, wrapOld: wrapOld, vsalt: vsalt, verifier: verifier, setAt: now, setup: { used: true, usedAt: usedAt, tokenHash: TOKEN_HASH } });
   } catch (e) {
-    return send(res, 502, { error: "save" });
+    return send(res, 502, { error: "save", detail: String(e).slice(0, 200) });
   }
   return send(res, 200, { ok: true, setAt: now });
 };

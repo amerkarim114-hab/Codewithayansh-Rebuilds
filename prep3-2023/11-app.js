@@ -671,18 +671,81 @@ function downloadPdf(si, btn){
 
 /* ---------- compare two schools ---------- */
 function pct(a,b){ return b? Math.round(a*100/b) : 0; }
-function fillCompareSelects(){
-  if(cmpFilled) return;
-  var arr=schools.slice().sort(function(a,b){ return a.n.localeCompare(b.n,"ar"); });
-  [["cmpA",0],["cmpB",1]].forEach(function(pair){
-    var sel=$(pair[0]); sel.innerHTML="";
-    arr.forEach(function(sc){
-      var o=document.createElement("option");
-      o.value=String(sc.si);
-      o.textContent=sc.n+" ("+ar(sc.c)+")";
-      sel.appendChild(o);
+/* searchable pickers: type any part of a school name, tap it */
+var picked={A:null,B:null};
+function pickRows(q){
+  var t=norm(q||""), toks=t?t.split(" ").filter(function(x){return x.length>0;}):[], out=[];
+  for(var i=0;i<schools.length;i++){
+    var sc=schools[i];
+    if(!sc._n) sc._n=norm(sc.n);
+    var ok=true;
+    for(var k=0;k<toks.length;k++){ if(sc._n.indexOf(toks[k])<0){ ok=false; break; } }
+    if(ok) out.push(sc);
+  }
+  out.sort(function(a,b){
+    if(toks.length){
+      var ap=a._n.indexOf(t), bp=b._n.indexOf(t);
+      if((ap===0)!==(bp===0)) return ap===0?-1:1;
+      if(ap!==bp) return ap-bp;
+    }
+    return a._n.localeCompare(b._n,"ar");
+  });
+  return out;
+}
+function openPick(w){
+  var ul=$("cmp"+w+"list"), q=$("cmp"+w+"q");
+  if(!ul||!q) return;
+  var rows=pickRows(q.value).slice(0,8);
+  ul.innerHTML="";
+  if(!rows.length){
+    ul.appendChild(el("li","empty","مفيش مدرسة بالاسم ده"));
+  }else{
+    rows.forEach(function(sc){
+      var li=el("li");
+      li.appendChild(el("b",null,sc.n));
+      li.appendChild(el("span",null,ar(sc.c)+" طالب"));
+      li.onmousedown=function(ev){ ev.preventDefault(); };
+      li.onclick=function(){ chooseSchool(w,sc.si); };
+      ul.appendChild(li);
     });
-    if(arr.length) sel.selectedIndex=Math.min(pair[1],arr.length-1);
+  }
+  ul.hidden=false;
+  q.setAttribute("aria-expanded","true");
+}
+function closePick(w){
+  var ul=$("cmp"+w+"list"), q=$("cmp"+w+"q");
+  if(ul) ul.hidden=true;
+  if(q) q.setAttribute("aria-expanded","false");
+}
+function chooseSchool(w,si){
+  picked[w]=si;
+  $("cmp"+w+"q").value=META.schools[si].n;
+  closePick(w);
+}
+function fillCompareSelects(){
+  ["A","B"].forEach(function(w){
+    var q=$("cmp"+w+"q");
+    if(!q||q._wired) return;
+    q._wired=1;
+    q.addEventListener("focus",function(){ openPick(w); });
+    q.addEventListener("input",function(){
+      if(picked[w]!=null&&META.schools[picked[w]].n!==q.value) picked[w]=null;
+      openPick(w);
+    });
+    q.addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"){
+        ev.preventDefault();
+        var first=$("cmp"+w+"list").querySelector("li:not(.empty)");
+        if(first) first.click();
+      }else if(ev.key==="Escape"){ closePick(w); }
+    });
+  });
+  document.addEventListener("mousedown",function(ev){
+    ["A","B"].forEach(function(w){
+      var ul=$("cmp"+w+"list");
+      if(!ul||ul.hidden) return;
+      if(!ul.contains(ev.target)&&ev.target!==$("cmp"+w+"q")) closePick(w);
+    });
   });
   cmpFilled=true;
 }
@@ -731,9 +794,13 @@ function statCard(si,st,other){
   return card;
 }
 function runCompare(){
-  var a=parseInt($("cmpA").value,10), b=parseInt($("cmpB").value,10);
+  var a=picked.A, b=picked.B;
   var out=$("cmpout");
-  if(isNaN(a)||isNaN(b)) return;
+  if(a==null||b==null){
+    out.innerHTML="";
+    out.appendChild(el("div","cmpempty","اختار مدرستين من القايمة الأول — اكتب أي جزء من الاسم واضغط على المدرسة."));
+    return;
+  }
   out.innerHTML="";
   out.appendChild(el("div","cmpempty","بيحسب…"));
   Promise.all([schoolStats(a),schoolStats(b)]).then(function(r){

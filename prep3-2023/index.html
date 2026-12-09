@@ -130,6 +130,15 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
 .spanel{max-height:0;overflow:hidden;transition:max-height .3s ease}
 .sinner{padding:2px 14px 14px}
 .sbar2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 4px;color:#836b52;font-size:13px;border-top:1px dashed #f4e6d1;margin-top:6px}
+.pick{position:relative;display:block}
+.pick input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #f0ddc2;background:#fffdf9;color:#33260f;font:inherit;font-size:14px;box-sizing:border-box}
+.pick input:focus{outline:none;border-color:#e9b463;box-shadow:0 0 0 3px rgba(233,180,99,.18)}
+.plist{position:absolute;top:calc(100% + 4px);right:0;left:0;z-index:60;margin:0;padding:4px;list-style:none;background:#fff;border:1px solid #f2e0c9;border-radius:12px;box-shadow:0 14px 30px rgba(180,120,40,.2);max-height:264px;overflow:auto}
+.plist li{padding:9px 10px;border-radius:9px;font-size:13.5px;color:#33260f;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;line-height:1.5}
+.plist li:hover,.plist li.on{background:#fff4da}
+.plist li b{font-weight:500}
+.plist li span{flex:0 0 auto;color:#836b52;font-size:11.5px}
+.plist li.empty{color:#836b52;cursor:default;justify-content:center}
 @media(prefers-reduced-motion:reduce){.spanel,.schev{transition:none}}
 @media(max-width:700px){.cmpout{grid-template-columns:1fr}.cmpform{grid-template-columns:1fr}}
 @media(max-width:560px){
@@ -188,8 +197,8 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
       <button class="back" id="cback" type="button">→ كل المدارس</button>
       <h2 class="sec2">قارن مدرستين</h2>
       <div class="cmpform">
-        <label>المدرسة الأولى<select id="cmpA"></select></label>
-        <label>المدرسة التانية<select id="cmpB"></select></label>
+        <label>المدرسة الأولى<span class="pick"><input id="cmpAq" type="text" placeholder="اكتب أي جزء من اسم المدرسة…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false"><ul class="plist" id="cmpAlist" hidden></ul></span></label>
+        <label>المدرسة التانية<span class="pick"><input id="cmpBq" type="text" placeholder="اكتب أي جزء من اسم المدرسة…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false"><ul class="plist" id="cmpBlist" hidden></ul></span></label>
         <button class="gobtn" id="cmpgo" type="button">قارن</button>
       </div>
       <div id="cmpout" class="cmpout"></div>
@@ -199,5 +208,5 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
     <p class="foot">الصفحة دي مش ظاهرة في محركات البحث، واللينك لوحده هو اللي يوصلها.</p>
   </div>
 </div>
-<script src="11-app.js?v=2026-12-09w"></script>
+<script src="11-app.js?v=2026-12-09x"></script>
 </body></html>

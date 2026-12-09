@@ -955,6 +955,7 @@ function loadMoreG(){
     ul.appendChild(frag);
     g.shown+=batch.length;
     var left=g.total-g.shown;
+    if(left>0&&g.shown<40&&batch.length){ loadMoreG(); return; }
     if(left>0||g.done<g.order.length){
       var w=el("li","morewrap"); w.id="gmore";
       var b=el("button","ghost",left>0?("عرض "+ar(Math.min(take*g.order.length,left))+" نتيجة كمان"):"كمّل التحميل");

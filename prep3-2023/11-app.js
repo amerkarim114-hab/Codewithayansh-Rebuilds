@@ -124,6 +124,10 @@ function parseTokShard(buf){
 /* ---------- helpers ---------- */
 function norm(s){
   s=s.normalize("NFKC");
+  /* Arabic-Indic and Persian digits, and the Arabic thousands/decimal marks, so a seat typed as ٦٧٬٣٠٩ matches */
+  s=s.replace(/[\u0660-\u0669]/g,function(d){ return String(d.charCodeAt(0)-0x0660); });
+  s=s.replace(/[\u06F0-\u06F9]/g,function(d){ return String(d.charCodeAt(0)-0x06F0); });
+  s=s.replace(/[\u066C\u066B,]/g,"");
   s=s.replace(/[\u064B-\u0652\u0640\u0670\u06D6-\u06ED]/g,"");
   s=s.replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627");
   s=s.replace(/\u0629/g,"\u0647").replace(/\u0649/g,"\u064A").replace(/\u0624/g,"\u0648").replace(/\u0626/g,"\u064A").replace(/\u0621/g,"");
@@ -496,6 +500,29 @@ function parseSeatShard(buf){
   for(var i=0;i<n;i++){ s+=r.varint(); var ni=r.varint(); map.set(s,ni); }
   return map;
 }
+function idsForToken(tok,isLast){
+  var shards;
+  if(isLast){
+    var hi=tok+"\uffff";
+    shards=[];
+    for(var i=0;i<META.tok.length;i++){ var s=META.tok[i]; if(s.k===tok[0] && s.hi>=tok && s.lo<=hi) shards.push(s); }
+  } else {
+    shards=[findTokShard(tok)];
+  }
+  var uniq=[];
+  shards.forEach(function(s){ if(s && uniq.indexOf(s)<0) uniq.push(s); });
+  if(!uniq.length) return Promise.resolve([]);
+  return Promise.all(uniq.map(tokShard)).then(function(maps){
+    var ids=[];
+    maps.forEach(function(m){
+      m.forEach(function(list,tk){
+        if(tk.lastIndexOf(tok,0)!==0) return;
+        for(var j=0;j<list.length;j++) ids.push(list[j]);
+      });
+    });
+    return ids;
+  });
+}
 function seatShardFor(seat){
   var g=Math.floor(seat/5000), best=null;
   for(var i=0;i<META.seat.length;i++){ if(META.seat[i].g===g){ best=META.seat[i]; break; } }
@@ -531,8 +558,9 @@ function legacySearch(q){
   ul.innerHTML="<li class='loading'>بيدوّر…</li>";
   window.scrollTo({top:0});
 
-  if(/^[0-9]{3,6}$/.test(raw)){
-    var seat=parseInt(raw,10);
+  var nq=norm(raw);
+  if(/^[0-9]{3,6}$/.test(nq)){
+    var seat=parseInt(nq,10);
     seatShard(seatShardFor(seat)).then(function(m){
       if(seq!==searchSeq) return;
       var ni=m.get(seat);
@@ -548,14 +576,12 @@ function legacySearch(q){
     return;
   }
 
-  var toks=norm(raw).split(" ").filter(function(t){ return t.length>=2; });
+  var toks=nq.split(" ").filter(function(t){ return t.length>=2; });
   if(!toks.length){ show("view-schools"); return; }
-  var shards=toks.map(findTokShard);
-  if(shards.some(function(s){ return !s; })){ return empty("مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."); }
-  var uniq=[]; shards.forEach(function(s){ if(uniq.indexOf(s)<0) uniq.push(s); });
-  Promise.all(uniq.map(tokShard)).then(function(maps){
+  /* every word must be a whole word in the index, except the last one: that is the word he is still typing */
+  Promise.all(toks.map(function(t,i){ return idsForToken(t, i===toks.length-1); })).then(function(lists){
     if(seq!==searchSeq) return;
-    var lists=toks.map(function(t,idx){ var m=maps[uniq.indexOf(shards[idx])]; return m.get(t)||[]; });
+    if(lists.some(function(l){ return !l.length; })){ return empty("مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."); }
     lists.sort(function(a,b){ return a.length-b.length; });
     var base=lists[0], others=lists.slice(1);
     var hits=base.filter(function(id){
@@ -567,6 +593,11 @@ function legacySearch(q){
     return recordsFor(hits.slice(0,MAX_HITS)).then(function(recs){
       if(seq!==searchSeq) return;
       recs=recs.filter(function(r){ var n=norm(r.name); return toks.every(function(t){ return n.indexOf(t)>=0; }); });
+      var want=nq;
+      recs.sort(function(a,b){
+        var ea=norm(a.name)===want?0:1, eb=norm(b.name)===want?0:1;
+        return ea-eb || a.seat-b.seat;
+      });
       ul.innerHTML="";
       if(!recs.length){ return empty("مفيش طالب بالاسم ده."); }
       var frag=document.createDocumentFragment();

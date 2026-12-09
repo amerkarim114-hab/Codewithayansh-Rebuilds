@@ -425,7 +425,7 @@ function statCard(si,st,other){
   kv("طلاب 250 أو أكتر", ar(st.o250)+" ("+pct(st.o250,st.n)+"%)", st.o250>other.o250);
   kv("طلاب 200 أو أكتر", ar(st.o200)+" ("+pct(st.o200,st.n)+"%)", st.o200>other.o200);
   card.appendChild(dl);
-  if(st.maxName) card.appendChild(el("p","top","الأول في المدرسة: "+st.maxName));
+  if(st.maxName) card.appendChild(el("p","cmpfirst","الأول في المدرسة: "+st.maxName));
   return card;
 }
 function runCompare(){

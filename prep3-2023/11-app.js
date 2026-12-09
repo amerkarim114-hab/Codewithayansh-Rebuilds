@@ -954,7 +954,7 @@ function loadMoreG(){
   var g=GS; if(!g||g.busy) return;
   var seq=g.seq, ul=$("rows");
   if(seq!==gSeq) return;
-  var take=8, jobs=[], batch=[], any=false;
+  var take=4, jobs=[], batch=[], any=false;
   g.order.forEach(function(k){
     var p=g.parts[k];
     if(!p||p.cur>=p.ids.length) return;

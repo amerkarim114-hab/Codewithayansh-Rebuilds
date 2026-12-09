@@ -5,6 +5,7 @@ var SALT_B64="DlRxudi0vvGRYfawv1EF4Q==";
 var ITER=600000;
 var dec=new TextDecoder(), enc=new TextEncoder();
 var ACCENTS=["#ef6f5a","#dd9500","#cf5b93","#7a68cf","#2e9c8d","#5f9f3c"];
+function hexA(h,a){ var r=parseInt(h.slice(1,3),16), g=parseInt(h.slice(3,5),16), b=parseInt(h.slice(5,7),16); return "rgba("+r+","+g+","+b+","+a+")"; }
 
 function b64ToBuf(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
 function deriveKek(pass){
@@ -161,7 +162,11 @@ function renderSchools(){
     var ul=el("ul","slist");
     g.items.forEach(function(s){
       var it=el("li"), a=el("a");
-      a.style.setProperty("--ac",ACCENTS[li%ACCENTS.length]);
+      var ac=ACCENTS[li%ACCENTS.length];
+      a.style.setProperty("--ac",ac);
+      a.style.setProperty("--acbg",hexA(ac,0.07));
+      a.style.setProperty("--acbg2",hexA(ac,0.16));
+      a.style.setProperty("--acbd",hexA(ac,0.35));
       li++;
       a.href="#";
       a.appendChild(el("span","nm",s.n));

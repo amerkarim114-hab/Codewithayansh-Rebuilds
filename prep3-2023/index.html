@@ -131,23 +131,6 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
 .sinner{padding:2px 14px 14px}
 .sbar2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 4px;color:#836b52;font-size:13px;border-top:1px dashed #f4e6d1;margin-top:6px}
 @media(prefers-reduced-motion:reduce){.spanel,.schev{transition:none}}
-#printsheet{display:none}
-#printsheet.preview{display:block;position:fixed;inset:0;z-index:9999;background:#fff;overflow:auto;padding:18px;color:#000}
-.pshead{border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:10px}
-.pshead h1{font-size:18pt;margin:0 0 4px;color:#000}
-.pshead p{margin:0;font-size:10pt;color:#333}
-.pstable{width:100%;border-collapse:collapse;font-size:10.5pt}
-.pstable th,.pstable td{border:1px solid #999;padding:4px 6px;text-align:right;color:#000}
-.pstable th{background:#eee;font-weight:700}
-.psfoot{margin-top:10px;font-size:9pt;color:#555}
-@media print{
-  @page{size:A4;margin:12mm 10mm}
-  html,body{background:#fff!important}
-  #gate,#app{display:none!important}
-  #printsheet{display:block!important;position:static;padding:0}
-  .pstable thead{display:table-header-group}
-  .pstable tr{page-break-inside:avoid}
-}
 @media(max-width:700px){.cmpout{grid-template-columns:1fr}.cmpform{grid-template-columns:1fr}}
 @media(max-width:560px){
   .wrap{padding:0 12px 60px}
@@ -225,16 +208,5 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
     <p class="foot">البيانات محمية ومشفّرة، وبتتفتح بكلمة السر بس. الصفحة دي مش ظاهرة في محركات البحث.</p>
   </div>
 </div>
-<div id="printsheet" dir="rtl">
-  <header class="pshead">
-    <h1 id="ps-school"></h1>
-    <p id="ps-sub"></p>
-  </header>
-  <table class="pstable">
-    <thead><tr><th>#</th><th>رقم الجلوس</th><th>اسم الطالب</th><th>المجموع</th></tr></thead>
-    <tbody id="ps-body"></tbody>
-  </table>
-  <p class="psfoot" id="ps-foot"></p>
-</div>
-<script src="11-app.js?v=2026-12-09m"></script>
+<script src="11-app.js?v=2026-12-09n"></script>
 </body></html>

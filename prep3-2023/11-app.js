@@ -248,8 +248,8 @@ function fillPanel(si,inner,panel){
   inner.innerHTML="";
   var bar=el("div","sbar2");
   var count=el("span",null,"بيحمّل الطلاب…");
-  var pbtn=el("button","pbtn","🖨 طباعة / حفظ PDF"); pbtn.type="button";
-  pbtn.onclick=function(){ printSchoolRows(si); };
+  var pbtn=el("button","pbtn","⤓ تحميل PDF"); pbtn.type="button";
+  pbtn.onclick=function(){ downloadPdf(si,pbtn); };
   bar.appendChild(count); bar.appendChild(pbtn);
   inner.appendChild(bar);
   var ul=el("ul","rows"); inner.appendChild(ul);
@@ -268,12 +268,6 @@ function fillPanel(si,inner,panel){
     ul.appendChild(el("li","empty","مش قادر أحمّل بيانات المدرسة. جرّب تاني."));
     panel.style.maxHeight=inner.scrollHeight+"px";
   });
-}
-function printSchoolRows(si){
-  var list=schoolLists.get(si);
-  if(!list) return;
-  buildPrintSheet(si,list);
-  setTimeout(function(){ window.print(); },80);
 }
 function revealSchool(si){
   show("view-schools");
@@ -537,31 +531,111 @@ function legacySearch(q){
   }
 }
 
-/* ---------- printable school sheet ---------- */
-function buildPrintSheet(si,list){
-  var s=META.schools[si];
-  $("ps-school").textContent=s.n;
-  $("ps-sub").textContent="دفعة التاريخ – تالتة إعدادي 2023 · "+list.length+" طالب · الدرجة النهائية 280";
-  var tb=$("ps-body");
-  tb.innerHTML="";
-  var frag=document.createDocumentFragment();
-  for(var i=0;i<list.length;i++){
-    var r=list[i], tr=document.createElement("tr");
-    var c1=document.createElement("td"); c1.textContent=String(i+1);
-    var c2=document.createElement("td"); c2.textContent=String(r.seat);
-    var c3=document.createElement("td"); c3.className="nm"; c3.textContent=r.name;
-    var c4=document.createElement("td"); c4.textContent=fmtScore(r.score);
-    tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(c4);
-    frag.appendChild(tr);
+/* ---------- PDF download: drawn here in the browser, no print dialog ---------- */
+function pdfFileName(si){
+  var n=META.schools[si].n.replace(/[\\/:*?"<>|]+/g,"-").replace(/\s+/g," ").trim();
+  return n+" - تالتة إعدادي 2023.pdf";
+}
+function b64Bytes(b64){ var s=atob(b64), a=new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return a; }
+function drawPdfPage(ctx, si, list, from, to, pageNo, pageCount){
+  var W=1240, H=1754, M=64;
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
+  ctx.direction="rtl"; ctx.textBaseline="middle";
+  ctx.fillStyle="#33260f"; ctx.textAlign="center"; ctx.font="700 42px Tajawal, system-ui, sans-serif";
+  ctx.fillText(META.schools[si].n, W/2, M+40);
+  ctx.fillStyle="#836b52"; ctx.font="500 25px Tajawal, system-ui, sans-serif";
+  ctx.fillText("دفعة التاريخ – تالتة إعدادي 2023 · "+ar(list.length)+" طالب · الدرجة النهائية 280", W/2, M+86);
+  var top=M+140, bottom=H-96, rowH=46;
+  var cNum=90, cSeat=170, cScore=150, cName=W-2*M-cNum-cSeat-cScore;
+  var xNum=W-M-cNum, xSeat=xNum-cSeat, xName=xSeat-cName, xScore=M;
+  function cell(x,w,y,h,fill){ ctx.fillStyle=fill; ctx.fillRect(x,y,w,h); }
+  cell(M, W-2*M, top, rowH, "#f4e6d1");
+  ctx.fillStyle="#5b4222"; ctx.font="700 26px Tajawal, system-ui, sans-serif"; ctx.textAlign="center";
+  var midY=top+rowH/2;
+  ctx.fillText("#", xNum+cNum/2, midY);
+  ctx.fillText("رقم الجلوس", xSeat+cSeat/2, midY);
+  ctx.textAlign="right"; ctx.fillText("اسم الطالب", xName+cName-12, midY);
+  ctx.textAlign="center"; ctx.fillText("المجموع", xScore+cScore/2, midY);
+  var y=top+rowH;
+  for(var i=from;i<to;i++){
+    var r=list[i];
+    if((i-from)%2===1) cell(M, W-2*M, y, rowH, "#fdf8f0");
+    ctx.fillStyle="#33260f"; ctx.font="500 26px Tajawal, system-ui, sans-serif"; ctx.textAlign="center";
+    var cy=y+rowH/2;
+    ctx.fillText(ar(i+1), xNum+cNum/2, cy);
+    ctx.fillText(ar(r.seat), xSeat+cSeat/2, cy);
+    ctx.textAlign="right";
+    var nm=r.name;
+    while(nm.length>52 && ctx.measureText(nm).width>cName-24) nm=nm.slice(0,-2);
+    ctx.fillText(nm, xName+cName-12, cy);
+    ctx.textAlign="center"; ctx.fillStyle="#7a3d00";
+    ctx.fillText(fmtScore(r.score), xScore+cScore/2, cy);
+    y+=rowH;
   }
-  tb.appendChild(frag);
-  $("ps-foot").textContent="eng-amer-karim.vercel.app/prep3-2023 · "+s.n+" · "+list.length+" طالب";
+  ctx.strokeStyle="#e6d3b6"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(M,top); ctx.lineTo(W-M,top); ctx.lineTo(W-M,y); ctx.lineTo(M,y); ctx.closePath(); ctx.stroke();
+  var cols=[xNum,xSeat,xName,xScore,xScore+cScore];
+  ctx.beginPath();
+  for(var c=0;c<cols.length;c++){ ctx.moveTo(cols[c],top); ctx.lineTo(cols[c],y); }
+  for(var yy=top;yy<=y;yy+=rowH){ ctx.moveTo(M,yy); ctx.lineTo(W-M,yy); }
+  ctx.stroke();
+  ctx.fillStyle="#836b52"; ctx.font="500 22px Tajawal, system-ui, sans-serif"; ctx.textAlign="center";
+  ctx.fillText("صفحة "+ar(pageNo)+" من "+ar(pageCount)+" · eng-amer-karim.vercel.app/prep3-2023", W/2, H-52);
 }
-function printSchool(){
-  if(!curSchoolList || curSchoolSi==null) return;
-  buildPrintSheet(curSchoolSi,curSchoolList);
-  setTimeout(function(){ window.print(); },80);
+function buildPdf(pages){
+  var pw=595.28, ph=841.89, chunks=[], off={}, len=0;
+  function put(x){ var b=(typeof x==="string")?new TextEncoder().encode(x):x; chunks.push(b); len+=b.length; }
+  function beginObj(n){ off[n]=len; put(n+" 0 obj\n"); }
+  var nObj=2+pages.length*3, i;
+  put("%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n");
+  beginObj(1); put("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  var kids=[]; for(i=0;i<pages.length;i++) kids.push((3+i*3)+" 0 R");
+  beginObj(2); put("<< /Type /Pages /Count "+pages.length+" /Kids ["+kids.join(" ")+"] >>\nendobj\n");
+  for(i=0;i<pages.length;i++){
+    var p=pages[i], pageObj=3+i*3, contObj=4+i*3, imgObj=5+i*3;
+    var content="q "+pw.toFixed(2)+" 0 0 "+ph.toFixed(2)+" 0 0 cm /Im0 Do Q";
+    beginObj(pageObj);
+    put("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pw.toFixed(2)+" "+ph.toFixed(2)+"] /Resources << /XObject << /Im0 "+imgObj+" 0 R >> >> /Contents "+contObj+" 0 R >>\nendobj\n");
+    beginObj(contObj); put("<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream\nendobj\n");
+    beginObj(imgObj);
+    put("<< /Type /XObject /Subtype /Image /Width "+p.w+" /Height "+p.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+p.jpeg.length+" >>\nstream\n");
+    put(p.jpeg); put("\nendstream\nendobj\n");
+  }
+  var xref=len;
+  put("xref\n0 "+(nObj+1)+"\n0000000000 65535 f \n");
+  for(var n=1;n<=nObj;n++) put(("0000000000"+(off[n]||0)).slice(-10)+" 00000 n \n");
+  put("trailer\n<< /Size "+(nObj+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+  var total=0; for(var c=0;c<chunks.length;c++) total+=chunks[c].length;
+  var out=new Uint8Array(total), pos=0;
+  for(var c2=0;c2<chunks.length;c2++){ out.set(chunks[c2],pos); pos+=chunks[c2].length; }
+  return out;
 }
+function downloadPdf(si, btn){
+  var list=schoolLists.get(si);
+  if(!list) return;
+  var label=btn?btn.textContent:"";
+  if(btn){ btn.disabled=true; btn.textContent="بيجهّز الملف…"; }
+  var finish=function(){ if(btn){ btn.disabled=false; btn.textContent=label; } };
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
+    try{
+      var perPage=31, total=list.length, nPages=Math.max(1,Math.ceil(total/perPage)), pages=[];
+      for(var p=0;p<nPages;p++){
+        var cv=document.createElement("canvas"); cv.width=1240; cv.height=1754;
+        var ctx=cv.getContext("2d");
+        drawPdfPage(ctx,si,list,p*perPage,Math.min(total,(p+1)*perPage),p+1,nPages);
+        pages.push({jpeg:b64Bytes(cv.toDataURL("image/jpeg",0.88).split(",")[1]),w:1240,h:1754});
+      }
+      var bytes=buildPdf(pages);
+      var url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));
+      var a=document.createElement("a");
+      a.href=url; a.download=pdfFileName(si); a.rel="noopener";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); finish(); },3000);
+    }catch(e){ finish(); }
+  });
+}
+
+/* ---------- printable school sheet ---------- */
 
 /* ---------- compare two schools ---------- */
 function pct(a,b){ return b? Math.round(a*100/b) : 0; }

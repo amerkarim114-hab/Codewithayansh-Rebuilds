@@ -58,17 +58,17 @@ var schools=[];
 
 /* ---------- sections: one dataset per governorate ---------- */
 var SECS={
-  cairo:{id:"cairo",label:"القاهرة والقليوبية",sub:"نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.",meta:"8-meta.bin?d=2026-12-09f",data:"7-data.jpg?d=2026-12-09f"},
-  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09k",data:"7-data-dk.jpg?d=2026-12-09k"},
-  kfs:{id:"kfs",label:"كفر الشيخ",sub:"نتيجة الشهادة الإعدادية 2023 — كفر الشيخ، كل مدرسة بطلابها كاملين.",meta:"8-meta-kfs.bin?d=2026-12-09g",data:"7-data-kfs.jpg?d=2026-12-09g"},
-  bs:{id:"bs",label:"بني سويف",sub:"نتيجة الشهادة الإعدادية 2023 — بني سويف، كل مدرسة بطلابها كاملين.",meta:"8-meta-bs.bin?d=2026-12-09h",data:"7-data-bs.jpg?d=2026-12-09h"},
-  sg:{id:"sg",label:"سوهاج",sub:"نتيجة الشهادة الإعدادية 2023 — سوهاج، كل مدرسة بطلابها كاملين.",meta:"8-meta-sg.bin?d=2026-12-09i",data:"7-data-sg.jpg?d=2026-12-09i"},
-  bh:{id:"bh",label:"البحيرة",sub:"نتيجة الشهادة الإعدادية 2023 — البحيرة، كل مدرسة بطلابها كاملين.",meta:"8-meta-bh.bin?d=2026-12-09j",data:"7-data-bh.jpg?d=2026-12-09j"},
-  mt:{id:"mt",label:"مطروح",sub:"نتيجة الشهادة الإعدادية 2023 — مطروح، كل مدرسة بطلابها كاملين.",meta:"8-meta-mt.bin?d=2026-12-09m",data:"7-data-mt.jpg?d=2026-12-09m"},
-  dm:{id:"dm",label:"دمياط",sub:"نتيجة الشهادة الإعدادية 2023 — دمياط، كل مدرسة بطلابها كاملين.",meta:"8-meta-dm.bin?d=2026-12-09n",data:"7-data-dm.jpg?d=2026-12-09n"},
-  lx:{id:"lx",label:"الأقصر",sub:"نتيجة الشهادة الإعدادية 2023 — الأقصر، كل مدرسة بطلابها كاملين.",meta:"8-meta-lx.bin?d=2026-12-09p",data:"7-data-lx.jpg?d=2026-12-09p"},
-  sz:{id:"sz",label:"السويس",sub:"نتيجة الشهادة الإعدادية 2023 — السويس، كل مدرسة بطلابها كاملين.",meta:"8-meta-sz.bin?d=2026-12-09q",data:"7-data-sz.jpg?d=2026-12-09q"},
-  mn:{id:"mn",label:"المنيا",sub:"نتيجة الشهادة الإعدادية 2023 — المنيا، كل مدرسة بطلابها كاملين.",meta:"8-meta-mn.bin?d=2026-12-09r",data:"7-data-mn.jpg?d=2026-12-09r"}
+  cairo:{id:"cairo",label:"القاهرة والقليوبية",sub:"نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.",meta:"8-meta.bin?d=2026-12-09s",data:"7-data.jpg?d=2026-12-09f"},
+  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09s",data:"7-data-dk.jpg?d=2026-12-09k"},
+  kfs:{id:"kfs",label:"كفر الشيخ",sub:"نتيجة الشهادة الإعدادية 2023 — كفر الشيخ، كل مدرسة بطلابها كاملين.",meta:"8-meta-kfs.bin?d=2026-12-09s",data:"7-data-kfs.jpg?d=2026-12-09g"},
+  bs:{id:"bs",label:"بني سويف",sub:"نتيجة الشهادة الإعدادية 2023 — بني سويف، كل مدرسة بطلابها كاملين.",meta:"8-meta-bs.bin?d=2026-12-09s",data:"7-data-bs.jpg?d=2026-12-09h"},
+  sg:{id:"sg",label:"سوهاج",sub:"نتيجة الشهادة الإعدادية 2023 — سوهاج، كل مدرسة بطلابها كاملين.",meta:"8-meta-sg.bin?d=2026-12-09s",data:"7-data-sg.jpg?d=2026-12-09i"},
+  bh:{id:"bh",label:"البحيرة",sub:"نتيجة الشهادة الإعدادية 2023 — البحيرة، كل مدرسة بطلابها كاملين.",meta:"8-meta-bh.bin?d=2026-12-09s",data:"7-data-bh.jpg?d=2026-12-09j"},
+  mt:{id:"mt",label:"مطروح",sub:"نتيجة الشهادة الإعدادية 2023 — مطروح، كل مدرسة بطلابها كاملين.",meta:"8-meta-mt.bin?d=2026-12-09s",data:"7-data-mt.jpg?d=2026-12-09m"},
+  dm:{id:"dm",label:"دمياط",sub:"نتيجة الشهادة الإعدادية 2023 — دمياط، كل مدرسة بطلابها كاملين.",meta:"8-meta-dm.bin?d=2026-12-09s",data:"7-data-dm.jpg?d=2026-12-09n"},
+  lx:{id:"lx",label:"الأقصر",sub:"نتيجة الشهادة الإعدادية 2023 — الأقصر، كل مدرسة بطلابها كاملين.",meta:"8-meta-lx.bin?d=2026-12-09s",data:"7-data-lx.jpg?d=2026-12-09p"},
+  sz:{id:"sz",label:"السويس",sub:"نتيجة الشهادة الإعدادية 2023 — السويس، كل مدرسة بطلابها كاملين.",meta:"8-meta-sz.bin?d=2026-12-09s",data:"7-data-sz.jpg?d=2026-12-09q"},
+  mn:{id:"mn",label:"المنيا",sub:"نتيجة الشهادة الإعدادية 2023 — المنيا، كل مدرسة بطلابها كاملين.",meta:"8-meta-mn.bin?d=2026-12-09s",data:"7-data-mn.jpg?d=2026-12-09r"}
 };
 var CUR="cairo";
 function metaUrl(){ return SECS[CUR].meta; }
@@ -667,16 +667,49 @@ function gChunk(ctx,ch){
 function gTokMap(ctx,shard){
   return gChunk(ctx,shard.ch).then(function(buf){ return parseTokShard(buf); });
 }
+function parseTokEntries(buf){
+  var r=new Reader(buf), m=new Map();
+  while(r.p<r.b.length){
+    var tok=r.str(), n=r.varint(), ids=[], prev=0;
+    for(var i=0;i<n;i++){ prev+=r.varint(); ids.push(prev); }
+    m.set(tok,ids);
+  }
+  return m;
+}
+function gRange(ctx,ch,from,to){
+  var key="r"+ch+":"+from+"-"+to, hit=ctx.cache.get(key);
+  if(hit) return Promise.resolve(hit);
+  var off=ctx.off[ch]+from, len=to-from;
+  var p=fetch(ctx.url,{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
+    if(r.status!==206&&r.status!==200) throw new Error("range "+r.status);
+    return r.arrayBuffer().then(function(b){ return b.byteLength===len?b:b.slice(off,off+len); });
+  }).then(function(buf){ if(buf.byteLength!==len) throw new Error("short range"); ctx.cache.set(key,buf); return buf; });
+  ctx.cache.set(key,p);
+  return p;
+}
 function gIdsForToken(ctx,tok){
-  var hi=tok+"\uffff", shards=[];
-  for(var i=0;i<ctx.m.tok.length;i++){ var s=ctx.m.tok[i]; if(s.k===tok[0] && s.hi>=tok && s.lo<=hi) shards.push(s); }
-  if(!shards.length) return Promise.resolve([]);
-  return Promise.all(shards.map(function(s){ return gTokMap(ctx,s); })).then(function(maps){
+  var hi=tok+"\uffff", two=tok.slice(0,2), jobs=[];
+  for(var i=0;i<ctx.m.tok.length;i++){
+    var s=ctx.m.tok[i];
+    if(s.k!==tok[0] || s.hi<tok || s.lo>hi) continue;
+    if(!s.b || !s.b.length){ jobs.push(gTokMap(ctx,s)); continue; }
+    var b=s.b, i0=-1, i1=-1;
+    for(var j=0;j<b.length;j++){
+      var B=b[j][0];
+      var inc=(two.length===2)?(B===two):(B.lastIndexOf(tok,0)===0);
+      if(inc){ if(i0<0) i0=j; i1=j; }
+    }
+    if(i0<0){ jobs.push(gTokMap(ctx,s)); continue; }
+    var from=b[i0][1], to=(i1+1<b.length)?b[i1+1][1]:ctx.m.lens[s.ch];
+    jobs.push(gRange(ctx,s.ch,from,to).then(parseTokEntries));
+  }
+  if(!jobs.length) return Promise.resolve([]);
+  return Promise.all(jobs).then(function(maps){
     var ids=[];
     maps.forEach(function(m){
       m.forEach(function(list,tk){
         if(tk.lastIndexOf(tok,0)!==0) return;
-        for(var j=0;j<list.length;j++) ids.push(list[j]);
+        for(var j2=0;j2<list.length;j2++) ids.push(list[j2]);
       });
     });
     return ids;

@@ -239,6 +239,21 @@ function tokShard(shard){
   if(tokCache.has(shard.ch)) return Promise.resolve(tokCache.get(shard.ch));
   return chunkPlain(shard.ch).then(function(p){ var m=parseTokShard(p); tokCache.set(shard.ch,m); return m; });
 }
+var seatCache=new Map();
+function parseSeatShard(buf){
+  var r=new Reader(buf), n=r.varint(), map=new Map(), s=0;
+  for(var i=0;i<n;i++){ s+=r.varint(); var ni=r.varint(); map.set(s,ni); }
+  return map;
+}
+function seatShardFor(seat){
+  var g=Math.floor(seat/5000), best=null;
+  for(var i=0;i<META.seat.length;i++){ if(META.seat[i].g===g){ best=META.seat[i]; break; } }
+  return best||META.seat[0];
+}
+function seatShard(shard){
+  if(seatCache.has(shard.ch)) return Promise.resolve(seatCache.get(shard.ch));
+  return chunkPlain(shard.ch).then(function(p){ var m=parseSeatShard(p); seatCache.set(shard.ch,m); return m; });
+}
 function nameChunkOf(ni){ return META.schools.length + Math.floor(ni/META.ntSize); }
 function recordsFor(ids){
   var need={}, out=[];
@@ -257,15 +272,33 @@ function recordsFor(ids){
 function doSearch(q){
   var seq=++searchSeq;
   var raw=(q||"").trim();
+  var ul=$("rows");
   if(!raw){ show("view-schools"); return; }
-  var toks=norm(raw).split(" ").filter(function(t){ return t.length>=2; });
-  if(!toks.length){ show("view-schools"); return; }
   show("view-results");
   $("rh").firstChild.nodeValue="النتائج ";
   $("rc").textContent="";
-  var ul=$("rows");
   ul.innerHTML="<li class='loading'>بيدوّر…</li>";
   window.scrollTo({top:0});
+
+  if(/^[0-9]{3,6}$/.test(raw)){
+    var seat=parseInt(raw,10);
+    seatShard(seatShardFor(seat)).then(function(m){
+      if(seq!==searchSeq) return;
+      var ni=m.get(seat);
+      if(ni==null) return empty("مفيش طالب برقم الجلوس "+ar(seat)+".");
+      return recordsFor([ni]).then(function(recs){
+        if(seq!==searchSeq) return;
+        if(!recs.length) return empty("مفيش طالب برقم الجلوس "+ar(seat)+".");
+        ul.innerHTML="";
+        recs.forEach(function(r){ ul.appendChild(studentRow(r,true)); });
+        $("rc").textContent="(نتيجة برقم الجلوس)";
+      });
+    }).catch(function(){ if(seq===searchSeq) empty("حصلت مشكلة في التحميل. جرّب تاني."); });
+    return;
+  }
+
+  var toks=norm(raw).split(" ").filter(function(t){ return t.length>=2; });
+  if(!toks.length){ show("view-schools"); return; }
   var shards=toks.map(findTokShard);
   if(shards.some(function(s){ return !s; })){ return empty("مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."); }
   var uniq=[]; shards.forEach(function(s){ if(uniq.indexOf(s)<0) uniq.push(s); });
@@ -293,6 +326,7 @@ function doSearch(q){
   }).catch(function(){
     if(seq===searchSeq) empty("حصلت مشكلة في التحميل. جرّب تاني.");
   });
+
   function empty(msg){
     if(seq!==searchSeq) return;
     ul.innerHTML="";

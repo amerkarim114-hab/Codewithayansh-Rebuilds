@@ -87,9 +87,12 @@ function resetData(){
 
 /* ---------- chunk fetch (HTTP Range on one encrypted container) ---------- */
 function chunkBuf(i){
-  if(chunkCache.has(i)) return Promise.resolve(chunkCache.get(i));
+  /* keyed by governorate too: a read still in flight from the section he just left must never be
+     handed to the new section, whose chunk numbers mean different bytes */
+  var ck=CUR+"|"+i;
+  if(chunkCache.has(ck)) return Promise.resolve(chunkCache.get(ck));
   var off=OFF[i], len=LENS[i];
-  var done=function(buf){ if(buf.byteLength!==len) throw new Error("short chunk"); chunkCache.set(i,buf); return buf; };
+  var done=function(buf){ if(buf.byteLength!==len) throw new Error("short chunk"); chunkCache.set(ck,buf); return buf; };
   if(fullData) return Promise.resolve(done(fullData.slice(off,off+len)));
   return fetch(dataUrl(),{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
     if(r.status===206) return r.arrayBuffer().then(done);
@@ -528,8 +531,9 @@ function findTokShard(tok){
   return null;
 }
 function tokShard(shard){
-  if(tokCache.has(shard.ch)) return Promise.resolve(tokCache.get(shard.ch));
-  return chunkPlain(shard.ch).then(function(p){ var m=parseTokShard(p,Math.ceil(META.total/8)); tokCache.set(shard.ch,m); return m; });
+  var tk=CUR+"|"+shard.ch, B=Math.ceil(META.total/8);
+  if(tokCache.has(tk)) return Promise.resolve(tokCache.get(tk));
+  return chunkPlain(shard.ch).then(function(p){ var m=parseTokShard(p,B); tokCache.set(tk,m); return m; });
 }
 var seatCache=new Map();
 function parseSeatShard(buf){

@@ -678,6 +678,11 @@ function gIdsForToken(ctx,tok){
     return ids;
   });
 }
+function gTokBytes(m,tok){
+  var hi=tok+"\uffff", n=0;
+  for(var i=0;i<m.tok.length;i++){ var s=m.tok[i]; if(s.k===tok[0] && s.hi>=tok && s.lo<=hi) n+=m.lens[s.ch]; }
+  return n;
+}
 function gSeatMap(ctx,seat){
   var g=Math.floor(seat/5000), best=null;
   for(var i=0;i<ctx.m.seat.length;i++){ if(ctx.m.seat[i].g===g){ best=ctx.m.seat[i]; break; } }
@@ -781,48 +786,38 @@ function seatAll(ks,seat,seq,ul){
     $("rc").textContent=hits.length>1?("(نفس الرقم في "+ar(hits.length)+" محافظات)"):"(نتيجة واحدة)";
   });
 }
+var GVERIFY=250;
 function nameAll(ks,toks,nq,seq,ul){
+  /* cheapest first: pull only the smallest word index in each governorate, then read the names of
+     those candidates and keep the ones that really contain every word he typed */
   Promise.all(ks.map(function(k){
-    var ctx=gCtx(k); if(!ctx) return Promise.resolve({k:k,ids:[],total:0});
-    return Promise.all(toks.map(function(t){ return gIdsForToken(ctx,t); })).then(function(lists){
-      if(lists.some(function(l){ return !l.length; })) return {k:k,ids:[],total:0};
-      lists.sort(function(a,b){ return a.length-b.length; });
-      var base=lists[0], others=lists.slice(1), out=[];
-      for(var i=0;i<base.length;i++){
-        var id=base[i], ok=true;
-        for(var j=0;j<others.length;j++){ if(others[j].indexOf(id)<0){ ok=false; break; } }
-        if(ok) out.push(id);
-      }
-      return {k:k,ids:out,total:out.length};
-    }).catch(function(){ return {k:k,ids:[],total:0}; });
-  })).then(function(parts){
-    if(seq!==gSeq) return;
-    var total=0;
-    parts.forEach(function(p){ total+=p.total; });
-    var CAP=60;
-    Promise.all(parts.map(function(p){
-      if(!p.ids.length) return Promise.resolve({k:p.k,recs:[]});
-      var ctx=gCtx(p.k);
-      return gRecords(ctx,p.ids.slice(0,CAP)).then(function(recs){ return {k:p.k,recs:recs}; }).catch(function(){ return {k:p.k,recs:[]}; });
-    })).then(function(got){
-      if(seq!==gSeq) return;
-      var rows=[];
-      got.forEach(function(g){ g.recs.forEach(function(r){ rows.push({k:g.k,r:r}); }); });
-      ul.innerHTML="";
-      if(!rows.length){
-        ul.appendChild(el("li","empty","مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."));
-        return;
-      }
-      rows.forEach(function(o){ o.exact=norm(o.r.name)===nq?0:1; });
-      rows.sort(function(a,b){
-        return a.exact-b.exact || (a.r.seat||0)-(b.r.seat||0) || (a.k<b.k?-1:1);
+    var ctx=gCtx(k); if(!ctx) return Promise.resolve({k:k,recs:[],total:0,more:false});
+    var order=toks.slice().sort(function(a,b){ return gTokBytes(ctx.m,a)-gTokBytes(ctx.m,b); });
+    return gIdsForToken(ctx,order[0]).then(function(ids){
+      if(!ids.length) return {k:k,recs:[],total:0,more:false};
+      return gRecords(ctx,ids.slice(0,GVERIFY)).then(function(recs){
+        var keep=recs.filter(function(r){ var n=norm(r.name); return toks.every(function(t){ return n.indexOf(t)>=0; }); });
+        return {k:k,recs:keep,total:keep.length,more:ids.length>GVERIFY};
       });
-      var shown=rows.slice(0,120);
-      var frag=document.createDocumentFragment();
-      shown.forEach(function(o){ frag.appendChild(gRow(o.r,o.k)); });
-      ul.appendChild(frag);
-      $("rc").textContent="("+ar(total)+" نتيجة"+(total>shown.length?" · بيان أول "+ar(shown.length):"")+")";
+    }).catch(function(){ return {k:k,recs:[],total:0,more:false}; });
+  })).then(function(got){
+    if(seq!==gSeq) return;
+    var rows=[], total=0, more=false;
+    got.forEach(function(g){ total+=g.total; if(g.more) more=true; g.recs.forEach(function(r){ rows.push({k:g.k,r:r}); }); });
+    ul.innerHTML="";
+    if(!rows.length){
+      ul.appendChild(el("li","empty","مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."));
+      return;
+    }
+    rows.forEach(function(o){ o.exact=norm(o.r.name)===nq?0:1; });
+    rows.sort(function(a,b){
+      return a.exact-b.exact || (a.r.seat||0)-(b.r.seat||0) || (a.k<b.k?-1:1);
     });
+    var shown=rows.slice(0,120);
+    var frag=document.createDocumentFragment();
+    shown.forEach(function(o){ frag.appendChild(gRow(o.r,o.k)); });
+    ul.appendChild(frag);
+    $("rc").textContent="("+(more?"أكتر من ":"")+ar(total)+" نتيجة"+(rows.length>shown.length?" · بيان أول "+ar(shown.length):"")+")";
   });
 }
 function setMode(m){

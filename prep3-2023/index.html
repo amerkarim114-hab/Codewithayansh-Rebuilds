@@ -130,6 +130,29 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
 .spanel{max-height:0;overflow:hidden;transition:max-height .3s ease}
 .sinner{padding:2px 14px 14px}
 .sbar2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 4px;color:#836b52;font-size:13px;border-top:1px dashed #f4e6d1;margin-top:6px}
+
+.tabs2{display:flex;gap:8px;margin:12px 0 0;padding:4px;background:#fff;border:1px solid #f2e0c9;border-radius:14px;box-shadow:0 6px 16px rgba(190,140,60,.07)}
+.tabs2 button{flex:1;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:#836b52;padding:10px 8px;border-radius:11px;cursor:pointer;transition:background .15s,color .15s}
+.tabs2 button.on{background:linear-gradient(135deg,#ffd79a,#f7bd63);color:#5b3d00;box-shadow:0 6px 14px rgba(150,100,30,.18)}
+.allwrap{margin-top:12px;border:1px solid #f2e0c9;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 10px 24px rgba(190,140,60,.1)}
+.allhead{display:grid;grid-template-columns:56px 78px 1fr 66px;gap:10px;padding:10px 14px;background:#fff7e6;border-bottom:1px solid #f2e0c9;font-size:12px;color:#836b52;font-weight:700}
+.allscroll{height:min(72vh,780px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;position:relative}
+.allspace{position:relative}
+.allrows{position:absolute;top:0;left:0;right:0;will-change:transform}
+.arow{display:grid;grid-template-columns:56px 78px 1fr 66px;gap:10px;align-items:center;padding:0 14px;height:64px;border-bottom:1px solid #f8ecd9;box-sizing:border-box}
+.arow.odd{background:#fffdf8}
+.anum{font-size:12px;color:#b39b7d;font-weight:700;text-align:center}
+.aseat{font-size:13.5px;font-weight:800;color:#7a3d00;background:#fff4da;border:1px solid #f6dfae;border-radius:999px;padding:4px 0;text-align:center;white-space:nowrap}
+.anm{min-width:0}
+.anm b{display:block;font-size:15px;font-weight:600;color:#33260f;line-height:1.35;overflow-wrap:anywhere}
+.anm small{display:block;font-size:11.5px;color:#836b52;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asc{font-size:12.5px;font-weight:800;color:#1f6d5a;text-align:center;background:#eefaf5;border:1px solid #c7ecdd;border-radius:999px;padding:4px 0;white-space:nowrap}
+@media(max-width:560px){
+  .allhead,.arow{grid-template-columns:44px 66px 1fr 58px;gap:8px;padding:0 10px}
+  .arow{height:76px}
+  .anm b{font-size:14px}
+  .allscroll{height:min(68vh,640px)}
+}
 @media(prefers-reduced-motion:reduce){.spanel,.schev{transition:none}}
 @media(max-width:700px){.cmpout{grid-template-columns:1fr}.cmpform{grid-template-columns:1fr}}
 @media(max-width:560px){
@@ -175,11 +198,22 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
           <input id="q" type="search" inputmode="search" placeholder="اكتب اسم الطالب أو رقم الجلوس…" autocomplete="off" aria-label="ابحث بالاسم أو رقم الجلوس">
           <button class="clr" id="clr" type="button">مسح</button>
         </div>
-        <p class="hint" id="hint">اكتب اسم الطالب، أو رقم الجلوس زي 46334 — البحث في كل المدارس</p>
+        <p class="hint" id="hint">كل الطلاب مرتبين بأرقام الجلوس من 1 لـ 99999 — أو اكتب اسم الطالب أو رقم الجلوس</p>
+        <div class="tabs2" role="tablist">
+          <button id="tab-all" class="on" type="button" role="tab">كل الطلاب بالترتيب</button>
+          <button id="tab-schools" type="button" role="tab">المدارس</button>
+        </div>
       </div>
 
+    <section id="view-all">
+      <div class="secrow"><h2 class="sec2">كل الطلاب <small id="all-c"></small></h2></div>
+      <div class="allwrap">
+        <div class="allhead"><span>#</span><span>الجلوس</span><span>الاسم والمدرسة</span><span>المجموع</span></div>
+        <div class="allscroll" id="allscroll"><div class="allspace" id="allspace"><div class="allrows" id="allrows"></div></div></div>
+      </div>
+    </section>
 
-    <section id="view-schools">
+    <section id="view-schools" hidden>
       <div class="secrow">
         <h2 class="sec2">ترتيب المدارس <small id="slist-c"></small></h2>
         <button class="ghost" id="cmpopen" type="button">⇄ قارن مدرستين</button>
@@ -208,5 +242,5 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
     <p class="foot">البيانات محمية ومشفّرة، وبتتفتح بكلمة السر بس. الصفحة دي مش ظاهرة في محركات البحث.</p>
   </div>
 </div>
-<script src="11-app.js?v=2026-12-09s"></script>
+<script src="11-app.js?v=2026-12-09t"></script>
 </body></html>

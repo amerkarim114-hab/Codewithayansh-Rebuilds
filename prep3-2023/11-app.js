@@ -693,10 +693,10 @@ function gIdsForToken(ctx,tok){
     var s=ctx.m.tok[i];
     if(s.k!==tok[0] || s.hi<tok || s.lo>hi) continue;
     if(!s.b || !s.b.length){ jobs.push(gTokMap(ctx,s)); continue; }
-    var b=s.b, i0=-1, i1=-1;
+    var b=s.b, i0=-1, i1=-1, bl=s.bl||2, key=tok.slice(0,bl);
     for(var j=0;j<b.length;j++){
       var B=b[j][0];
-      var inc=(two.length===2)?(B===two):(B.lastIndexOf(tok,0)===0);
+      var inc=(tok.length>=bl)?(B===key):(B.lastIndexOf(tok,0)===0);
       if(inc){ if(i0<0) i0=j; i1=j; }
     }
     if(i0<0){ jobs.push(gTokMap(ctx,s)); continue; }
@@ -823,7 +823,7 @@ function seatAll(ks,seat,seq,ul){
     $("rc").textContent=hits.length>1?("(نفس الرقم في "+ar(hits.length)+" محافظات)"):"(نتيجة واحدة)";
   });
 }
-var GVERIFY=250;
+var GVERIFY=120;
 function nameAll(ks,toks,nq,seq,ul){
   /* cheapest first: pull only the smallest word index in each governorate, then read the names of
      those candidates and keep the ones that really contain every word he typed */

@@ -130,7 +130,7 @@ function norm(s){
   return s;
 }
 function ar(n){ return Number(n).toLocaleString("ar-EG"); }
-function fmtScore(s2){ if(s2<0) return "غائب"; var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
+function fmtScore(s2){ if(s2>=1000) return "غائب"; var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
 function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
 function $(id){ return document.getElementById(id); }
 function show(id){ ["view-schools","view-results","view-compare"].forEach(function(v){ $(v).hidden=(v!==id); }); var h=$("hero"); if(h) h.hidden=(id!=="view-schools"); }
@@ -358,7 +358,7 @@ function studentRow(r, showSchool){
   }
   left.appendChild(m);
   li.appendChild(left);
-  li.appendChild(el("div","sc",r.score<0?"غائب":(fmtScore(r.score)+" / 280")));
+  li.appendChild(el("div","sc",r.score>=1000?"غائب":(fmtScore(r.score)+" / 280")));
   return li;
 }
 
@@ -830,7 +830,7 @@ function schoolStats(si){
     var sum=0, max=-1, min=Infinity, maxName="", o250=0, o200=0, arr=[], m=0;
     for(var i=0;i<n;i++){
       var sc=list[i].score;
-      if(sc<0) continue;
+      if(sc>=1000) continue;
       m++;
       sum+=sc; arr.push(sc);
       if(sc>max){ max=sc; maxName=list[i].name; }

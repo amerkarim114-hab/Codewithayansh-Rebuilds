@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 Disallow: /prep3-2023/
+Disallow: /pass/
 Disallow: /set-password/
 Disallow: /api/
 

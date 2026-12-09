@@ -66,7 +66,8 @@ var SECS={
   bh:{id:"bh",label:"البحيرة",sub:"نتيجة الشهادة الإعدادية 2023 — البحيرة، كل مدرسة بطلابها كاملين.",meta:"8-meta-bh.bin?d=2026-12-09j",data:"7-data-bh.jpg?d=2026-12-09j"},
   mt:{id:"mt",label:"مطروح",sub:"نتيجة الشهادة الإعدادية 2023 — مطروح، كل مدرسة بطلابها كاملين.",meta:"8-meta-mt.bin?d=2026-12-09m",data:"7-data-mt.jpg?d=2026-12-09m"},
   dm:{id:"dm",label:"دمياط",sub:"نتيجة الشهادة الإعدادية 2023 — دمياط، كل مدرسة بطلابها كاملين.",meta:"8-meta-dm.bin?d=2026-12-09n",data:"7-data-dm.jpg?d=2026-12-09n"},
-  lx:{id:"lx",label:"الأقصر",sub:"نتيجة الشهادة الإعدادية 2023 — الأقصر، كل مدرسة بطلابها كاملين.",meta:"8-meta-lx.bin?d=2026-12-09p",data:"7-data-lx.jpg?d=2026-12-09p"}
+  lx:{id:"lx",label:"الأقصر",sub:"نتيجة الشهادة الإعدادية 2023 — الأقصر، كل مدرسة بطلابها كاملين.",meta:"8-meta-lx.bin?d=2026-12-09p",data:"7-data-lx.jpg?d=2026-12-09p"},
+  sz:{id:"sz",label:"السويس",sub:"نتيجة الشهادة الإعدادية 2023 — السويس، كل مدرسة بطلابها كاملين.",meta:"8-meta-sz.bin?d=2026-12-09q",data:"7-data-sz.jpg?d=2026-12-09q"}
 };
 var CUR="cairo";
 function metaUrl(){ return SECS[CUR].meta; }

@@ -113,6 +113,24 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
 .cmpcard .win::after{content:" ✓";font-size:12px}
 .cmpcard .cmpfirst{font-size:12.5px;color:#836b52;margin:10px 0 0;line-height:1.6;background:transparent}
 .cmpempty{grid-column:1/-1;color:#836b52;text-align:center;padding:26px 0;font-size:15px}
+/* ranked school cards that open in place */
+.slist{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.scard{background:linear-gradient(180deg,#ffffff 45%,var(--acbg,#fffdf8));border:1px solid #f2e0c9;border-inline-start:5px solid var(--ac,#f0a83c);border-radius:14px;overflow:hidden;transition:box-shadow .18s,border-color .18s,transform .12s}
+.scard.open{box-shadow:0 14px 30px rgba(180,120,40,.16);border-color:var(--acbd,#f6dfae)}
+.shead{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;padding:13px 14px;font:inherit;text-align:start;cursor:pointer;color:inherit}
+.shead:hover{background:var(--acbg2,#fff7e6)}
+.shead:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--acbd,#f6dfae)}
+.srk{flex:0 0 auto;min-width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;background:var(--ac,#f0a83c);box-shadow:0 6px 14px rgba(150,100,30,.18);padding:0 8px}
+.smain{flex:1;min-width:0}
+.snm{display:block;font-weight:600;font-size:16px;line-height:1.55;color:#33260f}
+.sst{display:block;color:#836b52;font-size:12.5px;margin-top:4px;line-height:1.7}
+.sst b{color:#7a3d00;font-weight:800}
+.schev{flex:0 0 auto;color:#b39b7d;transition:transform .24s ease;display:grid;place-items:center}
+.scard.open .schev{transform:rotate(180deg)}
+.spanel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.sinner{padding:2px 14px 14px}
+.sbar2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 4px;color:#836b52;font-size:13px;border-top:1px dashed #f4e6d1;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.spanel,.schev{transition:none}}
 #printsheet{display:none}
 #printsheet.preview{display:block;position:fixed;inset:0;z-index:9999;background:#fff;overflow:auto;padding:18px;color:#000}
 .pshead{border-bottom:2px solid #333;padding-bottom:6px;margin-bottom:10px}
@@ -180,7 +198,7 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
 
     <section id="view-schools">
       <div class="secrow">
-        <h2 class="sec2">المدارس <small id="slist-c"></small></h2>
+        <h2 class="sec2">ترتيب المدارس <small id="slist-c"></small></h2>
         <button class="ghost" id="cmpopen" type="button">⇄ قارن مدرستين</button>
       </div>
       <div id="slist"></div>
@@ -203,18 +221,6 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
       <div id="cmpout" class="cmpout"></div>
     </section>
 
-    <section id="view-school" hidden>
-      <button class="back" id="sback" type="button">→ كل المدارس</button>
-      <div class="shero">
-        <h1 id="sh">—</h1>
-        <div class="meta">
-          <span class="badge" id="sh-count">—</span>
-          <span>مرتبين زي ما هما في الكشف</span>
-          <button class="pbtn" id="printbtn" type="button">🖨 طباعة / حفظ PDF</button>
-        </div>
-      </div>
-      <ul class="rows" id="srows"></ul>
-    </section>
 
     <p class="foot">البيانات محمية ومشفّرة، وبتتفتح بكلمة السر بس. الصفحة دي مش ظاهرة في محركات البحث.</p>
   </div>
@@ -230,5 +236,5 @@ h2.sec2 small{color:#836b52;font-size:14px;font-weight:400;margin-inline-start:8
   </table>
   <p class="psfoot" id="ps-foot"></p>
 </div>
-<script src="11-app.js?v=2026-12-09j"></script>
+<script src="11-app.js?v=2026-12-09k"></script>
 </body></html>

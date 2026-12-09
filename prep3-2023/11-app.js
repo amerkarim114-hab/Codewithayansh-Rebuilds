@@ -114,7 +114,7 @@ function ar(n){ return Number(n).toLocaleString("ar-EG"); }
 function fmtScore(s2){ var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
 function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
 function $(id){ return document.getElementById(id); }
-function show(id){ ["view-schools","view-results","view-school","view-compare"].forEach(function(v){ $(v).hidden=(v!==id); }); var h=$("hero"); if(h) h.hidden=(id!=="view-schools"); }
+function show(id){ ["view-schools","view-results","view-compare"].forEach(function(v){ $(v).hidden=(v!==id); }); var h=$("hero"); if(h) h.hidden=(id!=="view-schools"); }
 
 /* ---------- unlock ---------- */
 function unlock(pass){
@@ -158,57 +158,128 @@ function start(){
   schools=META.schools.map(function(s,i){ return {si:i,n:s.n,c:s.c,ch:s.ch}; });
   $("st-schools").textContent=ar(schools.length);
   renderSchools();
-  $("sback").onclick=function(){ show("view-schools"); window.scrollTo({top:0}); };
   $("rback").onclick=function(){ $("q").value=""; show("view-schools"); window.scrollTo({top:0}); };
   var t=null;
   $("q").addEventListener("input",function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ doSearch(v); },280); });
   $("clr").onclick=function(){ $("q").value=""; show("view-schools"); $("q").focus(); };
-  $("printbtn").onclick=printSchool;
   $("cmpopen").onclick=function(){ show("view-compare"); fillCompareSelects(); window.scrollTo({top:0}); };
   $("cback").onclick=function(){ show("view-schools"); window.scrollTo({top:0}); };
   $("cmpgo").onclick=runCompare;
 }
 
-/* ---------- schools list, grouped by first letter ---------- */
-function letterOf(name){ var n=norm(name); return n? n[0] : "#"; }
-function renderSchools(){
-  var box=$("slist"); box.innerHTML="";
-  var groups={}, order=[];
-  schools.forEach(function(s){
-    var L=letterOf(s.n);
-    if(!groups[L]){ groups[L]={L:L,items:[]}; order.push(L); }
-    groups[L].items.push(s);
+/* ---------- schools ranked by their results, each opening in place ---------- */
+var ranked=[], rankOf={}, openSi=null, schoolLists=new Map();
+
+function buildRanking(){
+  var rk=META.rk||[];
+  ranked=schools.map(function(s){ return s.si; });
+  ranked.sort(function(a,b){
+    var ra=rk[a]||[0,0], rb=rk[b]||[0,0];
+    if(rb[0]!==ra[0]) return rb[0]-ra[0];
+    if(rb[1]!==ra[1]) return rb[1]-ra[1];
+    if(META.schools[b].c!==META.schools[a].c) return META.schools[b].c-META.schools[a].c;
+    return META.schools[a].n.localeCompare(META.schools[b].n,"ar");
   });
-  order.sort(function(a,b){ return a.localeCompare(b,"ar"); });
-  var frag=document.createDocumentFragment(), li=0;
-  order.forEach(function(L,gi){
-    var g=groups[L];
-    g.items.sort(function(a,b){ return a.n.localeCompare(b.n,"ar"); });
-    var h=el("div","lhead");
-    var badge=el("span",null,L);
-    badge.style.background=ACCENTS[gi%ACCENTS.length];
-    h.appendChild(badge); h.appendChild(el("i"));
-    frag.appendChild(h);
-    var ul=el("ul","slist");
-    g.items.forEach(function(s){
-      var it=el("li"), a=el("a");
-      var ac=ACCENTS[li%ACCENTS.length];
-      a.style.setProperty("--ac",ac);
-      a.style.setProperty("--acbg",hexA(ac,0.07));
-      a.style.setProperty("--acbg2",hexA(ac,0.16));
-      a.style.setProperty("--acbd",hexA(ac,0.35));
-      li++;
-      a.href="#";
-      a.appendChild(el("span","nm",s.n));
-      a.appendChild(el("span","ct",ar(s.c)+" طالب"));
-      a.onclick=function(ev){ ev.preventDefault(); openSchool(s.si); };
-      it.appendChild(a); ul.appendChild(it);
-    });
-    frag.appendChild(ul);
+  rankOf={};
+  ranked.forEach(function(si,i){ rankOf[si]=i+1; });
+}
+function rankLine(si){
+  var rk=(META.rk||[])[si], s=META.schools[si];
+  if(!rk) return "<b>"+ar(s.c)+"</b> طالب";
+  return "أعلى مجموع <b>"+fmtScore(rk[0])+"</b> · المتوسط <b>"+fmtScore(rk[1]/10)+"</b> · <b>"+ar(s.c)+"</b> طالب";
+}
+function renderSchools(){
+  buildRanking();
+  var box=$("slist"); box.innerHTML="";
+  var frag=document.createDocumentFragment();
+  ranked.forEach(function(si,idx){
+    var s=META.schools[si], ac=ACCENTS[idx%ACCENTS.length];
+    var li=el("li","scard");
+    li.setAttribute("data-si",String(si));
+    li.style.setProperty("--ac",ac);
+    li.style.setProperty("--acbg",hexA(ac,0.06));
+    li.style.setProperty("--acbg2",hexA(ac,0.13));
+    li.style.setProperty("--acbd",hexA(ac,0.35));
+    var head=el("button","shead"); head.type="button"; head.setAttribute("aria-expanded","false");
+    head.appendChild(el("span","srk",ar(idx+1)));
+    var main=el("span","smain");
+    main.appendChild(el("span","snm",s.n));
+    var st=el("span","sst"); st.innerHTML=rankLine(si); main.appendChild(st);
+    head.appendChild(main);
+    var chev=el("span","schev");
+    chev.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    head.appendChild(chev);
+    var panel=el("div","spanel"), inner=el("div","sinner");
+    panel.appendChild(inner);
+    li.appendChild(head); li.appendChild(panel);
+    head.onclick=function(){ toggleSchool(si,li,panel,inner,head); };
+    frag.appendChild(li);
   });
   box.appendChild(frag);
   var total=schools.reduce(function(a,s){ return a+s.c; },0);
   $("slist-c").textContent="("+ar(schools.length)+" مدرسة · "+ar(total)+" طالب)";
+  var h=$("hint");
+  if(h) h.textContent="المدارس مرتبة حسب أقوى مجموع فيها، وبعده المتوسط. اضغط على أي مدرسة تفتح طلابها هنا من غير ما تسيب الصفحة.";
+}
+
+function closeCard(li,panel,head){
+  if(!li) return;
+  li.classList.remove("open");
+  panel.style.maxHeight="0px";
+  if(head) head.setAttribute("aria-expanded","false");
+}
+function toggleSchool(si,li,panel,inner,head){
+  if(li.classList.contains("open")){
+    closeCard(li,panel,head);
+    if(openSi===si) openSi=null;
+    return;
+  }
+  var prev=document.querySelector(".scard.open");
+  if(prev) closeCard(prev,prev.querySelector(".spanel"),prev.querySelector(".shead"));
+  openSi=si;
+  li.classList.add("open");
+  head.setAttribute("aria-expanded","true");
+  if(inner.getAttribute("data-loaded")){ panel.style.maxHeight=inner.scrollHeight+"px"; return; }
+  fillPanel(si,inner,panel);
+}
+function fillPanel(si,inner,panel){
+  inner.innerHTML="";
+  var bar=el("div","sbar2");
+  var count=el("span",null,"بيحمّل الطلاب…");
+  var pbtn=el("button","pbtn","🖨 طباعة / حفظ PDF"); pbtn.type="button";
+  pbtn.onclick=function(){ printSchoolRows(si); };
+  bar.appendChild(count); bar.appendChild(pbtn);
+  inner.appendChild(bar);
+  var ul=el("ul","rows"); inner.appendChild(ul);
+  panel.style.maxHeight=inner.scrollHeight+"px";
+  chunkPlain(META.schools[si].ch).then(function(plain){
+    var list=parseSchoolChunk(plain);
+    schoolLists.set(si,list);
+    var frag=document.createDocumentFragment();
+    for(var i=0;i<list.length;i++) frag.appendChild(studentRow(list[i],false));
+    ul.innerHTML=""; ul.appendChild(frag);
+    count.textContent=ar(list.length)+" طالب — مرتبين زي ما هما في الكشف";
+    inner.setAttribute("data-loaded","1");
+    if(openSi===si) panel.style.maxHeight=inner.scrollHeight+"px";
+  }).catch(function(){
+    ul.innerHTML="";
+    ul.appendChild(el("li","empty","مش قادر أحمّل بيانات المدرسة. جرّب تاني."));
+    panel.style.maxHeight=inner.scrollHeight+"px";
+  });
+}
+function printSchoolRows(si){
+  var list=schoolLists.get(si);
+  if(!list) return;
+  buildPrintSheet(si,list);
+  setTimeout(function(){ window.print(); },80);
+}
+function revealSchool(si){
+  show("view-schools");
+  $("q").value="";
+  var li=document.querySelector('.scard[data-si="'+si+'"]');
+  if(!li){ window.scrollTo({top:0}); return; }
+  if(!li.classList.contains("open")) li.querySelector(".shead").click();
+  setTimeout(function(){ li.scrollIntoView({behavior:"smooth",block:"center"}); },70);
 }
 
 /* ---------- student row ---------- */
@@ -222,38 +293,13 @@ function studentRow(r, showSchool){
     m.appendChild(document.createTextNode(" · "));
     var a=el("a",null,META.schools[r.si].n);
     a.href="#";
-    a.onclick=function(ev){ ev.preventDefault(); openSchool(r.si); };
+    a.onclick=function(ev){ ev.preventDefault(); revealSchool(r.si); };
     m.appendChild(a);
   }
   left.appendChild(m);
   li.appendChild(left);
   li.appendChild(el("div","sc",fmtScore(r.score)+" / 280"));
   return li;
-}
-
-/* ---------- one school, every student ---------- */
-function openSchool(si){
-  show("view-school");
-  var s=META.schools[si];
-  $("sh").textContent=s.n;
-  $("sh-count").textContent=ar(s.c)+" طالب";
-  var ul=$("srows");
-  ul.innerHTML="";
-  ul.appendChild(el("li","loading","بيفتح…"));
-  window.scrollTo({top:0,behavior:"smooth"});
-  curSchoolSi=si; curSchoolList=null;
-  chunkPlain(s.ch).then(function(plain){
-    var list=parseSchoolChunk(plain);
-    curSchoolList=list;
-    var frag=document.createDocumentFragment();
-    for(var i=0;i<list.length;i++) frag.appendChild(studentRow(list[i],false));
-    ul.innerHTML="";
-    ul.appendChild(frag);
-    $("sh-count").textContent=ar(list.length)+" طالب";
-  }).catch(function(){
-    ul.innerHTML="";
-    ul.appendChild(el("li","empty","مش قادر أحمّل بيانات المدرسة. جرّب تاني."));
-  });
 }
 
 /* ---------- search by name, across every school ---------- */

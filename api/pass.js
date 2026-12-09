@@ -5,7 +5,7 @@ const crypto = require("crypto");
 
 const HOST = "https://blob.vercel-storage.com";
 const PATH = "keyset.json";
-const TOKEN_HASH = process.env.SETUP_TOKEN_HASH || "5joINFQHmimxTP1K9NDLjEf7Q6lzlBZyO1meMo1BpQg=";
+const TOKEN_HASH = process.env.SETUP_TOKEN_HASH || "ciWDfwZ5b2ZFzy7rc8cr5cUNcNbML14uAY4tOy2ZKCE=";
 
 function send(res, code, obj) {
   res.statusCode = code;
@@ -70,25 +70,27 @@ module.exports = async function handler(req, res) {
   let existing = null;
   try { existing = await findKeyset(); } catch (e) { return send(res, 502, { error: "store" }); }
   const already = !!(existing && existing.json && existing.json.setup && existing.json.setup.used);
+  const storedToken = (existing && existing.json && existing.json.setup && existing.json.setup.tokenHash) || null;
+  const given = crypto.createHash("sha256").update(String(body.token || "")).digest();
+  const want = Buffer.from(TOKEN_HASH, "base64");
+  const tokenOk = given.length === want.length && crypto.timingSafeEqual(given, want);
+  const tokenFresh = tokenOk && storedToken !== TOKEN_HASH;
   let usedAt = null;
 
   if (already) {
     const cur = Buffer.from(String(body.cur || ""), "base64");
     const stored = Buffer.from(String(existing.json.verifier || ""), "base64");
-    if (cur.length !== stored.length || cur.length !== 32 || !crypto.timingSafeEqual(cur, stored)) {
-      return send(res, 403, { error: "auth" });
-    }
+    const curOk = cur.length === stored.length && cur.length === 32 && crypto.timingSafeEqual(cur, stored);
+    if (!curOk && !tokenFresh) return send(res, 403, { error: tokenOk ? "used" : "auth" });
     usedAt = existing.json.setup.usedAt || new Date().toISOString();
   } else {
-    const given = crypto.createHash("sha256").update(String(body.token || "")).digest();
-    const want = Buffer.from(TOKEN_HASH, "base64");
-    if (want.length !== given.length || !crypto.timingSafeEqual(want, given)) return send(res, 403, { error: "token" });
+    if (!tokenOk) return send(res, 403, { error: "token" });
     usedAt = new Date().toISOString();
   }
 
   const now = new Date().toISOString();
   try {
-    await putKeyset({ v: 2, iter: iter, salt: salt, wrapK: wrapK, wrapOld: wrapOld, vsalt: vsalt, verifier: verifier, setAt: now, setup: { used: true, usedAt: usedAt } });
+    await putKeyset({ v: 2, iter: iter, salt: salt, wrapK: wrapK, wrapOld: wrapOld, vsalt: vsalt, verifier: verifier, setAt: now, setup: { used: true, usedAt: usedAt, tokenHash: TOKEN_HASH } });
   } catch (e) {
     return send(res, 502, { error: "save" });
   }

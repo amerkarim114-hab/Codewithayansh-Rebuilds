@@ -88,7 +88,7 @@ function ar(n){ return Number(n).toLocaleString("ar-EG"); }
 function fmtScore(s2){ var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
 function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
 function $(id){ return document.getElementById(id); }
-function show(id){ ["view-schools","view-results","view-school"].forEach(function(v){ $(v).hidden=(v!==id); }); var h=$("hero"); if(h) h.hidden=(id!=="view-schools"); }
+function show(id){ ["view-schools","view-results","view-school","view-compare"].forEach(function(v){ $(v).hidden=(v!==id); }); var h=$("hero"); if(h) h.hidden=(id!=="view-schools"); }
 
 /* ---------- unlock ---------- */
 function unlock(pass){
@@ -137,6 +137,10 @@ function start(){
   var t=null;
   $("q").addEventListener("input",function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ doSearch(v); },280); });
   $("clr").onclick=function(){ $("q").value=""; show("view-schools"); $("q").focus(); };
+  $("printbtn").onclick=printSchool;
+  $("cmpopen").onclick=function(){ show("view-compare"); fillCompareSelects(); window.scrollTo({top:0}); };
+  $("cback").onclick=function(){ show("view-schools"); window.scrollTo({top:0}); };
+  $("cmpgo").onclick=runCompare;
 }
 
 /* ---------- schools list, grouped by first letter ---------- */
@@ -211,8 +215,10 @@ function openSchool(si){
   ul.innerHTML="";
   ul.appendChild(el("li","loading","بيفتح…"));
   window.scrollTo({top:0,behavior:"smooth"});
+  curSchoolSi=si; curSchoolList=null;
   chunkPlain(s.ch).then(function(plain){
     var list=parseSchoolChunk(plain);
+    curSchoolList=list;
     var frag=document.createDocumentFragment();
     for(var i=0;i<list.length;i++) frag.appendChild(studentRow(list[i],false));
     ul.innerHTML="";
@@ -226,6 +232,7 @@ function openSchool(si){
 
 /* ---------- search by name, across every school ---------- */
 var searchSeq=0, MAX_HITS=300;
+var curSchoolSi=null, curSchoolList=null, statsCache=new Map(), cmpFilled=false;
 function findTokShard(tok){
   var L=tok[0];
   for(var i=0;i<META.tok.length;i++){
@@ -332,6 +339,109 @@ function doSearch(q){
     ul.innerHTML="";
     ul.appendChild(el("li","empty",msg));
   }
+}
+
+/* ---------- printable school sheet ---------- */
+function buildPrintSheet(si,list){
+  var s=META.schools[si];
+  $("ps-school").textContent=s.n;
+  $("ps-sub").textContent="دفعة التاريخ – تالتة إعدادي 2023 · "+list.length+" طالب · الدرجة النهائية 280";
+  var tb=$("ps-body");
+  tb.innerHTML="";
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<list.length;i++){
+    var r=list[i], tr=document.createElement("tr");
+    var c1=document.createElement("td"); c1.textContent=String(i+1);
+    var c2=document.createElement("td"); c2.textContent=String(r.seat);
+    var c3=document.createElement("td"); c3.className="nm"; c3.textContent=r.name;
+    var c4=document.createElement("td"); c4.textContent=fmtScore(r.score);
+    tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3); tr.appendChild(c4);
+    frag.appendChild(tr);
+  }
+  tb.appendChild(frag);
+  $("ps-foot").textContent="eng-amer-karim.vercel.app/prep3-2023 · "+s.n+" · "+list.length+" طالب";
+}
+function printSchool(){
+  if(!curSchoolList || curSchoolSi==null) return;
+  buildPrintSheet(curSchoolSi,curSchoolList);
+  setTimeout(function(){ window.print(); },80);
+}
+
+/* ---------- compare two schools ---------- */
+function pct(a,b){ return b? Math.round(a*100/b) : 0; }
+function fillCompareSelects(){
+  if(cmpFilled) return;
+  var arr=schools.slice().sort(function(a,b){ return a.n.localeCompare(b.n,"ar"); });
+  [["cmpA",0],["cmpB",1]].forEach(function(pair){
+    var sel=$(pair[0]); sel.innerHTML="";
+    arr.forEach(function(sc){
+      var o=document.createElement("option");
+      o.value=String(sc.si);
+      o.textContent=sc.n+" ("+ar(sc.c)+")";
+      sel.appendChild(o);
+    });
+    if(arr.length) sel.selectedIndex=Math.min(pair[1],arr.length-1);
+  });
+  cmpFilled=true;
+}
+function schoolStats(si){
+  if(statsCache.has(si)) return Promise.resolve(statsCache.get(si));
+  return chunkPlain(META.schools[si].ch).then(function(plain){
+    var list=parseSchoolChunk(plain), n=list.length;
+    var sum=0, max=-1, min=Infinity, maxName="", o250=0, o200=0, arr=[];
+    for(var i=0;i<n;i++){
+      var sc=list[i].score;
+      sum+=sc; arr.push(sc);
+      if(sc>max){ max=sc; maxName=list[i].name; }
+      if(sc<min) min=sc;
+      if(sc/2>=250) o250++;
+      if(sc/2>=200) o200++;
+    }
+    arr.sort(function(a,b){ return a-b; });
+    var med = n ? (n%2 ? arr[(n-1)/2] : (arr[n/2-1]+arr[n/2])/2) : 0;
+    var st={n:n, max:max<0?0:max, min:n?min:0, avg:n?sum/n:0, med:med, o250:o250, o200:o200, maxName:maxName};
+    statsCache.set(si,st);
+    return st;
+  });
+}
+function statCard(si,st,other){
+  var sc=META.schools[si];
+  var card=el("div","cmpcard");
+  card.appendChild(el("h3",null,sc.n));
+  card.appendChild(el("p","sub","طلاب المدرسة في الكشف: "+ar(st.n)));
+  var dl=el("dl");
+  function kv(label,val,better){
+    var row=el("div","kv");
+    row.appendChild(el("dt",null,label));
+    var dd=el("dd",null,val);
+    if(better) dd.className="win";
+    row.appendChild(dd); dl.appendChild(row);
+  }
+  kv("عدد الطلاب", ar(st.n), st.n>other.n);
+  kv("أعلى مجموع", fmtScore(st.max)+" / 280", st.max>other.max);
+  kv("أقل مجموع", fmtScore(st.min)+" / 280", st.min>other.min);
+  kv("المتوسط", fmtScore(st.avg), st.avg>other.avg);
+  kv("الوسيط", fmtScore(st.med), st.med>other.med);
+  kv("طلاب 250 أو أكتر", ar(st.o250)+" ("+pct(st.o250,st.n)+"%)", st.o250>other.o250);
+  kv("طلاب 200 أو أكتر", ar(st.o200)+" ("+pct(st.o200,st.n)+"%)", st.o200>other.o200);
+  card.appendChild(dl);
+  if(st.maxName) card.appendChild(el("p","top","الأول في المدرسة: "+st.maxName));
+  return card;
+}
+function runCompare(){
+  var a=parseInt($("cmpA").value,10), b=parseInt($("cmpB").value,10);
+  var out=$("cmpout");
+  if(isNaN(a)||isNaN(b)) return;
+  out.innerHTML="";
+  out.appendChild(el("div","cmpempty","بيحسب…"));
+  Promise.all([schoolStats(a),schoolStats(b)]).then(function(r){
+    out.innerHTML="";
+    out.appendChild(statCard(a,r[0],r[1]));
+    out.appendChild(statCard(b,r[1],r[0]));
+  }).catch(function(){
+    out.innerHTML="";
+    out.appendChild(el("div","cmpempty","حصلت مشكلة في التحميل. جرّب تاني."));
+  });
 }
 
 /* ---------- gate ---------- */

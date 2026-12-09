@@ -62,7 +62,7 @@ function chunkBuf(i){
   var off=OFF[i], len=LENS[i];
   var done=function(buf){ if(buf.byteLength!==len) throw new Error("short chunk"); chunkCache.set(i,buf); return buf; };
   if(fullData) return Promise.resolve(done(fullData.slice(off,off+len)));
-  return fetch("7-data.bin",{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
+  return fetch("7-data.bin?d=2026-12-09b",{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
     if(r.status===206) return r.arrayBuffer().then(done);
     if(r.status===200){
       return r.arrayBuffer().then(function(all){ fullData=all; return done(all.slice(off,off+len)); });
@@ -124,14 +124,14 @@ function unlock(pass){
   var attempt=function(p){
     return resolveOldKey(p).then(function(kekBits){
       return importAes(kekBits,["decrypt"]).then(function(kek){
-        return getBuf("9-k.bin").then(function(w){ return decryptBuf(kek,w); });
+        return getBuf("9-k.bin?d=2026-12-09b").then(function(w){ return decryptBuf(kek,w); });
       });
     }).then(function(dkRaw){
       DK=dkRaw;
       return importAes(DK,["decrypt"]);
     }).then(function(k){
       DK=k;
-      return getBuf("8-meta.bin");
+      return getBuf("8-meta.bin?d=2026-12-09b");
     }).then(function(mb){
       return decryptBuf(DK,mb);
     }).then(function(plain){
@@ -305,7 +305,7 @@ function startIndexBuild(){
   var nt=META.ntChunks, base=META.schools.length;
   var names=[], norms=[], seats=[], scs=[], sis=[], seatMap=new Map();
   var pos=0;
-  fetch("7-data.bin",{credentials:"same-origin"}).then(function(r){
+  fetch("7-data.bin?d=2026-12-09b",{credentials:"same-origin"}).then(function(r){
     if(!r.ok) throw new Error("data "+r.status);
     return r.arrayBuffer();
   }).then(function(all){

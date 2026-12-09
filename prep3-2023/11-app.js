@@ -4,6 +4,7 @@
 var SALT_B64="DlRxudi0vvGRYfawv1EF4Q==";
 var ITER=600000;
 var dec=new TextDecoder(), enc=new TextEncoder();
+var ACCENTS=["#ef6f5a","#dd9500","#cf5b93","#7a68cf","#2e9c8d","#5f9f3c"];
 
 function b64ToBuf(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a;}
 function deriveKek(pass){
@@ -25,7 +26,7 @@ function getBuf(url){
 
 /* ---------- state ---------- */
 var DK=null, META=null, OFF=[], LENS=[], fullData=null;
-var chunkCache=new Map();
+var chunkCache=new Map(), tokCache=new Map();
 var schools=[];
 
 /* ---------- chunk fetch (HTTP Range on one encrypted container) ---------- */
@@ -58,6 +59,20 @@ function parseSchoolChunk(buf){
   for(var i=0;i<n;i++){ var name=r.str(), seat=r.varint(), score=r.varint(); out[i]={name:name,seat:seat,score:score}; }
   return out;
 }
+function parseNameChunk(buf){
+  var r=new Reader(buf), n=r.varint(), out=new Array(n);
+  for(var i=0;i<n;i++){ var name=r.str(), seat=r.varint(), score=r.varint(), si=r.varint(); out[i]={name:name,seat:seat,score:score,si:si}; }
+  return out;
+}
+function parseTokShard(buf){
+  var r=new Reader(buf), n=r.varint(), map=new Map();
+  for(var i=0;i<n;i++){
+    var tok=r.str(), c=r.varint(), ids=new Array(c), prev=0;
+    for(var j=0;j<c;j++){ prev+=r.varint(); ids[j]=prev; }
+    map.set(tok,ids);
+  }
+  return map;
+}
 
 /* ---------- helpers ---------- */
 function norm(s){
@@ -72,7 +87,7 @@ function ar(n){ return Number(n).toLocaleString("ar-EG"); }
 function fmtScore(s2){ var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
 function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
 function $(id){ return document.getElementById(id); }
-function show(id){ ["view-schools","view-school"].forEach(function(v){ $(v).hidden=(v!==id); }); }
+function show(id){ ["view-schools","view-results","view-school"].forEach(function(v){ $(v).hidden=(v!==id); }); }
 
 /* ---------- unlock ---------- */
 function unlock(pass){
@@ -117,6 +132,10 @@ function start(){
   $("st-schools").textContent=ar(schools.length);
   renderSchools();
   $("sback").onclick=function(){ show("view-schools"); window.scrollTo({top:0}); };
+  $("rback").onclick=function(){ $("q").value=""; show("view-schools"); window.scrollTo({top:0}); };
+  var t=null;
+  $("q").addEventListener("input",function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ doSearch(v); },280); });
+  $("clr").onclick=function(){ $("q").value=""; show("view-schools"); $("q").focus(); };
 }
 
 /* ---------- schools list, grouped by first letter ---------- */
@@ -130,22 +149,25 @@ function renderSchools(){
     groups[L].items.push(s);
   });
   order.sort(function(a,b){ return a.localeCompare(b,"ar"); });
-  var frag=document.createDocumentFragment();
-  order.forEach(function(L){
+  var frag=document.createDocumentFragment(), li=0;
+  order.forEach(function(L,gi){
     var g=groups[L];
     g.items.sort(function(a,b){ return a.n.localeCompare(b.n,"ar"); });
     var h=el("div","lhead");
-    h.appendChild(el("span",null,L));
-    h.appendChild(el("i"));
+    var badge=el("span",null,L);
+    badge.style.background=ACCENTS[gi%ACCENTS.length];
+    h.appendChild(badge); h.appendChild(el("i"));
     frag.appendChild(h);
     var ul=el("ul","slist");
     g.items.forEach(function(s){
-      var li=el("li"), a=el("a");
+      var it=el("li"), a=el("a");
+      a.style.setProperty("--ac",ACCENTS[li%ACCENTS.length]);
+      li++;
       a.href="#";
       a.appendChild(el("span","nm",s.n));
       a.appendChild(el("span","ct",ar(s.c)+" طالب"));
       a.onclick=function(ev){ ev.preventDefault(); openSchool(s.si); };
-      li.appendChild(a); ul.appendChild(li);
+      it.appendChild(a); ul.appendChild(it);
     });
     frag.appendChild(ul);
   });
@@ -154,16 +176,27 @@ function renderSchools(){
   $("slist-c").textContent="("+ar(schools.length)+" مدرسة · "+ar(total)+" طالب)";
 }
 
-/* ---------- one school, every student ---------- */
-function studentRow(r){
+/* ---------- student row ---------- */
+function studentRow(r, showSchool){
   var li=el("li","row");
   var left=el("div");
   left.appendChild(el("div","n",r.name));
-  left.appendChild(el("div","m","رقم الجلوس "+ar(r.seat)));
+  var m=el("div","m");
+  m.appendChild(document.createTextNode("جلوس "+ar(r.seat)));
+  if(showSchool && r.si!=null){
+    m.appendChild(document.createTextNode(" · "));
+    var a=el("a",null,META.schools[r.si].n);
+    a.href="#";
+    a.onclick=function(ev){ ev.preventDefault(); openSchool(r.si); };
+    m.appendChild(a);
+  }
+  left.appendChild(m);
   li.appendChild(left);
   li.appendChild(el("div","sc",fmtScore(r.score)+" / 280"));
   return li;
 }
+
+/* ---------- one school, every student ---------- */
 function openSchool(si){
   show("view-school");
   var s=META.schools[si];
@@ -176,7 +209,7 @@ function openSchool(si){
   chunkPlain(s.ch).then(function(plain){
     var list=parseSchoolChunk(plain);
     var frag=document.createDocumentFragment();
-    for(var i=0;i<list.length;i++) frag.appendChild(studentRow(list[i]));
+    for(var i=0;i<list.length;i++) frag.appendChild(studentRow(list[i],false));
     ul.innerHTML="";
     ul.appendChild(frag);
     $("sh-count").textContent=ar(list.length)+" طالب";
@@ -184,6 +217,82 @@ function openSchool(si){
     ul.innerHTML="";
     ul.appendChild(el("li","empty","مش قادر أحمّل بيانات المدرسة. جرّب تاني."));
   });
+}
+
+/* ---------- search by name, across every school ---------- */
+var searchSeq=0, MAX_HITS=300;
+function findTokShard(tok){
+  var L=tok[0];
+  for(var i=0;i<META.tok.length;i++){
+    var s=META.tok[i];
+    if(s.k===L && tok>=s.lo && tok<=s.hi) return s;
+  }
+  for(var j=0;j<META.tok.length;j++){ if(META.tok[j].k===L) return META.tok[j]; }
+  return null;
+}
+function tokShard(shard){
+  if(tokCache.has(shard.ch)) return Promise.resolve(tokCache.get(shard.ch));
+  return chunkPlain(shard.ch).then(function(p){ var m=parseTokShard(p); tokCache.set(shard.ch,m); return m; });
+}
+function nameChunkOf(ni){ return META.schools.length + Math.floor(ni/META.ntSize); }
+function recordsFor(ids){
+  var need={}, out=[];
+  ids.forEach(function(id){ need[nameChunkOf(id)]=true; });
+  var keys=Object.keys(need).map(Number);
+  return Promise.all(keys.map(function(ch){ return chunkPlain(ch).then(function(p){ return {ch:ch,recs:parseNameChunk(p)}; }); })).then(function(parts){
+    var map={};
+    parts.forEach(function(p){ map[p.ch]=p.recs; });
+    ids.forEach(function(id){
+      var recs=map[nameChunkOf(id)];
+      if(recs){ var r=recs[id%META.ntSize]; if(r) out.push(r); }
+    });
+    return out;
+  });
+}
+function doSearch(q){
+  var seq=++searchSeq;
+  var raw=(q||"").trim();
+  if(!raw){ show("view-schools"); return; }
+  var toks=norm(raw).split(" ").filter(function(t){ return t.length>=2; });
+  if(!toks.length){ show("view-schools"); return; }
+  show("view-results");
+  $("rh").firstChild.nodeValue="النتائج ";
+  $("rc").textContent="";
+  var ul=$("rows");
+  ul.innerHTML="<li class='loading'>بيدوّر…</li>";
+  window.scrollTo({top:0});
+  var shards=toks.map(findTokShard);
+  if(shards.some(function(s){ return !s; })){ return empty("مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."); }
+  var uniq=[]; shards.forEach(function(s){ if(uniq.indexOf(s)<0) uniq.push(s); });
+  Promise.all(uniq.map(tokShard)).then(function(maps){
+    if(seq!==searchSeq) return;
+    var lists=toks.map(function(t,idx){ var m=maps[uniq.indexOf(shards[idx])]; return m.get(t)||[]; });
+    lists.sort(function(a,b){ return a.length-b.length; });
+    var base=lists[0], others=lists.slice(1);
+    var hits=base.filter(function(id){
+      for(var i=0;i<others.length;i++){ if(others[i].indexOf(id)<0) return false; }
+      return true;
+    });
+    if(!hits.length){ return empty("مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."); }
+    var total=hits.length;
+    return recordsFor(hits.slice(0,MAX_HITS)).then(function(recs){
+      if(seq!==searchSeq) return;
+      recs=recs.filter(function(r){ var n=norm(r.name); return toks.every(function(t){ return n.indexOf(t)>=0; }); });
+      ul.innerHTML="";
+      if(!recs.length){ return empty("مفيش طالب بالاسم ده."); }
+      var frag=document.createDocumentFragment();
+      recs.forEach(function(r){ frag.appendChild(studentRow(r,true)); });
+      ul.appendChild(frag);
+      $("rc").textContent="("+ar(total)+" نتيجة"+(total>recs.length?" · بيان أول "+ar(recs.length):"")+")";
+    });
+  }).catch(function(){
+    if(seq===searchSeq) empty("حصلت مشكلة في التحميل. جرّب تاني.");
+  });
+  function empty(msg){
+    if(seq!==searchSeq) return;
+    ul.innerHTML="";
+    ul.appendChild(el("li","empty",msg));
+  }
 }
 
 /* ---------- gate ---------- */

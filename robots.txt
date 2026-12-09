@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 
 Disallow: /prep3-2023/
+Disallow: /set-password/
+Disallow: /api/
 
 Sitemap: https://eng-amer-karim.vercel.app/sitemap.xml

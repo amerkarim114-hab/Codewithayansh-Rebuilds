@@ -25,6 +25,32 @@ function getBuf(url){
   });
 }
 
+var KS_URL="/0-keyset.json", ksCache;
+function getKeyset(){
+  if(ksCache!==undefined)return Promise.resolve(ksCache);
+  return fetch(KS_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){ksCache=j;return j;});
+}
+function deriveWith(pass,saltB64,iter){
+  return crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"]).then(function(m){
+    return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new Uint8Array(b64ToBuf(saltB64)),iterations:iter},m,256);
+  });
+}
+/* Same one-password scheme as the site gate: the password unwraps the site key, which unwraps the key this archive was encrypted with. */
+function resolveOldKey(pass){
+  return getKeyset().then(function(ks){
+    if(!ks||!ks.wrapK||!ks.wrapOld)return deriveKek(pass);
+    return deriveWith(pass,ks.salt,ks.iter).then(function(kekBits){
+      return importAes(kekBits,["decrypt"]).then(function(kek){
+        return decryptBuf(kek,b64ToBuf(ks.wrapK));
+      }).then(function(kRaw){
+        return importAes(kRaw,["decrypt"]).then(function(k){
+          return decryptBuf(k,b64ToBuf(ks.wrapOld));
+        });
+      });
+    });
+  });
+}
+
 /* ---------- state ---------- */
 var DK=null, META=null, OFF=[], LENS=[], fullData=null;
 var chunkCache=new Map(), tokCache=new Map();
@@ -95,7 +121,7 @@ function unlock(pass){
   var btn=$("go"), err=$("gerr");
   btn.disabled=true; btn.textContent="لحظة…"; err.hidden=true;
   var attempt=function(p){
-    return deriveKek(p).then(function(kekBits){
+    return resolveOldKey(p).then(function(kekBits){
       return importAes(kekBits,["decrypt"]).then(function(kek){
         return getBuf("9-k.bin").then(function(w){ return decryptBuf(kek,w); });
       });

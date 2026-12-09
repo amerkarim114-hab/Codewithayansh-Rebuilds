@@ -17,6 +17,32 @@ function deriveKey(pass){
   });
 }
 
+var KS_URL="/0-keyset.json", ksCache;
+function getKeyset(){
+  if(ksCache!==undefined)return Promise.resolve(ksCache);
+  return fetch(KS_URL,{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){ksCache=j;return j;});
+}
+function deriveWith(pass,saltB64,iter){
+  return crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"]).then(function(material){
+    return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new Uint8Array(b64ToBuf(saltB64)),iterations:iter},material,256);
+  });
+}
+/* One password for the whole site: it unwraps the site key, and the site key unwraps the key the older files were made with. Changing the password re-wraps only; no file is re-encrypted. */
+function resolveOldKey(pass){
+  return getKeyset().then(function(ks){
+    if(!ks||!ks.wrapK||!ks.wrapOld)return deriveKey(pass);
+    return deriveWith(pass,ks.salt,ks.iter).then(function(kekBits){
+      return crypto.subtle.importKey("raw",kekBits,{name:"AES-GCM"},false,["decrypt"]).then(function(kek){
+        return decryptBuf(kek,b64ToBuf(ks.wrapK));
+      }).then(function(kRaw){
+        return crypto.subtle.importKey("raw",kRaw,{name:"AES-GCM"},false,["decrypt"]).then(function(k){
+          return decryptBuf(k,b64ToBuf(ks.wrapOld));
+        });
+      });
+    });
+  });
+}
+
 function getStoredKey(){
   try{var b=sessionStorage.getItem(SS_KEY);if(!b)return Promise.resolve(null);return importRaw(b64ToBuf(b));}catch(e){return Promise.resolve(null);}
 }
@@ -76,7 +102,7 @@ function fail(msg){
 }
 
 function attemptUnlock(pass,onFail){
-  deriveKey(pass).then(function(bits){
+  resolveOldKey(pass).then(function(bits){
     return importRaw(bits).then(function(key){
       var target=document.body.getAttribute("data-target");
       var kind=document.body.getAttribute("data-kind")||"page";

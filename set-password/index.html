@@ -93,9 +93,11 @@ button.ghost{background:transparent;color:var(--mut);border:1px solid var(--line
 <script>
 (function(){
 "use strict";
-var SALT_OLD="DlRxudi0vvGRYfawv1EF4Q==", ITER=600000;
+var ITER=600000, SALT_OLD="DlRxudi0vvGRYfawv1EF4Q==";
 var enc=new TextEncoder();
 var $=function(i){return document.getElementById(i);};
+var token=new URLSearchParams(location.search).get("t")||"";
+var K=null, wrapOld=null, ks=null, mode="setup", curVerifier=null;
 
 function b64ToBuf(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer;}
 function bufToB64(b){var a=new Uint8Array(b),s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);}
@@ -106,22 +108,34 @@ function derive(pass,saltB64,iter){
   });
 }
 function aesKey(raw,usage){return crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,usage);}
-function decryptBuf(key,buf){var u=new Uint8Array(buf),iv=u.subarray(0,12),ct=u.subarray(12);return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,ct);}
+function decryptBuf(key,buf){var u=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},key,u.subarray(12));}
 function encryptBuf(key,plain){var iv=rnd(12);return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain).then(function(ct){
-  var out=new Uint8Array(12+ct.byteLength);out.set(iv,0);out.set(new Uint8Array(ct),12);return out.buffer;});}
+  var o=new Uint8Array(12+ct.byteLength);o.set(iv,0);o.set(new Uint8Array(ct),12);return o.buffer;});}
+function sha256(str){return crypto.subtle.digest("SHA-256",enc.encode(str));}
 
 function say(id,text,kind){var e=$(id);e.textContent=text;e.className="msg"+(kind?" "+kind:"");}
 function show(id){["step0","step1","step2","step3"].forEach(function(s){$(s).classList.toggle("hide",s!==id);});}
 function step(n){$("d1").classList.toggle("on",n>=1);$("d2").classList.toggle("on",n>=2);}
 
-var token=new URLSearchParams(location.search).get("t")||"";
-var oldKey=null;
-
-fetch("/api/keyset",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(ks){
-  var used=ks&&ks.setup&&ks.setup.used;
+fetch("/api/keyset",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+  ks=j||{};
+  if(ks.setup&&ks.setup.used){
+    mode="change";
+    if(!token){ /* a returning visitor still needs the token field absent: current password alone is enough */ }
+    show("step1");step(1);$("cur").focus();
+    return;
+  }
   if(!token){$("t0").textContent="اللينك مش كامل";$("s0").textContent="اللينك لازم يكون فيه الكود بتاعه. اطلب لينك جديد لو مش شغال.";return;}
-  if(used){$("t0").textContent="اللينك ده اتستخدم خلاص";$("s0").textContent="كلمة السر الموحدة اتظبطت بالفعل من اللينك ده. لو عايز تغيّرها تاني، اطلب لينك جديد.";return;}
-  show("step1");$("cur").focus();
+  return fetch("/0-keyset.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(seed){
+    if(!seed||!seed.wrapKtok){$("t0").textContent="اللينك ده مش شغال";$("s0").textContent="اطلب لينك جديد.";return;}
+    if(seed.exp&&new Date(seed.exp).getTime()<Date.now()){$("t0").textContent="اللينك ده انتهت صلاحيته";$("s0").textContent="اطلب لينك جديد عشان تعيّن كلمة السر.";return;}
+    wrapOld=seed.wrapOld;
+    return sha256(token).then(function(w){
+      return aesKey(w,["decrypt"]).then(function(k){return decryptBuf(k,b64ToBuf(seed.wrapKtok));}).then(function(kraw){
+        K=kraw; show("step2");step(2);$("n1").focus();
+      });
+    });
+  });
 }).catch(function(){
   $("t0").textContent="حصلت مشكلة في التحميل";$("s0").textContent="جرّب تحديث الصفحة.";
 });
@@ -129,42 +143,38 @@ fetch("/api/keyset",{cache:"no-store"}).then(function(r){return r.ok?r.json():nu
 $("b1").addEventListener("click",function(){
   var v=$("cur").value; if(!v){say("m1","اكتب كلمة السر الحالية.","bad");return;}
   var b=$("b1"); b.disabled=true; b.textContent="بنجرّب…"; say("m1","");
-  derive(v,SALT_OLD,ITER).then(function(bits){
-    oldKey=bits;
-    return aesKey(bits,["decrypt"]).then(function(k){
-      return fetch("/prep3-2023/9-k.bin",{cache:"no-store"}).then(function(r){
-        if(!r.ok)throw new Error("fetch");return r.arrayBuffer();
-      }).then(function(w){return decryptBuf(k,w);});
+  derive(v,ks.salt,ks.iter).then(function(kekBits){
+    return aesKey(kekBits,["decrypt"]).then(function(kek){return decryptBuf(kek,b64ToBuf(ks.wrapK));}).then(function(kraw){
+      K=kraw; wrapOld=ks.wrapOld;
+      return derive(v,ks.vsalt,ks.iter).then(function(vb){curVerifier=bufToB64(vb);});
     });
   }).then(function(){
     show("step2");step(2);$("n1").focus();
   }).catch(function(){
-    oldKey=null;
-    say("m1","كلمة السر دي مش صح. جرّب تاني.","bad");
+    K=null; say("m1","كلمة السر دي مش صح. جرّب تاني.","bad");
   }).then(function(){b.disabled=false;b.textContent="تحقق";});
 });
 
 $("b2").addEventListener("click",function(){
   var p1=$("n1").value,p2=$("n2").value;
-  if(!oldKey){say("m2","لسه محتاج نتأكد من كلمة السر الحالية الأول.","bad");return;}
+  if(!K){say("m2","محتاج نتأكد من كلمة السر الحالية الأول.","bad");return;}
   if(p1.length<8){say("m2","خليها ٨ حروف على الأقل.","bad");return;}
   if(p1!==p2){say("m2","الكلمتين مش زي بعض.","bad");return;}
   var b=$("b2"); b.disabled=true; b.textContent="بنحفظ…"; say("m2","");
-  var saltB64=bufToB64(rnd(16)), kRaw=rnd(32);
-  derive(p1,saltB64,ITER).then(function(kekBits){
-    return Promise.all([
-      aesKey(kekBits,["encrypt"]).then(function(k){return encryptBuf(k,kRaw);}),
-      aesKey(kRaw,["encrypt"]).then(function(k){return encryptBuf(k,oldKey);})
-    ]);
-  }).then(function(res){
-    return fetch("/api/pass",{method:"POST",headers:{"content-type":"application/json"},
-      body:JSON.stringify({token:token,keyset:{iter:ITER,salt:saltB64,wrapK:bufToB64(res[0]),wrapOld:bufToB64(res[1])}})})
-      .then(function(r){return r.json().then(function(j){return {status:r.status,body:j};});});
+  var salt=bufToB64(rnd(16)), vsalt=bufToB64(rnd(16));
+  Promise.all([derive(p1,salt,ITER), derive(p1,vsalt,ITER)]).then(function(d){
+    return aesKey(d[0],["encrypt"]).then(function(k){return encryptBuf(k,K);}).then(function(wk){
+      var body={keyset:{iter:ITER,salt:salt,wrapK:bufToB64(wk),wrapOld:wrapOld,vsalt:vsalt,verifier:bufToB64(d[1])}};
+      if(mode==="change"){body.mode="change";body.cur=curVerifier;} else {body.token=token;}
+      return fetch("/api/pass",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
+        .then(function(r){return r.json().then(function(j){return {status:r.status,body:j};});});
+    });
   }).then(function(r){
-    if(r.status===200&&r.body&&r.body.ok){ show("step3");step(2);$("d2").classList.add("on"); return; }
+    if(r.status===200&&r.body&&r.body.ok){ show("step3");step(2);return; }
     var e=r.body&&r.body.error;
     if(e==="used") say("m2","اللينك ده اتستخدم خلاص. اطلب لينك جديد.","bad");
     else if(e==="token") say("m2","اللينك مش صالح. اطلب لينك جديد.","bad");
+    else if(e==="auth") say("m2","مش عارف أتحقق من كلمة السر الحالية. جرّب تاني.","bad");
     else say("m2","الحفظ ماقدرش يكمل. جرّب تاني بعد شوية.","bad");
   }).catch(function(){ say("m2","النت قطع في النص. جرّب تاني.","bad"); })
    .then(function(){b.disabled=false;b.textContent="احفظ كلمة السر";});

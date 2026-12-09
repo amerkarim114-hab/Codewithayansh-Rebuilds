@@ -365,7 +365,7 @@ function fillPanel(si,inner,panel){
   panel.style.maxHeight=inner.scrollHeight+"px";
   chunkPlain(META.schools[si].ch).then(function(plain){
     var list=parseSchoolChunk(plain);
-    schoolLists.set(si,list);
+    schoolLists.set(CUR+"|"+si,list);
     var frag=document.createDocumentFragment();
     for(var i=0;i<list.length;i++) frag.appendChild(studentRow(list[i],false));
     ul.innerHTML=""; ul.appendChild(frag);
@@ -570,8 +570,9 @@ function seatShardFor(seat){
   return best||META.seat[0];
 }
 function seatShard(shard){
-  if(seatCache.has(shard.ch)) return Promise.resolve(seatCache.get(shard.ch));
-  return chunkPlain(shard.ch).then(function(p){ var m=parseSeatShard(p); seatCache.set(shard.ch,m); return m; });
+  var sk=CUR+"|"+shard.ch;
+  if(seatCache.has(sk)) return Promise.resolve(seatCache.get(sk));
+  return chunkPlain(shard.ch).then(function(p){ var m=parseSeatShard(p); seatCache.set(sk,m); return m; });
 }
 function nameChunkOf(ni){ return META.schools.length + Math.floor(ni/META.ntSize); }
 function recordsFor(ids){
@@ -1120,7 +1121,7 @@ function buildPdf(pages){
   return out;
 }
 function downloadPdf(si, btn){
-  var list=schoolLists.get(si);
+  var list=schoolLists.get(CUR+"|"+si);
   if(!list) return;
   var label=btn?btn.textContent:"";
   if(btn){ btn.disabled=true; btn.textContent="بيجهّز الملف…"; }

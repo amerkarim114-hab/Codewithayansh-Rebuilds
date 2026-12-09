@@ -119,25 +119,31 @@ function show(id){["step0","step1","step2","step3"].forEach(function(s){$(s).cla
 function step(n){$("d1").classList.toggle("on",n>=1);$("d2").classList.toggle("on",n>=2);}
 
 if(!window.crypto||!window.crypto.subtle){$("t0").textContent="المتصفح ده مش بيدعم التشفير";$("s0").textContent="افتح اللينك في كروم أو سفاري نفسه، مش من جوه تطبيق تاني.";return;}
-fetch("/api/keyset",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
-  ks=j||{};
-  if(ks.setup&&ks.setup.used){
-    mode="change";
-    if(!token){ /* a returning visitor still needs the token field absent: current password alone is enough */ }
-    show("step1");step(1);$("cur").focus();
-    return;
-  }
-  if(!token){$("t0").textContent="اللينك مش كامل";$("s0").textContent="اللينك لازم يكون فيه الكود بتاعه. اطلب لينك جديد لو مش شغال.";return;}
-  return fetch("/0-keyset.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(seed){
-    if(!seed||!seed.wrapKtok){$("t0").textContent="اللينك ده مش شغال";$("s0").textContent="اطلب لينك جديد.";return;}
-    if(seed.exp&&new Date(seed.exp).getTime()<Date.now()){$("t0").textContent="اللينك ده انتهت صلاحيته";$("s0").textContent="اطلب لينك جديد عشان تعيّن كلمة السر.";return;}
-    wrapOld=seed.wrapOld;
+
+function seedPath(){
+  return fetch("/0-keyset.json?x="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(seed){
+    if(!seed||!seed.wrapKtok)return null;
+    if(seed.exp&&new Date(seed.exp).getTime()<Date.now())return null;
     return sha256(token).then(function(w){
       return aesKey(w,["decrypt"]).then(function(k){return decryptBuf(k,b64ToBuf(seed.wrapKtok));}).then(function(kraw){
-        K=kraw; show("step2");step(2);$("n1").focus();
+        return {K:kraw,wrapOld:seed.wrapOld};
       });
-    });
+    }).catch(function(){return null;});
   });
+}
+
+fetch("/api/keyset?x="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+  ks=j||{};
+  var used=!!(ks.setup&&ks.setup.used);
+  if(token){
+    return seedPath().then(function(hit){
+      if(hit){K=hit.K;wrapOld=hit.wrapOld;mode="setup";show("step2");step(2);$("n1").focus();return;}
+      if(used){mode="change";show("step1");step(1);$("cur").focus();return;}
+      $("t0").textContent="اللينك ده مش شغال";$("s0").textContent="اطلب لينك جديد.";
+    });
+  }
+  if(used){mode="change";show("step1");step(1);$("cur").focus();return;}
+  $("t0").textContent="اللينك مش كامل";$("s0").textContent="اللينك لازم يكون فيه الكود بتاعه. اطلب لينك جديد لو مش شغال.";
 }).catch(function(err){
   $("t0").textContent="حصلت مشكلة في التحميل";$("s0").textContent=(err&&err.message?err.message:"")+" — جرّب تحديث الصفحة.";
 });

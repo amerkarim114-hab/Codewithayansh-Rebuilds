@@ -193,9 +193,14 @@ function start(){
   schools=META.schools.map(function(s,i){ return {si:i,n:s.n,c:s.c,ch:s.ch}; });
   $("st-schools").textContent=ar(schools.length);
   renderSchools();
+  setTimeout(function(){ try{ warmSeatShards(); }catch(e){} }, 1200);
   $("rback").onclick=function(){ $("q").value=""; show("view-schools"); window.scrollTo({top:0}); };
   var t=null;
-  $("q").addEventListener("input",function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ doSearch(v); },90); });
+  $("q").addEventListener("input",function(){
+    var v=this.value;
+    if(t) cancelAnimationFrame(t);
+    t=requestAnimationFrame(function(){ t=null; doSearch(v); });
+  });
   $("clr").onclick=function(){ $("q").value=""; show("view-schools"); $("q").focus(); };
   var mbs=document.querySelectorAll("#smodes button");
   for(var mi=0;mi<mbs.length;mi++){ mbs[mi].onclick=function(){ setMode(this.getAttribute("data-mode")); }; }
@@ -559,6 +564,25 @@ function recordsFor(ids){
     return out;
   });
 }
+function renderSecPage(hits,from){
+  var seq=searchSeq, ul=$("rows");
+  var slice=hits.slice(from,from+PAGE);
+  if(!slice.length) return;
+  var old=document.getElementById("smore"); if(old) old.remove();
+  recordsFor(slice).then(function(recs){
+    if(seq!==searchSeq) return;
+    var frag=document.createDocumentFragment();
+    recs.forEach(function(r){ frag.appendChild(studentRow(r,true)); });
+    ul.appendChild(frag);
+    if(from+PAGE<hits.length){
+      var w=el("li","morewrap"); w.id="smore";
+      var b=el("button","ghost","عرض "+ar(Math.min(PAGE,hits.length-from-PAGE))+" نتيجة كمان");
+      b.type="button";
+      b.onclick=function(){ w.remove(); renderSecPage(hits,from+PAGE); };
+      w.appendChild(b); ul.appendChild(w);
+    }
+  }).catch(function(){});
+}
 function legacySearch(q){
   var seq=++searchSeq;
   var raw=(q||"").trim();
@@ -604,22 +628,9 @@ function legacySearch(q){
       return true;
     });
     if(!hits.length){ return empty("مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."); }
-    var total=hits.length;
-    return recordsFor(hits.slice(0,MAX_HITS)).then(function(recs){
-      if(seq!==searchSeq) return;
-      recs=recs.filter(function(r){ var n=norm(r.name); return toks.every(function(t){ return n.indexOf(t)>=0; }); });
-      var want=nq;
-      recs.sort(function(a,b){
-        var ea=norm(a.name)===want?0:1, eb=norm(b.name)===want?0:1;
-        return ea-eb || a.seat-b.seat;
-      });
-      ul.innerHTML="";
-      if(!recs.length){ return empty("مفيش طالب بالاسم ده."); }
-      var frag=document.createDocumentFragment();
-      recs.forEach(function(r){ frag.appendChild(studentRow(r,true)); });
-      ul.appendChild(frag);
-      $("rc").textContent="("+ar(total)+" نتيجة"+(total>recs.length?" · بيان أول "+ar(recs.length):"")+")";
-    });
+    ul.innerHTML="";
+    $("rc").textContent="("+ar(hits.length)+" نتيجة)";
+    renderSecPage(hits,0);
   }).catch(function(){
     if(seq===searchSeq) empty("حصلت مشكلة في التحميل. جرّب تاني.");
   });
@@ -650,12 +661,29 @@ function gCtx(k){
   if(!m.__cache) m.__cache=new Map();
   return {k:k,m:m,url:SECS[k].data,off:m.__off,cache:m.__cache};
 }
+/* ---------- bytes on the wire, kept across visits in Cache Storage ---------- */
+var SHC="prep3-shards-v1";
+function netBytes(url,range){
+  var key=location.origin+"/__p3/"+encodeURIComponent(url+"|"+range);
+  var open=(self.caches&&self.caches.open)?caches.open(SHC).catch(function(){ return null; }):Promise.resolve(null);
+  return open.then(function(c){ return c?c.match(key).catch(function(){ return null; }):null; }).then(function(hit){
+    if(hit) return hit.arrayBuffer();
+    return fetch(url,{credentials:"same-origin",headers:{"Range":range}}).then(function(r){
+      if(r.status!==206&&r.status!==200) throw new Error("http "+r.status);
+      return r.arrayBuffer().then(function(b){
+        if(r.status===206&&b.byteLength<=400000&&self.caches){
+          caches.open(SHC).then(function(c){ return c.put(key,new Response(b,{headers:{"content-type":"application/octet-stream"}})); }).catch(function(){});
+        }
+        return b;
+      });
+    });
+  });
+}
 function gChunk(ctx,ch){
   var hit=ctx.cache.get(ch); if(hit) return Promise.resolve(hit);
   var off=ctx.off[ch], len=ctx.m.lens[ch];
-  var p=fetch(ctx.url,{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
-    if(r.status!==206&&r.status!==200) throw new Error("chunk "+r.status);
-    return r.arrayBuffer().then(function(b){ return b.byteLength===len?b:b.slice(off,off+len); });
+  var p=netBytes(ctx.url,"bytes="+off+"-"+(off+len-1)).then(function(b){
+    return b.byteLength===len?b:b.slice(off,off+len);
   }).then(function(buf){ if(buf.byteLength!==len) throw new Error("short chunk"); ctx.cache.set(ch,buf); return buf; });
   p=p.catch(function(){
     /* a range read was refused (some hosts serve these compressed, which breaks byte offsets): read it whole once and slice */
@@ -688,9 +716,8 @@ function gRange(ctx,ch,from,to){
   var key="r"+ch+":"+from+"-"+to, hit=ctx.cache.get(key);
   if(hit) return Promise.resolve(hit);
   var off=ctx.off[ch]+from, len=to-from;
-  var p=fetch(ctx.url,{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
-    if(r.status!==206&&r.status!==200) throw new Error("range "+r.status);
-    return r.arrayBuffer().then(function(b){ return b.byteLength===len?b:b.slice(off,off+len); });
+  var p=netBytes(ctx.url,"bytes="+off+"-"+(off+len-1)).then(function(b){
+    return b.byteLength===len?b:b.slice(off,off+len);
   }).then(function(buf){ if(buf.byteLength!==len) throw new Error("short range"); ctx.cache.set(key,buf); return buf; });
   ctx.cache.set(key,p);
   return p;
@@ -741,6 +768,19 @@ function gTokBytes(m,tok){
     n+=to-from;
   }
   return n;
+}
+function warmSeatShards(){
+  /* quietly pull the seat lists while he is still reading the schools, so a seat search answers at once */
+  waitMeta().then(function(){
+    var ks=Object.keys(SECS).filter(function(k){ return GMETA[k]&&!SECS[k].serial; }), i=0;
+    function step(){
+      if(i>=ks.length) return;
+      var k=ks[i++], ctx=gCtx(k);
+      if(!ctx){ setTimeout(step,80); return; }
+      gSeatMap(ctx,0).catch(function(){}).then(function(){ setTimeout(step,150); });
+    }
+    step();
+  });
 }
 function gSeatMap(ctx,seat){
   var g=Math.floor(seat/5000), best=null;
@@ -846,38 +886,83 @@ function seatAll(ks,seat,seq,ul){
     $("rc").textContent=hits.length>1?("(نفس الرقم في "+ar(hits.length)+" محافظات)"):"(نتيجة واحدة)";
   });
 }
-var GVERIFY=60;
+var GS=null;
 function nameAll(ks,toks,nq,seq,ul){
-  /* cheapest first: pull only the smallest word index in each governorate, then read the names of
-     those candidates and keep the ones that really contain every word he typed */
-  Promise.all(ks.map(function(k){
-    var ctx=gCtx(k); if(!ctx) return Promise.resolve({k:k,recs:[],total:0,more:false});
-    var order=toks.slice().sort(function(a,b){ return gTokBytes(ctx.m,a)-gTokBytes(ctx.m,b); });
-    return gIdsForToken(ctx,order[0]).then(function(ids){
-      if(!ids.length) return {k:k,recs:[],total:0,more:false};
-      return gRecords(ctx,ids.slice(0,GVERIFY)).then(function(recs){
-        var keep=recs.filter(function(r){ var n=norm(r.name); return toks.every(function(t){ return n.indexOf(t)>=0; }); });
-        return {k:k,recs:keep,total:keep.length,more:ids.length>GVERIFY};
-      });
-    }).catch(function(){ return {k:k,recs:[],total:0,more:false}; });
-  })).then(function(got){
-    if(seq!==gSeq) return;
-    var rows=[], total=0, more=false;
-    got.forEach(function(g){ total+=g.total; if(g.more) more=true; g.recs.forEach(function(r){ rows.push({k:g.k,r:r}); }); });
-    ul.innerHTML="";
-    if(!rows.length){
-      ul.appendChild(el("li","empty","مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."));
-      return;
-    }
-    rows.forEach(function(o){ o.exact=norm(o.r.name)===nq?0:1; });
-    rows.sort(function(a,b){
-      return a.exact-b.exact || (a.r.seat||0)-(b.r.seat||0) || (a.k<b.k?-1:1);
+  /* every word has to start a word in the index, so intersecting the word lists gives the exact
+     number of students — no sampling, no ceiling. Names are read a page at a time. */
+  var g={seq:seq,toks:toks,order:ks,parts:{},done:0,total:0,shown:0,started:false,busy:false};
+  GS=g;
+  $("rc").textContent="(…)";
+  ks.forEach(function(k){
+    var ctx=gCtx(k);
+    if(!ctx){ g.done++; return; }
+    Promise.all(toks.map(function(t){ return gIdsForToken(ctx,t); })).then(function(lists){
+      var ids=[];
+      if(!lists.some(function(l){ return !l.length; })){
+        lists.sort(function(a,b){ return a.length-b.length; });
+        var base=lists[0], others=lists.slice(1);
+        for(var i=0;i<base.length;i++){
+          var id=base[i], ok=true;
+          for(var j=0;j<others.length;j++){ if(others[j].indexOf(id)<0){ ok=false; break; } }
+          if(ok) ids.push(id);
+        }
+      }
+      if(seq!==gSeq) return;
+      g.parts[k]={ids:ids,cur:0};
+      g.total+=ids.length; g.done++;
+      if(g.total>0&&!g.started){ g.started=true; loadMoreG(); return; }
+      if(g.done>=g.order.length){
+        if(g.total===0){
+          ul.innerHTML="";
+          ul.appendChild(el("li","empty","مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس."));
+          $("rc").textContent="";
+        }else{
+          $("rc").textContent="("+ar(g.total)+" نتيجة)";
+          var w=document.getElementById("gmore"); if(w) w.remove();
+          loadMoreG();
+        }
+      }
+    }).catch(function(){
+      if(seq!==gSeq) return;
+      g.parts[k]={ids:[],cur:0}; g.done++;
     });
-    var shown=rows.slice(0,120);
+  });
+}
+function loadMoreG(){
+  var g=GS; if(!g||g.busy) return;
+  var seq=g.seq, ul=$("rows");
+  if(seq!==gSeq) return;
+  var take=8, jobs=[], batch=[], any=false;
+  g.order.forEach(function(k){
+    var p=g.parts[k];
+    if(!p||p.cur>=p.ids.length) return;
+    var ctx=gCtx(k); if(!ctx) return;
+    var slice=p.ids.slice(p.cur,p.cur+take); p.cur+=slice.length; any=true;
+    jobs.push(gRecords(ctx,slice).then(function(recs){
+      recs.forEach(function(r){ batch.push({k:k,r:r}); });
+    }).catch(function(){}));
+  });
+  if(!any){ var o=document.getElementById("gmore"); if(o) o.remove(); return; }
+  g.busy=true;
+  Promise.all(jobs).then(function(){
+    g.busy=false;
+    if(seq!==gSeq) return;
+    if(g.shown===0) ul.innerHTML="";
+    var old=document.getElementById("gmore"); if(old) old.remove();
+    batch.sort(function(a,b){ return (a.r.seat||0)-(b.r.seat||0) || (a.k<b.k?-1:1); });
     var frag=document.createDocumentFragment();
-    shown.forEach(function(o){ frag.appendChild(gRow(o.r,o.k)); });
+    batch.forEach(function(o){ frag.appendChild(gRow(o.r,o.k)); });
     ul.appendChild(frag);
-    $("rc").textContent="("+(more?"أكتر من ":"")+ar(total)+" نتيجة"+(rows.length>shown.length?" · بيان أول "+ar(shown.length):"")+")";
+    g.shown+=batch.length;
+    var left=g.total-g.shown;
+    if(left>0||g.done<g.order.length){
+      var w=el("li","morewrap"); w.id="gmore";
+      var b=el("button","ghost",left>0?("عرض "+ar(Math.min(take*g.order.length,left))+" نتيجة كمان"):"كمّل التحميل");
+      b.type="button";
+      b.onclick=function(){ loadMoreG(); };
+      w.appendChild(b); ul.appendChild(w);
+    }
+    $("rc").textContent=(g.done<g.order.length)?"(…)":("("+ar(g.total)+" نتيجة)");
   });
 }
 function setMode(m){

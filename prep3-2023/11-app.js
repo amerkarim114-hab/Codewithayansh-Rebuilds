@@ -59,7 +59,7 @@ var schools=[];
 /* ---------- sections: one dataset per governorate ---------- */
 var SECS={
   cairo:{id:"cairo",label:"القاهرة والقليوبية",sub:"نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.",meta:"8-meta.bin?d=2026-12-09f",data:"7-data.bin?d=2026-12-09f"},
-  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09f",data:"7-data-dk.bin?d=2026-12-09f"},
+  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09k",data:"7-data-dk.bin?d=2026-12-09k"},
   kfs:{id:"kfs",label:"كفر الشيخ",sub:"نتيجة الشهادة الإعدادية 2023 — كفر الشيخ، كل مدرسة بطلابها كاملين.",meta:"8-meta-kfs.bin?d=2026-12-09g",data:"7-data-kfs.bin?d=2026-12-09g"},
   bs:{id:"bs",label:"بني سويف",sub:"نتيجة الشهادة الإعدادية 2023 — بني سويف، كل مدرسة بطلابها كاملين.",meta:"8-meta-bs.bin?d=2026-12-09h",data:"7-data-bs.bin?d=2026-12-09h"},
   sg:{id:"sg",label:"سوهاج",sub:"نتيجة الشهادة الإعدادية 2023 — سوهاج، كل مدرسة بطلابها كاملين.",meta:"8-meta-sg.bin?d=2026-12-09i",data:"7-data-sg.bin?d=2026-12-09i"},
@@ -131,7 +131,7 @@ function norm(s){
   return s;
 }
 function ar(n){ return Number(n).toLocaleString("ar-EG"); }
-function fmtScore(s2){ if(s2>=1000) return "غائب"; var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
+function fmtScore(s2){ if(s2>=1000) return s2===1000?"غائب":"غير مكتوب"; var v=s2/2; return (v%1===0)?String(v):v.toFixed(1); }
 function el(tag,cls,text){ var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e; }
 function $(id){ return document.getElementById(id); }
 function show(id){ ["view-schools","view-results","view-compare"].forEach(function(v){ $(v).hidden=(v!==id); }); var h=$("hero"); if(h) h.hidden=(id!=="view-schools"); }
@@ -349,9 +349,9 @@ function studentRow(r, showSchool){
   var left=el("div");
   left.appendChild(el("div","n",r.name));
   var m=el("div","m");
-  m.appendChild(document.createTextNode("جلوس "+ar(r.seat)));
+  if(r.seat>0) m.appendChild(document.createTextNode("جلوس "+ar(r.seat)));
   if(showSchool && r.si!=null){
-    m.appendChild(document.createTextNode(" · "));
+    if(r.seat>0) m.appendChild(document.createTextNode(" · "));
     var a=el("a",null,META.schools[r.si].n);
     a.href="#";
     a.onclick=function(ev){ ev.preventDefault(); revealSchool(r.si); };
@@ -359,7 +359,7 @@ function studentRow(r, showSchool){
   }
   left.appendChild(m);
   li.appendChild(left);
-  li.appendChild(el("div","sc",r.score>=1000?"غائب":(fmtScore(r.score)+" / 280")));
+  li.appendChild(el("div","sc",r.score>=1000?fmtScore(r.score):(fmtScore(r.score)+" / 280")));
   return li;
 }
 
@@ -666,7 +666,7 @@ function drawPdfPage(ctx, si, list, from, to, pageNo, pageCount, photo){
     ctx.fillStyle="#33260f"; ctx.font="500 26px Tajawal, system-ui, sans-serif"; ctx.textAlign="center";
     var cy=y+rowH/2;
     ctx.fillText(ar(i+1), xNum+cNum/2, cy);
-    ctx.fillText(ar(r.seat), xSeat+cSeat/2, cy);
+    ctx.fillText(r.seat>0?ar(r.seat):"", xSeat+cSeat/2, cy);
     ctx.textAlign="right";
     var nm=r.name;
     while(nm.length>52 && ctx.measureText(nm).width>cName-24) nm=nm.slice(0,-2);

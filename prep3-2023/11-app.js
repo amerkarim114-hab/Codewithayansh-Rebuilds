@@ -173,22 +173,17 @@ function start(){
 var ranked=[], rankOf={}, openSi=null, schoolLists=new Map();
 
 function buildRanking(){
-  var rk=META.rk||[];
+  /* strictly the seating order of the original file: each school's lowest seat number, ascending */
+  var ms=META.minSeat||[];
   ranked=schools.map(function(s){ return s.si; });
-  ranked.sort(function(a,b){
-    var ra=rk[a]||[0,0], rb=rk[b]||[0,0];
-    if(rb[0]!==ra[0]) return rb[0]-ra[0];
-    if(rb[1]!==ra[1]) return rb[1]-ra[1];
-    if(META.schools[b].c!==META.schools[a].c) return META.schools[b].c-META.schools[a].c;
-    return META.schools[a].n.localeCompare(META.schools[b].n,"ar");
-  });
+  ranked.sort(function(a,b){ return (ms[a]||0)-(ms[b]||0); });
   rankOf={};
   ranked.forEach(function(si,i){ rankOf[si]=i+1; });
 }
 function rankLine(si){
-  var rk=(META.rk||[])[si], s=META.schools[si];
-  if(!rk) return "<b>"+ar(s.c)+"</b> طالب";
-  return "أعلى مجموع <b>"+fmtScore(rk[0])+"</b> · المتوسط <b>"+fmtScore(rk[1]/10)+"</b> · <b>"+ar(s.c)+"</b> طالب";
+  var s=META.schools[si], ms=(META.minSeat||[])[si];
+  var out=(ms!=null?"أول رقم جلوس <b>"+ar(ms)+"</b> · ":"");
+  return out+"<b>"+ar(s.c)+"</b> طالب";
 }
 function renderSchools(){
   buildRanking();
@@ -221,7 +216,7 @@ function renderSchools(){
   var total=schools.reduce(function(a,s){ return a+s.c; },0);
   $("slist-c").textContent="("+ar(schools.length)+" مدرسة · "+ar(total)+" طالب)";
   var h=$("hint");
-  if(h) h.textContent="المدارس مرتبة حسب أقوى مجموع فيها، وبعده المتوسط. اضغط على أي مدرسة تفتح طلابها هنا من غير ما تسيب الصفحة.";
+  if(h) h.textContent="المدارس مرتبة حسب أرقام الجلوس. اضغط على أي مدرسة تفتح طلابها هنا من غير ما تسيب الصفحة.";
 }
 
 function closeCard(li,panel,head){
@@ -305,10 +300,10 @@ var PAGE=50;
 
 function updateIdxNote(){
   var h=$("hint"); if(!h) return;
-  if(IDX){ h.textContent="البحث جاهز وفوري في "+ar(META.total)+" طالب. المدارس مرتبة حسب أقوى مجموع فيها، وبعده المتوسط."; return; }
+  if(IDX){ h.textContent="البحث جاهز وفوري في "+ar(META.total)+" طالب. المدارس مرتبة حسب أرقام الجلوس."; return; }
   if(idxState==="loading"){ h.textContent="بجهّز البحث… "+ar(idxProg)+"%"; return; }
-  if(idxState==="error"){ h.textContent="البحث بيحمّل مع أول كلمة. المدارس مرتبة حسب أقوى مجموع فيها."; return; }
-  h.textContent="المدارس مرتبة حسب أقوى مجموع فيها، وبعده المتوسط. اضغط على أي مدرسة تفتح طلابها هنا.";
+  if(idxState==="error"){ h.textContent="البحث بيحمّل مع أول كلمة. المدارس مرتبة حسب أرقام الجلوس."; return; }
+  h.textContent="المدارس مرتبة حسب أرقام الجلوس. اضغط على أي مدرسة تفتح طلابها هنا.";
 }
 function startIndexBuild(){
   if(idxState==="loading"||IDX) return;

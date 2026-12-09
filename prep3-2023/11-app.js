@@ -61,6 +61,7 @@ function chunkBuf(i){
   if(chunkCache.has(i)) return Promise.resolve(chunkCache.get(i));
   var off=OFF[i], len=LENS[i];
   var done=function(buf){ if(buf.byteLength!==len) throw new Error("short chunk"); chunkCache.set(i,buf); return buf; };
+  if(fullData) return Promise.resolve(done(fullData.slice(off,off+len)));
   return fetch("7-data.bin",{credentials:"same-origin",headers:{"Range":"bytes="+off+"-"+(off+len-1)}}).then(function(r){
     if(r.status===206) return r.arrayBuffer().then(done);
     if(r.status===200){
@@ -158,9 +159,10 @@ function start(){
   schools=META.schools.map(function(s,i){ return {si:i,n:s.n,c:s.c,ch:s.ch}; });
   $("st-schools").textContent=ar(schools.length);
   renderSchools();
+  setTimeout(startIndexBuild,600);
   $("rback").onclick=function(){ $("q").value=""; show("view-schools"); window.scrollTo({top:0}); };
   var t=null;
-  $("q").addEventListener("input",function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ doSearch(v); },280); });
+  $("q").addEventListener("input",function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ doSearch(v); },90); });
   $("clr").onclick=function(){ $("q").value=""; show("view-schools"); $("q").focus(); };
   $("cmpopen").onclick=function(){ show("view-compare"); fillCompareSelects(); window.scrollTo({top:0}); };
   $("cback").onclick=function(){ show("view-schools"); window.scrollTo({top:0}); };
@@ -302,6 +304,123 @@ function studentRow(r, showSchool){
   return li;
 }
 
+
+/* ---------- in-memory index: every student searchable without the network ---------- */
+var IDX=null, idxState="idle", idxProg=0, pendingQuery=null;
+var PAGE=50;
+
+function updateIdxNote(){
+  var h=$("hint"); if(!h) return;
+  if(IDX){ h.textContent="البحث جاهز وفوري في "+ar(META.total)+" طالب. المدارس مرتبة حسب أقوى مجموع فيها، وبعده المتوسط."; return; }
+  if(idxState==="loading"){ h.textContent="بجهّز البحث… "+ar(idxProg)+"%"; return; }
+  if(idxState==="error"){ h.textContent="البحث بيحمّل مع أول كلمة. المدارس مرتبة حسب أقوى مجموع فيها."; return; }
+  h.textContent="المدارس مرتبة حسب أقوى مجموع فيها، وبعده المتوسط. اضغط على أي مدرسة تفتح طلابها هنا.";
+}
+function startIndexBuild(){
+  if(idxState==="loading"||IDX) return;
+  idxState="loading"; idxProg=0; updateIdxNote();
+  var nt=META.ntChunks, base=META.schools.length;
+  var names=[], norms=[], seats=[], scs=[], sis=[], seatMap=new Map();
+  var pos=0;
+  fetch("7-data.bin",{credentials:"same-origin"}).then(function(r){
+    if(!r.ok) throw new Error("data "+r.status);
+    return r.arrayBuffer();
+  }).then(function(all){
+    fullData=all;
+    var step=function(){
+      if(pos>=nt){
+        IDX={names:names,norms:norms,seats:seats,scs:scs,sis:sis,seatMap:seatMap};
+        idxState="ready"; idxProg=100; updateIdxNote();
+        if(pendingQuery!==null){ var q=pendingQuery; pendingQuery=null; doSearch(q); }
+        return;
+      }
+      var batch=Math.min(10,nt-pos), jobs=[];
+      for(var k=0;k<batch;k++){
+        jobs.push((function(ch){
+          return chunkPlain(ch).then(function(plain){
+            var recs=parseNameChunk(plain);
+            for(var i=0;i<recs.length;i++){
+              var r=recs[i];
+              names.push(r.name); norms.push(norm(r.name));
+              seats.push(r.seat); scs.push(r.score); sis.push(r.si);
+              if(!seatMap.has(r.seat)) seatMap.set(r.seat,names.length-1);
+            }
+          }).catch(function(){});
+        })(base+pos+k));
+      }
+      pos+=batch;
+      Promise.all(jobs).then(function(){
+        idxProg=Math.round(pos*100/nt);
+        updateIdxNote();
+        setTimeout(step,0);
+      });
+    };
+    step();
+  }).catch(function(){ idxState="error"; updateIdxNote(); });
+}
+
+function rowsFor(list, showSchool){
+  var ul=$("rows");
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<list.length;i++) frag.appendChild(studentRow(list[i],showSchool));
+  ul.appendChild(frag);
+}
+function moreBtn(hits, shown){
+  var ul=$("rows");
+  var li=el("li","morewrap");
+  var b=el("button","ghost","عرض "+ar(Math.min(PAGE,hits.length-shown))+" نتيجة كمان");
+  b.type="button";
+  b.onclick=function(){
+    li.remove();
+    var next=hits.slice(shown,shown+PAGE);
+    rowsFor(next.map(function(i){ return {name:IDX.names[i],seat:IDX.seats[i],score:IDX.scs[i],si:IDX.sis[i]}; }),true);
+    if(shown+PAGE<hits.length) moreBtn(hits,shown+PAGE);
+  };
+  li.appendChild(b); ul.appendChild(li);
+}
+function fastSearch(raw,seq){
+  var ul=$("rows");
+  if(/^[0-9]{3,6}$/.test(raw)){
+    var seat=parseInt(raw,10), i=IDX.seatMap.get(seat);
+    if(i==null){ ul.innerHTML=""; ul.appendChild(el("li","empty","مفيش طالب برقم الجلوس "+ar(seat)+".")); $("rc").textContent=""; return; }
+    ul.innerHTML="";
+    rowsFor([{name:IDX.names[i],seat:IDX.seats[i],score:IDX.scs[i],si:IDX.sis[i]}],true);
+    $("rc").textContent="(نتيجة برقم الجلوس)";
+    return;
+  }
+  var toks=norm(raw).split(" ").filter(function(t){ return t.length>=2; });
+  if(!toks.length){ ul.innerHTML=""; ul.appendChild(el("li","empty","اكتب حرفين على الأقل من الاسم، أو رقم الجلوس.")); $("rc").textContent=""; return; }
+  var n=IDX.norms.length, hits=[], CAP=800;
+  for(var i=0;i<n;i++){
+    var s2=IDX.norms[i], ok=true;
+    for(var t=0;t<toks.length;t++){ if(s2.indexOf(toks[t])<0){ ok=false; break; } }
+    if(ok){ hits.push(i); if(hits.length>=CAP) break; }
+  }
+  ul.innerHTML="";
+  if(!hits.length){ ul.appendChild(el("li","empty","مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس.")); $("rc").textContent=""; return; }
+  rowsFor(hits.slice(0,PAGE).map(function(i){ return {name:IDX.names[i],seat:IDX.seats[i],score:IDX.scs[i],si:IDX.sis[i]}; }),true);
+  $("rc").textContent="("+ar(hits.length)+(hits.length>=CAP?"+":"")+" نتيجة)";
+  if(hits.length>PAGE) moreBtn(hits,PAGE);
+}
+
+function doSearch(q){
+  var raw=(q||"").trim();
+  var ul=$("rows");
+  if(!raw){ show("view-schools"); return; }
+  show("view-results");
+  $("rh").firstChild.nodeValue="النتائج ";
+  if(!IDX){
+    if(idxState==="error"){ legacySearch(raw); return; }
+    ul.innerHTML="<li class='loading'>بجهّز البحث… لحظة</li>";
+    $("rc").textContent="";
+    pendingQuery=raw;
+    if(idxState==="idle") startIndexBuild();
+    return;
+  }
+  $("rc").textContent="";
+  fastSearch(raw);
+}
+
 /* ---------- search by name, across every school ---------- */
 var searchSeq=0, MAX_HITS=300;
 var curSchoolSi=null, curSchoolList=null, statsCache=new Map(), cmpFilled=false;
@@ -348,7 +467,7 @@ function recordsFor(ids){
     return out;
   });
 }
-function doSearch(q){
+function legacySearch(q){
   var seq=++searchSeq;
   var raw=(q||"").trim();
   var ul=$("rows");

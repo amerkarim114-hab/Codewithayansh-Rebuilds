@@ -1,5 +1,5 @@
 /* Eng. Amer Karim service worker. Precache the app shell only (HTML/CSS/JS/icons); encrypted media and big files are cached on demand by the stale-while-revalidate handler below, so install stays light. */
-var V='eak-v77',SHELL=["./","index.html","style.css","theme.js","i18n.js","app.js","projects.js","eco.js","pwa.js","manifest.webmanifest","favicon.png","amer.jpg","amer-bg.jpg","icon-192.png","icon-512.png"];
+var V='eak-v78',SHELL=["./","index.html","style.css","theme.js","i18n.js","app.js","projects.js","eco.js","pwa.js","manifest.webmanifest","favicon.png","amer.jpg","amer-bg.jpg","icon-192.png","icon-512.png"];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){

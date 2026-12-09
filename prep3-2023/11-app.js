@@ -370,10 +370,7 @@ var PAGE=50;
 
 function updateIdxNote(){
   var h=$("hint"); if(!h) return;
-  if(IDX){ h.textContent="البحث جاهز وفوري في "+ar(META.total)+" طالب. المدارس مرتبة حسب أرقام الجلوس."; return; }
-  if(idxState==="loading"){ h.textContent="بجهّز البحث… "+ar(idxProg)+"%"; return; }
-  if(idxState==="error"){ h.textContent="البحث بيحمّل مع أول كلمة. المدارس مرتبة حسب أرقام الجلوس."; return; }
-  h.textContent="المدارس مرتبة حسب أرقام الجلوس. اضغط على أي مدرسة تفتح طلابها هنا.";
+  h.textContent="المدارس مرتبة حسب أرقام الجلوس. البحث شغال على طول: اكتب أي جزء من الاسم أو رقم الجلوس.";
 }
 function startIndexBuild(){
   if(idxState==="loading"||IDX) return;
@@ -473,16 +470,8 @@ function doSearch(q){
   if(!raw){ show("view-schools"); return; }
   show("view-results");
   $("rh").firstChild.nodeValue="النتائج ";
-  if(!IDX){
-    if(idxState==="error"){ legacySearch(raw); return; }
-    ul.innerHTML="<li class='loading'>بجهّز البحث… لحظة</li>";
-    $("rc").textContent="";
-    pendingQuery=raw;
-    if(idxState==="idle") startIndexBuild();
-    return;
-  }
-  $("rc").textContent="";
-  fastSearch(raw);
+  /* shard search: one small slice of the file per word, not the whole 9-16 MB container */
+  legacySearch(raw);
 }
 
 /* ---------- search by name, across every school ---------- */

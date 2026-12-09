@@ -5,7 +5,7 @@ const crypto = require("crypto");
 
 const HOST = "https://blob.vercel-storage.com";
 const PATH = "keyset.json";
-const TOKEN_HASH = process.env.SETUP_TOKEN_HASH || "ciWDfwZ5b2ZFzy7rc8cr5cUNcNbML14uAY4tOy2ZKCE=";
+const TOKEN_HASH = process.env.SETUP_TOKEN_HASH || "W4LTQelRXdr2+gQdx5pJRuSombtHiJkF/1m1ONWGWw4=";
 
 function send(res, code, obj) {
   res.statusCode = code;
@@ -86,12 +86,6 @@ module.exports = async function handler(req, res) {
   } else {
     if (!tokenOk) return send(res, 403, { error: "token" });
     usedAt = new Date().toISOString();
-  }
-
-  if (body.dry) {
-    try { await putKeyset({ v: 2, dry: true, at: new Date().toISOString() }, "keyset-dry.json"); }
-    catch (e) { return send(res, 502, { error: "save", detail: String(e).slice(0, 200) }); }
-    return send(res, 200, { ok: true, dry: true });
   }
 
   const now = new Date().toISOString();

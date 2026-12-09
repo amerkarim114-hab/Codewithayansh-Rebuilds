@@ -390,16 +390,21 @@ function fastSearch(raw,seq){
   }
   var toks=norm(raw).split(" ").filter(function(t){ return t.length>=2; });
   if(!toks.length){ ul.innerHTML=""; ul.appendChild(el("li","empty","اكتب حرفين على الأقل من الاسم، أو رقم الجلوس.")); $("rc").textContent=""; return; }
-  var n=IDX.norms.length, hits=[], CAP=800;
+  var n=IDX.norms.length, hits=[];
   for(var i=0;i<n;i++){
     var s2=IDX.norms[i], ok=true;
     for(var t=0;t<toks.length;t++){ if(s2.indexOf(toks[t])<0){ ok=false; break; } }
-    if(ok){ hits.push(i); if(hits.length>=CAP) break; }
+    if(ok) hits.push(i);
   }
   ul.innerHTML="";
   if(!hits.length){ ul.appendChild(el("li","empty","مفيش طالب بالاسم ده. جرّب تكتب جزء من الاسم بس.")); $("rc").textContent=""; return; }
+  /* seat number decides the order, ascending; the exact name he typed is pinned first */
+  hits.sort(function(a,b){ return IDX.seats[a]-IDX.seats[b] || (IDX.names[a]<IDX.names[b]?-1:1); });
+  var want=norm(raw), exact=-1;
+  for(var e=0;e<hits.length;e++){ if(IDX.norms[hits[e]]===want){ exact=hits[e]; break; } }
+  if(exact>=0){ hits.splice(hits.indexOf(exact),1); hits.unshift(exact); }
   rowsFor(hits.slice(0,PAGE).map(function(i){ return {name:IDX.names[i],seat:IDX.seats[i],score:IDX.scs[i],si:IDX.sis[i]}; }),true);
-  $("rc").textContent="("+ar(hits.length)+(hits.length>=CAP?"+":"")+" نتيجة)";
+  $("rc").textContent="("+ar(hits.length)+" نتيجة)";
   if(hits.length>PAGE) moreBtn(hits,PAGE);
 }
 

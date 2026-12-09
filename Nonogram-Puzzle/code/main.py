@@ -213,8 +213,19 @@ class Life:
             for (x, y, d) in walls:
                 if d == 'R': g.line(0.1+(x+1)*cs, 0.1+y*cs, 0.1+(x+1)*cs, 0.1+(y+1)*cs, 0.004, (230, 230, 240))
                 else: g.line(0.1+x*cs, 0.1+(y+1)*cs, 0.1+(x+1)*cs, 0.1+(y+1)*cs, 0.004, (230, 230, 240))
-            if k >= carved: 
-                for i in range(15): g.circle(0.1+i*cs+cs/2, 0.1+0.5*cs+(i*0.0), 0.012, A[2 % len(A)], 0.0)
+            if k >= carved:
+                pr = {(0, 0): None}; qu = [(0, 0)]
+                for (x, y) in qu:
+                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        nx, ny = x+dx, y+dy
+                        if not (0 <= nx < W2 and 0 <= ny < H2) or (nx, ny) in pr: continue
+                        op = (x, y, 'R') not in walls if dx == 1 else (nx, ny, 'R') not in walls if dx == -1 else (x, y, 'D') not in walls if dy == 1 else (nx, ny, 'D') not in walls
+                        if op: pr[(nx, ny)] = (x, y); qu.append((nx, ny))
+                path = []; c = (W2-1, H2-1)
+                while c is not None: path.append(c); c = pr[c]
+                path.reverse(); m = min(len(path), int(t*14-carved/2.0))
+                for i in range(1, m): g.line(0.1+(path[i-1][0]+.5)*cs, 0.1+(path[i-1][1]+.5)*cs, 0.1+(path[i][0]+.5)*cs, 0.1+(path[i][1]+.5)*cs, 0.012, A[2 % len(A)], 0.95)
+                if m > 0: g.glow(0.1+(path[m-1][0]+.5)*cs, 0.1+(path[m-1][1]+.5)*cs, 0.05, A[2 % len(A)], 0.9)
             return
         if v == 'life':
             while s.step < n:

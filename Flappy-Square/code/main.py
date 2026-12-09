@@ -174,7 +174,7 @@ def run(scene, P):
 class Game:
     # autoplaying mini games: snake, pong, breakout, side-scroller runner (flappy/dino/mario), shooter (invaders/asteroids/lander), aim target (archery/bow/whack), board (tic-tac-toe/connect-four/2048/memory)
     def __init__(s, P):
-        s.P = P; s.v = P['v']; s.r = random.Random(P['seed']); s.snake = [(10, 8)]; s.food = (20, 8); s.dir = (1, 0); s.step = 0; s.score = 0
+        s.P = P; s.v = P['v']; s.r = random.Random(P['seed']); s.snake = [(10, 8), (9, 8), (8, 8)]; s.food = (20, 8); s.dir = (1, 0); s.step = 0; s.score = 0
     def draw(s, g, t):
         A = s.P['acc']; v = s.v; n = int(t*8)
         if v == 'snake':
@@ -183,9 +183,10 @@ class Game:
                 dx = (fx > hx)-(fx < hx); dy = (fy > hy)-(fy < hy)
                 s.dir = (dx, 0) if dx and (hx != fx) else (0, dy)
                 nx, ny = (hx+s.dir[0]) % 32, (hy+s.dir[1]) % 18
-                if (nx, ny) in s.snake: s.snake = s.snake[:3]
+                if (nx, ny) in s.snake and len(s.snake) > 3: s.snake = s.snake[:3]
                 s.snake.insert(0, (nx, ny))
-                if (nx, ny) == s.food: s.food = (s.r.randrange(32), s.r.randrange(18)); s.score += 1
+                if (nx, ny) == s.food: s.food = (s.r.randrange(32), s.r.randrange(18)); s.score += 1; s.grow = getattr(s, 'grow', 0)+3
+                if getattr(s, 'grow', 0) > 0: s.grow -= 1
                 else: s.snake.pop()
                 s.step += 1
             for i, (x, y) in enumerate(s.snake): g.rect(0.05+x*0.045, 0.1+y*0.045, 0.04, 0.04, mix(A[0], A[1 % len(A)], i/max(1, len(s.snake))))

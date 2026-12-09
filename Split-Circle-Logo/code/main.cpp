@@ -1,116 +1,202 @@
-
-
+// Split-Circle-Logo  -  native C++ version (true-colour terminal, no libraries)
+// build:  g++ -std=c++17 -O2 main.cpp -o app -pthread     run: ./app   (terminal about 160 columns x 50 rows)
 #include <cstdio>
 #include <cstdlib>
 #include <cmath>
 #include <cstring>
+#include <ctime>
 #include <string>
 #include <vector>
 #include <array>
-#include <algorithm>
+#include <map>
 #include <random>
+#include <algorithm>
 #include <chrono>
 #include <thread>
-#include <sstream>
-#include <iomanip>
-#include <iostream>
-
-// ---------- terminal helpers (ANSI true colour + cursor control) ----------
-namespace term {
-  const char* ESC = "\033[";
-  inline void hide()      { std::fputs("\033[?25l", stdout); }
-  inline void show()      { std::fputs("\033[?25h", stdout); }
-  inline void home()      { std::fputs("\033[H", stdout); }
-  inline void clear()     { std::fputs("\033[2J\033[H", stdout); }
-  inline void fg(int r,int g,int b){ std::printf("\033[38;2;%d;%d;%dm", r&255, g&255, b&255); }
-  inline void bg(int r,int g,int b){ std::printf("\033[48;2;%d;%d;%dm", r&255, g&255, b&255); }
-  inline void reset()     { std::fputs("\033[0m", stdout); }
-  inline void frame_end() { std::fflush(stdout); }
-  inline void sleep_ms(int ms){ std::this_thread::sleep_for(std::chrono::milliseconds(ms)); }
-  struct Guard { Guard(){ hide(); } ~Guard(){ show(); reset(); } };
-}
-
-// ---------- small canvas used by the drawing projects ----------
-struct Canvas {
-  int w, h;
-  std::vector<char> ch;
-  std::vector<std::array<unsigned char,3>> col;
-  Canvas(int W,int H): w(W), h(H), ch(size_t(W)*H,' '), col(size_t(W)*H, {0,0,0}) {}
-  bool inside(int x,int y) const { return x>=0 && y>=0 && x<w && y<h; }
-  void put(int x,int y,char c,int r,int g,int b){
-    if(!inside(x,y)) return;
-    size_t i=size_t(y)*w+x; ch[i]=c; col[i]={ (unsigned char)r,(unsigned char)g,(unsigned char)b };
+using namespace std;
+static const int PW = 160, PH = 100;
+static const double WW = 1.6, SC = 100.0;   // world is 1.6 x 1.0 units, 100 pixels per unit
+struct Col { double r, g, b; };
+static Col C(double r, double g, double b) { return Col{r, g, b}; }
+static Col hexc(const string& h) { return Col{(double)stoi(h.substr(0,2),0,16),(double)stoi(h.substr(2,2),0,16),(double)stoi(h.substr(4,2),0,16)}; }
+static Col mixc(Col a, Col b, double t) { return Col{a.r+(b.r-a.r)*t, a.g+(b.g-a.g)*t, a.b+(b.b-a.b)*t}; }
+static double clampd(double v, double lo=0.0, double hi=1.0) { return v<lo?lo:(v>hi?hi:v); }
+static double fmodp(double a, double b) { double r = fmod(a, b); return r < 0 ? r + b : r; }
+static const Col WHITE{255,255,255};
+// small deterministic RNG
+struct Rng { mt19937 g; Rng(unsigned s=1):g(s){} double f(){ return uniform_real_distribution<double>(0,1)(g);} int i(int n){ return (int)(f()*n);} };
+static map<char,string> FONT = {
+  {'A',"01110100011000110001111111000110001"},
+  {'B',"11110100011000111110100011000111110"},
+  {'C',"01111100001000010000100000100001111"},
+  {'D',"11110100011000110001100011000111110"},
+  {'E',"11111100001000011110100001000011111"},
+  {'F',"11111100001000011110100001000010000"},
+  {'G',"01111100001000010111100011000101110"},
+  {'H',"10001100011000111111100011000110001"},
+  {'I',"01110001000010000100001000010001110"},
+  {'J',"00111000010000100001000011000101110"},
+  {'K',"10001100101010011000101001001010001"},
+  {'L',"10000100001000010000100001000011111"},
+  {'M',"10001110111010110101100011000110001"},
+  {'N',"10001110011010110011100011000110001"},
+  {'O',"01110100011000110001100011000101110"},
+  {'P',"11110100011000111110100001000010000"},
+  {'Q',"01110100011000110001101011001001101"},
+  {'R',"11110100011000111110101001001010001"},
+  {'S',"01111100000100000111000001000011110"},
+  {'T',"11111001000010000100001000010000100"},
+  {'U',"10001100011000110001100011000101110"},
+  {'V',"10001100011000110001100010101000100"},
+  {'W',"10001100011000110101101011101110001"},
+  {'X',"10001010100010000100010101000110001"},
+  {'Y',"10001010100010000100001000010000100"},
+  {'Z',"11111000010001000100010001000011111"},
+  {'0',"01110100111010110101100111000101110"},
+  {'1',"00100011000010000100001000010001110"},
+  {'2',"01110100010000100010001000100011111"},
+  {'3',"11110000010000101110000010000111110"},
+  {'4',"00010001100101010010111110001000010"},
+  {'5',"11111100001111000001000001000111110"},
+  {'6',"00110010001000011110100011000101110"},
+  {'7',"11111000010001000100010000100001000"},
+  {'8',"01110100011000101110100011000101110"},
+  {'9',"01110100011000101111000010001001100"},
+  {'.',"00000000000000000000000000001100110"},
+  {':',"00000011000110000000011000110000000"},
+  {'-',"00000000000000011111000000000000000"},
+  {'+',"00000001000010011111001000010000000"},
+  {'/',"00001000010001000100010001000010000"},
+  {'%',"11001110010001000100010011100100110"},
+  {'=',"00000000001111100000111110000000000"},
+  {'!',"00100001000010000100001000000000100"},
+  {'?',"01110100010000100010001000000000100"},
+  {'(',"00010001000100001000010000010000010"},
+  {')',"01000001000001000010000100010001000"},
+  {'*',"00000101010111011111011101010100000"},
+  {' ',"00000000000000000000000000000000000"}
+};
+struct P_t { string name, title, v, bg; unsigned seed; vector<Col> acc; };
+static P_t P = {"SPLIT-CIRCLE-LOGO", "Split Circle Logo", "list", "000000", 21548u, {hexc("a77bff"), hexc("7a3cff"), hexc("ff9a2e")}};
+static Col A(int i) { int n = (int)P.acc.size(); return P.acc[((i % n) + n) % n]; }
+struct Gfx {
+  Col bg; vector<Col> buf;
+  Gfx(Col b): bg(b), buf(PW*PH, b) {}
+  void clear() { for (auto& p : buf) p = bg; }
+  void blend(int x, int y, Col c, double a) {
+    if (x<0||x>=PW||y<0||y>=PH||a<=0) return; Col& p = buf[y*PW+x]; if (a>1) a=1;
+    p = Col{p.r+(c.r-p.r)*a, p.g+(c.g-p.g)*a, p.b+(c.b-p.b)*a};
   }
-  void line(double x0,double y0,double x1,double y1,char c,int r,int g,int b,int steps=0){
-    if(!steps) steps=(int)(std::max(std::fabs(x1-x0),std::fabs(y1-y0))*2)+1;
-    for(int i=0;i<=steps;i++){ double t=double(i)/steps;
-      put((int)std::lround(x0+(x1-x0)*t),(int)std::lround(y0+(y1-y0)*t),c,r,g,b); }
+  void add(int x, int y, Col c, double a) {
+    if (x<0||x>=PW||y<0||y>=PH||a<=0) return; Col& p = buf[y*PW+x];
+    p = Col{min(255.0,p.r+c.r*a), min(255.0,p.g+c.g*a), min(255.0,p.b+c.b*a)};
   }
-  void draw() const {
-    std::string out; out.reserve(size_t(w)*h*12);
-    int pr=-1,pg=-1,pb=-1;
-    for(int y=0;y<h;y++){
-      for(int x=0;x<w;x++){
-        size_t i=size_t(y)*w+x;
-        if(ch[i]==' '){ if(pr!=-1){ out+="\033[0m"; pr=-1; } out+=' '; continue; }
-        auto c=col[i];
-        if(c[0]!=pr||c[1]!=pg||c[2]!=pb){ char buf[32]; std::snprintf(buf,sizeof buf,"\033[38;2;%d;%d;%dm",c[0],c[1],c[2]); out+=buf; pr=c[0]; pg=c[1]; pb=c[2]; }
-        out+=ch[i];
-      }
-      out+="\033[0m\n"; pr=-1;
-    }
-    std::fputs(out.c_str(), stdout);
+  void circle(double x, double y, double r, Col c, double a=1) {
+    double cx=x*SC, cy=y*SC, rr=r*SC;
+    for (int py=(int)(cy-rr-1); py<(int)(cy+rr+2); py++) for (int px=(int)(cx-rr-1); px<(int)(cx+rr+2); px++) {
+      double d=hypot(px+.5-cx, py+.5-cy), k=clampd(rr-d+0.5); if (k>0) blend(px,py,c,a*k); }
+  }
+  void ring(double x, double y, double r, double w, Col c, double a=1) {
+    double cx=x*SC, cy=y*SC, rr=r*SC, ww=max(0.6,w*SC);
+    for (int py=(int)(cy-rr-ww-1); py<(int)(cy+rr+ww+2); py++) for (int px=(int)(cx-rr-ww-1); px<(int)(cx+rr+ww+2); px++) {
+      double d=fabs(hypot(px+.5-cx, py+.5-cy)-rr), k=clampd(ww/2-d+0.5); if (k>0) blend(px,py,c,a*k); }
+  }
+  void glow(double x, double y, double r, Col c, double a=1) {
+    double cx=x*SC, cy=y*SC, rr=max(1.0,r*SC);
+    for (int py=(int)(cy-rr); py<(int)(cy+rr+1); py++) for (int px=(int)(cx-rr); px<(int)(cx+rr+1); px++) {
+      double d=hypot(px+.5-cx, py+.5-cy)/rr; if (d<1) add(px,py,c,a*(1-d)*(1-d)); }
+  }
+  void line(double x1, double y1, double x2, double y2, double w, Col c, double a=1) {
+    double ax=x1*SC, ay=y1*SC, bx=x2*SC, by=y2*SC, ww=max(0.7,w*SC), dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy; if (L2<1e-9) L2=1e-9;
+    for (int py=(int)(min(ay,by)-ww-1); py<(int)(max(ay,by)+ww+2); py++) for (int px=(int)(min(ax,bx)-ww-1); px<(int)(max(ax,bx)+ww+2); px++) {
+      double t=clampd(((px+.5-ax)*dx+(py+.5-ay)*dy)/L2), d=hypot(px+.5-(ax+dx*t), py+.5-(ay+dy*t)), k=clampd(ww/2-d+0.5); if (k>0) blend(px,py,c,a*k); }
+  }
+  void rect(double x, double y, double w, double h, Col c, double a=1) {
+    for (int py=(int)(y*SC); py<(int)((y+h)*SC+0.5); py++) for (int px=(int)(x*SC); px<(int)((x+w)*SC+0.5); px++) blend(px,py,c,a);
+  }
+  void poly(const vector<double>& pts, Col c, double a=1) {
+    int n=pts.size()/2; if (n<3) return; vector<double> X(n), Y(n); double x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    for (int i=0;i<n;i++){ X[i]=pts[2*i]*SC; Y[i]=pts[2*i+1]*SC; x0=min(x0,X[i]); x1=max(x1,X[i]); y0=min(y0,Y[i]); y1=max(y1,Y[i]); }
+    for (int py=(int)y0; py<(int)y1+1; py++) for (int px=(int)x0; px<(int)x1+1; px++) {
+      bool in=false; int j=n-1;
+      for (int i=0;i<n;i++){ if ((Y[i]>py+.5)!=(Y[j]>py+.5) && px+.5 < (X[j]-X[i])*(py+.5-Y[i])/(Y[j]-Y[i])+X[i]) in=!in; j=i; }
+      if (in) blend(px,py,c,a); }
+  }
+  void heart(double x, double y, double s, double rot, Col c, double a=1) {
+    vector<double> p; for (int i=0;i<24;i++){ double u=i/24.0*2*M_PI, hx=16*pow(sin(u),3), hy=-(13*cos(u)-5*cos(2*u)-2*cos(3*u)-cos(4*u));
+      double px=hx/17*s, py=hy/17*s; p.push_back(x+px*cos(rot)-py*sin(rot)); p.push_back(y+px*sin(rot)+py*cos(rot)); } poly(p,c,a);
+  }
+  void star(double x, double y, double r, double rot, Col c, double a=1) {
+    vector<double> p; for (int i=0;i<10;i++){ double rr=i%2==0?r:r*0.45, u=rot+i*M_PI/5-M_PI/2; p.push_back(x+rr*cos(u)); p.push_back(y+rr*sin(u)); } poly(p,c,a);
+  }
+  void ellipse(double x, double y, double rx, double ry, double rot, Col c, double a=1) {
+    vector<double> p; for (int i=0;i<16;i++){ double u=i/16.0*2*M_PI, px=rx*cos(u), py=ry*sin(u); p.push_back(x+px*cos(rot)-py*sin(rot)); p.push_back(y+px*sin(rot)+py*cos(rot)); } poly(p,c,a);
+  }
+  void text(string s, double x, double y, double h, Col c, double a=1, bool center=false) {
+    for (auto& ch : s) ch = toupper(ch);
+    int u=max(1,(int)(h*SC/7+0.5)); double cw=6.0*u/SC; if (center) x -= s.size()*cw/2;
+    int X0=(int)(x*SC+0.5), Y0=(int)(y*SC+0.5);
+    for (size_t k=0;k<s.size();k++){ auto it=FONT.find(s[k]); const string& b = it==FONT.end()?FONT['?']:it->second;
+      for (int r=0;r<7;r++) for (int cc=0;cc<5;cc++) if (b[r*5+cc]=='1') for (int yy=0;yy<u;yy++) for (int xx=0;xx<u;xx++) blend(X0+k*6*u+cc*u+xx, Y0+r*u+yy, c, a); }
+  }
+  // true-colour terminal output: two pixel rows per text row (upper half block)
+  string ansi() {
+    string o="\033[H"; char b[96];
+    for (int r=0;r<PH;r+=2){ int l[6]={-1,-1,-1,-1,-1,-1};
+      for (int x=0;x<PW;x++){ Col t=buf[r*PW+x], u=buf[(r+1)*PW+x]; int k[6]={(int)t.r,(int)t.g,(int)t.b,(int)u.r,(int)u.g,(int)u.b};
+        if (memcmp(k,l,sizeof k)){ snprintf(b,sizeof b,"\033[38;2;%d;%d;%d;48;2;%d;%d;%dm",k[0],k[1],k[2],k[3],k[4],k[5]); o+=b; memcpy(l,k,sizeof k); }
+        o+="\xe2\x96\x80"; }
+      o+="\033[0m\n"; }
+    return o;
+  }
+  void ppm(const char* path, int sc=5) {
+    FILE* f=fopen(path,"wb"); fprintf(f,"P6\n%d %d\n255\n",PW*sc,PH*sc);
+    for (int y=0;y<PH*sc;y++) for (int x=0;x<PW*sc;x++){ Col p=buf[(y/sc)*PW+x/sc]; unsigned char c[3]={(unsigned char)p.r,(unsigned char)p.g,(unsigned char)p.b}; fwrite(c,1,3,f); }
+    fclose(f);
+  }
+};
+struct Scene { virtual void draw(Gfx& g, double t) = 0; virtual ~Scene() {} };
+// UI components animated: toggle, button ripple, card tilt, menu underline, form typing, range slider, tabs, carousel, accordion, hamburger, keypad, list
+struct Ui : Scene {
+  string v; Ui() { v=P.v; }
+  void draw(Gfx& g, double t) override {
+    double u=(sin(t*1.6)+1)/2; Col panel=mixc(g.bg,WHITE,0.07), dim=C(140,144,170); char b[64];
+    g.rect(0.35,0.18,0.9,0.66,panel); g.rect(0.35,0.18,0.9,0.006,A(0));
+    if (v=="toggle") { g.rect(0.62,0.42,0.36,0.17,mixc(C(70,74,96),A(0),u)); g.circle(0.71+0.18*u,0.505,0.07,WHITE); g.glow(0.71+0.18*u,0.505,0.14,A(0),u*0.6); g.text(u>0.5?"ON":"OFF",0.8,0.68,0.06,u>0.5?A(0):C(150,150,170),1,true); }
+    else if (v=="ripple") { double R=fmodp(t*0.8,1.0); g.rect(0.55,0.42,0.5,0.16,A(0)); g.text("CLICK",0.8,0.46,0.07,WHITE,1,true); g.ring(0.8,0.5,R*0.3,0.02,WHITE,(1-R)*0.8); }
+    else if (v=="tilt") { double a=0.2*sin(t*1.2), w=0.3, h=0.22; vector<double> pts; double D[4][2]={{-w,-h},{w,-h},{w,h},{-w,h}};
+      for (auto& d : D){ pts.push_back(0.8+d[0]*cos(a)+d[1]*0.2*a); pts.push_back(0.52+d[1]+d[0]*a*0.35); }
+      vector<double> sh=pts; for (size_t i=0;i<sh.size();i++) sh[i]+=(i%2?0.03:0.02); g.poly(sh,C(0,0,0),0.4); g.poly(pts,mixc(A(0),A(1),0.5+a)); g.text("HOVER",0.8,0.47,0.08,WHITE,1,true); }
+    else if (v=="menu") { const char* L[3]={"HOME","WORK","INFO"}; int k=(int)(t*0.9)%3; for (int i=0;i<3;i++) g.text(L[i],0.42+i*0.28,0.45,0.07,i==k?WHITE:dim);
+      double x=0.42+k*0.28; g.rect(x,0.54,0.2,0.012,A(0)); g.glow(x+0.08,0.52,0.1,A(0),0.4); }
+    else if (v=="form") { const char* L[2]={"EMAIL","PASSWORD"};
+      for (int i=0;i<2;i++){ g.text(L[i],0.42,0.29+i*0.17,0.05,C(150,150,175)); g.rect(0.42,0.37+i*0.17,0.76,0.07,C(30,34,52)); g.rect(0.42,0.435+i*0.17,0.76*((int)t%2==i?1:0.2),0.006,A(0)); }
+      string typed=string("AMER@MAIL.COM").substr(0,(int)(t*6)%14); g.text(typed,0.44,0.385,0.05,WHITE); if ((int)(t*2)%2==0) g.rect(0.44+typed.size()*0.054,0.38,0.006,0.055,A(0));
+      g.rect(0.42,0.7,0.76,0.08,u>0.5?A(0):mixc(A(0),C(0,0,0),0.3)); g.text("SIGN IN",0.8,0.718,0.06,WHITE,1,true); }
+    else if (v=="slider") { g.rect(0.45,0.5,0.7,0.02,C(70,74,96)); g.rect(0.45,0.5,0.7*u,0.02,A(0)); g.circle(0.45+0.7*u,0.51,0.04,WHITE); g.glow(0.45+0.7*u,0.51,0.1,A(0),0.5); snprintf(b,sizeof b,"%d",(int)(u*100)); g.text(b,0.8,0.62,0.08,A(0),1,true); }
+    else if (v=="tabs") { int k=(int)(t*0.9)%3; for (int i=0;i<3;i++){ snprintf(b,sizeof b,"TAB %d",i+1); g.text(b,0.45+i*0.28,0.3,0.07,i==k?WHITE:dim); }
+      g.rect(0.45+k*0.28,0.4,0.2,0.012,A(0)); g.rect(0.45,0.52,0.7,0.05,C(40,44,64)); g.rect(0.45,0.62,0.5,0.05,C(40,44,64)); }
+    else if (v=="carousel") { double off=fmodp(t*0.5,3); for (int i=0;i<4;i++){ double x=0.4+(i-off)*0.9; g.rect(x,0.3,0.8,0.45,mixc(A(i),g.bg,0.2)); snprintf(b,sizeof b,"SLIDE %d",i+1); g.text(b,x+0.4,0.5,0.07,WHITE,1,true); }
+      g.rect(0.0,0.0,0.35,1.0,g.bg); g.rect(1.25,0.0,0.35,1.0,g.bg); }
+    else if (v=="accordion") { double h=0.03+0.25*u; for (int i=0;i<3;i++){ double y=0.3+i*0.12+(i>0?h:0), yy=i?y:0.3; g.rect(0.42,yy,0.76,0.09,C(40,44,64)); snprintf(b,sizeof b,"Q%d",i+1); g.text(b,0.45,yy+0.01,0.07,C(235,235,245)); }
+      g.rect(0.42,0.395,0.76,h*0.9,C(30,34,52)); }
+    else if (v=="hamburger") { double ys[3]={0.42,0.5,0.58}; for (int i=0;i<3;i++){ double yy=0.5+(ys[i]-0.5)*(1-u); g.line(0.7,yy,0.9,yy,0.025,A(0),1-(i==1?u:0)); } }
+    else if (v=="keypad") { snprintf(b,sizeof b,"%d",(int)(12345*clampd(t*0.4))); string disp=b; g.rect(0.42,0.3,0.76,0.1,C(20,24,38)); g.text(disp,1.12-disp.size()*0.05,0.32,0.06,A(0));
+      for (int i=0;i<12;i++) g.rect(0.42+(i%4)*0.195,0.45+(i/4)*0.12,0.17,0.1,(int)(t*3)%12==i?A(1):C(50,54,76)); }
+    else { for (int i=0;i<4;i++){ double y=0.32+i*0.12; g.rect(0.42,y,0.76,0.09,C(40,44,64)); g.circle(0.47,y+0.045,0.02,A(i)); g.rect(0.52,y+0.02,0.3*(0.6+0.4*((i*7)%5)/4.0),0.015,C(160,164,190)); g.rect(0.52,y+0.05,0.2,0.012,C(100,104,130)); }
+      double sx=0.35+fmodp(t*0.5,1.2)*0.9; g.poly({sx,0.18,sx+0.08,0.18,sx+0.04,0.84,sx-0.04,0.84},WHITE,0.07); }
   }
 };
 
-static inline double clamp01(double v){ return v<0?0:(v>1?1:v); }
-static inline int lerp8(int a,int b,double t){ return (int)std::lround(a+(b-a)*clamp01(t)); }
-
-// ============================================================
-//  Split-Circle-Logo
-//  Split Circle Logo Animation
-//  The same dataset and the same scaling, charted in the terminal.
-//  نسخة ++C من الرسم البياني: نفس الأرقام ونفس المقاييس.
-//
-//  Native C++ twin of the web project: Split-Circle-Logo/index.html
-//  Build:  g++ -std=c++17 -O2 main.cpp -o split-circle-logo
-//  Run:    ./split-circle-logo           (animated)
-//          ./split-circle-logo --once    (single frame, no animation)
-//  Amer Karim  -  https://eng-amer-karim.vercel.app
-// ============================================================
-
-// ---- the chart, drawn with the same numbers and the same scaling as the page ----
+static void usage() { puts("usage: ./app [--once | --ppm file.ppm [seconds]]   (animated true-colour terminal by default, Ctrl+C stops)"); }
 int main(int argc, char** argv) {
-  bool once = argc > 1 && std::strcmp(argv[1], "--once") == 0;
-  const int W = 76, H = 26;
-  std::vector<std::pair<std::string,double>> data = { {"physics",34},{"chemistry",21},{"maths",27},{"biology",12},{"other",6} };
-  term::Guard guard;
-  if (!once) term::clear();
-  const int frames = once ? 1 : 60;
-  for (int f = 0; f < frames; ++f) {
-    double grow = once ? 1.0 : (0.5 - 0.5*std::cos(3.14159265*f/60.0));
-    double vmax = 1e-9;
-    for (auto& d : data) vmax = std::max(vmax, d.second);
-    Canvas c(W, H);
-double total = 0; for (auto& d : data) total += d.second;
-    double ang = 0;
-    int palette[5][3] = {{255,140,120},{140,220,255},{255,215,120},{150,255,180},{210,170,255}};
-    for (size_t i = 0; i < data.size(); ++i) {
-      double span = 6.2831853*data[i].second/total;
-      for (double a = 0; a < span*grow; a += 0.004) {
-        for (double r = 5; r < 11; r += 0.4) {
-          int px = (int)std::lround(W/2 + std::cos(ang+a)*r*1.9);
-          int py = (int)std::lround(H/2 + std::sin(ang+a)*r*0.9);
-          c.put(px, py, '#', palette[i%5][0], palette[i%5][1], palette[i%5][2]);
-        }
-      }
-      ang += span;
-    }
-    if (!once) term::home();
-    std::printf("  \033[1mSplit-Circle-Logo\033[0m   %s\n\n", "Split Circle Logo Animation");
-    c.draw();
-    if (once) break;
-    term::sleep_ms(30);
+  Gfx g(P.bg.empty() ? C(0,0,0) : hexc(P.bg)); Ui sc; string nm = P.name.substr(0, 24);
+  auto frame = [&](double t) { g.clear(); sc.draw(g, t); g.text(nm, 0.03, 0.03, 0.07, WHITE, 0.85); };
+  for (int i = 1; i < argc; i++) {
+    if (!strcmp(argv[i], "--ppm") && i + 1 < argc) { double T = i + 2 < argc ? atof(argv[i+2]) : 4.0; for (double t = 0; t < T; t += 1/12.0) frame(t); frame(T); g.ppm(argv[i+1]); return 0; }
+    if (!strcmp(argv[i], "--once")) { frame(0.0); fputs(g.ansi().c_str(), stdout); return 0; }
+    usage(); return 1;
   }
-  return 0;
+  fputs("\033[?25l\033[2J", stdout);
+  for (double t = 0;; t += 1/25.0) { frame(t); fputs(g.ansi().c_str(), stdout); fflush(stdout); this_thread::sleep_for(chrono::milliseconds(40)); }
 }

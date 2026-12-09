@@ -171,33 +171,34 @@ def run(scene, P):
     finally:
         sys.stdout.write('\033[0m\033[?25h\n')
 
+def HH(w): return min(0.17, 1.3/(max(1, len(w))*6/7))
 class Text:
     # text effects: typewriter with cursor, RGB glitch, particles that morph into the words, neon flicker, marquee scroll
     def __init__(s, P):
-        s.P = P; s.v = P['v']; r = s.r = random.Random(P['seed']); s.word = P['title'].upper()[:12]
+        s.P = P; s.v = P['v']; r = s.r = random.Random(P['seed']); s.word = P['title'].upper()[:16]
         s.tg = []
         g0 = Gfx((0, 0, 0)); s.tg = []
         for k, ch in enumerate(s.word):
             bits = FONT.get(ch, FONT['?'])
             for rr in range(7):
                 for c in range(5):
-                    if bits[rr*5+c] == '1': s.tg.append((0.8-len(s.word)*0.065+k*0.13+c*0.02, 0.42+rr*0.02))
+                    if bits[rr*5+c] == '1': s.tg.append((0.8-len(s.word)*HH(s.word)*3/7+k*HH(s.word)*6/7+c*HH(s.word)/7, 0.42+rr*0.02))
         s.pp = [[r.random()*WW, r.random(), r.random()] for _ in s.tg]
     def draw(s, g, t):
-        A = s.P['acc']; v = s.v; w = s.word
+        A = s.P['acc']; v = s.v; w = s.word; h = HH(w)
         if v == 'typing':
-            n = int(t*5) % (len(w)+6); txt = w[:min(n, len(w))]; g.text(txt, 0.8-len(w)*0.065, 0.4, 0.17, A[0])
-            if int(t*3) % 2 == 0: g.rect(0.8-len(w)*0.065+len(txt)*0.146, 0.4, 0.02, 0.17, A[1 % len(A)])
+            n = int(t*5) % (len(w)+6); txt = w[:min(n, len(w))]; g.text(txt, 0.8-len(w)*h*3/7, 0.4, h, A[0])
+            if int(t*3) % 2 == 0: g.rect(0.8-len(w)*h*3/7+len(txt)*h*6/7, 0.4, 0.02, h, A[1 % len(A)])
         elif v == 'glitch':
             j = 0.012 if int(t*9) % 5 == 0 else 0.0
-            g.text(w, 0.8-len(w)*0.065-j, 0.4, 0.17, (255, 0, 70), 0.8); g.text(w, 0.8-len(w)*0.065+j, 0.4, 0.17, (0, 220, 255), 0.8); g.text(w, 0.8-len(w)*0.065, 0.4, 0.17, (255, 255, 255))
+            g.text(w, 0.8-len(w)*h*3/7-j, 0.4, h, (255, 0, 70), 0.8); g.text(w, 0.8-len(w)*h*3/7+j, 0.4, h, (0, 220, 255), 0.8); g.text(w, 0.8-len(w)*h*3/7, 0.4, h, (255, 255, 255))
             if j: g.rect(0, 0.3+(t*7) % 0.4, WW, 0.02, (255, 255, 255), 0.3)
         elif v == 'marquee':
-            x = 1.6-(t*0.35) % (len(w)*0.17+1.6)
-            for k in range(3): g.text(w, x+k*(len(w)*0.17+0.2)-len(w)*0.17-0.2, 0.43, 0.14, A[k % len(A)])
+            x = 1.6-(t*0.35) % (len(w)*h+1.6)
+            for k in range(3): g.text(w, x+k*(len(w)*h+0.2)-len(w)*h-0.2, 0.43, h*0.85, A[k % len(A)])
         elif v == 'neon':
             f = 0.35 if int(t*11) % 13 == 0 else 1.0
-            g.glow(0.8, 0.48, 0.55, A[0], 0.3*f); g.text(w, 0.8-len(w)*0.065, 0.4, 0.17, mix(A[0], (255, 255, 255), 0.5), f)
+            g.glow(0.8, 0.48, 0.55, A[0], 0.3*f); g.text(w, 0.8-len(w)*h*3/7, 0.4, h, mix(A[0], (255, 255, 255), 0.5), f)
             g.ring(0.8, 0.48, 0.05, 0.0, A[0], 0.0)
         else:
             u = clamp(((t*0.35) % 2.2)/1.2) if int(t*0.35/2.2*2.2) % 2 == 0 else clamp(1.0-(((t*0.35) % 2.2)-1.0)/1.0)

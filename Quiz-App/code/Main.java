@@ -63,12 +63,12 @@ public class Main {
     static double fmod(double a, double b) { double r = a % b; return r < 0 ? r + b : r; }
     static String f2(String s, double v) { return String.format(s, v); }
     static class Game implements Scene {
-        Random r = new Random(SEED); java.util.List<int[]> snake = new ArrayList<>(); int[] food = {20, 8}; int step = 0, score = 0;
-        Game() { snake.add(new int[]{10, 8}); }
+        Random r = new Random(SEED); java.util.List<int[]> snake = new ArrayList<>(); int[] food = {20, 8}; int step = 0, score = 0, grow = 0;
+        Game() { snake.add(new int[]{10, 8}); snake.add(new int[]{9, 8}); snake.add(new int[]{8, 8}); }
         public void draw(Gfx g, double t) {
             String v = V; int n = (int) (t * 8);
             if (v.equals("snake")) { while (step < n) { int hx = snake.get(0)[0], hy = snake.get(0)[1], dx = Integer.compare(food[0], hx), dy = Integer.compare(food[1], hy); int[] d = (dx != 0 && hx != food[0]) ? new int[]{dx, 0} : new int[]{0, dy}; int nx = (hx + d[0] + 32) % 32, ny = (hy + d[1] + 18) % 18;
-                    for (int[] s : snake) if (s[0] == nx && s[1] == ny) { while (snake.size() > 3) snake.remove(snake.size() - 1); break; } snake.add(0, new int[]{nx, ny}); if (nx == food[0] && ny == food[1]) { food = new int[]{r.nextInt(32), r.nextInt(18)}; score++; } else snake.remove(snake.size() - 1); step++; }
+                    for (int[] s : snake) if (s[0] == nx && s[1] == ny) { while (snake.size() > 3) snake.remove(snake.size() - 1); break; } snake.add(0, new int[]{nx, ny}); if (nx == food[0] && ny == food[1]) { food = new int[]{r.nextInt(32), r.nextInt(18)}; score++; grow += 3; } if (grow > 0) grow--; else snake.remove(snake.size() - 1); step++; }
                 for (int i = 0; i < snake.size(); i++) g.rect(0.05 + snake.get(i)[0] * 0.045, 0.1 + snake.get(i)[1] * 0.045, 0.04, 0.04, mix(A[0], AC(1), i / (double) Math.max(1, snake.size())));
                 g.circle(0.05 + food[0] * 0.045 + 0.02, 0.1 + food[1] * 0.045 + 0.02, 0.018, AC(2)); g.text("SCORE " + score, 1.1, 0.03, 0.05, WHITE); g.line(0.05, 0.1, 1.49, 0.1, 0.003, WHITE, 0.3); return; }
             if (v.equals("pong")) { double bx = 0.8 + 0.7 * sin(t * 1.1), by = 0.5 + 0.38 * sin(t * 1.7 + 1); g.line(0.8, 0, 0.8, 1, 0.004, WHITE, 0.25); g.rect(0.05, by - 0.09, 0.025, 0.18, A[0]); g.rect(1.525, 0.5 + 0.38 * sin(t * 1.7 + 1.2) - 0.09, 0.025, 0.18, AC(1)); g.glow(bx, by, 0.07, WHITE, 0.6); g.circle(bx, by, 0.02, WHITE); g.text((int) t / 3 + "  " + (int) t / 4, 0.8, 0.07, 0.1, WHITE, 0.6, true); return; }

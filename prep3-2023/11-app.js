@@ -59,7 +59,8 @@ var schools=[];
 /* ---------- sections: one dataset per governorate ---------- */
 var SECS={
   cairo:{id:"cairo",label:"القاهرة والقليوبية",sub:"نتيجة الشهادة الإعدادية 2023 — القاهرة والقليوبية، كل مدرسة بطلابها كاملين.",meta:"8-meta.bin?d=2026-12-09f",data:"7-data.bin?d=2026-12-09f"},
-  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09f",data:"7-data-dk.bin?d=2026-12-09f"}
+  dak:{id:"dak",label:"الدقهلية",sub:"نتيجة الشهادة الإعدادية 2023 — الدقهلية، كل مدرسة بطلابها كاملين.",meta:"8-meta-dk.bin?d=2026-12-09f",data:"7-data-dk.bin?d=2026-12-09f"},
+  kfs:{id:"kfs",label:"كفر الشيخ",sub:"نتيجة الشهادة الإعدادية 2023 — كفر الشيخ، كل مدرسة بطلابها كاملين.",meta:"8-meta-kfs.bin?d=2026-12-09g",data:"7-data-kfs.bin?d=2026-12-09g"}
 };
 var CUR="cairo";
 function metaUrl(){ return SECS[CUR].meta; }

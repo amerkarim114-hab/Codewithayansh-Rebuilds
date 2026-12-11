@@ -381,13 +381,13 @@ var PARTS=[['لا نتائج عن «','No results for «'],[' نتيجة',' resu
 function walkText(root,map){
 var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,nodes=[];
 while((n=w.nextNode()))nodes.push(n);
-nodes.forEach(function(n){var t=norm(n.nodeValue);if(t&&map[t]){n.nodeValue=map[t];return;}
+nodes.forEach(function(n){var t=norm(n.nodeValue);if(t&&map[t]&&map[t]!==t){n.nodeValue=map[t];return;}
 if(map===T){PARTS.forEach(function(p){if(n.nodeValue.indexOf(p[0])>-1)n.nodeValue=n.nodeValue.split(p[0]).join(p[1]);});}});}
 function applyAttrs(root,map){
 ['placeholder','aria-label','title','alt'].forEach(function(attr){
 var els=root.querySelectorAll?[].slice.call(root.querySelectorAll('['+attr+']')):[];
 if(root.getAttribute&&root.getAttribute(attr))els.push(root);
-els.forEach(function(el){var v=el.getAttribute(attr);if(v&&map[v])el.setAttribute(attr,map[v]);});});}
+els.forEach(function(el){var v=el.getAttribute(attr);if(v&&map[v]&&map[v]!==v)el.setAttribute(attr,map[v]);});});}
 function setLang(l){
 var map=l==='en'?T:R;
 walkText(document,map);
@@ -408,12 +408,22 @@ var b=document.getElementById('langbtn');
 if(b)b.addEventListener('click',function(){setLang(document.documentElement.lang==='ar'?'en':'ar');});
 if(l==='en')setLang('en');
 else if(b){b.textContent='EN';b.setAttribute('aria-label','Switch to English');b.setAttribute('title','English');}
+/* New nodes get translated in one batch per frame. A text node is only ever
+   rewritten when it still holds Arabic, never when it already holds an English
+   translation: rewriting it again would re-fire this observer forever and peg
+   the CPU (that is what froze the page in English). */
+var q=[],qrun=false;
+function flush(){
+qrun=false;var batch=q;q=[];
+for(var i=0;i<batch.length;i++){var n=batch[i];
+if(n.nodeType===3){var t=norm(n.nodeValue);if(t&&T[t]&&T[t]!==t&&!R[t])n.nodeValue=T[t];}
+else if(n.nodeType===1&&n.isConnected){walkText(n,T);applyAttrs(n,T);}}}
+function enqueue(n){q.push(n);if(!qrun){qrun=true;if(window.requestAnimationFrame)requestAnimationFrame(flush);else setTimeout(flush,16);}}
 new MutationObserver(function(muts){
 if(document.documentElement.lang!=='en')return;
-muts.forEach(function(m){if(m.type==='characterData'){var t=norm(m.target.nodeValue);if(t&&T[t])m.target.nodeValue=T[t];return;}m.addedNodes.forEach(function(n){
-if(n.nodeType===3){var t=norm(n.nodeValue);if(t&&T[t])n.nodeValue=T[t];}
-else if(n.nodeType===1){walkText(n,T);applyAttrs(n,T);}});});
+for(var i=0;i<muts.length;i++){var m=muts[i];
+if(m.type==='characterData'){var t=norm(m.target.nodeValue);if(t&&T[t]&&T[t]!==t&&!R[t])enqueue(m.target);continue;}
+for(var j=0;j<m.addedNodes.length;j++){var n=m.addedNodes[j];if(n.nodeType===3||n.nodeType===1)enqueue(n);}}
 }).observe(document.body,{childList:true,subtree:true,characterData:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-

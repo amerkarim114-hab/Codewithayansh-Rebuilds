@@ -197,3 +197,14 @@ document.addEventListener('click',function(e){
 if(location.hash.length>1)openFold(location.hash.slice(1));
 window.addEventListener('hashchange',function(){openFold(location.hash.slice(1))});
 })();
+
+/* deep link: #cert-<issuer> opens the certificates fold and applies that issuer filter */
+(function(){
+var m=/^#cert-([a-z0-9-]+)$/.exec(location.hash);
+if(!m)return;
+var sec=document.getElementById('certs');if(!sec)return;
+var d=sec.querySelector('details.fold');if(d)d.open=true;
+var btn=document.querySelector('#cert-filter button[data-f="'+m[1]+'"]');
+if(btn)btn.click();
+setTimeout(function(){sec.scrollIntoView()},60);
+})();

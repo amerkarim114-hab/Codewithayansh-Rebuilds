@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 var dp=null,standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(standalone)return;
 var APK='downloads/amer-karim-0.2.0-debug-f1008792.apk';

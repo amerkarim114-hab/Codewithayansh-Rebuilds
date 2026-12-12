@@ -381,7 +381,7 @@ var PARTS=[['لا نتائج عن «','No results for «'],[' نتيجة',' resu
 function walkText(root,map){
 var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,nodes=[];
 while((n=w.nextNode()))nodes.push(n);
-nodes.forEach(function(n){var t=norm(n.nodeValue);if(t&&map[t]&&map[t]!==t){n.nodeValue=map[t];return;}
+nodes.forEach(function(n){var raw=n.nodeValue;var t=norm(raw);if(t&&map[t]&&map[t]!==t){var lead=(raw.match(/^\s*/)||[''])[0];var trail=(raw.match(/\s*$/)||[''])[0];n.nodeValue=lead+map[t]+trail;return;}
 if(map===T){PARTS.forEach(function(p){if(n.nodeValue.indexOf(p[0])>-1)n.nodeValue=n.nodeValue.split(p[0]).join(p[1]);});}});}
 function applyAttrs(root,map){
 ['placeholder','aria-label','title','alt'].forEach(function(attr){

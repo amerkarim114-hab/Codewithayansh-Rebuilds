@@ -40,13 +40,15 @@
 .pf-h{font-size:clamp(18px,3vw,22px);margin:30px 0 0;color:var(--gold);line-height:1.5}
 .pf-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:16px 0 0;padding:0}
 .pf-list:empty{display:none}
+.pf-list{min-width:0}
+.badges>*{min-width:0}
 .pf{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;color:var(--tx);transition:.15s;min-width:0}
 .pf:hover{transform:translateY(-2px);border-color:var(--gold)}
 .pf-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg);color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.4px;direction:ltr}
 .pf-t{display:flex;flex-direction:column;min-width:0}
 .pf-t b{font-size:15px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-t em{font-style:normal;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
-@media(max-width:560px){.pf-list{grid-template-columns:1fr 1fr;gap:10px}.pf{padding:9px 10px}.pf-t b{font-size:14px}}
+@media(max-width:560px){.pf-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.pf{padding:9px 10px}.pf-t b{font-size:14px}}
 </style><style>
 .pj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px;margin:20px 0 0}
 .pj{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}

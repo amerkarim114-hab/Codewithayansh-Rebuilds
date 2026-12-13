@@ -65,27 +65,52 @@ function mimeOf(path){
   return {jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",ogg:"audio/ogg",mp3:"audio/mpeg",mp4:"video/mp4",pdf:"application/pdf",webm:"video/webm"}[ext]||"application/octet-stream";
 }
 
+var SHIMMER_ID="eak-shimmer-css";
+function ensureShimmer(){
+  if(document.getElementById(SHIMMER_ID))return;
+  var st=document.createElement("style");st.id=SHIMMER_ID;
+  st.textContent="[data-enc]{background-image:linear-gradient(100deg,rgba(255,255,255,.05) 30%,rgba(255,255,255,.13) 50%,rgba(255,255,255,.05) 70%);background-size:220% 100%;animation:eakShimmer 1.1s linear infinite}[data-theme=light] [data-enc]{background-image:linear-gradient(100deg,rgba(0,0,0,.04) 30%,rgba(0,0,0,.09) 50%,rgba(0,0,0,.04) 70%)}@keyframes eakShimmer{from{background-position:120% 0}to{background-position:-20% 0}}.enc-missing{opacity:.3}";
+  (document.head||document.documentElement).appendChild(st);
+}
+
+/* Photos are decrypted in small batches, in page order, so the first screenful
+   appears in a second or two instead of the whole page staying blank while every
+   file downloads at once. Same key, same files, same look once loaded. */
 function hydrateMedia(key,root){
-  var nodes=(root||document).querySelectorAll("[data-enc]");
-  var jobs=[];
-  nodes.forEach(function(node){
+  var scope=root||document;
+  var nodes=Array.prototype.slice.call(scope.querySelectorAll("[data-enc]"));
+  if(!nodes.length)return Promise.resolve(0);
+  ensureShimmer();
+  var i=0,CONC=6,done=0;
+  function one(node){
     var url=node.getAttribute("data-enc");
-    jobs.push(fetchEnc(url).then(function(buf){return decryptBuf(key,buf);}).then(function(plain){
+    return fetchEnc(url).then(function(buf){return decryptBuf(key,buf);}).then(function(plain){
       var blob=new Blob([plain],{type:mimeOf(url)});
       var obj=URL.createObjectURL(blob);
       if(node.tagName==="IMG"||node.tagName==="AUDIO"||node.tagName==="VIDEO"||node.tagName==="SOURCE"){node.src=obj;}
       else if(node.tagName==="A"){node.addEventListener("click",function(ev){ev.preventDefault();window.open(obj,"_blank");});node.setAttribute("href","#");}
-      node.removeAttribute("data-enc");
-    }).catch(function(){node.classList.add("enc-missing");}));
-  });
-  return Promise.all(jobs);
+      node.removeAttribute("data-enc");done++;
+    }).catch(function(){node.removeAttribute("data-enc");node.classList.add("enc-missing");});
+  }
+  function next(){
+    if(i>=nodes.length)return Promise.resolve(done);
+    var batch=nodes.slice(i,i+CONC);i+=CONC;
+    return Promise.all(batch.map(one)).then(next);
+  }
+  return next();
 }
 
 function renderPage(key,target){
   return fetchEnc(target).then(function(buf){return decryptBuf(key,buf);}).then(function(plain){
     var htmlText=dec.decode(plain);
     document.open();document.write(htmlText);document.close();
-    return new Promise(function(res){setTimeout(function(){hydrateMedia(key).then(res);},50);});
+    return new Promise(function(res){
+      var started=false;
+      var go=function(){if(started)return;started=true;hydrateMedia(key).then(res,function(){res();});};
+      if(document.readyState==="complete"){setTimeout(go,30);}
+      else{window.addEventListener("load",function(){setTimeout(go,30);},{once:true});}
+      setTimeout(go,1500);
+    });
   });
 }
 

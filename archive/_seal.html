@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seal</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../style.css">
+<style>
+body{padding:24px;font-family:system-ui}
+#pw{width:100%;max-width:420px;padding:12px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;font-size:16px}
+#out{width:100%;height:220px;margin-top:12px;font:12px/1.4 monospace;background:#0b0f1a;color:#9fe;border:1px solid #333;border-radius:10px;padding:10px}
+button{margin-top:10px;padding:10px 18px;border-radius:10px;border:1px solid #fca311;background:#fca311;color:#1a1200;font-weight:700;cursor:pointer}
+#st{color:#fca311;margin-top:8px;font:14px monospace}
+</style>
+</head>
+<body>
+<h1 style="font-size:18px">archive seal (temporary, removed after use)</h1>
+<input id="pw" type="password" placeholder="password" autocomplete="off">
+<button id="go" type="button">seal</button>
+<p id="st"></p>
+<textarea id="out" readonly placeholder="ciphertext base64 (iv||ct, gzip)"></textarea>
+<script>
+(function(){
+  var SALT_B64 = "AJPiMYpk+dnDv64XTpTXgQ==", ITER = 600000;
+  var enc = new TextEncoder();
+  function b64ToBuf(b){var s=atob(b),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer;}
+  function bufToB64(buf){var a=new Uint8Array(buf),s="",CH=0x8000;for(var i=0;i<a.length;i+=CH){s+=String.fromCharCode.apply(null,a.subarray(i,i+CH));}return btoa(s);}
+  function gzip(buf){
+    if(typeof CompressionStream==="undefined")return Promise.resolve(buf);
+    var cs=new CompressionStream("gzip");
+    return new Response(new Blob([buf]).stream().pipeThrough(cs)).arrayBuffer();
+  }
+  document.getElementById("go").addEventListener("click",function(){
+    var pw=document.getElementById("pw").value;
+    var st=document.getElementById("st");
+    if(!pw){st.textContent="no password";return;}
+    st.textContent="reading payload…";
+    fetch("../archive/index.html",{cache:"no-store"}).then(function(r){return r.text();}).then(function(txt){
+      st.textContent="payload "+txt.length+" chars, compressing…";
+      return gzip(enc.encode(txt));
+    }).then(function(gz){
+      st.textContent="compressed "+gz.byteLength+" bytes, deriving key…";
+      return crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits"]).then(function(m){
+        return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:new Uint8Array(b64ToBuf(SALT_B64)),iterations:ITER},m,256);
+      }).then(function(bits){
+        return crypto.subtle.importKey("raw",bits,{name:"AES-GCM"},false,["encrypt"]);
+      }).then(function(key){
+        var iv=crypto.getRandomValues(new Uint8Array(12));
+        return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,gz).then(function(ct){
+          var out=new Uint8Array(12+ct.byteLength);
+          out.set(iv,0);out.set(new Uint8Array(ct),12);
+          window.__SEALED = bufToB64(out);
+          document.getElementById("out").value = window.__SEALED;
+          st.textContent = "done: " + out.length + " bytes, base64 " + window.__SEALED.length + " chars";
+        });
+      });
+    }).catch(function(e){st.textContent="error: "+e.message;});
+  });
+})();
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ canvas{display:block;max-width:100%;border-radius:14px}.row{display:flex;gap:8px
 #g{display:grid;grid-template-columns:repeat(3,110px);gap:10px;margin:14px 0}.ho{width:110px;height:90px;border-radius:14px;padding:0;background:#8d6e63;position:relative;overflow:hidden}
 .ho::after{content:'';position:absolute;left:50%;top:100%;transform:translate(-50%,0);width:64px;height:64px;border-radius:50% 50% 0 0;background:#fbbf24;transition:.12s}
 .ho.up::after{top:18px}
-</style></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Whack a Mole</h1><p class="sub">اضرب القطط اللي بتطلع من الحفر قبل ما تختفي. 30 ثانية وعدد نقاطك.</p>
+</style><meta name="description" content="Whack the moles as they pop up."><link rel="canonical" href="https://eng-amer-karim.vercel.app/coding-lab/Whack-A-Mole.html"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Whack a Mole","url":"https://eng-amer-karim.vercel.app/coding-lab/Whack-A-Mole.html","description":"Whack the moles as they pop up.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script></head><body><div class="brand">AMER KARIM</div><div class="wrap"><h1>Whack a Mole</h1><p class="sub">اضرب القطط اللي بتطلع من الحفر قبل ما تختفي. 30 ثانية وعدد نقاطك.</p>
 <div class="row"><b>Score <span id="sc">0</span></b><b>Time <span id="t">30</span></b><button id="st">Start</button></div><div id="g"></div>
 </div><div class="credit">Original idea. Code written by Amer Karim.</div><script>
 const g=document.getElementById('g');let sc=0,tm,ap,left=30,play=false;

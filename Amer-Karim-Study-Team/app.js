@@ -32,7 +32,7 @@ const App = {
 function shell(inner){
   const u=App.me();
   return `<header class="top">
-    <a class="logo" href="#/"><i>ع</i><span>${SITE.name}<small>${SITE.tagline}</small></span></a>
+    <a class="logo" href="#/"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34"><i>ع</i><span>${SITE.name}<small>${SITE.tagline}</small></span></a>
     <nav class="nav">${u?`<a class="pill gold" href="#/home">${$$.esc(u.name.split(' ')[0])} · ${$$.ar(u.points||0)} نقطة</a><button class="pill" id="lo">خروج</button>`:`<a class="pill" href="#/login">👤 دخول</a>`}</nav>
   </header><main>${inner}</main><footer>${SITE.tagline}.<small>موقع ${SITE.name} · الحسابات والنقط بتتحفظ على جهازك</small></footer>`;
 }

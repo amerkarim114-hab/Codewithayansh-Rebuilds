@@ -119,3 +119,5 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 
 .vid{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:right;width:100%}
 .vid .play{width:42px;height:42px;border-radius:50%;background:var(--deep);color:var(--gold);display:grid;place-items:center;flex:none}
 @media(max-width:560px){.radios{grid-template-columns:1fr}.mem{grid-template-columns:repeat(3,1fr)}.top{padding-top:12px}.logo{font-size:18px}.qtext{font-size:19px}}
+
+.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;margin-inline-end:8px;vertical-align:middle;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}

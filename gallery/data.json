@@ -19,19 +19,19 @@
    "key": "dev",
    "name": "Software & Developer Tools",
    "ar": "برمجيات وأدوات مطوّرين",
-   "count": 101
+   "count": 99
   },
   {
    "key": "edu",
    "name": "Education & Learning",
    "ar": "تعليم وتعلّم",
-   "count": 31
+   "count": 30
   },
   {
    "key": "phys",
    "name": "Physics & Mathematics Labs",
    "ar": "معامل الفيزياء والرياضيات",
-   "count": 105
+   "count": 104
   },
   {
    "key": "prod",
@@ -49,15 +49,15 @@
    "key": "other",
    "name": "Other Projects",
    "ar": "مشاريع أخرى",
-   "count": 93
+   "count": 92
   }
  ],
  "counts": {
-  "total": 544,
-  "live": 543,
+  "total": 539,
+  "live": 538,
   "down": 1,
-  "with_repo": 526,
-  "with_desc": 541
+  "with_repo": 523,
+  "with_desc": 536
  },
  "projects": [
   {
@@ -13909,33 +13909,6 @@
    "desc_clean": "مشروع تطبيقي لشيتات التفاضل: دالة واحدة تتحول لمماس وتزايد وقيم عظمى ومعدلات وتحسين. Amer Karim"
   },
   {
-   "id": "vercel:amer-karim-cron-explainer",
-   "slug": "amer-karim-cron-explainer",
-   "name": "Amer Karim Cron Explainer",
-   "folder": null,
-   "site_url": null,
-   "live_url": "https://amer-karim-cron-explainer.vercel.app/",
-   "live_label": "amer-karim-cron-explainer.vercel.app",
-   "desc": "Explains 5-field cron expressions in plain English and lists next run times. Pure JS.",
-   "desc_source": "GitHub repository description",
-   "repo": "https://github.com/amerkarim114-hab/Amer-Karim-Cron-Explainer",
-   "repo_name": "Amer-Karim-Cron-Explainer",
-   "repo_kind": "dedicated",
-   "status_code": 200,
-   "source": [
-    "vercel"
-   ],
-   "site_cat": null,
-   "cat": "dev",
-   "featured": false,
-   "vercel_project": "amer-karim-cron-explainer",
-   "status": "live",
-   "status_label": "Live · HTTP 200",
-   "cat_name": "Software & Developer Tools",
-   "cat_ar": "برمجيات وأدوات مطوّرين",
-   "desc_clean": "Explains 5-field cron expressions in plain English and lists next run times. Pure JS."
-  },
-  {
    "id": "vercel:amer-karim-cv",
    "slug": "amer-karim-cv",
    "name": "Amer Karim | Student Engineer and Web Builder | CV",
@@ -13960,7 +13933,10 @@
    "status_label": "Live · HTTP 200",
    "cat_name": "Other Projects",
    "cat_ar": "مشاريع أخرى",
-   "desc_clean": "CV of Amer Karim, a student engineer and web builder from Egypt: 500 working web projects, 3D science simulations, a YouTube channel, and courses in progress."
+   "desc_clean": "CV of Amer Karim, a student engineer and web builder from Egypt: 500 working web projects, 3D science simulations, a YouTube channel, and courses in progress.",
+   "also_urls": [
+    "https://cv-amer.vercel.app/"
+   ]
   },
   {
    "id": "vercel:amer-karim-kinematics-solver",
@@ -14019,37 +13995,6 @@
    "cat_name": "Physics & Mathematics Labs",
    "cat_ar": "معامل الفيزياء والرياضيات",
    "desc_clean": "أدوات رياضيات تطبيقية: ذات الحدين، التفاضل والمعدلات المرتبطة، الهندسة الفراغية. Amer Karim"
-  },
-  {
-   "id": "vercel:amer-karim-projectile-motion-lab",
-   "slug": "amer-karim-projectile-motion-lab",
-   "name": "Amer Karim Projectile Motion Lab",
-   "folder": null,
-   "site_url": null,
-   "live_url": "https://amer-karim-projectile-motion-lab.vercel.app/",
-   "live_label": "amer-karim-projectile-motion-lab.vercel.app",
-   "desc": "Amer Karim Projectile Motion Lab: Thanawiya physics solver with worked steps and animation. Pure JS, tested.",
-   "desc_source": "GitHub repository description",
-   "repo": "https://github.com/amerkarim114-hab/Amer-Karim-Projectile-Motion-Lab",
-   "repo_name": "Amer-Karim-Projectile-Motion-Lab",
-   "repo_kind": "dedicated",
-   "status_code": 200,
-   "source": [
-    "vercel"
-   ],
-   "site_cat": null,
-   "cat": "phys",
-   "featured": true,
-   "vercel_project": "amer-karim-projectile-motion-lab",
-   "flagship_url": "https://eng-amer-karim.vercel.app/projects/projectile-motion-lab/",
-   "flagship_slug": "projectile-motion-lab",
-   "desc_ar": "Projectile Motion Lab: معمل حركة المقذوفات لفيزياء الثانوية العامة: سرعة الإطلاق والزاوية والارتفاع والجاذبية، والحل خطوة بخطوة مع رسم متحرك للحركة.",
-   "name_ar": "Projectile Motion Lab",
-   "status": "live",
-   "status_label": "Live · HTTP 200",
-   "cat_name": "Physics & Mathematics Labs",
-   "cat_ar": "معامل الفيزياء والرياضيات",
-   "desc_clean": "Amer Karim Projectile Motion Lab: Thanawiya physics solver with worked steps and animation. Pure JS, tested."
   },
   {
    "id": "vercel:amer-karim-space-geometry-project",
@@ -14300,7 +14245,8 @@
    "status_label": "Live · HTTP 200",
    "cat_name": "Other Projects",
    "cat_ar": "مشاريع أخرى",
-   "desc_clean": "الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات."
+   "desc_clean": "الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.",
+   "also_urls": []
   },
   {
    "id": "vercel:csv-lens",
@@ -14332,60 +14278,6 @@
    "cat_name": "Software & Developer Tools",
    "cat_ar": "برمجيات وأدوات مطوّرين",
    "desc_clean": "Client-side CSV data-quality profiler: types, missing values, duplicates, outliers. Pure JS."
-  },
-  {
-   "id": "vercel:cv-amer",
-   "slug": "cv-amer",
-   "name": "بشمهندس عامر كريم | Eng. Amer Karim — ملف أعمال",
-   "folder": null,
-   "site_url": null,
-   "live_url": "https://cv-amer.vercel.app/",
-   "live_label": "cv-amer.vercel.app",
-   "desc": "بشمهندس عامر كريم، طالب ثانوية علمي (دفعة 2027) بيبني أدوات هندسية ودراسية شغالة على المتصفح: فيزياء وكيمياء ورياضيات وتصميم ميكانيكي وقياس دقيق.",
-   "desc_source": "own page meta description",
-   "repo": null,
-   "repo_name": null,
-   "repo_kind": null,
-   "status_code": 200,
-   "source": [
-    "vercel"
-   ],
-   "site_cat": null,
-   "cat": "other",
-   "featured": false,
-   "vercel_project": "cv-amer",
-   "status": "live",
-   "status_label": "Live · HTTP 200",
-   "cat_name": "Other Projects",
-   "cat_ar": "مشاريع أخرى",
-   "desc_clean": "بشمهندس عامر كريم، طالب ثانوية علمي (دفعة 2027) بيبني أدوات هندسية ودراسية شغالة على المتصفح: فيزياء وكيمياء ورياضيات وتصميم ميكانيكي وقياس دقيق."
-  },
-  {
-   "id": "vercel:devdeck-amer",
-   "slug": "devdeck-amer",
-   "name": "DevDeck - AI dev tool index by AMER KARIM",
-   "folder": null,
-   "site_url": null,
-   "live_url": "https://devdeck-amer.vercel.app/",
-   "live_label": "devdeck-amer.vercel.app",
-   "desc": "DevDeck: a working index of AI developer tools that live inside Slack. Search, filter, compare and plan a stack.",
-   "desc_source": "own page meta description",
-   "repo": "https://github.com/amerkarim114-hab/DevDeck",
-   "repo_name": "DevDeck",
-   "repo_kind": "dedicated",
-   "status_code": 200,
-   "source": [
-    "vercel"
-   ],
-   "site_cat": null,
-   "cat": "dev",
-   "featured": true,
-   "vercel_project": "devdeck-amer",
-   "status": "live",
-   "status_label": "Live · HTTP 200",
-   "cat_name": "Software & Developer Tools",
-   "cat_ar": "برمجيات وأدوات مطوّرين",
-   "desc_clean": "DevDeck: a working index of AI developer tools that live inside Slack. Search, filter, compare and plan a stack."
   },
   {
    "id": "vercel:dimensio",
@@ -14653,7 +14545,6 @@
    "repo_kind": "dedicated",
    "status_code": 200,
    "source": [
-    "vercel",
     "vercel"
    ],
    "site_cat": null,
@@ -14666,34 +14557,10 @@
    "status_label": "Live · HTTP 200",
    "cat_name": "Education & Learning",
    "cat_ar": "تعليم وتعلّم",
-   "desc_clean": "Senior 2027 — منصة امتحانات ومتابعة لثانوية عامة: فيزياء ورياضيات، امتحانات بوقت، نتيجة فورية، مراجعة الأخطاء، تقدم وستريك."
-  },
-  {
-   "id": "vercel:senior-2027-team",
-   "slug": "senior-2027-team",
-   "name": "Senior 2027 — منصة امتحانات ومتابعة لثانوية عامة",
-   "folder": null,
-   "site_url": null,
-   "live_url": "https://senior-2027-team.vercel.app/",
-   "live_label": "senior-2027-team.vercel.app",
-   "desc": "Senior 2027 — منصة امتحانات ومتابعة لثانوية عامة: فيزياء ورياضيات، امتحانات بوقت، نتيجة فورية، مراجعة الأخطاء، تقدم وستريك.",
-   "desc_source": "own page meta description",
-   "repo": null,
-   "repo_name": null,
-   "repo_kind": null,
-   "status_code": 200,
-   "source": [
-    "vercel"
-   ],
-   "site_cat": null,
-   "cat": "edu",
-   "featured": false,
-   "vercel_project": "senior-2027-team",
-   "status": "live",
-   "status_label": "Live · HTTP 200",
-   "cat_name": "Education & Learning",
-   "cat_ar": "تعليم وتعلّم",
-   "desc_clean": "Senior 2027 — منصة امتحانات ومتابعة لثانوية عامة: فيزياء ورياضيات، امتحانات بوقت، نتيجة فورية، مراجعة الأخطاء، تقدم وستريك."
+   "desc_clean": "Senior 2027 — منصة امتحانات ومتابعة لثانوية عامة: فيزياء ورياضيات، امتحانات بوقت، نتيجة فورية، مراجعة الأخطاء، تقدم وستريك.",
+   "also_urls": [
+    "https://senior-2027-team.vercel.app/"
+   ]
   },
   {
    "id": "vercel:snake-arena",

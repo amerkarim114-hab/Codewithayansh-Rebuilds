@@ -1,0 +1,81 @@
+/*! AK Motion Layer v1.0 — motion.css
+ *  Pair with motion.js. Nothing in this file takes effect until motion.js
+ *  puts the class "akm" on <html>, so a page with JS off or blocked looks
+ *  exactly like it did before. Every rule sits inside a no-preference media
+ *  query, so "reduce motion" users get a completely still page.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. Scroll reveal — one shared curve so the whole site moves with one hand. */
+  html.akm .akm-r {
+    opacity: 0;
+    transform: translate3d(0, var(--akm-y, 14px), 0);
+  }
+  html.akm .akm-r.akm-on {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity .62s cubic-bezier(.22, .61, .36, 1) var(--akm-d, 0ms),
+      transform .62s cubic-bezier(.22, .61, .36, 1) var(--akm-d, 0ms);
+  }
+
+  /* 2. Section heading rule draws itself in (only where the heading is revealed). */
+  html.akm .akm-r.akm-h::after {
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform .8s cubic-bezier(.22, .61, .36, 1) calc(var(--akm-d, 0ms) + 120ms);
+  }
+  html.akm .akm-r.akm-h.akm-on::after { transform: scaleX(1); }
+
+  /* 3. Ambient drift for decorative layers (markup: class="akm-amb"). */
+  html.akm .akm-amb { animation: akm-drift 22s ease-in-out infinite alternate; }
+  @keyframes akm-drift {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(2%, -3%, 0) scale(1.07); }
+  }
+
+  /* 4. Touch feedback — press, not bounce. */
+  html.akm .btn,
+  html.akm button.btn { transition: transform .14s ease, filter .14s ease; }
+  html.akm .btn:active { transform: scale(.97); }
+
+  /* 5. Cards answer the pointer. */
+  html.akm .card {
+    transition: transform .32s cubic-bezier(.22, .61, .36, 1),
+                box-shadow .32s ease, border-color .32s ease;
+  }
+  html.akm .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+  }
+
+  /* 6. Parallax layers (markup: data-akm-parallax="0.12"). */
+  html.akm [data-akm-parallax] { will-change: transform; }
+
+  /* 7. Scroll progress: a hairline that shows how far down the page you are. */
+  html.akm .akm-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    z-index: 9999;
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: right center;
+    background: linear-gradient(90deg, var(--gold, #fca311), var(--rose, #e5677e));
+    opacity: .9;
+  }
+
+  /* 8. Folded sections open smoothly instead of snapping.
+   *    Uses the native details content box where the browser supports it;
+   *    everywhere else the section simply opens as it always did. */
+  html.akm { interpolate-size: allow-keywords; }
+  html.akm details.fold::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size .4s cubic-bezier(.22, .61, .36, 1),
+                content-visibility .4s allow-discrete;
+  }
+  html.akm details.fold[open]::details-content { block-size: auto; }
+}

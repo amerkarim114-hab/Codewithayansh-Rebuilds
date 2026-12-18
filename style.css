@@ -260,3 +260,8 @@ blockquote{padding:18px}
 .nw figcaption{margin-top:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .nw-st{color:var(--mut);font-size:13px}
 @media(max-width:860px){.nw{grid-template-columns:1fr}}
+
+/* install CTA sits in the hero CTA row, so it never floats over content */
+#pwa-install{position:static;inset:auto;display:inline-block;padding:12px 26px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:inherit;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:none}
+#pwa-install .pi-ic{font-size:17px;line-height:1}
+@media (max-width:560px){#pwa-install{padding:8px 18px;font-size:14px}}

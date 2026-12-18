@@ -1,0 +1,1049 @@
+# Eng. Amer Karim (عامر كريم) - full project list
+
+> 1014 projects listed, 1013 verified live (HTTP 200) on 19 December 2026. Main site: https://eng-amer-karim.vercel.app/
+
+## Profile
+
+- Name: Eng. Amer Karim (عامر كريم, بشمهندس عامر كريم); full name Amer Karim Ahmed Hamdy
+- Country: Egypt
+- Studies: third (final) year of secondary school, Thanaweya Amma, class of 2027
+- Builds: working web software - physics and maths solvers, 3D science simulations, educational platforms, data tools, games and browser experiments - in HTML, CSS, JavaScript and Python
+- Main site: https://eng-amer-karim.vercel.app/
+- All projects index: https://eng-amer-karim.vercel.app/all-projects/
+- Machine-readable project list: https://eng-amer-karim.vercel.app/projects.json
+- GitHub: https://github.com/amerkarim114-hab
+
+## Signature projects
+
+- [The Hub - his main site](https://eng-amer-karim.vercel.app/): His personal site and the front door to everything he builds: who he is, his certificates, and every project he has made, in Arabic and English, installable as an app.
+- [Physics & Maths Solver](https://eng-amer-karim.vercel.app/solver.html): Enter a problem's givens and it returns the law used, the substitution and the final answer with units, plus a chart of the result. Built for the Egyptian Thanaweya Amma curriculum.
+- [Coding Lab](https://eng-amer-karim.vercel.app/coding-lab/): An index of small working coding projects, each opening and running on its own with no setup.
+- [Maths Lab](https://eng-amer-karim.vercel.app/projects/maths-lab/): Applied maths tools: binomial expansion, differentiation and related rates, and solid geometry.
+- [Salah Compass](https://eng-amer-karim.vercel.app/projects/salah-compass/): Prayer times and qibla direction, computed fully in the browser, working offline, with no data sent anywhere.
+- [CSV Lens](https://eng-amer-karim.vercel.app/projects/csv-lens/): Upload a CSV and get a data-quality report: column types, missing values, duplicates and statistics.
+- [Dimensio](https://eng-amer-karim.vercel.app/projects/dimensio/): Dimensional analysis for physics: checks whether an equation is dimensionally consistent and converts units.
+- [Projectile Motion Lab](https://eng-amer-karim.vercel.app/projects/projectile-motion-lab/): A projectile-motion experiment for secondary-school physics: launch speed, angle, height and gravity in, trajectory and numbers out.
+- [Amer Karim Study Planner](https://eng-amer-karim.vercel.app/projects/study-planner/): Spreads study hours across the days before exams according to each subject's difficulty and the student's confidence.
+
+## Projects built inside the main site (503)
+
+- [2048](https://eng-amer-karim.vercel.app/2048-Game/): A 4x4 grid of sliding number tiles where the arrow keys merge matching tiles and add to a running score.
+- [Horizontal Accordion](https://eng-amer-karim.vercel.app/Accordion-Cards-Horizontal/): Four tall coloured cards labelled Design, Code, Test and Ship standing side by side on a dark background.
+- [Accordion FAQ](https://eng-amer-karim.vercel.app/Accordion-FAQ/): Four questions with their answers about the site and its code.
+- [Age Calculator](https://eng-amer-karim.vercel.app/Age-Calculator/): Enter a birth date and read the age back in years, months and days.
+- [Air Hockey](https://eng-amer-karim.vercel.app/Air-Hockey/): An air hockey rink with a red paddle at the bottom, a yellow opponent paddle, a ball and a scoreboard.
+- [Anagram and Word Unscrambler](https://eng-amer-karim.vercel.app/Anagram-Finder/): Type letters and find every English word that can be made from them, grouped by length.
+- [Analog Clock](https://eng-amer-karim.vercel.app/Analog-Clock/): A dark clock face with a glowing blue rim, white hour and minute hands and a red second hand showing the live time.
+- [Animated Birthday Cake](https://eng-amer-karim.vercel.app/Animated-Birthday-Cake/): A pink page with a three-tier birthday cake whose candles light up and a happy birthday message that fades in, with a Replay button and a hint to click the flames to blow them out.
+- [Animated Birthday Gift](https://eng-amer-karim.vercel.app/Animated-Birthday-Gift/): A pink card scene with balloons, a smiling face and Happy Birthday lettering, where the Open your gift button opens a gift box and a card reading Happy Birthday! To: Lovie.
+- [Animated Tab Indicator](https://eng-amer-karim.vercel.app/Animated-Tab-Indicator/): A dark page with a Home, Work, About and Contact tab bar where a purple pill slides to whichever tab you click.
+- [Archery Target](https://eng-amer-karim.vercel.app/Archery-Target/): A green field with a five-ring target; clicking it fires an arrow and adds the ring
+- [Aspect Ratio Calculator](https://eng-amer-karim.vercel.app/Aspect-Ratio-Calculator/): Enter a width and height and get the ratio plus the matching new width at that ratio.
+- [Asteroids Lite](https://eng-amer-karim.vercel.app/Asteroids-Lite/): White outlined asteroids drift across a black screen around a small triangle ship.
+- [Bohr Atom Model](https://eng-amer-karim.vercel.app/Atom-Bohr-Model/): A red nucleus with cyan electrons circling it on three rings, with a caption that says click to change the electron count.
+- [Aurora Background](https://eng-amer-karim.vercel.app/Aurora-Background/): An animated northern lights sky: green and violet ribbons ripple across a field of stars above the title Northern Lights.
+- [Bmi Calculator](https://eng-amer-karim.vercel.app/BMI-Calculator/): Enter height in centimetres and weight in kilograms and read the BMI number with its category.
+- [Binary Search Tree Visualizer](https://eng-amer-karim.vercel.app/BST-Visualizer/): Insert, search and delete numbers in a binary search tree and watch the tree redraw.
+- [Balloon Hearts](https://eng-amer-karim.vercel.app/Balloon-Hearts/): Heart-shaped balloons in pink and red drift upward on strings against a pale blue sky.
+- [Animated Bar Chart](https://eng-amer-karim.vercel.app/Bar-Chart-Animated/): A dark card where six gradient bars labelled J F M A M J grow in one after another.
+- [Equalizer Loader](https://eng-amer-karim.vercel.app/Bar-Equalizer-Loader/): Five purple bars bouncing up and down in the middle of a dark page.
+- [Battleship vs Computer](https://eng-amer-karim.vercel.app/Battleship-vs-AI/): A Battleship game against the computer on two 10x10 grids: you fire by clicking the enemy waters, it fires back and reports each shot, with New game and Reshuffle my ships buttons.
+- [Binary Clock](https://eng-amer-karim.vercel.app/Binary-Clock/): A grid of green and grey dots that spells out the current time in binary, with the digital time underneath.
+- [Binary Converter](https://eng-amer-karim.vercel.app/Binary-Converter/): Type a decimal number and read it back in binary, octal and hexadecimal.
+- [Number Base Converter and Bitwise Lab](https://eng-amer-karim.vercel.app/Binary-Hex-Converter/): Convert numbers between binary, octal, decimal and hexadecimal, edit single bits by clicking them, and try AND, OR and XOR on them.
+- [Binary Search Visualizer](https://eng-amer-karim.vercel.app/Binary-Search-Visualizer/): A sorted array of numbers with Size and Target boxes and Binary search, Linear search and New array buttons that print how many comparisons the search took, beside a guess-my-number panel.
+- [Growing Tree](https://eng-amer-karim.vercel.app/Binary-Tree-Growth/): An orange tree of straight branches growing upward from the bottom of a dark screen.
+- [Bird Pair Dance](https://eng-amer-karim.vercel.app/Bird-Pair-Dance/): Two small bird silhouettes, one pink and one blue, drift with wings spread across a pale pink to lavender sky.
+- [Blue Neon Flower](https://eng-amer-karim.vercel.app/Blue-Neon-Flower/): A glowing cyan flower with layered petals and a mandala pattern in the middle, on black.
+- [Blue Particle Heart](https://eng-amer-karim.vercel.app/Blue-Particle-Heart/): A large heart made of thousands of blue particles on a black background.
+- [CSS Border Radius Generator](https://eng-amer-karim.vercel.app/Border-Radius-Generator/): Set a horizontal and a vertical radius for each corner or pick a preset, and copy the CSS.
+- [Physics Sandbox: Balls, Gravity and Collisions](https://eng-amer-karim.vercel.app/Bouncing-Ball-Physics-Sandbox/): A dark play area where coloured balls bounce and collide under gravity, with Add ball, Add 20 and Clear buttons, gravity and bounce sliders, a collisions checkbox, and a footer showing the ball count and total...
+- [Bouncing Balls](https://eng-amer-karim.vercel.app/Bouncing-Balls/): Coloured balls drop and bounce along the bottom of the screen in a loop.
+- [Bouncing Logo](https://eng-amer-karim.vercel.app/Bouncing-DVD-Logo/): A red rectangle reading AMER bounces around a black screen like a DVD logo.
+- [Bow Game](https://eng-amer-karim.vercel.app/Bow-Game/): A green bow on the left and a red target on the right with a hits counter; you drag back from the bow and release to shoot.
+- [CSS Box Shadow Generator](https://eng-amer-karim.vercel.app/Box-Shadow-Generator/): Set offset, blur, spread, colour and opacity for each shadow layer and copy the CSS box-shadow.
+- [Break the Glass](https://eng-amer-karim.vercel.app/Break-The-Glass/): White cracks spread out from wherever you click on a dark screen, like breaking glass.
+- [Breakout Brick Game](https://eng-amer-karim.vercel.app/Breakout-Brick-Game/): A brick breaker with rows of coloured bricks, a paddle you steer with the mouse, and score, level, lives and best score lines; click or tap to launch the ball.
+- [Brownian Motion](https://eng-amer-karim.vercel.app/Brownian-Motion-Pollen/): A yellow pollen grain jitters around the centre of a dark screen, leaving a jagged blue trail of its path.
+- [Bubble Shooter](https://eng-amer-karim.vercel.app/Bubble-Shooter/): A grid of coloured bubbles at the top and a launcher bubble at the bottom that you aim at them.
+- [Floating Bubbles](https://eng-amer-karim.vercel.app/Bubbles/): Translucent blue bubbles drift upward through blue water.
+- [Butterfly Curve with Neon Trails](https://eng-amer-karim.vercel.app/Butterfly-Curve-Neon/): A glowing butterfly curve traced in yellow and green neon on black, with a bright dot running along it.
+- [Butterflies](https://eng-amer-karim.vercel.app/Butterfly-Space/): Dozens of small bright butterflies flap across a pale blue sky.
+- [Caesar Cipher](https://eng-amer-karim.vercel.app/Caesar-Cipher/): Type text and a shift, and read it back encoded with the Caesar cipher.
+- [Glass Calculator](https://eng-amer-karim.vercel.app/Calculator-Glass/): A four-function calculator with a glass-style keypad: add, subtract, multiply, divide and percent.
+- [Calendar Month View](https://eng-amer-karim.vercel.app/Calendar-Month-View/): Step through the months with the arrows and read each one as a Sunday to Saturday grid.
+- [Candle Flame](https://eng-amer-karim.vercel.app/Candle-Flame/): A single lit candle glowing on a warm dark background.
+- [Card Payment](https://eng-amer-karim.vercel.app/Card-Payment/): A card payment form where the card above fills in as you type the number, holder name, expiry and CVV; the Pay Now button and a note say it is a demo and nothing is sent or stored.
+- [Case Converter](https://eng-amer-karim.vercel.app/Case-Converter/): Paste text and convert it to upper case, lower case, title case or snake case.
+- [Cat Loading Animation](https://eng-amer-karim.vercel.app/Cat-Loading/): A black cat walks along a dotted line on an orange screen while a percentage counts up, with a Replay button.
+- [Catch Hearts](https://eng-amer-karim.vercel.app/Catch-Hearts/): Pink hearts fall down a dark purple screen toward a yellow basket at the bottom, with caught and missed counters.
+- [Chemical Equation Balancer](https://eng-amer-karim.vercel.app/Chemical-Equation-Balancer/): Type an unbalanced equation like Fe + O2 -&amp;gt; Fe2O3.
+- [Cherry Blossom Tree](https://eng-amer-karim.vercel.app/Cherry-Blossom-Tree/): A bare tree grows its branches and fills with pink blossom while petals drift down.
+- [Guitar Chord and Fretboard Guide](https://eng-amer-karim.vercel.app/Chord-Fretboard-Guide/): Pick a root note and a chord type and read the notes and the frets from low E to high e.
+- [Classic Cipher Toolkit](https://eng-amer-karim.vercel.app/Cipher-Suite-Toolkit/): Encrypt or decrypt text with Caesar, Vigenere, Atbash, ROT13, Rail Fence or Morse, plus a Caesar brute force view.
+- [Series And Parallel Circuit](https://eng-amer-karim.vercel.app/Circuit-Series-Parallel/): A circuit loop with a bulb on one side and a switch you click to open or close it; the caption reads closed: current flows or open: no current.
+- [Clock Modern Way](https://eng-amer-karim.vercel.app/Circular-Clock/): A clock whose hands turn inside rings of date numbers, month names and weekdays, with today
+- [Circular Skill Meters](https://eng-amer-karim.vercel.app/Circular-Skill-Meters/): Three cyan rings labelled HTML 90%, CSS 75% and JS 60%, each arc filled to its percentage.
+- [Clip Path Reveal](https://eng-amer-karim.vercel.app/Clip-Path-Reveal-Hero/): The word REVEAL in huge dark letters on a near-black page, with the letters VE lit in orange.
+- [Coin Flip](https://eng-amer-karim.vercel.app/Coin-Flip/): Flip a coin and read heads or tails.
+- [Collatz Conjecture Explorer](https://eng-amer-karim.vercel.app/Collatz-Explorer/): Enter a start number and read its Collatz path, the steps to reach 1, the peak value and the count of even and odd steps.
+- [Color Contrast Checker](https://eng-amer-karim.vercel.app/Color-Contrast-Checker/): Pick a text colour and a background colour and read the contrast ratio with its WCAG level.
+- [Color Palette Generator](https://eng-amer-karim.vercel.app/Color-Palette-Generator/): Generate a palette of matching colours, each printed as an hsl() value.
+- [Colour Picker](https://eng-amer-karim.vercel.app/Color-Picker/): Pick a colour and read its hex code and its rgb() values.
+- [Colorful Cursor](https://eng-amer-karim.vercel.app/Colorful-Cursor/): A glowing pink and green streak follows the pointer across a black page, with a line at the top telling you to move the pointer and click to change the colours.
+- [Compass UI](https://eng-amer-karim.vercel.app/Compass-UI/): A brass-rimmed compass with a dark green face, N E S W markings and a red and white needle.
+- [Compound Interest Calculator](https://eng-amer-karim.vercel.app/Compound-Interest-Calculator/): Project savings growth from a starting amount, monthly deposits, an annual rate and a compounding frequency, with a year-by-year table and a chart.
+- [Confetti Burst](https://eng-amer-karim.vercel.app/Confetti-Burst/): Press Celebrate and confetti bursts from the button across a dark page.
+- [Connect Four](https://eng-amer-karim.vercel.app/Connect-Four/): A blue Connect Four board where clicking a column drops a yellow disc and the page answers with a red one, with a Your move prompt underneath.
+- [New Year Countdown](https://eng-amer-karim.vercel.app/Countdown-New-Year/): A countdown to 2027 with tiles for days, hours, minutes and seconds ticking down.
+- [Creative Login Form](https://eng-amer-karim.vercel.app/Creative-Login-Form/): A drawn character walks across a blue screen, then a Register now card with name, email, password fields and a green Sign up button appears.
+- [Creative Login Page](https://eng-amer-karim.vercel.app/Creative-Login-Page/): A yellow page with a round OPEN button that reveals a Welcome back card with email or username, password and a Login button.
+- [Cron Expression Explainer](https://eng-amer-karim.vercel.app/Cron-Explainer/): Type a cron expression and read it in plain English, check each field, and see the next 8 times it will run.
+- [Cupid Arrow Shoot](https://eng-amer-karim.vercel.app/Cupid-Arrow-Shoot/): Pink hearts drift across a pink to purple gradient with a white bow at the bottom and a Hits counter at the top.
+- [Cursor Trail](https://eng-amer-karim.vercel.app/Cursor-Trail/): Dots that shift from blue to pink trail behind the pointer on a black page.
+- [Dark Mode Toggle](https://eng-amer-karim.vercel.app/Dark-Mode-Toggle/): A toggle switch that flips a light Good morning page to a dark Good evening one.
+- [Day/Night Mode Switcher](https://eng-amer-karim.vercel.app/Day-Night-Switch/): A crescent moon on a dark page that switches to an orange sun and a light Day mode page when clicked.
+- [Days Between Dates](https://eng-amer-karim.vercel.app/Days-Between-Dates/): Pick two dates and read the number of days between them.
+- [Days Together Counter](https://eng-amer-karim.vercel.app/Days-Together-Counter/): Pick a start date and read the time since it in years, months and days, with the total days.
+- [Delete Button UI](https://eng-amer-karim.vercel.app/Delete-Button-UI/): A pink bin with eyes and a mouth on a black page that eats a report.pdf file when you click it, changing its shout from MUNCH! to BURP!.
+- [Dice Probability Lab](https://eng-amer-karim.vercel.app/Dice-Probability-Lab/): Roll 1 to 8 dice of 4 to 20 sides and compare the results with the exact probability distribution for the sum.
+- [Dice Roller](https://eng-amer-karim.vercel.app/Dice-Roller/): Press Roll and a die animates through random faces before landing on one.
+- [Dijkstra Shortest Path Visualizer](https://eng-amer-karim.vercel.app/Dijkstra-Graph-Visualizer/): Generate a random weighted graph, run Dijkstra and read the shortest path with its total cost.
+- [Google Game](https://eng-amer-karim.vercel.app/Dino-Game/): A dino runner in a framed box where Space, the up arrow or a click makes the dino jump over cacti while a score in the corner counts up.
+- [Donut Chart](https://eng-amer-karim.vercel.app/Donut-Chart-Conic/): A donut chart in four colours with 100% and Budget written in the middle.
+- [Doppler Effect](https://eng-amer-karim.vercel.app/Doppler-Effect-Waves/): Concentric teal rings spread out from a red dot at the left edge of a dark page.
+- [Dot Grid Ripple](https://eng-amer-karim.vercel.app/Dot-Grid-Ripple/): A grid of dots on a dark background that swells into a ring wherever the pointer moves.
+- [Dot Wave Loader](https://eng-amer-karim.vercel.app/Dot-Loader-Wave/): Five dots in a row that rise and fall in a wave, pink fading to blue, on a dark navy page.
+- [Double Pendulum Chaos](https://eng-amer-karim.vercel.app/Double-Pendulum-Chaos/): A double pendulum swings from two red bobs and leaves a fading trail on a dark background.
+- [Simple Download Button](https://eng-amer-karim.vercel.app/Download-Button/): A blue Download button that fills with a percentage counter on load, then settles back to its Download label.
+- [Dragon Cursor](https://eng-amer-karim.vercel.app/Dragon-Cursor/): A thin ink-drawn dragon with spines follows the pointer across a beige page, with a line telling you to move the pointer.
+- [Custom Dropdown](https://eng-amer-karim.vercel.app/Dropdown-Select-Custom/): A purple Choose a language button that opens a white list of JavaScript, Python, Rust and Go.
+- [Drum Pad](https://eng-amer-karim.vercel.app/Drum-Pad/): Nine coloured pads in a grid labelled KICK, SNARE, HAT, CLAP, TOM, RIDE, BASS, PERC and FX, with a note to click them or press 1-9.
+- [Electric Field Lines](https://eng-amer-karim.vercel.app/Electric-Field-Lines/): A red plus and a blue minus charge on a dark page with gold field lines curving between them.
+- [Electron Configuration and Orbital Diagram](https://eng-amer-karim.vercel.app/Electron-Configuration/): Enter an atomic number from 1 to 54 and read the full and noble gas electron configuration, the valence electrons, the period and block, and an orbital diagram.
+- [Elementary Cellular Automata](https://eng-amer-karim.vercel.app/Elementary-Cellular-Automata/): Sliders and menus for a rule number, starting row and cell size, with the chosen rule drawn row by row in colour on a canvas.
+- [Exam Countdown Planner](https://eng-amer-karim.vercel.app/Exam-Countdown-Planner/): Add exams with a date, a topic count and hours per topic, and read a live countdown with a suggested daily study figure.
+- [Expanding Search Bar](https://eng-amer-karim.vercel.app/Expanding-Search-Bar/): A round white search button that opens into a wide white search bar when you click the magnifier.
+- [Expense Tracker](https://eng-amer-karim.vercel.app/Expense-Tracker/): Log income and expenses by category and read the balance with a breakdown of spending by category.
+- [Fairy Lights Hearts](https://eng-amer-karim.vercel.app/Fairy-Lights-Hearts/): Rows of glowing heart-shaped bulbs on curved wires across a dark page, shading from pink to orange along each strand.
+- [Falling Leaves](https://eng-amer-karim.vercel.app/Falling-Leaves/): Autumn leaves in orange and brown drift down a warm gradient sky.
+- [Falling Petals](https://eng-amer-karim.vercel.app/Falling-Petals/): Pale pink petals drift down across a plum gradient sky.
+- [Fireflies](https://eng-amer-karim.vercel.app/Fireflies/): Glowing yellow-green fireflies drift over a dark field.
+- [Firefly Heart Shape](https://eng-amer-karim.vercel.app/Firefly-Heart-Shape/): Golden glowing dots with short motion trails drifting in a heart shape on a black page.
+- [Fireworks Night Show](https://eng-amer-karim.vercel.app/Fireworks-Night-Show/): Purple and orange fireworks burst and fall over a dark skyline.
+- [Fish Animation](https://eng-amer-karim.vercel.app/Fish-Animation/): A rainbow fish follows the pointer across a black page, with a line telling you to move the pointer and click to feed it.
+- [Flappy Square](https://eng-amer-karim.vercel.app/Flappy-Square/): A yellow square that flaps up on each click or Space press over a turquoise page, with a score at the top and a Game over - click message when you hit the ground.
+- [Flashcards with Leitner Boxes](https://eng-amer-karim.vercel.app/Flashcards-Leitner/): Add question and answer cards and review them in five Leitner boxes, marking each card as I knew it or I missed it.
+- [CSS Flexbox Playground](https://eng-amer-karim.vercel.app/Flexbox-Playground/): Menus for flex-direction, wrap, justify-content, align-items and gap with Add item and Remove last buttons, showing a live row of numbered boxes and the CSS it generates.
+- [Flip Cards](https://eng-amer-karim.vercel.app/Flip-Cards/): Three cards labelled HTML, CSS and JS that flip over on hover to show a line about each.
+- [Flip Clock](https://eng-amer-karim.vercel.app/Flip-Clock-Digits/): A flip-style clock of split digit tiles counting the hours, minutes and seconds.
+- [Floating Label Form](https://eng-amer-karim.vercel.app/Floating-Label-Form/): Two outlined fields whose labels lift into the border when you type, with a purple Send button below.
+- [Rose Petals In Wind](https://eng-amer-karim.vercel.app/Floating-Rose-Petals-Wind/): Pink rose petals drifting across a dark maroon page.
+- [Flood It](https://eng-amer-karim.vercel.app/Flood-It/): A grid of coloured squares with six colour buttons; tapping a colour floods the corner region and adds a move.
+- [Floral Arch](https://eng-amer-karim.vercel.app/Floral-Arch/): A golden arch that grows up from the bottom of a pale pink page with pink flowers opening along it.
+- [Fourier Square Wave](https://eng-amer-karim.vercel.app/Fourier-Square-Wave/): Circles turning inside one another trace a point that draws a blue square wave on the right.
+- [Fractal Tree Animation](https://eng-amer-karim.vercel.app/Fractal-Tree/): A purple tree that draws itself out from one trunk into smaller and smaller branches.
+- [Fraction Calculator with Steps](https://eng-amer-karim.vercel.app/Fraction-Calculator-Steps/): Add, subtract, multiply and divide fractions and mixed numbers with the working shown: common denominators, simplification and mixed-number results.
+- [Free Fall with Air Resistance Lab](https://eng-amer-karim.vercel.app/Free-Fall-and-Drag-Lab/): Set the object, mass, drag, area, height and air density to read terminal velocity, fall times and impact speed, with velocity and distance graphs.
+- [Fuel Cost Calculator](https://eng-amer-karim.vercel.app/Fuel-Cost-Calculator/): Enter distance, litres per 100 km and price per litre and read the litres the trip burns and its total cost.
+- [Function Grapher](https://eng-amer-karim.vercel.app/Function-Grapher/): Four function fields that plot as coloured curves on a shared grid, with a Reset view button.
+- [Funny Candles](https://eng-amer-karim.vercel.app/Funny-Candles/): Two cartoon candles with faces; a click blows their flames out and another click relights them.
+- [Galaxy Animation](https://eng-amer-karim.vercel.app/Galaxy-Spiral/): An orange spiral galaxy of particles turns slowly around a bright core.
+- [Galton Board](https://eng-amer-karim.vercel.app/Galton-Board/): Drop 100 balls through rows of pegs and they pile into a bell curve beside the exact binomial line.
+- [2048 Sliding Tile Game](https://eng-amer-karim.vercel.app/Game-2048-Clone/): Arrow keys slide and merge the numbered tiles on a 4x4 board, with a score, a best score and Undo and New buttons.
+- [Game Of Life](https://eng-amer-karim.vercel.app/Game-Of-Life/): Green cells on a black grid that keep evolving on their own into shifting patterns.
+- [Gas Laws Lab](https://eng-amer-karim.vercel.app/Gas-Laws-Lab/): Pick a gas law and drag the sliders to watch the pressure, the particle box and the graph point respond.
+- [Gas Particles And Temperature](https://eng-amer-karim.vercel.app/Gas-Particles-Pressure/): Cyan dots on black that turn yellow and move faster as you drag the mouse upward to raise the temperature.
+- [Ghost Switch On](https://eng-amer-karim.vercel.app/Ghost-Switch/): A dark room with a ghost that says
+- [Glass Music Player](https://eng-amer-karim.vercel.app/Glass-Music-Player/): A frosted glass player card on a purple-blue gradient with a spinning rainbow disc; Play changes to Pause and the progress bar fills.
+- [Glitch Text](https://eng-amer-karim.vercel.app/Glitch-Text/): Glitch-styled text that reacts as the pointer moves over it and when it is clicked.
+- [Golden Heart Glitter](https://eng-amer-karim.vercel.app/Golden-Heart-Glitter/): A heart shape drawn in drifting golden sparkle particles on a black page.
+- [Gooey Loader](https://eng-amer-karim.vercel.app/Gooey-Loader/): A blue-purple blob that splits into three dots and melts back together on a dark page.
+- [Grade Calculator](https://eng-amer-karim.vercel.app/Grade-Calculator/): Enter the marks and the total out of which they were scored and read the percentage with the letter grade.
+- [Gradient Border Card](https://eng-amer-karim.vercel.app/Gradient-Border-Card/): A dark card whose rainbow border slides around its edge when you hover over it.
+- [Gradient Generator](https://eng-amer-karim.vercel.app/Gradient-Generator/): Pick two colours and an angle and copy the CSS linear-gradient it produces.
+- [Gradient Text Hover](https://eng-amer-karim.vercel.app/Gradient-Text-Hover/): Text that fills with a moving gradient as the pointer hovers over it.
+- [Gravity Runner](https://eng-amer-karim.vercel.app/Gravity-Runner/): A yellow cube running along flat ground past red blocks while a score counts up; clicking makes it jump.
+- [Green Leaf Fan](https://eng-amer-karim.vercel.app/Green-Leaf-Fan/): Green leaves fanning out from a single point on black, spreading wider as the pointer moves.
+- [Habit Tracker](https://eng-amer-karim.vercel.app/Habit-Tracker/): Add a habit and follow it on a 28-day grid with the current streak, the best run and a completion rate.
+- [Halloween Mix-Or-Match](https://eng-amer-karim.vercel.app/Halloween-Mix-Match/): A Halloween memory game: flip the skull cards to pair matching emojis while the timer counts down and the flips are counted.
+- [Hamburger Menu](https://eng-amer-karim.vercel.app/Hamburger-Menu/): A hamburger button that slides in a side panel with Home, Projects, About and Contact and turns into an X.
+- [Hangman Word Game](https://eng-amer-karim.vercel.app/Hangman-Word-Game/): Guess the hidden word one letter at a time from an on-screen keyboard, with four categories, hints that cost a life, and a win streak.
+- [Hangman Words](https://eng-amer-karim.vercel.app/Hangman-Words/): A hangman game with a letter keyboard; a wrong letter greys out and draws another part of the figure on the gallows.
+- [Happy New Year 2026](https://eng-amer-karim.vercel.app/Happy-New-Year-2026/): A
+- [Happy New Year Fireworks](https://eng-amer-karim.vercel.app/Happy-New-Year-Fireworks/): Golden firework rings and rising sparks drifting over black under a
+- [Hash and Checksum Generator](https://eng-amer-karim.vercel.app/Hash-Generator/): Hash text or a file in the browser with SHA-1, SHA-256, SHA-384 and SHA-512, and check a hash against an expected value.
+- [Hash Table Visualizer](https://eng-amer-karim.vercel.app/Hash-Table-Visualizer/): Insert, search and delete keys and watch the hash and the slot each one lands in, with collisions resolved by chaining or linear probing.
+- [Heart Breakout](https://eng-amer-karim.vercel.app/Heart-Breakout/): A breakout game with rows of pink hearts to clear, a ball, and a paddle along the bottom that follows the pointer, with a score at the top.
+- [Heart Burst Fireworks](https://eng-amer-karim.vercel.app/Heart-Burst-Fireworks/): Clicking anywhere bursts a ring of pink particles that spreads outward into a heart shape on black.
+- [Heart Dna Helix](https://eng-amer-karim.vercel.app/Heart-DNA-Helix/): Pink dots on horizontal rungs either side of a column of small hearts, drifting in place.
+- [Heart Dance Floor](https://eng-amer-karim.vercel.app/Heart-Dance-Floor/): A white heart on a full-screen checkerboard of pink and red squares that changes colour on its own, and a drag recolours it.
+- [Heart Equation Plot](https://eng-amer-karim.vercel.app/Heart-Equation-Plot/): Plots a heart-shaped curve from the formula y = |x|^(2/3) + 0.9*sqrt(3.3 - x^2) * sin(p*pi*x); dragging the power slider widens the zigzag inside the heart.
+- [Heart Clock](https://eng-amer-karim.vercel.app/Heart-Face-Clock/): A pink heart with a white clock face inside it, its hands showing the current time.
+- [Heart Fill Meter](https://eng-amer-karim.vercel.app/Heart-Fill-Meter/): A heart outline that fills with pink liquid from the bottom; dragging the slider sets the fill percentage.
+- [Heart Kaleidoscope](https://eng-amer-karim.vercel.app/Heart-Kaleidoscope/): A mirrored rosette of blue, green and yellow hearts on black that turns and shifts.
+- [Heart Like Button](https://eng-amer-karim.vercel.app/Heart-Like-Button/): A pill-shaped like button with a heart and a count; clicking fills the heart red and the count goes up by one.
+- [Heart Lock And Key](https://eng-amer-karim.vercel.app/Heart-Lock-Key/): A pink heart held by a padlock shackle, with a gold KEY button below it that turns the key when clicked.
+- [Heart Magnet Repel](https://eng-amer-karim.vercel.app/Heart-Magnet-Repel/): A wall of small pink hearts on black; hearts near the pointer shift out of line as it moves.
+- [Heart Mosaic Wave](https://eng-amer-karim.vercel.app/Heart-Mosaic-Wave/): A full-screen mosaic of hearts in shades of pink and red, pulsing in waves across the grid.
+- [Heart Of Love](https://eng-amer-karim.vercel.app/Heart-Of-Love/): A small stick-figure character beside a card where red hearts gather into a shape, with a Replay button.
+- [Heart Orbit](https://eng-amer-karim.vercel.app/Heart-Orbit/): A glowing pink heart at the centre with small hearts circling it along faint elliptical rings.
+- [Heart Origami Fold](https://eng-amer-karim.vercel.app/Heart-Origami-Fold/): A heart drawn as folded paper panels with a shaded crease running across it.
+- [Heart Pixel Art](https://eng-amer-karim.vercel.app/Heart-Pixel-Art/): A heart built from pink pixels on a grid; picking a colour from the swatches below and clicking cells repaints them.
+- [Heart Progress Bar](https://eng-amer-karim.vercel.app/Heart-Progress-Bar/): A progress bar whose handle is a heart, with -10 and +10 buttons that change the percentage.
+- [Heart Puzzle](https://eng-amer-karim.vercel.app/Heart-Puzzle/): A 3x3 sliding puzzle of a heart picture; clicking a tile next to the gap slides it into the gap and the moves counter goes up.
+- [Heart Rain](https://eng-amer-karim.vercel.app/Heart-Rain/): Small pink and red hearts falling down a dark page at different sizes and speeds.
+- [Heart Rating](https://eng-amer-karim.vercel.app/Heart-Rating/): Five grey hearts with
+- [Heart Scratch Card](https://eng-amer-karim.vercel.app/Heart-Scratch-Card/): A grey card reading
+- [Heart Sparkler](https://eng-amer-karim.vercel.app/Heart-Sparkler/): Pink sparks streaming along a heart-shaped curve on a black page, with bursts of sparks breaking off it.
+- [Heart Spinner Loader](https://eng-amer-karim.vercel.app/Heart-Spinner-Loader/): A pink heart in the middle of a ring of small hearts that brighten in turn around it.
+- [Heart Spiral Galaxy](https://eng-amer-karim.vercel.app/Heart-Spiral-Galaxy/): Rings of small hearts spiralling outward from a glowing centre on a black page.
+- [Heart String Lights](https://eng-amer-karim.vercel.app/Heart-String-Lights/): Three sagging wires strung with heart-shaped bulbs that light up in turn.
+- [Heart Surface 3D](https://eng-amer-karim.vercel.app/Heart-Surface-3D/): A heart built from thousands of tiny red dots on black, forming a rounded 3D surface.
+- [Heart Tunnel](https://eng-amer-karim.vercel.app/Heart-Tunnel/): Nested heart outlines shrinking toward a point in the middle, like a tunnel seen from the front.
+- [Heart Voxel 3D](https://eng-amer-karim.vercel.app/Heart-Voxel-3D/): A heart made of pink voxel blocks with a stepped pixel edge.
+- [Heart Wave Ribbons](https://eng-amer-karim.vercel.app/Heart-Wave-Ribbons/): Thin pink ribbons crossing in a wave across the page around a small glowing heart in the middle.
+- [Heartbeat Ecg](https://eng-amer-karim.vercel.app/Heartbeat-ECG/): A monitor-style grid with a green ECG line that spikes on each beat and a live BPM counter in the corner.
+- [Shadow Hearts On The Wall](https://eng-amer-karim.vercel.app/Hearts-Between-Hands-Shadow/): Two dark heart silhouettes side by side on a warm beige gradient.
+- [Hearts In A Bottle](https://eng-amer-karim.vercel.app/Hearts-In-Bottle/): A drawn bottle outline with small hearts rising inside it and floating out of the top.
+- [Creative 3D Login Animation UI](https://eng-amer-karim.vercel.app/Helicopter-Login/): A blue sign-in page with a helicopter icon above a
+- [Hijri and Gregorian Date Converter](https://eng-amer-karim.vercel.app/Hijri-Date-Converter/): Convert a Gregorian date to Hijri and back using the tabular calendar, with the weekday in English and Arabic.
+- [Before After Slider](https://eng-amer-karim.vercel.app/Image-Compare-Slider/): Two versions of an image with a vertical handle between them; dragging the handle wipes from the plain grey picture to a blue, green and orange gradient one.
+- [Image Filter Studio](https://eng-amer-karim.vercel.app/Image-Filter-Studio/): Upload an image, then move the brightness, contrast, saturation, pixelate and posterize sliders or pick a filter such as Sepia, and the picture on the canvas changes as you go.
+- [Image to ASCII Art Converter](https://eng-amer-karim.vercel.app/Image-to-ASCII-Art/): Upload an image and it is redrawn as text characters on a dark panel, with width, contrast and character-ramp controls and Copy and Download buttons.
+- [Inclined Plane Forces](https://eng-amer-karim.vercel.app/Inclined-Plane-Forces/): A grey ramp drawn on a dark canvas with an orange block on the slope and short cyan, yellow and red arrows at the block.
+- [JSON Formatter and Validator](https://eng-amer-karim.vercel.app/JSON-Formatter/): Paste JSON to validate it, pretty print or minify it, and read an error with its position when it does not parse.
+- [Journey Timeline](https://eng-amer-karim.vercel.app/Journey-Timeline/): A vertical line of heart markers with white cards down it, from
+- [Julia Set Explorer](https://eng-amer-karim.vercel.app/Julia-Set-Explorer/): A large Julia set fractal drawn from the point picked on a small Mandelbrot map; moving the c real slider redraws it into a different shape.
+- [Kanban Board](https://eng-amer-karim.vercel.app/Kanban-Board/): Add cards with a low, medium or high priority and track them across To do, Doing and Done with a progress percentage.
+- [Kinetic Morph Loader](https://eng-amer-karim.vercel.app/Kinetic-Morph-Loader/): A loading screen of four squares, one of them red, shifting shape while a percentage counts up over a thin progress bar above
+- [L-System Fractal Plant Generator](https://eng-amer-karim.vercel.app/L-System-Plant-Generator/): Pick a preset such as the Koch snowflake and press Grow, and its rule string is drawn on the canvas, with a readout of string length and segment count.
+- [Lane Defense Tower Game](https://eng-amer-karim.vercel.app/Lane-Defense-Game/): A five-lane tower defence grid with 150 sun to spend; clicking a turret button and then a cell places it, an enemy block appears at the right edge, and the sun count drops.
+- [Langton Ant and Turmites](https://eng-amer-karim.vercel.app/Langtons-Ant/): An ant walking a grid on a dark canvas, flipping cells and turning by a rule you can type or pick from presets, while the step counter climbs and the pattern grows.
+- [Lava Lamp](https://eng-amer-karim.vercel.app/Lava-Lamp/): Soft pink blobs merge and drift inside a purple lamp.
+- [Lavender Field](https://eng-amer-karim.vercel.app/Lavender-Field/): Rows of purple lavender run to the horizon under a pink sunset.
+- [Lens Ray Diagram](https://eng-amer-karim.vercel.app/Lens-Ray-Diagram/): A ray diagram on a dark canvas: a red object arrow on the left, a cyan lens in the middle, the green image arrow it forms on the right, and rays traced between them.
+- [Let it Draw](https://eng-amer-karim.vercel.app/Let-It-Draw/): A glowing line drawing itself on a black page, tracing a circle and then a green lightning bolt.
+- [Lightbulb Code](https://eng-amer-karim.vercel.app/Lightbulb-Code/): A bulb hanging from a cord on a dark page; clicking it switches it on and the page turns warm cream, and clicking again switches it off.
+- [Lights Out](https://eng-amer-karim.vercel.app/Lights-Out/): Click a square to flip it and its neighbours, with a move counter.
+- [Line Chart Canvas](https://eng-amer-karim.vercel.app/Line-Chart-Canvas/): A line chart on a dark card: a blue line joining white dots over faint grid lines.
+- [Linear Regression Lab](https://eng-amer-karim.vercel.app/Linear-Regression-Lab/): Click on the plot to add data points.
+- [Liquid Glass OTP Input](https://eng-amer-karim.vercel.app/Liquid-Glass-OTP/): A six-slot code box with a glassy blob sliding under it; typing 123456 fills the slots and shows a check with
+- [Lissajous Curves](https://eng-amer-karim.vercel.app/Lissajous/): Glowing coloured curves that keep changing shape and colour on a black page.
+- [Lissajous Table](https://eng-amer-karim.vercel.app/Lissajous-Table-Grid/): A five-by-five grid of Lissajous curves, the colours running from yellow and green down to purple as the figures move.
+- [Loading Spin](https://eng-amer-karim.vercel.app/Loading-Spin/): A ring of pink and red streaks spinning on a black page.
+- [Loan Calculator](https://eng-amer-karim.vercel.app/Loan-Calculator/): Enter the amount, the yearly interest rate and the number of years and read the monthly payment and the total paid.
+- [Login Lamp](https://eng-amer-karim.vercel.app/Login-Lamp/): A dark login page with a lamp beside the form; clicking the lamp switches it on and the whole page glows warm.
+- [Login Ring](https://eng-amer-karim.vercel.app/Login-Ring/): A login card inside a ring of looping glowing lines; typing a username and password and pressing Sign in does nothing.
+- [Login Signup Animation](https://eng-amer-karim.vercel.app/Login-Signup-Animation/): A login card with a
+- [Login Signup Flip Animation](https://eng-amer-karim.vercel.app/Login-Signup-Flip/): A white login card with an orange
+- [Logistic Map Bifurcation Explorer](https://eng-amer-karim.vercel.app/Logistic-Bifurcation-Explorer/): A bifurcation diagram of the logistic map with r min and r max fields and a Draw button; dragging the r slider redraws the cobweb plot and time series beside it.
+- [Long Distance Arc](https://eng-amer-karim.vercel.app/Long-Distance-Arc/): A starfield with two glowing city markers joined by a dashed arc, with a dot travelling along it.
+- [Lotka-Volterra Predator Prey Model](https://eng-amer-karim.vercel.app/Lotka-Volterra-Predator-Prey/): Sliders for growth, predation and death rates plus start prey and predator counts; the green and red population curves and the phase-space loop redraw, with peak readouts below.
+- [Love Calculator](https://eng-amer-karim.vercel.app/Love-Calculator/): A just-for-fun name compatibility tool: enter two names and read a playful score. Entertainment only, not a real assessment.
+- [Love Compass](https://eng-amer-karim.vercel.app/Love-Compass/): A cream page with a brown compass dial whose needle swings round to point at a small pink heart moving around it.
+- [Love Constellation](https://eng-amer-karim.vercel.app/Love-Constellation/): Pink stars joined by thin pink lines over a black starfield, shifting as it runs.
+- [Love Letter Animation](https://eng-amer-karim.vercel.app/Love-Letter/): A pink
+- [Love Orbit Rings](https://eng-amer-karim.vercel.app/Love-Orbit-Rings/): Four concentric rings on a dark page with a pink and a blue glowing dot circling them.
+- [Love Rain Umbrella](https://eng-amer-karim.vercel.app/Love-Rain-Umbrella/): Pink hearts fall like rain over a navy background, with a pink umbrella standing on the right.
+- [Love Song Heart](https://eng-amer-karim.vercel.app/Love-Song-Heart/): A big glowing pink heart on a dark starfield, with speech bubbles such as
+- [Love You Heart](https://eng-amer-karim.vercel.app/Love-You-Heart/): A pink 3D heart made of layered ribbons turning on a black page; the caption says dragging left or right spins it.
+- [Lunar Lander](https://eng-amer-karim.vercel.app/Lunar-Lander/): A white lander with an orange flame descends toward a green landing pad on a grey lunar surface, with a speed readout in the corner.
+- [Magnetic Button](https://eng-amer-karim.vercel.app/Magnetic-Button/): A dark page with one glowing blue
+- [Magnetic Field Grid](https://eng-amer-karim.vercel.app/Magnetic-Field-Compass-Grid/): A grid of tiny red and blue compass needles curving around a white centre point on a dark page, the needles turning as it runs.
+- [Symmetry Mandala](https://eng-amer-karim.vercel.app/Mandala-Spinner/): Rainbow loops sweeping round like a spinning flower on a black page.
+- [Mandelbrot Zoom](https://eng-amer-karim.vercel.app/Mandelbrot-Zoom/): A close zoom into the Mandelbrot set, blue inside with pink and cyan filaments along the edge.
+- [Markdown Editor](https://eng-amer-karim.vercel.app/Markdown-Editor/): Write Markdown on the left and see the formatted page on the right as you type.
+- [Infinite Marquee](https://eng-amer-karim.vercel.app/Marquee-Logos-Scroll/): Outlined cyan words DESIGN, CODE, CREATE and SHIP scroll sideways in a loop across a navy page.
+- [Mastermind Code](https://eng-amer-karim.vercel.app/Mastermind-Code/): A four-peg Mastermind board: click a peg to cycle its colour, press Check, and a row of pegs scores each guess.
+- [Math Sprint](https://eng-amer-karim.vercel.app/Math-Sprint/): Answer random arithmetic questions and watch the score go up.
+- [Matrix Calculator](https://eng-amer-karim.vercel.app/Matrix-Calculator/): Enter two matrices up to 4 by 4.
+- [Matrix Rain](https://eng-amer-karim.vercel.app/Matrix-Rain/): Columns of green characters fall down a black screen.
+- [Maze Generator](https://eng-amer-karim.vercel.app/Maze-Generator/): A green maze filling a black canvas that redraws itself, with a red square near the bottom edge.
+- [Memory Cards](https://eng-amer-karim.vercel.app/Memory-Cards/): A memory matching game with sixteen cards and a move counter.
+- [Memory Match Card Game](https://eng-amer-karim.vercel.app/Memory-Match-Game/): Flip cards to find matching pairs.
+- [Metaballs Blobs](https://eng-amer-karim.vercel.app/Metaballs-Lava/): Pixelated yellow and orange blobs drifting on a dark navy page, merging and splitting as they meet.
+- [Metronome with Tap Tempo](https://eng-amer-karim.vercel.app/Metronome-Pro/): A metronome with a tempo slider and -5/-1/+1/+5 buttons, a time signature picker and a row of beat lights that fill in turn once Start is pressed.
+- [Minesweeper Lite](https://eng-amer-karim.vercel.app/Minesweeper-Lite/): A nine-by-nine Minesweeper grid with a mines-left counter; clicking a square reveals its number and right-clicking drops a flag.
+- [Modern Login Signup Form](https://eng-amer-karim.vercel.app/Modern-Login-Signup/): A blue two-panel card: the Registration form sits beside a
+- [Molar Mass Calculator](https://eng-amer-karim.vercel.app/Molar-Mass-Calculator/): Type any chemical formula, with brackets and hydrates like CuSO4.
+- [Water Molecule](https://eng-amer-karim.vercel.app/Molecule-Water-3D/): A 3D water molecule, one red sphere with two white ones on grey bonds, turning slowly on a dark navy page, with
+- [Monte Carlo Pi Estimator](https://eng-amer-karim.vercel.app/Monte-Carlo-Pi/): Throw random darts at a circle inside a square and watch the estimate of pi and its error settle as the darts pile up.
+- [Moon And Heart Stars](https://eng-amer-karim.vercel.app/Moon-And-Heart-Stars/): A crescent moon and heart-shaped stars twinkle over a purple night sky.
+- [Moon Phase Calculator](https://eng-amer-karim.vercel.app/Moon-Phase-Calculator/): Find the Moon phase, age and illumination for any date, see a drawn moon, and list the next new and full moons.
+- [Moonlit Lake](https://eng-amer-karim.vercel.app/Moonlit-Lake/): A full moon over a starry sky, with its reflection rippling across dark water.
+- [Morphing Particles To Text](https://eng-amer-karim.vercel.app/Morphing-Particles-Text/): Type a word and the particles on the canvas morph into it.
+- [Morse Code Translator](https://eng-amer-karim.vercel.app/Morse-Code-Translator/): Type text and read it back as Morse code.
+- [Loan and Mortgage Calculator](https://eng-amer-karim.vercel.app/Mortgage-Loan-Calculator/): Calculate monthly payments, total interest and the full amortisation schedule for a loan, and test extra monthly payments against it.
+- [Music Visualizer](https://eng-amer-karim.vercel.app/Music-Visualizer/): Colour bars rise and fall to a simulated beat, and clicking the page shifts their colours.
+- [N Queens Solver](https://eng-amer-karim.vercel.app/N-Queens-Solver/): Pick a board size from 4 to 12 and browse the solutions, or count them all and read the search tree size.
+- [Navbar Menu Style](https://eng-amer-karim.vercel.app/Navbar-Menu-Style/): A pale blue page with a white pill nav bar holding five icon links; the active one shows as a blue pill with its label, and clicking another icon moves the pill and label to it.
+- [Navigation Tab Menu](https://eng-amer-karim.vercel.app/Navigation-Tab-Menu/): Five icons in a rounded bar on a dark page; the active icon glows with a red line above it and its label shows under the bar, moving when another icon is clicked.
+- [Neon Border Card](https://eng-amer-karim.vercel.app/Neon-Border-Card/): A dark card titled Glow Card, captioned
+- [Neon Butterfly](https://eng-amer-karim.vercel.app/Neon-Butterfly/): Glowing neon rings trace a butterfly curve that is drawn live on a black page.
+- [Neon Heart Outline](https://eng-amer-karim.vercel.app/Neon-Heart-Outline/): A glowing pink heart outline on a near-black page.
+- [Neon Sign](https://eng-amer-karim.vercel.app/Neon-Sign/): OPEN 24/7 in glowing pink and cyan neon on a dark wall.
+- [Neon Underline Menu](https://eng-amer-karim.vercel.app/Neon-Underline-Menu/): Four menu words, Home, Shop, Blog and Help, on a dark navy page; hovering one draws a glowing cyan underline under it.
+- [3D UI x Neumorphism](https://eng-amer-karim.vercel.app/Neumorphism-Lock-UI/): AUTHENTICATION Verify Your Identity Enter the six digit code we sent to confirm access.
+- [Newtons Cradle](https://eng-amer-karim.vercel.app/Newtons-Cradle/): Five silver balls hang from a bar on a dark page and swing one after another.
+- [Procedural Island Terrain Generator](https://eng-amer-karim.vercel.app/Noise-Terrain-Island-Generator/): Set a seed, sea level, scale and octaves and it draws an island map with water, beach, forest, mountain and snow bands and reports the land coverage; Random seed makes a new island.
+- [Nonogram (Picross) Puzzle](https://eng-amer-karim.vercel.app/Nonogram-Puzzle/): An 8x8 grid with number clues down the side and across the top; clicking cells fills them blue and a counter below shows how many of the needed cells are filled.
+- [Draggable Notes](https://eng-amer-karim.vercel.app/Notes-Wall-Draggable/): Three sticky notes on a dark wall; dragging a note moves it to a new spot.
+- [Notification Toast](https://eng-amer-karim.vercel.app/Notification-Toast/): Press Show toast and a confirmation slides in.
+- [Number To Words](https://eng-amer-karim.vercel.app/Number-To-Words/): Enter a number and read it spelled out in words.
+- [OTP Verification UI](https://eng-amer-karim.vercel.app/OTP-Verification-Lock/): A yellow safe dial with a green tick; pressing VERIFY &amp;amp; UNLOCK turns the dial to three code boxes and back.
+- [Gravity Sandbox](https://eng-amer-karim.vercel.app/Orbit-Gravity-Sandbox/): A glowing sun with three planets circling it, each leaving a coloured trail.
+- [Orbit Loader](https://eng-amer-karim.vercel.app/Orbit-Loader/): Three small coloured dots circle a glowing yellow sun inside faint orbit rings.
+- [Animated Order Button](https://eng-amer-karim.vercel.app/Order-Truck-Button/): A dark pill button on a white card that changes into a progress line and then shows Order placed after a click.
+- [404 Page](https://eng-amer-karim.vercel.app/Page-404/): A 404 page with a big 404, a lost-looking message, a small cave drawing and a green Go to Home button.
+- [Colour Palette Generator](https://eng-amer-karim.vercel.app/Palette-Generator/): A five-colour palette from a base colour, with a lock on each swatch and the HEX values shown.
+- [Palindrome Checker](https://eng-amer-karim.vercel.app/Palindrome-Checker/): Type a phrase and read whether it is a palindrome, ignoring case and spaces.
+- [Paper Boats River](https://eng-amer-karim.vercel.app/Paper-Boats-River/): A pink to peach sky over a blue sea where small sailboats drift between wavy lines.
+- [Paper Lanterns](https://eng-amer-karim.vercel.app/Paper-Lanterns/): Many glowing orange paper lanterns of different sizes against a dark night sky.
+- [Parallax Layers](https://eng-amer-karim.vercel.app/Parallax-Layers/): Layered blue mountain ridges under a dusk sky with a pale sun.
+- [Particle Heart](https://eng-amer-karim.vercel.app/Particle-Heart-3D/): A red heart made of thousands of particles turning in 3D on a black page.
+- [Particle Repel](https://eng-amer-karim.vercel.app/Particle-Text-Mouse/): A thin blue ring of particles drifting on a dark navy page.
+- [Password Generator](https://eng-amer-karim.vercel.app/Password-Generator/): Choose a length and generate a random password of that length.
+- [Password Strength Checker](https://eng-amer-karim.vercel.app/Password-Strength-Checker/): Type a password and read its strength in bits, the estimated time to crack it, its length and any obvious weaknesses.
+- [Pathfinding Visualizer](https://eng-amer-karim.vercel.app/Pathfinding-Visualizer/): Draw walls on the grid, move the start and goal, then watch BFS, Dijkstra, A* and greedy search explore it.
+- [Peacock Using Html+Css](https://eng-amer-karim.vercel.app/Peacock-Glow/): A blue peacock on a black page whose fanned tail of glowing eye-shaped feathers opens and closes.
+- [Peg Solitaire](https://eng-amer-karim.vercel.app/Peg-Solitaire/): Click a peg and then the hole two steps away to jump and remove it, with three boards, undo, hint, restart, and pegs-left and moves counters.
+- [Pendulum Wave](https://eng-amer-karim.vercel.app/Pendulum-Wave/): Fifteen coloured pendulums on dark strings swing out of step, sending a slow wave along the row.
+- [Percentage Calculator](https://eng-amer-karim.vercel.app/Percentage-Calculator/): Work out a percentage of a number, and the percentage change from an old value to a new one.
+- [Periodic Table](https://eng-amer-karim.vercel.app/Periodic-Table-3D/): Element cards in 3D that rearrange between a flat table, a sphere, a helix and a grid with four buttons.
+- [Periodic Table Explorer](https://eng-amer-karim.vercel.app/Periodic-Table-Explorer/): An interactive periodic table of the first 54 elements with a search box and a filter by category.
+- [Periodic Trends Chart](https://eng-amer-karim.vercel.app/Periodic-Trends-Chart/): A grid of element tiles coloured green to red by electronegativity, each tile showing its symbol and value.
+- [Flow Field Particles](https://eng-amer-karim.vercel.app/Perlin-Flow-Field/): Colourful curved streaks drifting and curling over a dark background.
+- [Ph Scale Beaker](https://eng-amer-karim.vercel.app/Ph-Scale-Beaker/): A beaker of green liquid marked pH 7.0 with a colour scale from 1 to 14 across the top.
+- [Phyllotaxis Rose](https://eng-amer-karim.vercel.app/Phyllotaxis-Rose/): A spiral of red dots that keeps growing outward on a near-black page.
+- [Piano](https://eng-amer-karim.vercel.app/Piano/): A row of piano keys that press down when clicked; the caption says you can also play them with the A S D F G H J keys.
+- [Pill Range Slider](https://eng-amer-karim.vercel.app/Pill-Range-Slider/): A slider with a purple pill above it that shows the current value and follows the handle as you drag.
+- [Pinball Mini](https://eng-amer-karim.vercel.app/Pinball-Mini/): A small pinball table with a white ball, five bumpers and two flippers at the bottom; the ball moves on its own and a click puts it back at the top.
+- [Pink Glass Cards](https://eng-amer-karim.vercel.app/Pink-Glass-Cards/): Three frosted glass cards on a pink to violet gradient that lift slightly when you point at them.
+- [Pink Smoke Hearts](https://eng-amer-karim.vercel.app/Pink-Smoke-Hearts/): Soft pink hearts drift upward like smoke on a dark page.
+- [Pink Spiral Flower](https://eng-amer-karim.vercel.app/Pink-Spiral-Flower/): A pink flower drawn from spiral curves grows out from its stem over a few seconds.
+- [Pixel Art Editor](https://eng-amer-karim.vercel.app/Pixel-Art-Editor/): Draw on a pixel grid with pencil, eraser, fill and eyedropper tools, a 16 colour palette plus a custom colour, grid sizes from 8 to 32, undo, clear and PNG export.
+- [Pixel Racer](https://eng-amer-karim.vercel.app/Pixel-Racer/): A top down three lane road where the arrow keys move your car between lanes while other cars come down the road.
+- [Pixelated Bat](https://eng-amer-karim.vercel.app/Pixelated-Bat/): A bat drawn from ink pixels flaps in the middle of the page; moving the cursor over it scatters the ink.
+- [Pomodoro Study Timer](https://eng-amer-karim.vercel.app/Pomodoro-Study-Timer/): A focus timer with study and break cycles, a long break every fourth session, a task list and today
+- [Pomodoro Timer](https://eng-amer-karim.vercel.app/Pomodoro-Timer/): A 25-minute focus timer with start, reset and skip.
+- [Pong](https://eng-amer-karim.vercel.app/Pong/): Two paddles and a ball on a black court with a dashed centre line; the paddles follow your mouse.
+- [Pop Up Card 3D](https://eng-amer-karim.vercel.app/Pop-Up-Card-3D/): A pink card reading With Love flips to a white card with a heart when you click it.
+- [Pricing Cards](https://eng-amer-karim.vercel.app/Pricing-Cards/): Three plan cards, Free, Popular and Contact, each with a Choose button that does nothing when pressed.
+- [Pricing Toggle](https://eng-amer-karim.vercel.app/Pricing-Toggle-Monthly/): A pricing card with a Monthly and Yearly toggle above a 12 dollar per month price.
+- [Prime Checker](https://eng-amer-karim.vercel.app/Prime-Checker/): Enter a number and read whether it is prime, with its divisors listed when it is not.
+- [Sieve of Eratosthenes Visualizer](https://eng-amer-karim.vercel.app/Prime-Sieve-Visualizer/): Run the sieve up to a limit and read the prime count, the twin prime pairs, the largest gap, and the prime factorisation and divisor count of any number.
+- [Programmer&#x27;s Flowers](https://eng-amer-karim.vercel.app/Programmer-Flowers/): A heart shaped vine with leaves and flowers grows from a single line; clicking grows it again.
+- [Progress Steps](https://eng-amer-karim.vercel.app/Progress-Steps/): A four-step progress indicator that shows Step 1 of 4 with Back and Next buttons.
+- [Projectile Motion Lab](https://eng-amer-karim.vercel.app/Projectile-Motion-Lab/): Clicking launches a yellow ball from the bottom left in an arc that leaves a dotted trail.
+- [Pulse Hearts Grid](https://eng-amer-karim.vercel.app/Pulse-Hearts-Grid/): A full screen grid of hearts that pulse in size and colour in a wave.
+- [Punnett Square Calculator](https://eng-amer-karim.vercel.app/Punnett-Square-Calculator/): Cross two parents for one or two genes and read the Punnett square with genotype and phenotype ratios and probabilities.
+- [Pythagoras Squares](https://eng-amer-karim.vercel.app/Pythagoras-Squares/): A right triangle with a square on each leg and on the hypotenuse, and a corner readout of a2, b2 and c2; dragging the mouse resizes the squares.
+- [Qibla Direction Finder](https://eng-amer-karim.vercel.app/Qibla-Direction-Finder/): Enter a latitude and longitude or pick a city and read the Qibla bearing and the distance to the Kaaba.
+- [Quadratic Equation Solver](https://eng-amer-karim.vercel.app/Quadratic-Solver/): Enter a, b and c for ax^2 + bx + c = 0.
+- [Quote Generator](https://eng-amer-karim.vercel.app/Quote-Generator/): Show a new quote with its author each time you press New quote.
+- [RC Circuit Charge and Discharge](https://eng-amer-karim.vercel.app/RC-Circuit-Lab/): Sliders for R, C and V0 with Charge, Discharge and Reset buttons; Charge animates the voltage and current readout and draws the two curves.
+- [Radial Menu](https://eng-amer-karim.vercel.app/Radial-Menu/): One round + button that spreads five lettered buttons A to E around it in an arc and turns into an x when clicked.
+- [Radioactive Decay and Half Life](https://eng-amer-karim.vercel.app/Radioactive-Decay/): Watch a grid of atoms decay at random.
+- [Rain On Window](https://eng-amer-karim.vercel.app/Rain-On-Window/): Droplets bead and run down a blue window pane.
+- [Rainbow Lotus](https://eng-amer-karim.vercel.app/Rainbow-Lotus/): A glowing rainbow lotus made of overlapping petals, animating on a black page.
+- [Rainbow Sine Rings](https://eng-amer-karim.vercel.app/Rainbow-Sine-Rings/): Concentric wavy rings in rainbow colours rippling outwards on a dark page.
+- [Random Name Picker](https://eng-amer-karim.vercel.app/Random-Name-Picker/): Paste a list of names, one per line, and pick one at random.
+- [Reaction Time](https://eng-amer-karim.vercel.app/Reaction-Time/): Click when the screen turns green and read the reaction time in milliseconds.
+- [Reaction Time Tester](https://eng-amer-karim.vercel.app/Reaction-Time-Tester/): Measure your reaction time: wait for the screen to turn green, then click as fast as you can.
+- [Reading Time Estimator](https://eng-amer-karim.vercel.app/Reading-Time-Estimator/): Paste an article and read how many minutes it takes to read.
+- [Red Mandala Flower](https://eng-amer-karim.vercel.app/Red-Mandala-Flower/): A red glowing line-drawn mandala flower on a black page, with the pattern animating.
+- [Refraction And Snells Law](https://eng-amer-karim.vercel.app/Refraction-Snell-Law/): A yellow ray bending as it passes from air (n=1.00) into water (n=1.33); moving the mouse changes the angle of the incoming ray.
+- [Regex Tester](https://eng-amer-karim.vercel.app/Regex-Tester/): Type a regular expression and a test text.
+- [Resistor Color Code Calculator](https://eng-amer-karim.vercel.app/Resistor-Color-Code/): Pick the bands of a resistor and read its value and tolerance, or type a value and see the bands.
+- [Responsive Grid Layout](https://eng-amer-karim.vercel.app/Responsive-Grid-Layout/): Desktop, Tablet and Mobile buttons that switch a coloured layout preview between 900px, 558px and a stacked 306px column.
+- [Reversi (Othello) vs Computer](https://eng-amer-karim.vercel.app/Reversi-vs-AI/): Othello against a minimax computer; clicking a legal-move dot flips the discs it traps, the computer answers, and the score updates.
+- [Riemann Sum Integrator](https://eng-amer-karim.vercel.app/Riemann-Sum-Integrator/): Pick a function, an interval and a number of rectangles and compare the left, right, midpoint and trapezoid sums against the exact area.
+- [Ring Box 3D](https://eng-amer-karim.vercel.app/Ring-Box-3D/): A red 3D box that lifts its lid and raises a gold ring with a diamond when you click it.
+- [Ripple Button](https://eng-amer-karim.vercel.app/Ripple-Button/): A single Click me button that sends a ripple out from the point you click.
+- [Rock Paper Scissors](https://eng-amer-karim.vercel.app/Rock-Paper-Scissors/): Choose rock, paper or scissors and watch the running score against the computer.
+- [Rocket Equation and Staging Calculator](https://eng-amer-karim.vercel.app/Rocket-Equation/): Set dry mass, fuel mass and specific impulse for each stage and read the delta-v per stage and whether the total is enough for low Earth orbit.
+- [Roman Numeral Converter and Quiz](https://eng-amer-karim.vercel.app/Roman-Numeral-Converter/): Convert a number from 1 to 3999 to Roman numerals with a step-by-step breakdown, read a numeral back as a number, and practise in a quiz.
+- [Roman Numerals](https://eng-amer-karim.vercel.app/Roman-Numerals/): Type a number and read it as Roman numerals.
+- [Romantic Buttons Set](https://eng-amer-karim.vercel.app/Romantic-Buttons-Set/): Six pill button styles on a purple page: Gradient, Outline, Glow, Ribbon, Glass and Fill; clicking Glow showed no visible change.
+- [Romantic Dinner Table](https://eng-amer-karim.vercel.app/Romantic-Dinner-Table/): A table set for two with two plates, two glasses, two lit candles and a small heart, with the candle glow flickering.
+- [Rose Bloom](https://eng-amer-karim.vercel.app/Rose-Bloom/): A glowing pink line-drawn flower whose petal loops sweep around as it animates on a black page.
+- [Rose Gold Gradient](https://eng-amer-karim.vercel.app/Rose-Gold-Gradient/): A soft pink to gold gradient filling the page with the words Rose Gold in the centre, with the gradient slowly drifting.
+- [Rose Gold Particle Wave](https://eng-amer-karim.vercel.app/Rose-Gold-Particles-Wave/): Rows of glowing rose-gold dots forming moving wave lines across a dark page.
+- [Rose Login Form](https://eng-amer-karim.vercel.app/Rose-Login-Form/): A frosted sign-in card on a pink gradient with Email and Password fields, a Sign in button and a Forgot password link; pressing Sign in empty asks you to fill the Email field.
+- [Rose Animation](https://eng-amer-karim.vercel.app/Rose-Particles/): A rose built from thousands of red and green particles; moving the pointer turns it in 3D.
+- [Rotating 3D Cube](https://eng-amer-karim.vercel.app/Rotating-Cube-Menu/): A blue wireframe cube with the numbers 1 to 6 on its faces, tumbling on a dark page.
+- [Rope Physics](https://eng-amer-karim.vercel.app/Rubber-Band-Physics/): A red dot with a yellow band attached; dragging the dot bends the band and it wobbles.
+- [Rubik CSS Cube](https://eng-amer-karim.vercel.app/Rubik-CSS-Cube/): A 3D Rubik
+- [SIR Epidemic Simulator](https://eng-amer-karim.vercel.app/SIR-Epidemic-Simulator/): Sliders for beta, gamma and vaccinated share run an SIR model and print R0, peak infected and herd immunity beside a plot of the three curves.
+- [Falling Sand](https://eng-amer-karim.vercel.app/Sand-Pile-Falling/): A pixel grid where orange sand falls in a stream and piles up into a mound.
+- [Santa Road For Gifts](https://eng-amer-karim.vercel.app/Santa-Road-Gifts/): Hold to grow a white bridge from the santa
+- [Screen Ppi Calculator](https://eng-amer-karim.vercel.app/Screen-Ruler-PPI/): Enter a screen
+- [Scroll Progress Bar](https://eng-amer-karim.vercel.app/Scroll-Progress-Article/): A long page of filler text with a fixed bar at the top that fills up as you scroll.
+- [Send Button Reimagined](https://eng-amer-karim.vercel.app/Send-Button-Reimagined/): A single Send button that turns green and reads Sent on its own after about a second.
+- [Shooting Stars Wish](https://eng-amer-karim.vercel.app/Shooting-Stars-Wish/): A night sky of small twinkling stars with shooting stars streaking across it.
+- [Sierpinski Chaos Game](https://eng-amer-karim.vercel.app/Sierpinski-Triangle-Chaos/): A cyan Sierpinski triangle made of hundreds of small triangles, with the pattern changing as it runs.
+- [Simon Says](https://eng-amer-karim.vercel.app/Simon-Says/): Four coloured pads and a Start button; press Start, watch the sequence, then click the pads back in the same order to reach the next round.
+- [Unit Circle Sine Cosine](https://eng-amer-karim.vercel.app/Sine-Cosine-Unit-Circle/): A unit circle with a point going round it that traces the sine curve to its right.
+- [Skeleton Loader](https://eng-amer-karim.vercel.app/Skeleton-Loader/): A grey placeholder card with a circle avatar and text bars, with a shimmer that keeps sweeping across them.
+- [Sketchpad Drawing App](https://eng-amer-karim.vercel.app/Sketchpad-Drawing-App/): A drawing canvas with brush, eraser, line, rectangle and circle tools, colour, size and opacity controls, undo, redo, clear and save PNG; dragging draws a line.
+- [Skewed Hover Gallery](https://eng-amer-karim.vercel.app/Skewed-Hover-Gallery/): Five skewed colour bars that straighten and grow taller when the pointer is over them.
+- [Slide Carousel](https://eng-amer-karim.vercel.app/Slide-Carousel/): A card carousel reading One, Two, Three and Four with arrow buttons and four dots; the arrows move to the next slide.
+- [Sliding Puzzle with A* Solver](https://eng-amer-karim.vercel.app/Sliding-Puzzle-Solver/): Shuffle a 3 by 3 or 4 by 4 board and let A* play the shortest solution it finds, counted in moves.
+- [Dragon Curve](https://eng-amer-karim.vercel.app/Snake-Fractal-Dragon/): A thin magenta dragon curve drawn as one continuous line on a dark page, still once it finishes.
+- [Snake Game](https://eng-amer-karim.vercel.app/Snake-Game/): A grid snake demo with a green snake, a red food dot and a score line, with a note to use the arrow keys.
+- [Snow Fox Animated](https://eng-amer-karim.vercel.app/Snow-Fox/): A white arctic fox stands in falling snow on a lavender evening.
+- [Solar Orbit](https://eng-amer-karim.vercel.app/Solar-Orbit/): The sun and six planets turning on labelled orbits.
+- [Sorting Algorithm Race](https://eng-amer-karim.vercel.app/Sorting-Race-Visualizer/): Watch bubble, insertion, selection, merge, quick and heap sort race on the same data.
+- [Sorting Visualizer](https://eng-amer-karim.vercel.app/Sorting-Visualizer/): A full-screen animation of bars bubble-sorting themselves, then shuffling and starting again.
+- [Space Invaders Lite](https://eng-amer-karim.vercel.app/Space-Invaders-Lite/): Rows of coloured invaders above a green ship that plays itself, with the score rising as it goes.
+- [Heart Cursor Glow](https://eng-amer-karim.vercel.app/Sparkle-Heart-Cursor-Glow/): A layered pink heart with a small white heart inside it, centred on a dark page.
+- [Speed Distance Time](https://eng-amer-karim.vercel.app/Speed-Distance-Time/): Enter a distance and a time and read the speed in km/h and m/s.
+- [Spider Cursor](https://eng-amer-karim.vercel.app/Spider-Cursor/): A burst of thin white curved lines that trails the pointer like spider legs on a black page.
+- [Spiral Animation](https://eng-amer-karim.vercel.app/Spiral-Animation/): Golden trails trace a turning spiral on black.
+- [Spirograph](https://eng-amer-karim.vercel.app/Spirograph/): A rosette of overlapping coloured petals drawn in a ring around an empty centre, still once it is drawn.
+- [Split Circle Logo Animation](https://eng-amer-karim.vercel.app/Split-Circle-Logo/): A circle split into purple and orange halves by a white band inside a glowing ring, with SPLIT below it, filling in colour as the page loads.
+- [Spring Mass Oscillator](https://eng-amer-karim.vercel.app/Spring-Mass-Oscillator/): A zigzag spring holding a red block that bobs up and down, with a cyan line tracing the motion beside it.
+- [Stacked Cards Hover](https://eng-amer-karim.vercel.app/Stacked-Cards-Hover/): Three cards stacked on top of each other that fan out into a row when the pointer moves over them.
+- [Standing Waves on a String](https://eng-amer-karim.vercel.app/Standing-Waves/): Sliders for harmonic, length, tension and density redraw a vibrating string and update its wavelength, frequency, node and antinode readouts.
+- [Star Rating](https://eng-amer-karim.vercel.app/Star-Rating-Click/): Click a star to rate and read the label that comes back.
+- [Starfield Warp](https://eng-amer-karim.vercel.app/Starfield-Warp/): White streaks race outward from the centre of a black screen like stars at warp speed.
+- [Starry Night Swing](https://eng-amer-karim.vercel.app/Starry-Night-Swing/): A wooden swing hanging from a branch in a night sky, swaying gently while glowing fireflies drift around it.
+- [Statistics Calculator](https://eng-amer-karim.vercel.app/Statistics-Calculator/): Paste a list of numbers and read the mean, median, mode, range, quartiles, variance, standard deviation and outliers, with a histogram and a box plot.
+- [Step Sequencer Drum Machine](https://eng-amer-karim.vercel.app/Step-Sequencer-Drum-Machine/): A 16 step grid for kick, snare, hi-hat and clap with tempo and swing sliders, cells that toggle on click, and a playhead that runs when you press Play.
+- [Sticky Notes](https://eng-amer-karim.vercel.app/Sticky-Notes/): A wall of sticky notes with a New note button and an x to remove each one.
+- [Stopwatch](https://eng-amer-karim.vercel.app/Stopwatch/): Start, lap and reset a stopwatch that counts in hundredths of a second.
+- [Stopwatch and Lap Timer](https://eng-amer-karim.vercel.app/Stopwatch-Lap-Timer/): Start, lap and reset a stopwatch that lists every lap with its split and total time.
+- [Stroop Color Test](https://eng-amer-karim.vercel.app/Stroop-Color-Test/): A colour word appears in a different ink colour, and clicking the button that matches the ink scores a point.
+- [Sudoku Solver and Generator](https://eng-amer-karim.vercel.app/Sudoku-Solver/): Generate or enter a Sudoku puzzle and solve it by backtracking, which reports whether the solution is unique.
+- [Sunrise Garden Hearts](https://eng-amer-karim.vercel.app/Sunrise-Garden-Hearts/): A yellow sun rising over a green field of pink hearts on long stems.
+- [Sunrise and Sunset Calculator](https://eng-amer-karim.vercel.app/Sunrise-Sunset-Calculator/): Enter a place and a date and read sunrise, solar noon, sunset and the day length.
+- [Sunset Sea](https://eng-amer-karim.vercel.app/Sunset-Sea/): A low sun sets over the sea and lays a golden path of light across the water.
+- [Super Mario CSS](https://eng-amer-karim.vercel.app/Super-Mario-CSS/): A small Mario-style platformer with coins, score and lives above a level of ? blocks and goombas; the start button begins play.
+- [Swan Heart Lake](https://eng-amer-karim.vercel.app/Swan-Heart-Lake/): A white swan
+- [Swing Christmas Tree](https://eng-amer-karim.vercel.app/Swing-Christmas-Tree/): A Christmas tree built from strings of coloured lights with a yellow star on top, swaying when dragged.
+- [Sun Moon Pill Switch](https://eng-amer-karim.vercel.app/Switch-Pill-Icons/): A pill toggle with sun and moon icons whose knob slides to the other side when clicked.
+- [Tabs Underline](https://eng-amer-karim.vercel.app/Tabs-Underline/): Three tabs, Overview, Specs and Reviews, with an underline that moves to the chosen tab and swaps the panel text.
+- [Digital Tasbih Counter](https://eng-amer-karim.vercel.app/Tasbih-Counter/): Tap to count dhikr against a target, with a round counter, a lifetime total and an undo.
+- [Teal Neon Butterfly](https://eng-amer-karim.vercel.app/Teal-Neon-Butterfly/): A teal glowing butterfly drawn in neon lines on black, with faint dotted trails drifting around it.
+- [Temperature Converter](https://eng-amer-karim.vercel.app/Temperature-Converter/): Enter a Celsius temperature and read it in Fahrenheit and kelvin.
+- [Tetris Lite](https://eng-amer-karim.vercel.app/Tetris-Lite/): A tall board with falling coloured blocks and a Lines counter above it.
+- [Text Diff Checker](https://eng-amer-karim.vercel.app/Text-Diff-Checker/): Paste two versions of a text and read a line-by-line diff, with the added, removed and unchanged lines counted.
+- [Heart Animation](https://eng-amer-karim.vercel.app/Text-Heart/): A heart made of many overlapping I love you words on black, drawn again each time you click.
+- [Text Readability Analyzer](https://eng-amer-karim.vercel.app/Text-Readability-Analyzer/): Paste text and read the word, sentence and syllable counts, the Flesch reading ease, the grade level and the most frequent words.
+- [Tic Tac Toe](https://eng-amer-karim.vercel.app/Tic-Tac-Toe-AI/): A three by three board where you play X against the computer
+- [Tic Tac Toe Unbeatable AI with Variants](https://eng-amer-karim.vercel.app/Tic-Tac-Toe-Minimax-Plus/): Tic tac toe against a minimax AI with board size and difficulty menus, a new game button, a scoreboard and a count of positions the AI searched.
+- [Tile Gallery](https://eng-amer-karim.vercel.app/Tile-Gallery/): Eight numbered gradient tiles in a four by two grid on a dark page.
+- [Tilt Card](https://eng-amer-karim.vercel.app/Tilt-Card/): A gradient card that tilts in 3D towards the pointer.
+- [Time Zone Clock](https://eng-amer-karim.vercel.app/Time-Zone-Clock/): A card listing the current time in Cairo, London, New York, Tokyo and Sydney, ticking every second.
+- [Timed Card Opening](https://eng-amer-karim.vercel.app/Timed-Card-Slider/): A hero card that switches to the next destination every few seconds, with a country label, city, one-line note and three upcoming cards.
+- [Tip Calculator](https://eng-amer-karim.vercel.app/Tip-Calculator/): Enter the bill, the tip percentage and the number of people and read the total and the share each person pays.
+- [Acid Base Titration Curve](https://eng-amer-karim.vercel.app/Titration-Curve/): A titration simulator where you pick an acid and drag the base slider to watch the pH curve, equivalence point and suggested indicator update.
+- [To-Do List](https://eng-amer-karim.vercel.app/To-Do-App/): Add tasks to a list, each with an x to remove it.
+- [Toggle Switches](https://eng-amer-karim.vercel.app/Toggle-Switches/): Four glowing pill switches in green, blue, red and yellow that slide on and off when clicked.
+- [Theme Switch Cards](https://eng-amer-karim.vercel.app/Toggle-Theme-Cards/): A card with three colour dots that recolour it smoothly when you pick one.
+- [Tone and Frequency Generator](https://eng-amer-karim.vercel.app/Tone-Generator/): A pure tone generator with a waveform menu, note picker, frequency and volume sliders, a live waveform canvas, play and stop, and a frequency sweep.
+- [Tower Stack](https://eng-amer-karim.vercel.app/Tower-Stack/): A stacking game on a gradient sky where each click drops a block on the tower and the counter above keeps score.
+- [Tower of Hanoi Solver](https://eng-amer-karim.vercel.app/Tower-of-Hanoi/): Choose 2 to 10 disks and watch the optimal solution play out, with the move count against the minimum of 2^n - 1.
+- [Truth Table Generator](https://eng-amer-karim.vercel.app/Truth-Table-Generator/): Type a boolean expression using variables A to F.
+- [Tube Clock](https://eng-amer-karim.vercel.app/Tube-Clock/): A glowing glass tube clock stacking the hours, minutes and seconds, which you click to switch off and on.
+- [Tulip Field](https://eng-amer-karim.vercel.app/Tulip-Field/): Red, pink and orange tulips scattered across a green field under a pale blue sky.
+- [Twin Flames](https://eng-amer-karim.vercel.app/Twin-Flames/): Two flame-shaped plumes flickering above a thin pale line on a dark brown page.
+- [Typewriter Hero](https://eng-amer-karim.vercel.app/Typewriter-Hero/): A headline that types itself out character by character and restarts when you click.
+- [Typing Headline](https://eng-amer-karim.vercel.app/Typing-Cursor-Headline/): A single headline word that types, erases and swaps to the next word with a blinking cursor.
+- [Typing Test](https://eng-amer-karim.vercel.app/Typing-Test/): Type the sentence shown and read the words per minute.
+- [Ulam Prime Spiral](https://eng-amer-karim.vercel.app/Ulam-Spiral/): A square spiral of numbers with the primes marked, a grid size slider, start number, display mode and live prime and twin prime counts.
+- [Unit Converter](https://eng-amer-karim.vercel.app/Unit-Converter/): Convert a value between metres, kilometres, miles, feet and inches.
+- [Unit Converter](https://eng-amer-karim.vercel.app/Unit-Converter-Lab/): Convert between length, mass, area, volume, speed, time, data and temperature units, with two-way fields and a swap button.
+- [Love Wheel Spinner](https://eng-amer-karim.vercel.app/Valentine-Wheel-Spinner/): A colour wheel of eight activities that spins to a stop at a fixed pointer when clicked.
+- [Venom Button](https://eng-amer-karim.vercel.app/Venom-Button/): A black pill button with gooey black strands that stretch toward the pointer as it moves nearby.
+- [Vinyl Heart Player](https://eng-amer-karim.vercel.app/Vinyl-Heart-Player/): A vinyl record player with a play and pause button and a record that spins while it plays.
+- [Voronoi Cells](https://eng-amer-karim.vercel.app/Voronoi-Cells-Live/): A full-screen mosaic of coloured polygonal cells that keeps drifting and recolouring.
+- [Colour Contrast Checker (WCAG)](https://eng-amer-karim.vercel.app/WCAG-Contrast-Checker/): Pick a text and a background colour and read the contrast ratio with the AA and AAA pass or fail at normal and large text.
+- [Water Drop Hearts](https://eng-amer-karim.vercel.app/Water-Drop-Hearts/): A large heart outline drawn in thin lines on deep blue, with a small pink heart hanging beneath it, moving gently.
+- [Water Wave](https://eng-amer-karim.vercel.app/Water-Wave/): Layered blue wave bands rolling across a dark blue gradient.
+- [Wave Interference](https://eng-amer-karim.vercel.app/Wave-Interference/): A full-screen blue interference pattern of overlapping ripples that keeps shifting.
+- [Weather Card](https://eng-amer-karim.vercel.app/Weather-Card/): A weather card with the current temperature and a five-day forecast.
+- [Website to Your Love](https://eng-amer-karim.vercel.app/Website-For-Love/): A small love site behind a secret code prompt, with Love Letter, Music, Notes and Gallery sections.
+- [Wedding Invite Layout](https://eng-amer-karim.vercel.app/Wedding-Invite-Layout/): A save the date invitation card with placeholder names, a dotted date and a venue line.
+- [Wedding Rings Orbit](https://eng-amer-karim.vercel.app/Wedding-Rings-Orbit/): Two glowing gold and pink rings orbiting each other on a dark background.
+- [Weekly Timetable Planner](https://eng-amer-karim.vercel.app/Weekly-Timetable-Planner/): A weekly timetable builder: add a subject with a day, start and end time and a colour, and see it on a seven day grid with hours per week.
+- [Whack A Mole](https://eng-amer-karim.vercel.app/Whack-A-Mole/): A three by three grid of holes on a green field where moles pop up and the score counts the ones you hit.
+- [Word Counter](https://eng-amer-karim.vercel.app/Word-Counter/): Paste text and read the word, character and sentence counts.
+- [Word Guess Game](https://eng-amer-karim.vercel.app/Word-Guess-Game/): A five letter word guessing game with an on-screen keyboard, green and yellow hints, six tries and saved stats.
+- [Word Scramble](https://eng-amer-karim.vercel.app/Word-Scramble/): Scrambled letters you tap in order to build the word, with a Next button for a new one.
+- [World Clock and Meeting Planner](https://eng-amer-karim.vercel.app/World-Clock-Meeting-Planner/): See the current time in a dozen cities at once, add more, and read a bar showing where their working hours overlap.
+- [ELECTROCHEMISTRY LAB — galvanic cells and electrolysis in 3D](https://eng-amer-karim.vercel.app/Electrochemistry-Lab/): A 3D electrochemistry lab: a galvanic cell with Nernst voltage, electrolysis with Faraday mass, a step-by-step solver and a simulation. Built by Amer Karim.
+- [CIRCUIT LAB — Ohm&#x27;s law, series and parallel in 3D](https://eng-amer-karim.vercel.app/Circuit-Lab/): A 3D electric circuit lab: series and parallel resistors with electrons flowing, Ohm
+- [MOLECULE — real molecular geometry in 3D](https://eng-amer-karim.vercel.app/Molecular-Geometry/): Six real molecules built from measured bond lengths and angles: water, methane, ammonia, carbon dioxide, benzene and sulfur hexafluoride. Ball and stick in 3D, with every bond angle computed from the coordinates....
+- [FRACTAL — 3D fractals, dimension and solver](https://eng-amer-karim.vercel.app/Fractal-Explorer/): A 3D fractal explorer: 150,000 points forming Sierpinski, Menger and IFS structures you can orbit, morph and inspect. Built by Amer Karim.
+- [Amer Karim | Kasper Template](https://eng-amer-karim.vercel.app/Kasper-Template/): Kasper template rebuilt by Amer Karim: a responsive one-page agency site built with HTML, CSS and JavaScript.
+- [Amer Karim | Minimal Agency](https://eng-amer-karim.vercel.app/Leon-Template/): Leon-style minimal agency template rebuilt by Amer Karim with plain HTML, CSS and JavaScript.
+- [Amer Karim | Quiz App](https://eng-amer-karim.vercel.app/Quiz-App/): A timed HTML quiz built by Amer Karim with plain HTML, CSS and JavaScript: nine questions, a countdown per question, instant scoring and a best-score record.
+- [Orbit — Solar System Explorer](https://eng-amer-karim.vercel.app/Orbit-Solar-System/): An interactive solar system explorer with real orbital periods, planet data and a hand-built canvas renderer. Built by Amer Karim with HTML, CSS and JavaScript.
+- [AMER KARIM — Personal Digital Ecosystem](https://eng-amer-karim.vercel.app/AMER-KARIM/): Engineering, artificial intelligence, projects, 3D experiences and a digital library in one system. Built by Amer Karim.
+- [ATOM — hydrogen orbitals in 3D, energy levels and solver](https://eng-amer-karim.vercel.app/Atom-Orbitals/): Hydrogen electron orbitals rendered as point clouds sampled from the real wavefunctions: 1s, 2s, 2p, 3s, 3p, 3d and 4f. Built by Amer Karim.
+- [WAVE — Chladni figures, plate frequency and solver](https://eng-amer-karim.vercel.app/Chladni-Plate/): A 3D Chladni plate: sand grains migrate to the nodal lines of a real standing-wave solution as you change the mode. Built by Amer Karim.
+- [GRAVITY — N-body sandbox, Newton gravity lab and solver](https://eng-amer-karim.vercel.app/Gravity-Sandbox/): A 3D gravity sandbox: real N-body integration with a figure-eight three-body orbit, binary stars, a disk galaxy and collisions. Built by Amer Karim.
+- [TESSERACT — n-cubes, 4D counts and solver](https://eng-amer-karim.vercel.app/Tesseract-4D/): A 4D polytope viewer: tesseract, 5-cell and 16-cell rotated in four dimensions and projected into 3D, with live control of each rotation plane. Built by Amer Karim.
+- [KNOT — torus knots, genus, crossings and solver](https://eng-amer-karim.vercel.app/Knot-Explorer/): A 3D torus-knot explorer: change the winding numbers and watch a real tube geometry rebuild, with curvature colouring and a length readout. Built by Amer Karim.
+- [TERRAIN — procedural landscapes in 3D](https://eng-amer-karim.vercel.app/Procedural-Terrain/): A 3D procedural landscape generator: value-noise fBm heightfields with ridged mountains, sea level, erosion-style colouring and a fly-through camera. Built by Amer Karim.
+- [MURMURATION — flocking in 3D](https://eng-amer-karim.vercel.app/Murmuration/): A 3D flocking simulation: hundreds of birds steering by separation, alignment and cohesion inside a spatial hash grid, with a hawk you can place and a live order-parameter readout. Built by Amer Karim.
+- [HELIX — DNA in 3D](https://eng-amer-karim.vercel.app/DNA-Helix/): A DNA double helix you can unwind: real B-DNA geometry (10.5 base pairs per turn, 3.4 A rise, 10 A radius), base pairs coloured by type, a replication fork you can open, and the sequence read out letter by letter....
+- [CHAOS — the double pendulum](https://eng-amer-karim.vercel.app/Double-Pendulum/): A double pendulum integrated live, nine times over, from starting angles a thousandth of a radian apart. Watch the copies agree, then disagree completely. Real equations of motion, energy readout, 3D trails. Built by...
+- [DRAPE — cloth simulation in 3D](https://eng-amer-karim.vercel.app/Cloth-Simulation/): A cloth simulation you can grab, pin, blow on and tear: verlet particles, structural, shear and bend constraints, wind gusts, a sphere to drape it over, and live stretch and tear readouts. Built by Amer Karim.
+- [LABYRINTH — a 3D maze you can solve](https://eng-amer-karim.vercel.app/Maze-3D/): A perfect maze generated in the browser and built in 3D: recursive backtracking, instanced walls, a breadth-first solve drawn as a glowing path, and a camera you can walk through it. Built by Amer Karim.
+- [CLOCK — a 3D escapement you can wind](https://eng-amer-karim.vercel.app/Clock-3D/): A working clock movement in 3D: a five-wheel gear train, a Graham deadbeat escapement and a pendulum, built to real tooth ratios so the minute hand turns once an hour. Wind it, watch it tick. Three.js and WebGL by...
+- [ORRERY — the solar system, orbits and planets you can enter](https://eng-amer-karim.vercel.app/Orrery-3D/): An educational 3D orrery: enter each planet, visit Egypt on Earth (Nile, pyramids, Mount Catherine), try Kepler
+- [KEPLER LAB: the three laws of planetary motion, simulator and solver](https://eng-amer-karim.vercel.app/Kepler-Lab/): Interactive Kepler lab: ellipse and focus, equal areas in equal times, T² = a³, a step-by-step solver and simulations. Built with HTML, CSS and JavaScript by Amer Karim.
+- [ACID LAB — virtual titration, pH and solver](https://eng-amer-karim.vercel.app/Acid-Lab/): A 3D virtual chemistry lab: titrate an acid with sodium hydroxide, watch the indicator change colour, read the pH and the titration curve, with two solved problems and a step-by-step solver. Built by Amer Karim.
+- [BODY LAB — skeleton, organs and body numbers](https://eng-amer-karim.vercel.app/Body-Lab/): A 3D human body lab: male and female skeleton with organs, click any part to learn it, two solved physiology problems, a step-by-step solver and a heartbeat and breathing simulation. Built by Amer Karim.
+- [MAGNET LAB — magnetic effects of electric current in 3D](https://eng-amer-karim.vercel.app/Magnet-Lab/): A 3D lab on the magnetic effects of current: solenoid field lines from the Biot-Savart law, the force on a current-carrying rod, two solved problems, a step-by-step solver and a simulation. Built by Amer Karim.
+- [INDUCTION LAB — Faraday, Lenz and motional emf in 3D](https://eng-amer-karim.vercel.app/Induction-Lab/): A 3D electromagnetic induction lab: a magnet moving through a coil and a rod on rails, Faraday
+- [AC LAB — RLC circuits, reactance and resonance in 3D](https://eng-amer-karim.vercel.app/AC-Lab/): A 3D alternating current lab: a series R-L-C circuit with a rotating phasor diagram, live voltage and current waves, a resonance curve, a step-by-step solver and a simulation. Built by Amer Karim.
+- [PHOTOELECTRIC LAB — photons, electrons and matter waves in 3D](https://eng-amer-karim.vercel.app/Photoelectric-Lab/): A 3D photoelectric effect and matter wave lab: photons knocking electrons out of a metal, Einstein
+- [SPECTRA LAB — hydrogen levels and spectral lines in 3D](https://eng-amer-karim.vercel.app/Spectra-Lab/): A 3D hydrogen atom lab in the Bohr model: electron jumps between levels, the photon emitted, the Lyman, Balmer and Paschen series, the Rydberg formula, a step-by-step solver and a simulation. Built by Amer Karim.
+- [LASER LAB — population inversion, cavity and beam in 3D](https://eng-amer-karim.vercel.app/Laser-Lab/): A 3D laser lab: pumped atoms, stimulated emission, the mirror cavity, the beam spreading with distance, a step-by-step solver and a simulation. Built by Amer Karim.
+- [ELECTRONICS LAB — diode, transistor and logic gates in 3D](https://eng-amer-karim.vercel.app/Electronics-Lab/): A 3D electronics lab: a PN junction diode with moving charge carriers, a transistor amplifier and switch, logic gates with truth tables, a step-by-step solver and a simulation. Built by Amer Karim.
+- [EQUILIBRIUM LAB — chemical equilibrium and kinetics in 3D](https://eng-amer-karim.vercel.app/Equilibrium-Lab/): A 3D chemical equilibrium lab: molecules reacting to equilibrium, Kc and the reaction quotient, Le Chatelier shifts, dissociation, a step-by-step solver and a simulation. Built by Amer Karim.
+- [WORLD EXPLORER — a 3D globe of every region](https://eng-amer-karim.vercel.app/World-Explorer/): A 3D world explorer: spin the globe, click any country, colour by region, population, output per person or density, measure great-circle distances, with a step-by-step solver. Data from Natural Earth. Built by Amer...
+- [DevDeck - AI dev tool index by AMER KARIM](https://eng-amer-karim.vercel.app/DevDeck/): DevDeck: a working index of AI developer tools that live inside Slack. Search, filter, compare and plan a stack.
+- [Morphing Particles To Text](https://eng-amer-karim.vercel.app/Particle-Text-Morph/): A drifting sphere of tiny white particles on black, with a text box and a Create button under it.
+- [Neon Heart](https://eng-amer-karim.vercel.app/Neon-Heart/): A glowing neon heart traced by a bright pen point that leaves a spirograph trail, on a starry dark background.
+- [Flower Animation](https://eng-amer-karim.vercel.app/Flower-Animation/): A flower built from thousands of pink particles on black, with small sparks drifting around it.
+- [Will you be my Valentine?](https://eng-amer-karim.vercel.app/Valentine-Yes-No/): A will you be my Valentine card whose No button changes its answer when clicked.
+- [Radium Analog Clock](https://eng-amer-karim.vercel.app/Radium-Analog-Clock/): A glowing analog clock with cyan tick marks and hands, a digital time readout and a light mode toggle.
+- [Heart Star Pattern in Python](https://eng-amer-karim.vercel.app/Heart-Star-Pattern/): A Python heart pattern you run line by line: press Step to watch the six by seven grid fill while the matching logic line is explained.
+- [Fourier Sketch](https://eng-amer-karim.vercel.app/Fourier-Sketch/): Draw a shape and a chain of spinning circles redraws it, with a circles slider, speed, preset shapes and a clear button.
+- [Flow Field Studio](https://eng-amer-karim.vercel.app/Flow-Field-Studio/): Thousands of particles ride a flow field you can bend with the pointer, with particle count, flow, swirl and pointer force sliders and colour palettes.
+- [Ripple Tank](https://eng-amer-karim.vercel.app/Ripple-Tank/): Two wave sources make green and magenta interference bands, with wavelength and wave speed sliders and presets for a double slit and a ring of five.
+- [3D Effects Studio](https://eng-amer-karim.vercel.app/Effects-3D-Studio/): A particle studio that morphs between galaxy, cube, sphere, torus and heart shapes, with particle count, size, spin and hue sliders and a settings readout.
+- [Glass Studio](https://eng-amer-karim.vercel.app/Glass-Studio/): A glassmorphism generator with blur, opacity, radius and saturation sliders, a tint colour, a draggable glass card and a copy CSS button.
+- [Loader Lab](https://eng-amer-karim.vercel.app/Loader-Lab/): Twelve pure CSS loaders with colour, size and speed controls, where clicking a loader copies its CSS.
+- [Bezier Easing Lab](https://eng-amer-karim.vercel.app/Bezier-Easing-Lab/): A cubic bezier easing visualiser with presets, a draggable curve and a bouncing ball compared against linear.
+- [Heart Rain](https://eng-amer-karim.vercel.app/Heart-Rain-Original/): Type a name, press Show and it fills the screen in glowing letters with hearts raining down.
+- [Login Form Animation](https://eng-amer-karim.vercel.app/Login-Form-Animation/): An animated login card with a flat drawn character, email and password fields and a Replay button.
+- [Liquid Button](https://eng-amer-karim.vercel.app/Liquid-Button/): A liquid styled button with a light and dark theme and five colour choices.
+- [Scorpion Cursor](https://eng-amer-karim.vercel.app/Scorpion-Cursor/): A white line drawn scorpion that crawls after the pointer on black, with a click to drop food.
+- [Animated Login Form](https://eng-amer-karim.vercel.app/Animated-Login-Form/): An animated sign up card with a flat drawn character, name, email and password fields and a Replay button.
+- [Glowing Flower Animation](https://eng-amer-karim.vercel.app/Glowing-Flower/): Click the ground on a starry dark field to plant glowing flowers that grow where you tap.
+- [Eng. Amer Karim | بشمهندس عامر كريم | الموقع الشخصي](https://eng-amer-karim.vercel.app/): الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.
+- [Physics &amp; Maths Problem Solver](https://eng-amer-karim.vercel.app/solver.html): منصة حل مسائل لمنهج ثالثة ثانوي: تدخل المعطيات، تطلع القانون والتعويض والناتج بالوحدات، مع رسم بياني للناتج. فيزياء ورياضيات.
+- [Coding Lab](https://eng-amer-karim.vercel.app/coding-lab/): فهرس معمل البرمجة: كل أدوات المعمل في صفحة واحدة، وكل أداة بلينكها المباشر.
+
+## Projects published on their own domains (510)
+
+- [Eng. Amer Karim — تطبيق الشهادات والمشاريع](https://ak-app-olive.vercel.app/): تطبيق بشمهندس عامر كريم: الشهادات والمشاريع والتواصل، بيشتغل من غير إنترنت.
+- [AK-MCP-HUB | AI Agents &amp;amp; Engineering MCP Tools](https://ak-mcp-hub.vercel.app/): One hub for AI agents, intelligent MCP tools, and engineering automation across AEC software.
+- [Amarthalk — Physics Platform](https://amarthalk.vercel.app/): Amarthalk: one platform with everything a physics student needs — interactive labs, guided lessons, real exams and points, for the Thanawiya and Baccalaureate years. Taught by Eng. Amer Karim.
+- [دفعة الـ100% | منصة امتحانات الثانوية العامة](https://amer-dafaa-100.vercel.app/): دفعة الـ100% — منصة امتحانات الثانوية العامة. دخول مرة واحدة، تصحيح دقيق، وشهادة تقدير تلقائية عند 75%. إدارة: Amer & Ziad
+- [Amer Karim Algebra Project | مشروع الجبر - عامر كريم](https://amer-karim-algebra-project.vercel.app/): مشروع تطبيقي لشيتات الجبر: كل أنواع أسئلة ذات الحدين مربوطة بحالة عملية واحدة. Amer Karim
+- [Amer Karim Calculus Project | مشروع التفاضل - عامر كريم](https://amer-karim-calculus-project.vercel.app/): مشروع تطبيقي لشيتات التفاضل: دالة واحدة تتحول لمماس وتزايد وقيم عظمى ومعدلات وتحسين. Amer Karim
+- [Amer Karim | Student Engineer and Web Builder | CV](https://amer-karim-cv.vercel.app/): CV of Amer Karim, a student engineer and web builder from Egypt: 500 working web projects, 3D science simulations, a YouTube channel, and courses in progress.
+- [Amer Karim Kinematics Solver](https://amer-karim-kinematics-solver.vercel.app/): Uniformly accelerated motion (Thanawiya physics, SI units). Enter any 3 of the 5 quantities and get the other two with the law and substitution for each step. Offline. By Eng Amer Karim.
+- [Amer Karim Maths Lab | معمل الرياضيات - عامر كريم](https://amer-karim-maths-lab.vercel.app/): أدوات رياضيات تطبيقية: ذات الحدين، التفاضل والمعدلات المرتبطة، الهندسة الفراغية. Amer Karim
+- [Amer Karim Space Geometry Project | مشروع الهندسة الفراغية - عامر كريم](https://amer-karim-space-geometry-project.vercel.app/): مشروع تطبيقي لشيتات الفراغية: نقط ومتجهات ومستقيم ومستوى مربوطين بحالة درون واحدة. Amer Karim
+- [Amer Karim Study Planner | Thanawiya exam schedule](https://amer-karim-study-planner.vercel.app/): Enter your Thanawiya exams. The planner splits each day's study hours by difficulty, your confidence and how close the exam is. It saves in your browser only.
+- [Amer Karim Team Streak | سجل المذاكرة اليومي](https://amer-karim-team-streak.vercel.app/): سجل مذاكرتك كل يوم، وشوف السلسلة والساعات في الأسبوع. أداة مساعدة لأعضاء فريق المذاكرة، وليست الموقع الرسمي للفريق. البيانات تتحفظ في متصفحك فقط.
+- [Amer Karim Timed Quiz | تدريب على اختبار بوقت](https://amer-karim-timed-quiz.vercel.app/): تدرّب على مسابقات المحاولة الواحدة بوقت محدد. اكتب أسئلتك، حدد الوقت، وابدأ. أداة تدريب شخصية وليست الموقع الرسمي لأي فريق. الأسئلة تتحفظ في متصفحك فقط.
+- [رفع الفيديوهات — مرجع الرياضيات](https://amer-math-video-upload.vercel.app/): اختار الفيديوهات من الموبايل، وهي ترفع لوحدها على درايف في فولدر «مرجع الرياضيات». لو النت قطع أو قفلت الشاشة، بتكمل من نفس المكان.
+- [AMER // SPACE](https://amer-space-game.vercel.app/)
+- [المكتب الافتراضي](https://amer-virtual-office.vercel.app/): مكتب افتراضي تفاعلي: فريقك كأفاتار، الأقسام، المهام، التسليمات، والصلاحيات في مكان واحد. Interactive 3D virtual office for the team, departments, tasks and handovers.
+- [Amer-Karim-AC-Circuits](https://amerkarim09.github.io/Amer-Karim-AC-Circuits/): القيم الفعالة والعظمى، والمفاعلة، ومعاوقة دائرة RLC على التوالي والتيار، والرنين، ومعامل القدرة، ولفات المحول. إعداد المهندس عامر كريم لفصل التيار المتردد في فيزياء الثانوية العامة.
+- [Amer-Karim-Alternating-Current-and-RMS](https://amerkarim09.github.io/Amer-Karim-Alternating-Current-and-RMS/): التيار المتردد: أقصى قيمة والقيمة الفعالة، والدورة من التردد، والقيمة اللحظية، والقدرات الثلاث، والطاقة المستهلكة.
+- [Amer-Karim-Belt-Conveyor](https://amerkarim09.github.io/Amer-Karim-Belt-Conveyor/): السير ينقل الحمل بسرعة ثابتة، فالقدرة هي مساحة مقطع الحمل في سرعة السير في الكثافة الظاهرية، والقدرة اللازمة للرفع من الطن والارتفاع.
+- [Amer-Karim-Circle-Equation](https://amerkarim09.github.io/Amer-Karim-Circle-Equation/): المركز ونصف القطر من المعادلة العامة، وموضع نقطة من الدايرة، والخط القاطع والمماس
+- [Amer-Karim-Conic-Sections](https://amerkarim09.github.io/Amer-Karim-Conic-Sections/): القطع المكافئ والقطع الناقص والقطع الزائد في وضعها القياسي: البؤرة والدليل والاختراق المركزي والاختلاف المركزي والمحاور، وأي قطع توصفه معادلة من معامليها. كل رقم على الصفحة يخرج من lib.js ، وهو نفس الملف الذي يشغّل...
+- [Amer-Karim-Cumulative-Frequency-and-Ogive](https://amerkarim09.github.io/Amer-Karim-Cumulative-Frequency-and-Ogive/): التكرار التراكمي: التكرارات المتراكمة، والوسيط والربيعيات من المنحنى التراكمي بالاستكمال الخطي، والمدى الربيعي.
+- [Amer-Karim-Differentiation-Toolkit](https://amerkarim09.github.io/Amer-Karim-Differentiation-Toolkit/): اشتق كثيرة الحدود، المشتقة الأولى والتانية، المماس عند نقطة، النقاط الحرجة ونوعها، ومعدل التغير
+- [Amer-Karim-Direct-Inverse-Proportion](https://amerkarim09.github.io/Amer-Karim-Direct-Inverse-Proportion/): ثابت التناسب، والقيمة الجديدة في التناسب الطردي والعكسي، وطريقة الوحدة في السعر، ومقارنة عرضين
+- [Amer-Karim-Divisor-Sum-Lab](https://amerkarim09.github.io/Amer-Karim-Divisor-Sum-Lab/): اجمع قواسم العدد الموجبة دون العدد نفسه. إذا ساوى المجموع العدد فهو تام، وإذا زاد فهو زائد، وإذا قلّ فهو ناقص.
+- [Amer-Karim-Electrostatics-Lab](https://amerkarim09.github.io/Amer-Karim-Electrostatics-Lab/): نقطة التعادل، وطاقة الوضع الكهربية، والشغل المبذول لنقل شحنة بين جهدين
+- [Amer-Karim-Factors-and-Multiples](https://amerkarim09.github.io/Amer-Karim-Factors-and-Multiples/): التحليل إلى العوامل الأولية، والقواسم وعددها ومجموعها، وأكبر عامل مشترك وأصغر مضاعف مشترك
+- [Amer-Karim-First-Principles-Derivative](https://amerkarim09.github.io/Amer-Karim-First-Principles-Derivative/): ميل الوتر بيقرب من ميل المماس لما الخطوة h تصغر: جدول النهايات، والمشتقة الدقيقة، ومعادلة المماس، ورسم بياني للوتر والمماس.
+- [Amer-Karim-Friction-and-Inclines](https://amerkarim09.github.io/Amer-Karim-Friction-and-Inclines/): على أرض مستوية N = m g، وعلى ميل N = m g cos A، والمركبة اللي بتسحب لتحت الميل = m g sin A.
+- [Amer-Karim-Gibbs-Free-Energy](https://amerkarim09.github.io/Amer-Karim-Gibbs-Free-Energy/): التفاعل يسير من تلقاء نفسه عندما تكون ΔG سالبة. وتحسب من ΔG = ΔH − TΔS مع الحرارة بالكلفن.
+- [Amer-Karim-Heights-and-Bearings](https://amerkarim09.github.io/Amer-Karim-Heights-and-Bearings/): زوايا الارتفاع والانخفاض، وبرج من نقطتين، والاتجاه والإزاحة شمالاً وشرقاً
+- [Amer-Karim-Histogram-Frequency-Density](https://amerkarim09.github.io/Amer-Karim-Histogram-Frequency-Density/): جدول تكرارات مجمع: عرض الفئة وكثافة التكرار، والمتوسط، والفئة المنوالية، وتقدير الوسيط، ورسم الهستوجرام بالارتفاع الصحيح.
+- [Amer-Karim-Hydrogen-Spectrum](https://amerkarim09.github.io/Amer-Karim-Hydrogen-Spectrum/): مستويات الطاقة في ذرة الهيدروجين، والفوتون اللي بيطلع من انتقال الإلكترون بين مستويين، والسلاسل الطيفية، وطاقة التأين.
+- [Amer-Karim-Integration-and-Areas](https://amerkarim09.github.io/Amer-Karim-Integration-and-Areas/): المشتقة العكسية للتكامل، التكامل المحدود، المساحة تحت المنحنى، وقاعدة شبه المنحرف وسيمبسون
+- [Amer-Karim-Integration-by-Parts](https://amerkarim09.github.io/Amer-Karim-Integration-by-Parts/): التكامل بالتجزئة لأربعة حاصلات قياسية: u وdv وdu وv، والحدين في القانون، وتحقق عددي من قيمة التكامل المحدود.
+- [Amer-Karim-Latent-Heat](https://amerkarim09.github.io/Amer-Karim-Latent-Heat/): الطاقة التي تغيّر الحالة بدون أن تتغير درجة الحرارة، والمنحنى الحراري كامل من الجليد إلى البخار، وجليد يُلقى في ماء وأين يستقر الخليط، والحرارة الكامنة التي تعطيها تجربة. كل رقم على الصفحة يخرج من lib.js ، وهو نفس...
+- [Amer-Karim-Linear-Programming-Solver](https://amerkarim09.github.io/Amer-Karim-Linear-Programming-Solver/)
+- [Amer-Karim-Modular-Powers](https://amerkarim09.github.io/Amer-Karim-Modular-Powers/): احسب الباقي دون كتابة القوة كاملة. تُبيّن كل خطوة كيف نربّع الباقي وننصّف الأس.
+- [Amer-Karim-Moments-and-Equilibrium](https://amerkarim09.github.io/Amer-Karim-Moments-and-Equilibrium/): عزم القوة، واتزان الرافعة، ومحصلة عزوم عدة قوى، ومركز كتلة نقاط مادية. إعداد المهندس عامر كريم لمادة الاستاتيكا في فيزياء الثانوية العامة.
+- [Amer-Karim-Optical-Instruments](https://amerkarim09.github.io/Amer-Karim-Optical-Instruments/): العدسة المكبرة والمجهر المركب والتلسكوب الفلكي تعتمد كلها على قوة تكبير تُحسب من الأبعاد البؤرية، ومسافة الرؤية الواضحة للعين 25 سنتيمترًا في العادة.
+- [Amer-Karim-Organic-Nomenclature](https://amerkarim09.github.io/Amer-Karim-Organic-Nomenclature/): الألكين والألكاين والكحول والكيتون والأمين بيهم موضع، والألدهيد والحمض رقمهم 1 دايماً.
+- [Amer-Karim-Organic-Reactions](https://amerkarim09.github.io/Amer-Karim-Organic-Reactions/): المادة العضوية مع الكاشف: نوع التفاعل، والناتج، والظروف، والمعادلة
+- [Amer-Karim-Ostwald-Process](https://amerkarim09.github.io/Amer-Karim-Ostwald-Process/): طريقة أوستفالد تحوّل الأمونيا إلى أكسيد النيتريك ثم إلى ثاني أكسيد النيتروجين ثم إلى حمض النيتريك في الماء، وكل جزيء أمونيا يعطي جزيئًا واحدًا من الحمض في الحساب النظري.
+- [Amer-Karim-Paper-Timing](https://amerkarim09.github.io/Amer-Karim-Paper-Timing/): توزيع دقايق الامتحان على الأسئلة حسب درجاتها، مع ساعة لكل سؤال
+- [Amer-Karim-Pendulum-and-SHM](https://amerkarim09.github.io/Amer-Karim-Pendulum-and-SHM/): النابض والبندول والحركة التوافقية البسيطة، وحساب g من قياسات المعمل
+- [Amer-Karim-Percentage-and-Finance](https://amerkarim09.github.io/Amer-Karim-Percentage-and-Finance/): النسبة المئوية والتغيير، والفائدة البسيطة والمركبة، والإهلاك، والضريبة، والربح، وقسمة مبلغ بنسبة
+- [Amer-Karim-Periodic-Trends-and-Ionisation](https://amerkarim09.github.io/Amer-Karim-Periodic-Trends-and-Ionisation/): الاتجاهات الدورية: طاقات التأين المتتالية والقفزة اللي بتحدد عدد إلكترونات التكافؤ، والكتلة الذرية النسبية من النظائر، والشحنة النووية الفعالة.
+- [Amer-Karim-Photon-Momentum](https://amerkarim09.github.io/Amer-Karim-Photon-Momentum/): كمية حركة الفوتون من طوله الموجي، والقوة والضغط اللي بيأثر بيهم الضوء على سطح، سواء امتصه السطح أو عكسه.
+- [Amer-Karim-Reactivity-Series](https://amerkarim09.github.io/Amer-Karim-Reactivity-Series/): المعدن الأعلى في سلسلة النشاط بيزيح اللي تحته من محلول ملحه. Zn + CuSO4 ← ZnSO4 + Cu.
+- [Amer-Karim-Rearranging-Formulas](https://amerkarim09.github.io/Amer-Karim-Rearranging-Formulas/): تغيير موضوع الصيغة: اختار الصيغة والمجهول، شوف الصورة المعاد ترتيبها، والصفحة بتحسب القيمة وتتحقق منها بالتعويض.
+- [Amer-Karim-Rectification-and-Diodes](https://amerkarim09.github.io/Amer-Karim-Rectification-and-Diodes/)
+- [Amer-Karim-Revision-Planner](https://amerkarim09.github.io/Amer-Karim-Revision-Planner/): أدخل المواد، وعدد فصول كل مادة، وصعوبتها، وعدد الأيام والساعات المتاحة لك. يوزّع الساعات بنسبة حجم العمل، ويحفظ الأيام الأخيرة للمراجعة، ويعرض الخطة يومًا بيوم. إعداد المهندس عامر كريم.
+- [Amer-Karim-Semiconductor-Doping](https://amerkarim09.github.io/Amer-Karim-Semiconductor-Doping/): السليكون المشوب: حاملات الشحنة من المانحين والمستقبلين، وقانون الفعل الجماعي، والتوصيلية والمقاومة النوعية، ونسبة الشوائب.
+- [Amer-Karim-Sequences-and-Series](https://amerkarim09.github.io/Amer-Karim-Sequences-and-Series/): المتتابعات الحسابية والهندسية: الحد النوني، مجموع أول n حد، والمجموع اللانهائي
+- [Amer-Karim-Sets-and-Counting](https://amerkarim09.github.io/Amer-Karim-Sets-and-Counting/): |A ∪ B| = |A| + |B| − |A ∩ B|، والباقي من المجموعة الشاملة هو «لا ده ولا ده».
+- [Amer-Karim-Thermometric-Scales-and-Calibration](https://amerkarim09.github.io/Amer-Karim-Thermometric-Scales-and-Calibration/): المقاييس الحرارية: التحويل بين سليزيوس وكلفن وفهرنهايت، ومعايرة مقياس من نقطتين ثابتتين، وعدم اليقين اللي بيتبع القراءة.
+- [Amer-Karim-Thin-Film](https://amerkarim09.github.io/Amer-Karim-Thin-Film/): الضوء المنعكس من سطح الفيلم ومن سطحه السفلي يتداخل، والفرق في المسار البصري هو ضعف حاصل ضرب معامل الانكسار في السمك، مع انعكاس طوري عند السطح العلوي.
+- [Amer-Karim-Three-Force-Equilibrium](https://amerkarim09.github.io/Amer-Karim-Three-Force-Equilibrium/): الجسم المتزن تحت ثلاث قوى: مجموعها صفر، وكل قوة مقسومة على جيب الزاوية بين القوتين الأخريين مقدار ثابت.
+- [Amer-Karim-Trigonometric-Identities](https://amerkarim09.github.io/Amer-Karim-Trigonometric-Identities/): المتطابقات المثلثية بالتحقق العددي: الطرفان عند أي زاوية، وضعف الزاوية بصوره الثلاث، والزوايا اللي فيها النسبة غير معرّفة.
+- [Amer-Karim-Trigonometry-Toolkit](https://amerkarim09.github.io/Amer-Karim-Trigonometry-Toolkit/): النسب المثلثية، المثلث القائم، قانون الجيب وجيب التمام، مساحة المثلث، والراديان
+- [Amer-Karim-Vector-Resolution-Lab](https://amerkarim09.github.io/Amer-Karim-Vector-Resolution-Lab/): حلّل قوة إلى مركبتيها، واجمع قوى في محصلة واحدة، وأوجد القوة الموازنة، وشاهد الرسم. الزوايا تُقاس من المحور x الموجب عكس اتجاه عقارب الساعة بالدرجات. إعداد المهندس عامر كريم لميكانيكا الثانوية العامة.
+- [Amer-Karim-Welding-Heat-Input](https://amerkarim09.github.io/Amer-Karim-Welding-Heat-Input/): المدخلات الحرارية هي الطاقة التي تدخل وحدة الطول من خط اللحام، وتُحسب من الجهد والتيار وسرعة اللحام، ومنها تُعرف سرعة اللحام لمدخلات مطلوبة وكمية معدن الحشو.
+- [Amer-Karim-Yield-and-Purity](https://amerkarim09.github.io/Amer-Karim-Yield-and-Purity/): الناتج النظري والنسبة المئوية للناتج، ونقاوة العينة من المعايرة، والاقتصاد الذري
+- [amerkarim09.github.io](https://amerkarim09.github.io/): الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.
+- [AC-Lab](https://amerkarim114-hab.github.io/AC-Lab/): A 3D alternating current lab: a series R-L-C circuit with a rotating phasor diagram, live voltage and current waves, a resonance curve, a step-by-step solver and a simulation. Built by Amer Karim.
+- [Acid-Lab](https://amerkarim114-hab.github.io/Acid-Lab/): A 3D virtual chemistry lab: titrate an acid with sodium hydroxide, watch the indicator change colour, read the pH and the titration curve, with two solved problems and a step-by-step solver. Built by Amer Karim.
+- [AMER-KARIM](https://amerkarim114-hab.github.io/AMER-KARIM/): Engineering, artificial intelligence, projects, 3D experiences and a digital library in one system. Built by Amer Karim.
+- [Amer-Karim-AC-Circuits-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-AC-Circuits-Calculator/): RMS and peak values, reactance, series RLC impedance and current, resonance, power factor and transformer turns. Built for the Egyptian Thanawiya alternating-current chapter by Amer Karim.
+- [Amer-Karim-Algebra-Project](https://amerkarim114-hab.github.io/Amer-Karim-Algebra-Project/): مشروع تطبيقي لشيتات الجبر: كل أنواع أسئلة ذات الحدين مربوطة بحالة عملية واحدة. Amer Karim
+- [Amer-Karim-Beam-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Beam-Calculator/): Simply supported beam analysis in C: reactions, shear, bending moment and deflection, plotted from the program
+- [Amer-Karim-Binomial-Counting](https://amerkarim114-hab.github.io/Amer-Karim-Binomial-Counting/): ⁿCr, ⁿPr and factorials with exact big numbers, full expansion of (ax + b)ⁿ, and any single term, for the Thanawiya binomial theorem. Built by Amer Karim.
+- [Amer-Karim-Broken-Mirror](https://amerkarim114-hab.github.io/Amer-Karim-Broken-Mirror/): تجربة تفاعلية: صورة اتكسّرت لمرايا، وبتحاول ترجع. عامر كريم.
+- [Amer-Karim-Calculus-Project](https://amerkarim114-hab.github.io/Amer-Karim-Calculus-Project/): مشروع تطبيقي لشيتات التفاضل: دالة واحدة تتحول لمماس وتزايد وقيم عظمى ومعدلات وتحسين. Amer Karim
+- [Amer-Karim-Circle-Theorems](https://amerkarim114-hab.github.io/Amer-Karim-Circle-Theorems/): Pick the situation in the diagram, type the angle you know, and get the angle you want with the rule written out. Plus a cyclic quadrilateral checker. Built by Amer Karim for Thanawiya geometry.
+- [Amer-Karim-Circuit-Solver](https://amerkarim114-hab.github.io/Amer-Karim-Circuit-Solver/)
+- [Amer-Karim-Circular-Motion-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Circular-Motion-Calculator/): العجلة المركزية والقوة، المنعطفات المائلة، البندول المخروطي، والدورة الرأسية
+- [Amer-Karim-Cold-Cup](https://amerkarim114-hab.github.io/Amer-Karim-Cold-Cup/)
+- [Amer-Karim-Collisions-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Collisions-Calculator/): التصادم في بعد واحد: كمية الحركة والطاقة ومعامل الارتجاع، والارتداد
+- [Amer-Karim-Column-Buckling](https://amerkarim114-hab.github.io/Amer-Karim-Column-Buckling/): Amer Karim Column Buckling: Euler and Johnson critical stress, slenderness, effective length and allowable load for steel, aluminium and timber columns.
+- [Amer-Karim-Complex-Numbers](https://amerkarim114-hab.github.io/Amer-Karim-Complex-Numbers/): Add, multiply and divide complex numbers, find modulus, argument and polar form, powers by de Moivre and all n-th roots. Type numbers like 3+4i. Built for Thanawiya algebra by Amer Karim.
+- [Amer-Karim-Coordinate-Geometry-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Coordinate-Geometry-Calculator/): Distance, midpoint, section formula, line equations, angles, perpendicular distance, circles and triangles from coordinates. Built for the Egyptian Thanawiya analytic geometry course by Amer Karim.
+- [Amer-Karim-Cron-Explainer](https://amerkarim114-hab.github.io/Amer-Karim-Cron-Explainer/): Paste a 5-field cron expression. Get a plain-English meaning and the next 8 run times in your local time zone. Understands ranges, steps, lists, month and weekday names, and the day-of-month OR day-of-week rule....
+- [Amer-Karim-CV](https://amerkarim114-hab.github.io/Amer-Karim-CV/): CV of Amer Karim, a student engineer and web builder from Egypt: 500 working web projects, 3D science simulations, a YouTube channel, and courses in progress.
+- [Amer-Karim-DC-Circuits-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-DC-Circuits-Calculator/): التوالي والتوازي، قانون أوم والقدرة، مقسم الجهد، البطارية بمقاومة داخلية
+- [Amer-Karim-Dimension-Checker](https://amerkarim114-hab.github.io/Amer-Karim-Dimension-Checker/): Dimensional analysis in SI base units: every formula below was checked by the Python engine, and each side
+- [Amer-Karim-Dust-In-Light](https://amerkarim114-hab.github.io/Amer-Karim-Dust-In-Light/): غبار في الضوء، تجربة تفاعلية من عامر كريم.
+- [Amer-Karim-Electricity-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Electricity-Calculator/): الإشارة مهمة: شحنتان مختلفتان تتجاذبان، ومتماثلتان تتنافران. 1 µC = 10⁻⁶ C.
+- [Amer-Karim-Electricity-Cost](https://amerkarim114-hab.github.io/Amer-Karim-Electricity-Cost/): What an appliance costs to run: energy in kWh, the bill over a month, three appliances added up, and the ideal current drawn by a resistive load. Built by Amer Karim for Thanawiya electricity.
+- [Amer-Karim-Empty-Chair](https://amerkarim114-hab.github.io/Amer-Karim-Empty-Chair/)
+- [Amer-Karim-Error-Propagation](https://amerkarim114-hab.github.io/Amer-Karim-Error-Propagation/): Combine measurements with uncertainties for the lab report: add, subtract, multiply, divide and powers, percent error, and the mean of repeated readings. Results are rounded the way a lab report expects. Built for...
+- [Amer-Karim-Exam-Item-Analysis](https://amerkarim114-hab.github.io/Amer-Karim-Exam-Item-Analysis/): Amer Karim Exam Item Analysis: difficulty, discrimination, KR-20 reliability and distractor analysis for multiple choice exams.
+- [Amer-Karim-Film-8mm](https://amerkarim114-hab.github.io/Amer-Karim-Film-8mm/): شريط فيلم قديم بيلف، وصور بتعدّي قدامك. تجربة تفاعلية — عامر كريم.
+- [Amer-Karim-Fluids-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Fluids-Calculator/): الضغط الهيدروستاتيكي وقاعدة أرخميدس ومعادلة الاستمرارية وبرنولي
+- [Amer-Karim-Formula-Unit-Checker](https://amerkarim114-hab.github.io/Amer-Karim-Formula-Unit-Checker/): Type a physics formula and the units of each symbol. The checker works out the units of both sides and tells you whether the formula can be right. Built for the Egyptian Thanawiya physics course by Amer Karim.
+- [Amer-Karim-Function-Analyzer](https://amerkarim114-hab.github.io/Amer-Karim-Function-Analyzer/): Type any function of x and get a value table, the slope and tangent line, the area under it, its roots, a limit, and a graph. Angles can be in radians or degrees. Built for Thanawiya calculus by Amer Karim.
+- [Amer-Karim-Gear-Train](https://amerkarim114-hab.github.io/Amer-Karim-Gear-Train/): Amer Karim Gear Train: gear ratios, output speed and torque through compound trains, pitch geometry, centre distance and the hunting tooth check.
+- [Amer-Karim-Gravitation-Orbits-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Gravitation-Orbits-Calculator/): Newton
+- [Amer-Karim-Heat-Conduction](https://amerkarim114-hab.github.io/Amer-Karim-Heat-Conduction/): 1D heat conduction on a rod: Crank-Nicolson finite differences checked against the exact solution of the heat equation.
+- [Amer-Karim-Heat-Exchanger](https://amerkarim114-hab.github.io/Amer-Karim-Heat-Exchanger/): Amer Karim Heat Exchanger: LMTD and effectiveness-NTU rating and sizing for counterflow and parallel flow heat exchangers.
+- [Amer-Karim-Hookes-Law-Elasticity](https://amerkarim114-hab.github.io/Amer-Karim-Hookes-Law-Elasticity/): Spring constant, springs in series and parallel, energy stored in a stretched spring, and stress, strain and Young's modulus for a wire. Built by Amer Karim for Thanawiya physics.
+- [Amer-Karim-Inequalities-Solver](https://amerkarim114-hab.github.io/Amer-Karim-Inequalities-Solver/): Solve linear inequalities, double inequalities and absolute-value inequalities, with the answer as an inequality and in interval notation. Built for Thanawiya algebra by Amer Karim.
+- [Amer-Karim-Integrator](https://amerkarim114-hab.github.io/Amer-Karim-Integrator/): Numerical integration in Go: trapezoid, Simpson, Gauss-Legendre and adaptive Simpson, with the error against the exact value plotted as the panel count doubles.
+- [Amer-Karim-Kepler-Solver](https://amerkarim114-hab.github.io/Amer-Karim-Kepler-Solver/): Kepler
+- [Amer-Karim-Kinematics-Solver](https://amerkarim114-hab.github.io/Amer-Karim-Kinematics-Solver/): Uniformly accelerated motion (Thanawiya physics, SI units). Enter any 3 of the 5 quantities and get the other two with the law and substitution for each step. Offline. By Eng Amer Karim.
+- [Amer-Karim-Lab-Data-Analyzer](https://amerkarim114-hab.github.io/Amer-Karim-Lab-Data-Analyzer/): حساب المتوسط والانحراف المعياري والخطأ، وأفضل خط مستقيم لبيانات التجربة
+- [Amer-Karim-Lab-Graph-Plotter](https://amerkarim114-hab.github.io/Amer-Karim-Lab-Graph-Plotter/): Paste your readings, see the points and the best-fit line, and read off the slope. No libraries, drawn on a canvas. Built for Thanawiya physics lab reports by Amer Karim.
+- [Amer-Karim-Last-Rain](https://amerkarim114-hab.github.io/Amer-Karim-Last-Rain/)
+- [Amer-Karim-Light-Portrait](https://amerkarim114-hab.github.io/Amer-Karim-Light-Portrait/): تجربة تفاعلية: الضوء هو اللي بيرسم الصورة. عامر كريم.
+- [Amer-Karim-Linear-System-Solver](https://amerkarim114-hab.github.io/Amer-Karim-Linear-System-Solver/)
+- [Amer-Karim-Logarithm-Exponential-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Logarithm-Exponential-Calculator/): Logarithms in any base, solve a^x = b, check the log laws, and work exponential decay with half-life and compound growth. Built for Thanawiya algebra and the radioactivity chapter by Amer Karim.
+- [Amer-Karim-Magnetism-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Magnetism-Calculator/): القوة على سلك وشحنة، مجال السلك والملف، والحث الكهرومغناطيسي والمحول
+- [Amer-Karim-Maths-Lab](https://amerkarim114-hab.github.io/Amer-Karim-Maths-Lab/): أدوات رياضيات تطبيقية: ذات الحدين، التفاضل والمعدلات المرتبطة، الهندسة الفراغية. Amer Karim
+- [Amer-Karim-Matrix-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Matrix-Calculator/): المصفوفة [[a, b], [c, d]]. المحدد ad − bc. لو صفر فلا يوجد معكوس.
+- [Amer-Karim-Memory-Flight](https://amerkarim114-hab.github.io/Amer-Karim-Memory-Flight/): رحلة ثلاثية الأبعاد بين ذكرياتك. عامر كريم.
+- [Amer-Karim-Missed-Call](https://amerkarim114-hab.github.io/Amer-Karim-Missed-Call/)
+- [Amer-Karim-Modern-Physics-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Modern-Physics-Calculator/): مثال: تردد 8×10¹⁴ Hz. دالة شغل الصوديوم ≈ 2.28 eV، الزنك ≈ 4.3 eV.
+- [Amer-Karim-Moments-Equilibrium](https://amerkarim114-hab.github.io/Amer-Karim-Moments-Equilibrium/): Moment of a force, the lever balance, the net moment of several forces and the centre of mass of point masses. Built for Thanawiya physics statics by Amer Karim.
+- [Amer-Karim-Motion-Graph-Reader](https://amerkarim114-hab.github.io/Amer-Karim-Motion-Graph-Reader/): Read a velocity-time graph: accelerations, displacement, distance, average velocity and the position-time table, by Amer Karim.
+- [Amer-Karim-Music-Romance](https://amerkarim114-hab.github.io/Amer-Karim-Music-Romance/)
+- [Amer-Karim-Night-Train](https://amerkarim114-hab.github.io/Amer-Karim-Night-Train/): كل الأنوار تمرّ ولا تتوقف. وأنا أعدّ المدن التي لم أنزل فيها.
+- [Amer-Karim-Number-Bases](https://amerkarim114-hab.github.io/Amer-Karim-Number-Bases/): Convert between binary, octal, decimal and hex, add binary numbers with the carries shown, write negatives in two's complement, and test divisibility. Built by Amer Karim for Thanawiya maths.
+- [Amer-Karim-ODE-Solver](https://amerkarim114-hab.github.io/Amer-Karim-ODE-Solver/): Amer Karim ODE Solver: classical RK4 and adaptive Dormand-Prince RK45 for projectile motion with drag, RC circuits, damped springs and Newton cooling.
+- [Amer-Karim-Optics-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Optics-Calculator/): العدسة الرقيقة والمرآة الكروية وقانون سنل والزاوية الحرجة، مع رسم مسار الأشعة
+- [Amer-Karim-Partial-Fractions](https://amerkarim114-hab.github.io/Amer-Karim-Partial-Fractions/): Split a rational function into partial fractions with the coefficients as exact fractions, and see the denominator factored. Built by Amer Karim for Thanawiya algebra.
+- [Amer-Karim-Particle-Memory](https://amerkarim114-hab.github.io/Amer-Karim-Particle-Memory/): صورتك تتفكك لجزيئات وترجع تلم نفسها. تجربة تفاعلية — عامر كريم.
+- [Amer-Karim-Pathfinder-Lab](https://amerkarim114-hab.github.io/Amer-Karim-Pathfinder-Lab/): ارسم حواجز ورمل على شبكة، وشوف BFS وDijkstra وA* بيوصلوا إزاي وبيستهلكوا قد إيه. مشروع من مشاريع عامر كريم.
+- [Amer-Karim-Pendulum-SHM-Lab](https://amerkarim114-hab.github.io/Amer-Karim-Pendulum-SHM-Lab/): النابض والبندول والحركة التوافقية البسيطة، وحساب g من قياسات المعمل
+- [Amer-Karim-Physics-Constants](https://amerkarim114-hab.github.io/Amer-Karim-Physics-Constants/): Search the constants and the material data you need for a problem, with the exact SI values marked. Built for Thanawiya physics by Amer Karim.
+- [Amer-Karim-Physics-Formula-Sheet](https://amerkarim114-hab.github.io/Amer-Karim-Physics-Formula-Sheet/): Thirty-plus Thanawiya physics formulas with every symbol and unit, a calculator for each one, and a multiple-choice quiz on formulas and units. Built by Amer Karim.
+- [Amer-Karim-Pipe-Flow](https://amerkarim114-hab.github.io/Amer-Karim-Pipe-Flow/): Amer Karim Pipe Flow: Reynolds number, Colebrook friction factor, Darcy-Weisbach head loss, minor losses and pump power for water pipes.
+- [Amer-Karim-Polynomial-Tools](https://amerkarim114-hab.github.io/Amer-Karim-Polynomial-Tools/): Evaluate with Horner, divide by (x − r) with synthetic division and the remainder theorem, find rational roots, differentiate, add and multiply polynomials. Type coefficients highest power first. Built for Thanawiya...
+- [Amer-Karim-Probability-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Probability-Calculator/): التبديل يهتم بالترتيب، والتوفيقة لا. مثال: اختيار 3 طلاب من 10 لجنة = توافيق.
+- [Amer-Karim-Projectile-Motion-Lab](https://amerkarim114-hab.github.io/Amer-Karim-Projectile-Motion-Lab/)
+- [Amer-Karim-Quadratic-Solver](https://amerkarim114-hab.github.io/Amer-Karim-Quadratic-Solver/): Solve ax² + bx + c = 0 with the discriminant, real or complex roots, vertex and factor form, then solve quadratic inequalities and build an equation from its roots. Built for Thanawiya algebra by Amer Karim.
+- [Amer-Karim-Rain-Memory](https://amerkarim114-hab.github.io/Amer-Karim-Rain-Memory/): تجربة تفاعلية: المطر على الصورة، والضوء اللي تحت المطر. عامر كريم.
+- [Amer-Karim-Relative-Velocity](https://amerkarim114-hab.github.io/Amer-Karim-Relative-Velocity/): Cross a river straight over or in the shortest time, work out the velocity of one body relative to another, and add an aeroplane velocity to the wind. Built by Amer Karim for Thanawiya physics.
+- [Amer-Karim-Resistor-Decoder](https://amerkarim114-hab.github.io/Amer-Karim-Resistor-Decoder/): Reading resistor colour bands, and choosing bands for a value, in Perl. Every row below comes from the module
+- [Amer-Karim-Root-Finder](https://amerkarim114-hab.github.io/Amer-Karim-Root-Finder/): Root finding in Go: bisection, Newton, secant, hybrid and Brent, with every iteration plotted from the command
+- [Amer-Karim-Rotational-Dynamics](https://amerkarim114-hab.github.io/Amer-Karim-Rotational-Dynamics/): عزم القصور الذاتي، العزم، كمية الحركة الزاوية، وطاقة الحركة الدورانية، ودحرجة جسم على مستوى مائل
+- [Amer-Karim-Salt-Window](https://amerkarim114-hab.github.io/Amer-Karim-Salt-Window/)
+- [Amer-Karim-Sequences-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Sequences-Calculator/): كل حد يزيد بمقدار d. الحد النوني = a + (n-1)d، والمجموع = n/2 (2a + (n-1)d).
+- [Amer-Karim-Sets-Venn](https://amerkarim114-hab.github.io/Amer-Karim-Sets-Venn/): Two and three set Venn diagrams with the count in every region, set operations, subsets and power set sizes, by Amer Karim.
+- [Amer-Karim-Sig-Fig-Rounder](https://amerkarim114-hab.github.io/Amer-Karim-Sig-Fig-Rounder/): شوف الرقم بعد التقريب، والصيغة العلمية، وعدد الأرقام المعنوية في الرقم الأصلي.
+- [Amer-Karim-Signal-Sampling](https://amerkarim114-hab.github.io/Amer-Karim-Signal-Sampling/): Amer Karim Signal Sampling: Nyquist limit, aliasing, DFT spectra, RMS and sinc reconstruction for sampled signals.
+- [Amer-Karim-Space](https://amerkarim114-hab.github.io/Amer-Karim-Space/): أقرب جسم — الارتفاع — الحالة إبحار من الشمس — ضوء الشمس بيوصلك بعد — السرعة 0 اسحب بالماوس أو الصباع للتوجيه · W A S D للحركة · R / F فوق وتحت · Q / E لفّ · Shift تعزيز · مسافة فرامل · اضغط على أي اسم عشان تسافر له...
+- [Amer-Karim-Space-Geometry-Project](https://amerkarim114-hab.github.io/Amer-Karim-Space-Geometry-Project/): مشروع تطبيقي لشيتات الفراغية: نقط ومتجهات ومستقيم ومستوى مربوطين بحالة درون واحدة. Amer Karim
+- [Amer-Karim-Statistics-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Statistics-Calculator/): Mean, median, mode, spread, quartiles, grouped frequency tables, correlation and the least-squares line, by Amer Karim.
+- [Amer-Karim-Streetlight](https://amerkarim114-hab.github.io/Amer-Karim-Streetlight/): الضوء نفسه كل ليلة، والناس غير. وأنا أقف تحت العمود حتى يخفت.
+- [Amer-Karim-Study-Log-Analytics](https://amerkarim114-hab.github.io/Amer-Karim-Study-Log-Analytics/): A study log in SQLite, queried from the shell: weekly totals per subject with weeks starting Saturday, streaks, neglected subjects and time balance. Every number below comes from the tool.
+- [Amer-Karim-Study-Planner](https://amerkarim114-hab.github.io/Amer-Karim-Study-Planner/): Enter your Thanawiya exams. The planner splits each day's study hours by difficulty, your confidence and how close the exam is. It saves in your browser only.
+- [Amer-Karim-Study-Session-Optimizer](https://amerkarim114-hab.github.io/Amer-Karim-Study-Session-Optimizer/): Amer Karim Study Session Optimizer: study hours allocated across subjects by weight and deadline, with honest shortfall and idle time.
+- [Amer-Karim-Study-Tools-Health-Check](https://amerkarim114-hab.github.io/Amer-Karim-Study-Tools-Health-Check/): A Node health checker for the live Amer Karim study tools: status, response time budget and branding marker, with a machine-readable report.
+- [Amer-Karim-Survey-Leveling](https://amerkarim114-hab.github.io/Amer-Karim-Survey-Leveling/): Amer Karim Survey Leveling: rise and fall and height of instrument reduction for differential levelling, with the arithmetic check and closed loop adjustment.
+- [Amer-Karim-Tafqit](https://amerkarim114-hab.github.io/Amer-Karim-Tafqit/): تحويل الأرقام إلى كلمات عربية بدقة، مع صيغة شيك جاهزة للطباعة وتحدٍّ للتدريب. مشروع من مشاريع عامر كريم.
+- [Amer-Karim-Team-Streak](https://amerkarim114-hab.github.io/Amer-Karim-Team-Streak/): سجل مذاكرتك كل يوم، وشوف السلسلة والساعات في الأسبوع. أداة مساعدة لأعضاء فريق المذاكرة، وليست الموقع الرسمي للفريق. البيانات تتحفظ في متصفحك فقط.
+- [Amer-Karim-Thermal-Physics-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Thermal-Physics-Calculator/): بفرض عدم فقد حرارة للوسط. المثال: قطعة ألومنيوم ساخنة في ماء.
+- [Amer-Karim-Timed-Quiz](https://amerkarim114-hab.github.io/Amer-Karim-Timed-Quiz/): تدرّب على مسابقات المحاولة الواحدة بوقت محدد. اكتب أسئلتك، حدد الوقت، وابدأ. أداة تدريب شخصية وليست الموقع الرسمي لأي فريق. الأسئلة تتحفظ في متصفحك فقط.
+- [Amer-Karim-Triangle-Solver](https://amerkarim114-hab.github.io/Amer-Karim-Triangle-Solver/): حل المثلث بقانون الجيب وجيب التمام: سيبي أي خانة فاضية واحسب
+- [Amer-Karim-Trigonometry-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Trigonometry-Calculator/): Exact unit-circle values, general solutions of trig equations, wave parameters, inverse and double angles. Built for the Egyptian Thanawiya trigonometry course by Amer Karim.
+- [Amer-Karim-Trigonometry-Practice](https://amerkarim114-hab.github.io/Amer-Karim-Trigonometry-Practice/): Exact values, reference angles, quadrants, solving equations, Pythagoras in a quadrant and periods. The drill marks each answer as you go and keeps your streak. Built for the Egyptian Thanawiya trigonometry course by...
+- [Amer-Karim-Truss-Solver](https://amerkarim114-hab.github.io/Amer-Karim-Truss-Solver/): Amer Karim Truss Solver: member forces and reactions for statically determinate 2D trusses, with the equilibrium residual shown for every case.
+- [Amer-Karim-Truth-Tables](https://amerkarim114-hab.github.io/Amer-Karim-Truth-Tables/): Type a compound proposition and get its full truth table, or check whether two propositions say the same thing, by Amer Karim.
+- [Amer-Karim-Unit-Circle-Explorer](https://amerkarim114-hab.github.io/Amer-Karim-Unit-Circle-Explorer/): Drag the angle and watch the point, the sine and cosine legs, the signs and the quadrant change together. Built for the Egyptian Thanawiya trigonometry course by Amer Karim.
+- [Amer-Karim-Units-Prefixes-Lab](https://amerkarim114-hab.github.io/Amer-Karim-Units-Prefixes-Lab/): Convert between units in the same quantity, move between SI prefixes, and round a reading to a set number of significant figures. Built for Thanawiya lab reports by Amer Karim.
+- [Amer-Karim-Unread-Message](https://amerkarim114-hab.github.io/Amer-Karim-Unread-Message/): كتبتُ كثيرًا ثم مسحت. وبقيت الكلمة التي لم أرسلها هي الأصدق.
+- [Amer-Karim-Vector-Library](https://amerkarim114-hab.github.io/Amer-Karim-Vector-Library/): Live demo of the Amer Karim Vector Library: moment of a force, moment arm, angle and projection, computed by the same tested module that ships in the package.
+- [Amer-Karim-Vectors-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Vectors-Calculator/): المركبات والمحصلة، الجمع والطرح، الضرب القياسي والاتجاهي، المسقط والسرعة النسبية
+- [Amer-Karim-Vernier-Micrometer](https://amerkarim114-hab.github.io/Amer-Karim-Vernier-Micrometer/): Read a vernier caliper and a micrometer screw gauge and apply the zero error correction, by Amer Karim.
+- [Amer-Karim-Wall-Shadow](https://amerkarim114-hab.github.io/Amer-Karim-Wall-Shadow/): ظلّي يعرف شكل الغرفة أكثر مني. هو الذي بقي بعد أن خرج الجميع.
+- [Amer-Karim-Waves-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Waves-Calculator/)
+- [Amer-Karim-Work-Energy-Power-Calculator](https://amerkarim114-hab.github.io/Amer-Karim-Work-Energy-Power-Calculator/): Work done by forces, kinetic and potential energy, the work-energy theorem, power, efficiency and energy conservation. Built for the Egyptian Thanawiya mechanics course by Amer Karim. g = 9.8 m/s² unless you change it.
+- [Amer-Projects-Index](https://amerkarim114-hab.github.io/Amer-Projects-Index/): كل مشاريع عامر كريم في صفحة واحدة، بتتفحص كل ليلة.
+- [amer-video-upload](https://amerkarim114-hab.github.io/amer-video-upload/): اختار الفيديوهات من الموبايل، وهي ترفع لوحدها على درايف. لو النت قطع أو قفلت الشاشة، بتكمل من نفس المكان.
+- [Animated-Login-Form](https://amerkarim114-hab.github.io/Animated-Login-Form/)
+- [arabic-text-scene](https://amerkarim114-hab.github.io/arabic-text-scene/): سطر واحد فوق منظر طبيعي، بلا موسيقى ولا حركة كاميرا. الصفحة تعرض الفكرة كما تظهر في المقطع: النص هو البطل، والمنظر خلفية تتنفس.
+- [Atom-Orbitals](https://amerkarim114-hab.github.io/Atom-Orbitals/): Hydrogen electron orbitals rendered as point clouds sampled from the real wavefunctions: 1s, 2s, 2p, 3s, 3p, 3d and 4f. Built by Amer Karim.
+- [Ayah-Check](https://amerkarim114-hab.github.io/Ayah-Check/): الصق نص عربي وشوف أنهي آيات فيه، رقمها واسم السورة، وتأكد إن الكلمات مكتوبة صح.
+- [Bezier-Easing-Lab](https://amerkarim114-hab.github.io/Bezier-Easing-Lab/)
+- [Body-Lab](https://amerkarim114-hab.github.io/Body-Lab/): A 3D human body lab: male and female skeleton with organs, click any part to learn it, two solved physiology problems, a step-by-step solver and a heartbeat and breathing simulation. Built by Amer Karim.
+- [cairo-sunrise-study](https://amerkarim114-hab.github.io/cairo-sunrise-study/): A short study of a generated sunrise over Cairo: how two video models handle haze, warm light and a skyline that is mostly silhouette.
+- [chem-quiz-lab](https://amerkarim114-hab.github.io/chem-quiz-lab/)
+- [Chladni-Plate](https://amerkarim114-hab.github.io/Chladni-Plate/): A 3D Chladni plate: sand grains migrate to the nodal lines of a real standing-wave solution as you change the mode. Built by Amer Karim.
+- [Circuit-Lab](https://amerkarim114-hab.github.io/Circuit-Lab/): A 3D electric circuit lab: series and parallel resistors with electrons flowing, Ohm
+- [Clock-3D](https://amerkarim114-hab.github.io/Clock-3D/): A working clock movement in 3D: a five-wheel gear train, a Graham deadbeat escapement and a pendulum, built to real tooth ratios so the minute hand turns once an hour. Wind it, watch it tick. Three.js and WebGL by...
+- [Cloth-Simulation](https://amerkarim114-hab.github.io/Cloth-Simulation/): A cloth simulation you can grab, pin, blow on and tear: verlet particles, structural, shear and bend constraints, wind gusts, a sphere to drape it over, and live stretch and tear readouts. Built by Amer Karim.
+- [Codewithayansh-Rebuilds](https://amerkarim114-hab.github.io/Codewithayansh-Rebuilds/): الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.
+- [CSV-Lens](https://amerkarim114-hab.github.io/CSV-Lens/): Drop a CSV and get a data-quality profile: types, missing values, duplicates, statistics, outliers. The file never leaves your device. By Eng Amer Karim.
+- [Days-Together-Counter](https://amerkarim114-hab.github.io/Days-Together-Counter/): كل تاريخ بيتحوّل لرقم يوم من 1970 بخوارزمية days-from-civil، فالفرق بين تاريخين هو عدد الأيام بالظبط حتى مع السنين الكبيسة. النجوم بتترتب بالزاوية الذهبية 137.5° زي بذور عباد الشمس.
+- [DevDeck](https://amerkarim114-hab.github.io/DevDeck/): DevDeck: a working index of AI developer tools that live inside Slack. Search, filter, compare and plan a stack.
+- [Dimensio](https://amerkarim114-hab.github.io/Dimensio/): Dimensional analysis for physics. Check whether an equation is dimensionally consistent, and convert units. Offline, no dependencies. By Eng Amer Karim.
+- [DNA-Helix](https://amerkarim114-hab.github.io/DNA-Helix/): A DNA double helix you can unwind: real B-DNA geometry (10.5 base pairs per turn, 3.4 A rise, 10 A radius), base pairs coloured by type, a replication fork you can open, and the sequence read out letter by letter....
+- [Double-Pendulum](https://amerkarim114-hab.github.io/Double-Pendulum/): A double pendulum integrated live, nine times over, from starting angles a thousandth of a radian apart. Watch the copies agree, then disagree completely. Real equations of motion, energy readout, 3D trails. Built by...
+- [Effects-3D-Studio](https://amerkarim114-hab.github.io/Effects-3D-Studio/)
+- [Electrochemistry-Lab](https://amerkarim114-hab.github.io/Electrochemistry-Lab/): A 3D electrochemistry lab: a galvanic cell with Nernst voltage, electrolysis with Faraday mass, a step-by-step solver and a simulation. Built by Amer Karim.
+- [Electronics-Lab](https://amerkarim114-hab.github.io/Electronics-Lab/): A 3D electronics lab: a PN junction diode with moving charge carriers, a transistor amplifier and switch, logic gates with truth tables, a step-by-step solver and a simulation. Built by Amer Karim.
+- [Endless-Labs](https://amerkarim114-hab.github.io/Endless-Labs/): 35 تجربة علمية وفنية، كل واحدة صفحة مستقلة بتشتغل من غير توقف، وبتحفظ حالتها في المتصفح. من الصفر، من غير أي مكتبة.
+- [Eng-Amer-Karim-Portfolio](https://amerkarim114-hab.github.io/Eng-Amer-Karim-Portfolio/): الموقع الشخصي لـ عامر كريم — طالب ثانوية عامة 2027 (علمي رياضة) ومطوّر ويب: مشاريع حقيقية، شهادات، وخبرة.
+- [Equilibrium-Lab](https://amerkarim114-hab.github.io/Equilibrium-Lab/): A 3D chemical equilibrium lab: molecules reacting to equilibrium, Kc and the reaction quotient, Le Chatelier shifts, dissociation, a step-by-step solver and a simulation. Built by Amer Karim.
+- [Flash-Recall](https://amerkarim114-hab.github.io/Flash-Recall/)
+- [Flow-Field-Studio](https://amerkarim114-hab.github.io/Flow-Field-Studio/)
+- [Flower-Animation](https://amerkarim114-hab.github.io/Flower-Animation/)
+- [for-mariam-m4t8w3](https://amerkarim114-hab.github.io/for-mariam-m4t8w3/): For Mariam لـ مريم a little something from your brother حاجة صغيرة من أخوكي Open · افتحي ♡ Mariam's birthday · 29 June ♡ Happy birthday, Mariomty! كل سنة وإنتِ طيبة يا ماريومتي! Today the whole website is yours....
+- [for-mariam-q7k2x9](https://amerkarim114-hab.github.io/for-mariam-q7k2x9/): For Mariam لـ مريم a little something from your brother حاجة صغيرة من أخوكي Open · افتحي ♡ Mariam's birthday · 29 March ♡ Happy birthday, Mariomty! كل سنة وإنتِ طيبة يا ماريومتي! Today the whole website is yours....
+- [Fourier-Sketch](https://amerkarim114-hab.github.io/Fourier-Sketch/)
+- [Fractal-Explorer](https://amerkarim114-hab.github.io/Fractal-Explorer/): A 3D fractal explorer: 150,000 points forming Sierpinski, Menger and IFS structures you can orbit, morph and inspect. Built by Amer Karim.
+- [Friction-Inclined-Plane-Lab](https://amerkarim114-hab.github.io/Friction-Inclined-Plane-Lab/): Friction on a flat surface, a block on a slope, an Atwood machine with a rough table, and the cheapest angle to pull at. Built by Amer Karim for Thanawiya mechanics.
+- [Glass-Studio](https://amerkarim114-hab.github.io/Glass-Studio/): Drag me. Tilt follows your pointer. Change the glass on the right.
+- [Glowing-Flower](https://amerkarim114-hab.github.io/Glowing-Flower/)
+- [Golden-Rose-Spiral](https://amerkarim114-hab.github.io/Golden-Rose-Spiral/): كل بذرة بتتحط بزاوية 137.5 درجة عن اللي قبلها. النتيجة وردة مظبوطة بدون ما حد يرسمها. الحساب كله بأعداد صحيحة.
+- [Gravity-Sandbox](https://amerkarim114-hab.github.io/Gravity-Sandbox/): A 3D gravity sandbox: real N-body integration with a figure-eight three-body orbit, binary stars, a disk galaxy and collisions. Built by Amer Karim.
+- [Habit-Streak](https://amerkarim114-hab.github.io/Habit-Streak/): Tap a square to mark that day done. Last 60 days shown. Data stays in your browser.
+- [Heart-Rain](https://amerkarim114-hab.github.io/Heart-Rain/)
+- [Heart-Star-Pattern](https://amerkarim114-hab.github.io/Heart-Star-Pattern/): ▶ Step Auto play Reset Symbol Grid Logic 6 rows × 7 columns Press Step, or click any cell. Terminal $ python heart.py Idea: MasterCode Sagar (Facebook reel). Interactive version by Amer Karim.
+- [Heart-Text-Plotter](https://amerkarim114-hab.github.io/Heart-Text-Plotter/): قلب مرسوم بمتباينة رياضية، وكل خلية جوّه القلب بتتملي بحروف رسالتك. بأعداد صحيحة بس، فالشكل واحد في كل اللغات.
+- [Induction-Lab](https://amerkarim114-hab.github.io/Induction-Lab/): A 3D electromagnetic induction lab: a magnet moving through a coil and a rod on rails, Faraday
+- [Kasper-Template](https://amerkarim114-hab.github.io/Kasper-Template/): Kasper template rebuilt by Amer Karim: a responsive one-page agency site built with HTML, CSS and JavaScript.
+- [Kepler-Lab](https://amerkarim114-hab.github.io/Kepler-Lab/): Interactive Kepler lab: ellipse and focus, equal areas in equal times, T² = a³, a step-by-step solver and simulations. Built with HTML, CSS and JavaScript by Amer Karim.
+- [Knot-Explorer](https://amerkarim114-hab.github.io/Knot-Explorer/): A 3D torus-knot explorer: change the winding numbers and watch a real tube geometry rebuild, with curvature colouring and a length readout. Built by Amer Karim.
+- [Laser-Lab](https://amerkarim114-hab.github.io/Laser-Lab/): A 3D laser lab: pumped atoms, stimulated emission, the mirror cavity, the beam spreading with distance, a step-by-step solver and a simulation. Built by Amer Karim.
+- [last-minute-pov](https://amerkarim114-hab.github.io/last-minute-pov/): Colour tells you which team is which. Black and white removes that, and the shot stops being about a match and becomes about a feeling. Six seconds, one person, no commentary, and the score is never shown. The viewer...
+- [Leon-Template](https://amerkarim114-hab.github.io/Leon-Template/): Leon-style minimal agency template rebuilt by Amer Karim with plain HTML, CSS and JavaScript.
+- [Linear-Programming-Solver](https://amerkarim114-hab.github.io/Linear-Programming-Solver/): Type the constraints of a two-variable linear programming problem, see the feasible region drawn with its corner points, and get the best value of the objective. Built by Amer Karim for the applied maths unit.
+- [Liquid-Button](https://amerkarim114-hab.github.io/Liquid-Button/)
+- [Loader-Lab](https://amerkarim114-hab.github.io/Loader-Lab/): 12 pure CSS loaders. Change color, size and speed, then click a card to copy its CSS.
+- [Login-Form-Animation](https://amerkarim114-hab.github.io/Login-Form-Animation/)
+- [Magnet-Lab](https://amerkarim114-hab.github.io/Magnet-Lab/): A 3D lab on the magnetic effects of current: solenoid field lines from the Biot-Savart law, the force on a current-carrying rod, two solved problems, a step-by-step solver and a simulation. Built by Amer Karim.
+- [Maze-3D](https://amerkarim114-hab.github.io/Maze-3D/): A perfect maze generated in the browser and built in 3D: recursive backtracking, instanced walls, a breadth-first solve drawn as a glowing path, and a camera you can walk through it. Built by Amer Karim.
+- [Mistake-Notebook](https://amerkarim114-hab.github.io/Mistake-Notebook/): سجّل أخطاءك في المذاكرة والامتحانات، اعرف سبب كل غلطة، وراجعها بالتكرار المتباعد لحد ما تثبت.
+- [Molecular-Geometry](https://amerkarim114-hab.github.io/Molecular-Geometry/): Six real molecules built from measured bond lengths and angles: water, methane, ammonia, carbon dioxide, benzene and sulfur hexafluoride. Ball and stick in 3D, with every bond angle computed from the coordinates....
+- [Moon-Phase-Anniversary](https://amerkarim114-hab.github.io/Moon-Phase-Anniversary/): اكتب أي تاريخ وهتعرف القمر كان في أي طور ونسبة الإضاءة تقريبًا. الحساب بالأيام الصحيحة بدون مكتبات فلك.
+- [Morse-Heartbeat](https://amerkarim114-hab.github.io/Morse-Heartbeat/): الموقع بيحوّل الكلمات لشفرة مورس وبيومّض النبضات زي نبض القلب. نفس الجدول مكتوب بخمس لغات.
+- [Murmuration](https://amerkarim114-hab.github.io/Murmuration/): A 3D flocking simulation: hundreds of birds steering by separation, alignment and cohesion inside a spatial hash grid, with a hawk you can place and a live order-parameter readout. Built by Amer Karim.
+- [Neon-Heart](https://amerkarim114-hab.github.io/Neon-Heart/)
+- [orange-skies-study](https://amerkarim114-hab.github.io/orange-skies-study/): A four second clip of orange cloud and smoke drifting over nothing. No subject, no cut, no camera. The whole image is light moving slowly.
+- [Orbit-Solar-System](https://amerkarim114-hab.github.io/Orbit-Solar-System/): An interactive solar system explorer with real orbital periods, planet data and a hand-built canvas renderer. Built by Amer Karim with HTML, CSS and JavaScript.
+- [Orrery-3D](https://amerkarim114-hab.github.io/Orrery-3D/): An educational 3D orrery: enter each planet, visit Egypt on Earth (Nile, pyramids, Mount Catherine), try Kepler
+- [particle-text-lab](https://amerkarim114-hab.github.io/particle-text-lab/): Type anything, press Morph. Move the pointer through the letters.
+- [Particle-Text-Morph](https://amerkarim114-hab.github.io/Particle-Text-Morph/): Idea: Codewithayansh (Facebook reel). Rebuilt with Three.js + GSAP.
+- [Photoelectric-Lab](https://amerkarim114-hab.github.io/Photoelectric-Lab/): A 3D photoelectric effect and matter wave lab: photons knocking electrons out of a metal, Einstein
+- [Pisano-Love-Loop](https://amerkarim114-hab.github.io/Pisano-Love-Loop/): لو خدت أعداد فيبوناتشي بالباقي على رقم m، التتابع بيرجع لنفس البداية بعد عدد خطوات ثابت. الموقع بيلاقي الطول ده.
+- [pov-studio](https://amerkarim114-hab.github.io/pov-studio/): Type a situation, get the caption card for it. Built for short vertical clips where the whole joke is one line of text over a face.
+- [Prime-Spiral-Explorer](https://amerkarim114-hab.github.io/Prime-Spiral-Explorer/): الأعداد الأولية مرتبة في حلزون، وخطوط غريبة بتظهر من غير ما حد يطلبها. الصفحة تفضل تتحرك لوحدها، ومعاها الغربال مكتوب بخمس لغات.
+- [Procedural-Terrain](https://amerkarim114-hab.github.io/Procedural-Terrain/): A 3D procedural landscape generator: value-noise fBm heightfields with ridged mountains, sea level, erosion-style colouring and a fly-through camera. Built by Amer Karim.
+- [Projectile-Lab](https://amerkarim114-hab.github.io/Projectile-Lab/): A ball is thrown with speed v at angle θ from height h₀ . Without air, x = v cosθ · t and y = h₀ + v sinθ · t − ½ g t² . With air drag the force is −k |v| v , so there is no simple formula and we integrate with...
+- [Pulse](https://amerkarim114-hab.github.io/Pulse/): لوحة تتابع صحة كل مواقع ومشاريع عامر كريم: شغال ولا لا، سرعة، صور وملفات مكسورة.
+- [Quiz-App](https://amerkarim114-hab.github.io/Quiz-App/): A timed HTML quiz built by Amer Karim with plain HTML, CSS and JavaScript: nine questions, a countdown per question, instant scoring and a best-score record.
+- [Radium-Analog-Clock](https://amerkarim114-hab.github.io/Radium-Analog-Clock/)
+- [Rail-Fence-Love-Notes](https://amerkarim114-hab.github.io/Rail-Fence-Love-Notes/): الرسالة بتتكتب بشكل زجزاج على قضبان، وبعدين بتتقري قضيب قضيب. تقدر تغيّر عدد القضبان وتشوف الشفرة.
+- [Ripple-Tank](https://amerkarim114-hab.github.io/Ripple-Tank/)
+- [Salah-Compass](https://amerkarim114-hab.github.io/Salah-Compass/)
+- [Scorpion-Cursor](https://amerkarim114-hab.github.io/Scorpion-Cursor/)
+- [Secret-Letters-Cipher](https://amerkarim114-hab.github.io/Secret-Letters-Cipher/): شفرة كانت تُسمى "اللي مفيش حد يقدر يفكها" لمئات السنين. بتكتب كلمة سر ورسالة، والموقع بيشفّر ويكشف الحروف واحد واحد بشكل لا نهائي.
+- [selfie-frame](https://amerkarim114-hab.github.io/selfie-frame/): Plan a POV selfie shot before you film it: crop, safe zones, caption position and what to keep out of the frame. All in the browser.
+- [senior-2027](https://amerkarim114-hab.github.io/senior-2027/): Senior 2027 — منصة امتحانات ومتابعة لثانوية عامة: فيزياء ورياضيات، امتحانات بوقت، نتيجة فورية، مراجعة الأخطاء، تقدم وستريك.
+- [Series-Sigma-Calculator](https://amerkarim114-hab.github.io/Series-Sigma-Calculator/): Sigma notation with the standard closed forms, arithmetic and geometric series, and the partial sums, by Amer Karim.
+- [Spectra-Lab](https://amerkarim114-hab.github.io/Spectra-Lab/): A 3D hydrogen atom lab in the Bohr model: electron jumps between levels, the photon emitted, the Lyman, Balmer and Paschen series, the Rydberg formula, a step-by-step solver and a simulation. Built by Amer Karim.
+- [Split-Bill](https://amerkarim114-hab.github.io/Split-Bill/)
+- [Stable-Hearts-Matcher](https://amerkarim114-hab.github.io/Stable-Hearts-Matcher/): ست أزواج محتاجين يلاقوا شريك، وكل واحد عنده ترتيب تفضيلات. الخوارزمية بتطلّع توافق مفيش فيه اتنين يفضّلوا بعض على شركائهم.
+- [Study-Sprint](https://amerkarim114-hab.github.io/Study-Sprint/)
+- [terminal-typing-lab](https://amerkarim114-hab.github.io/terminal-typing-lab/)
+- [Tesseract-4D](https://amerkarim114-hab.github.io/Tesseract-4D/): A 4D polytope viewer: tesseract, 5-cell and 16-cell rotated in four dimensions and projected into 3D, with live control of each rotation plane. Built by Amer Karim.
+- [Thanawiya-Lab](https://amerkarim114-hab.github.io/Thanawiya-Lab/): Thanawiya Lab is a free exam practice site for Egyptian Thanaweya Amma students: physics and chemistry multiple-choice questions with full worked solutions, scoring and review. Built by Amer Karim with HTML, CSS and...
+- [Time-Capsule-Letter](https://amerkarim114-hab.github.io/Time-Capsule-Letter/): بتكتب رسالة وتقفلها بتاريخ. الرسالة بتفضل كلام مش مفهوم لحد ما التاريخ ده يجي، والموقع بيعدّ لك الأيام اللي فاضلة.
+- [Two-Hearts-Affine-Cipher](https://amerkarim114-hab.github.io/Two-Hearts-Affine-Cipher/): شفرة أفين بتحوّل كل حرف بمعادلة بسيطة بمفتاحين a وb. الموقع بيدوّر لك على قيم a الصح، وبيفك الرسالة بالمعكوس الضربي.
+- [Valentine-Yes-No](https://amerkarim114-hab.github.io/Valentine-Yes-No/): Knew you would say yes! Start over Idea: Codewithayansh (Facebook reel). Rebuilt by Amer Karim.
+- [World-Explorer](https://amerkarim114-hab.github.io/World-Explorer/): A 3D world explorer: spin the globe, click any country, colour by region, population, output per person or density, measure great-circle distances, with a step-by-step solver. Data from Natural Earth. Built by Amer...
+- [Amer-Karim-Arrhenius-Activation-Energy](https://amerkarim2.github.io/Amer-Karim-Arrhenius-Activation-Energy/): ثابت السرعة من معادلة أرينيوس، وطاقة التنشيط من قراءتين، ومقدار ما تزيده عشر درجات في سرعة التفاعل.
+- [Amer-Karim-Barycentric-Coordinates](https://amerkarim2.github.io/Amer-Karim-Barycentric-Coordinates/): اكتب النقطة كمزيج من رؤوس المثلث. مجموع الأوزان يساوي 1 ، والوزن السالب يدل على أن النقطة خارج المثلث.
+- [Amer-Karim-Carbonate-Decomposition-and-Mass-Loss](https://amerkarim2.github.io/Amer-Karim-Carbonate-Decomposition-and-Mass-Loss/): تحلل الكربونات بالحرارة: ثاني أكسيد الكربون المفقود، ومولاته، وكتلة الكربونات اللي إدته، ونقاوة العينة.
+- [Amer-Karim-Chain-Drives](https://amerkarim2.github.io/Amer-Karim-Chain-Drives/): السلسلة تنقل الحركة بين عجلتين مسننتين بنسبة ثابتة، وتُحسب سرعتها من الخطوة وعدد الأسنان، ويُحسب طولها بعدد الخطوات من المسافة بين المركزين.
+- [Amer-Karim-Coordinate-Geometry](https://amerkarim2.github.io/Amer-Karim-Coordinate-Geometry/): المسافة والمنتصف وصيغة التقسيم ومعادلات المستقيمات والزوايا والمسافة العمودية والدوائر والمثلثات من الإحداثيات. إعداد المهندس عامر كريم لمقرر الهندسة التحليلية في الثانوية العامة.
+- [Amer-Karim-Drift-Velocity](https://amerkarim2.github.io/Amer-Karim-Drift-Velocity/): السرعة الحقيقية لحركة الإلكترونات في السلك من شدة التيار ومساحة المقطع وعدد حاملات الشحنة، وكثافة التيار، والزمن اللي إلكترون بياخده يقطع متر.
+- [Amer-Karim-Egyptian-Fractions](https://amerkarim2.github.io/Amer-Karim-Egyptian-Fractions/): اكتب كسرًا أصغر من الواحد وحوّله إلى مجموع كسور مختلفة، بسط كل منها 1 . في كل خطوة نطرح أكبر كسر وحدة لا يتجاوز الباقي.
+- [Amer-Karim-Exam-Time-Planner](https://amerkarim2.github.io/Amer-Karim-Exam-Time-Planner/): كل سؤال ياخد قد إيه من وقت الامتحان، والساعة بتاعة كل سؤال، وهل اتأخرت فيه
+- [Amer-Karim-Formula-Practice](https://amerkarim2.github.io/Amer-Karim-Formula-Practice/)
+- [Amer-Karim-Galvanometer-Shunts](https://amerkarim2.github.io/Amer-Karim-Galvanometer-Shunts/): تحويل الجلفانومتر لأميتر بتوازي، ولڤولتميتر بمضاعف، ومقاومة كل واحد
+- [Amer-Karim-Graph-Transformations](https://amerkarim2.github.io/Amer-Karim-Graph-Transformations/): y = a f(bx + c) + d: التمدد والانعكاس والإزاحة على المنحنى، مع الرسم والرأس والجذور
+- [Amer-Karim-Half-Equation-Balancer](https://amerkarim2.github.io/Amer-Karim-Half-Equation-Balancer/): موازنة نصف معادلة في وسط حمضي: العنصر اللي بيتغير، ثم الأكسجين بالماء، والهيدروجين بأيون الهيدروجين، والشحنة بالإلكترونات.
+- [Amer-Karim-Hall-Effect](https://amerkarim2.github.io/Amer-Karim-Hall-Effect/): فولت هول اللي بيظهر على شريط بيعدي فيه تيار في مجال مغناطيسي، وكثافة حاملات الشحنة اللي بيتقاس بيها، وليه المعادن بتدي ميكروفولتات صغيرة.
+- [Amer-Karim-Integration-by-Substitution](https://amerkarim2.github.io/Amer-Karim-Integration-by-Substitution/): التكامل بالتعويض: الدالة الداخلية ومشتقتها، والتكامل المحدود اللي بيتحول ليه كل شكل، مع تحقق عددي للنتيجة.
+- [Amer-Karim-Inverse-and-Composite-Functions](https://amerkarim2.github.io/Amer-Karim-Inverse-and-Composite-Functions/): تركيب دالتين f(g(x)) وg(f(x))، وقيمة الدالة العكسية عند أي عدد، والتأكد إن الدالة وعكسها بيرجعوا العدد زي ما كان.
+- [Amer-Karim-Key-and-Keyway](https://amerkarim2.github.io/Amer-Karim-Key-and-Keyway/): المفتاح ينقل العزم من العمود إلى العجلة بقوة أفقية عند نصف القطر، فيتعرض للقص على مقطعه وللسحق على جانبه، ويُختار طوله بحيث لا يزيد إجهاد القص على المسموح.
+- [Amer-Karim-Laser-and-Stimulated-Emission](https://amerkarim2.github.io/Amer-Karim-Laser-and-Stimulated-Emission/): حسابات الليزر: طاقة الفوتون، الانقلاب السكاني، طول التماسك، تباعد الحزمة، وقدرة النبضة.
+- [Amer-Karim-Limits-and-Asymptotes](https://amerkarim2.github.io/Amer-Karim-Limits-and-Asymptotes/): نهاية دالة كسرية عند نقطة، والفرق بين القيمة والفتحة والقطب، والنهاية عند اللانهاية، والخطوط التقاربية
+- [Amer-Karim-Mechanical-Energy](https://amerkarim2.github.io/Amer-Karim-Mechanical-Energy/): الطاقة الميكانيكية هي مجموع طاقتي الحركة والوضع، وتبقى ثابتة إذا لم تعمل قوة غير محافظة، والشغل المبذول ضد الاحتكاك يظهر فرقًا بين الطاقة الابتدائية والنهائية.
+- [Amer-Karim-Mistake-Log](https://amerkarim2.github.io/Amer-Karim-Mistake-Log/): سجل الأخطاء: اكتب السؤال اللي غلطت فيه وموضوعه، وعلّم لما تفهمه، وشوف أضعف المواضيع
+- [Amer-Karim-Photoelectric-Effect](https://amerkarim2.github.io/Amer-Karim-Photoelectric-Effect/): دالة الشغل من ميل الخط البياني لقراءاتك، والطول الموجي الحدي الذي يقف عنده الخروج، وطول موجة دي بروي للإلكترون الخارج. أما علاقات طاقة الفوتون والعتبة وجهد الإيقاف فملخّص قصير هنا، وحسابها الكامل في حاسبة الفيزياء...
+- [Amer-Karim-Plane-Mirrors](https://amerkarim2.github.io/Amer-Karim-Plane-Mirrors/): صورة الجسم في المرآة المستوية تقديرية ومعدولة وبعده عن المرآة يساوي بعد الجسم عنها، ومرآتان متقاطعتان تعطيان عددًا من الصور يتوقف على الزاوية بينهما.
+- [Amer-Karim-Polarisation-of-Light](https://amerkarim2.github.io/Amer-Karim-Polarisation-of-Light/): قانون مالوس بين شريحتين I = I0 cos²θ ، والشدة الباقية بعد سلسلة شرائح، والزاوية التي ينعكس عندها الضوء مستقطباً تماماً. كل رقم على الصفحة يخرج من lib.js ، وهو نفس الملف الذي يشغّل الاختبارات.
+- [Amer-Karim-Power-Transmission-and-Losses](https://amerkarim2.github.io/Amer-Karim-Power-Transmission-and-Losses/): نقل الكهرباء: التيار في الخط، والفقد في القدرة، وليه رفع الجهد بيقلل الفقد، والجهد اللازم لنسبة فقد معينة.
+- [Amer-Karim-Pressure-and-Fluids](https://amerkarim2.github.io/Amer-Karim-Pressure-and-Fluids/): الضغط الهيدروستاتيكي وقاعدة أرخميدس ومعادلة الاستمرارية وبرنولي
+- [Amer-Karim-Quadratic-Sequence](https://amerkarim2.github.io/Amer-Karim-Quadratic-Sequence/): إذا كانت الفروق الثانية ثابتة فالمتتابعة تربيعية، وحدها العام uₙ = an² + bn + c .
+- [Amer-Karim-Resistor-Colour-Code](https://amerkarim2.github.io/Amer-Karim-Resistor-Colour-Code/)
+- [Amer-Karim-Resonance-Tube-and-Sound-Speed](https://amerkarim2.github.io/Amer-Karim-Resonance-Tube-and-Sound-Speed/)
+- [Amer-Karim-Rusting-and-Sacrificial-Protection](https://amerkarim2.github.io/Amer-Karim-Rusting-and-Sacrificial-Protection/): الصدأ والحماية بالتضحية: أي معدن بيتأكسد في زوج، وفرق الجهد، ومقدار المعدن اللي بيتاكل من تيار التآكل، وعمر الطلاء.
+- [Amer-Karim-Simple-Machines](https://amerkarim2.github.io/Amer-Karim-Simple-Machines/): الفائدة الميكانيكية ونسبة السرعات والكفاءة في الرافعة والبكرة والمستوى المائل
+- [Amer-Karim-Solvent-Extraction-and-Partition](https://amerkarim2.github.io/Amer-Karim-Solvent-Extraction-and-Partition/): الاستخلاص بالمذيبات: معامل التوزيع، والجزء اللي بيتشال في استخلاص واحد، وليه كذا كمية صغيرة بيشيلوا أكتر، والحجم اللازم لنسبة معينة.
+- [Amer-Karim-Spaced-Repetition](https://amerkarim2.github.io/Amer-Karim-Spaced-Repetition/): كل كارت بيرجع إمتى: معامل السهولة، والفترة الجديدة، والتاريخ اللي تراجعه فيه
+- [Amer-Karim-Threads-and-Tapping](https://amerkarim2.github.io/Amer-Karim-Threads-and-Tapping/): اللولبة المترية تُعرَّف بقطرها الاسمي وخطوتها، وثقب اللولبة يُحفر أصغر من القطر الاسمي بمقدار الخطوة تقريبًا، ثم يُقطع السن بالقلاوظ.
+- [Amer-Karim-Ticker-Tape-and-Free-Fall](https://amerkarim2.github.io/Amer-Karim-Ticker-Tape-and-Free-Fall/): تجربة السقوط الحر: السرعة عند كل نقطة على شريط المؤقت، والتسارع، وثبات التسارع، والزمن والسرعة وعجلة الجذب من ارتفاع وزمن مقاس.
+- [Amer-Karim-Transistor-Switch-and-Gain](https://amerkarim2.github.io/Amer-Karim-Transistor-Switch-and-Gain/): الترانزستور كمفتاح: تيار القاعدة من جهد الدخل، والتيار اللي التكبير بيسمح به، والتشبع، ومقاومات القاعدة والحمل والليد، والحرارة.
+- [Amer-Karim-Transition-Elements](https://amerkarim2.github.io/Amer-Karim-Transition-Elements/): أيونات السلسلة الانتقالية الأولى: التوزيع الإلكتروني، وحالات التأكسد الشائعة، ولون الأيون في الماء، وعدد الإلكترونات المنفردة وسلوكه المغناطيسي، وسبب اللون والنشاط الحفزي. كل رقم على الصفحة يخرج من lib.js ، وهو نفس...
+- [Amer-Karim-Trig-Equations](https://amerkarim2.github.io/Amer-Karim-Trig-Equations/): من 0 لأقل من 360 درجة. sin و cos لازم يكونوا بين -1 و 1، و tan مفتوح.
+- [Amer-Karim-Trig-Graphs](https://amerkarim2.github.io/Amer-Karim-Trig-Graphs/): موجة على الشكل y = A sin(Bx + C) + D: السعة والدور والإزاحة وأعلى وأوطى نقطة وأين تقطع الصفر
+- [Amer-Karim-Vector-Algebra](https://amerkarim2.github.io/Amer-Karim-Vector-Algebra/): جمع وطرح المتجهات، الطول ومتجه الوحدة، الضرب القياسي، والزاوية والإسقاط
+- [Amer-Karim-Vision-Defects-and-Lens-Power](https://amerkarim2.github.io/Amer-Karim-Vision-Defects-and-Lens-Power/)
+- [Amer-Karim-Wave-Interference](https://amerkarim2.github.io/Amer-Karim-Wave-Interference/): تجربة يونج بالشق المزدوج ومحزوز الحيود: المسافة بين الهدب، الطول الموجي، وزوايا الرتب
+- [amerkarim2.github.io](https://amerkarim2.github.io/): الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.
+- [Amer-Karim-Arc-and-Sector](https://amerkarim8.github.io/Amer-Karim-Arc-and-Sector/): الراديان، وطول القوس، ومساحة القطاع والقطعة، والوتر، والسرعة الزاوية
+- [Amer-Karim-Bond-Energy-and-Enthalpy](https://amerkarim8.github.io/Amer-Karim-Bond-Energy-and-Enthalpy/): طاقات الروابط: مجموع طاقات الروابط المكسورة ناقص المتكونة، والتغير في المحتوى الحراري، وهل التفاعل طارد ولا ماص للحرارة.
+- [Amer-Karim-Buffer-Solutions](https://amerkarim8.github.io/Amer-Karim-Buffer-Solutions/): المحلول المنظم خليط من حمض ضعيف وملحه. يقاوم تغير الأس الهيدروجيني، وأفضل عمل له عندما يقترب pH من pKa .
+- [Amer-Karim-Buoyancy](https://amerkarim8.github.io/Amer-Karim-Buoyancy/): قوة دفع السائل والوزن الظاهري، ونسبة الجزء المغمور من الجسم العائم، والحمل اللي لسه بيشيله
+- [Amer-Karim-Capacitors](https://amerkarim8.github.io/Amer-Karim-Capacitors/): C = ε₀ εr A ÷ d، و ε₀ = 8.854 × 10⁻¹² F/m. مضاعفة المساحة بتضاعف السعة، ومضاعفة المسافة بتقسمها على اتنين.
+- [Amer-Karim-Centre-of-Gravity](https://amerkarim8.github.io/Amer-Karim-Centre-of-Gravity/): مركز ثقل صفيحة مركّبة هو المتوسط الموزون لمساحات أجزائها، x̄ = Σ A x / Σ A ، والجسم ينقلب إذا خرج الخط الرأسي من مركز ثقله عن قاعدته.
+- [Amer-Karim-Chromatography-and-Rf-Values](https://amerkarim8.github.io/Amer-Karim-Chromatography-and-Rf-Values/): قياس معامل الاستبقاء، التعرف على مادة مجهولة، ومسافة البقعة المتوقعة
+- [Amer-Karim-Clutch-Torque](https://amerkarim8.github.io/Amer-Karim-Clutch-Torque/): القابض ينقل العزم بالاحتكاك بين أسطح الأقراص، فالعزم يتناسب مع القوة الضاغطة ومعامل الاحتكاك وعدد الأسطح ونصف قطر الاحتكاك المتوسط.
+- [Amer-Karim-DC-Circuits](https://amerkarim8.github.io/Amer-Karim-DC-Circuits/): التوالي والتوازي، قانون أوم والقدرة، مقسم الجهد، البطارية بمقاومة داخلية
+- [Amer-Karim-Doppler-Effect](https://amerkarim8.github.io/Amer-Karim-Doppler-Effect/): التردد المسموع لما المصدر أو السامع يتحرك، والطول الموجي قدام المصدر وخلفه، ومخروط الصدمة
+- [Amer-Karim-Electron-Gun-and-Thermionic-Emission](https://amerkarim8.github.io/Amer-Karim-Electron-Gun-and-Thermionic-Emission/): الانبعاث الحراري من الفتيل، والسرعة اللي بيدّيها فرق الجهد، وانحراف الشعاع بين الصفيحتين، وقدرة الشعاع.
+- [Amer-Karim-EM-Spectrum](https://amerkarim8.github.io/Amer-Karim-EM-Spectrum/): الطول الموجي بيدخل في أنهي نطاق، والتردد بتاعه، وبيتستخدم في إيه وبيضر إزاي
+- [Amer-Karim-Equivalents-and-Normality](https://amerkarim8.github.io/Amer-Karim-Equivalents-and-Normality/): الكتلة المكافئة هي الكتلة المولية مقسومة على عدد المكافئات في المول، والتركيز المكافئ هو عدد المكافئات في لتر من المحلول.
+- [Amer-Karim-Fission-and-Fusion-Energy](https://amerkarim8.github.io/Amer-Karim-Fission-and-Fusion-Energy/): الطاقة النووية تأتي من فرق الكتلة: الكتلة الناقصة تتحول إلى طاقة وفق معادلة أينشتاين، والانشطار يقسم نواة ثقيلة والاندماج يضم نواتين خفيفتين، وكلاهما يطلق طاقة أكبر بكثير من التفاعل الكيميائي.
+- [Amer-Karim-Formula-Reference](https://amerkarim8.github.io/Amer-Karim-Formula-Reference/): كل قوانين المنهج في مكان واحد: ابحث بالصيغة أو بالرمز أو بالموضوع
+- [Amer-Karim-Friction-Brake](https://amerkarim8.github.io/Amer-Karim-Friction-Brake/): الحذاء يضغط على الأسطوانة بقوة، والاحتكاك يعطي قوة مماسية عند نصف القطر، فتنتج عزم فرملة يُبدد القدرة كحرارة ويوقف الجسم الدوار بعد زمن.
+- [Amer-Karim-Graph-Paper-Maker](https://amerkarim8.github.io/Amer-Karim-Graph-Paper-Maker/): اصنع ورق الرسم الذي يحتاجه عملي الفيزياء: مقاس الورقة المناسب، وأصغر مربع مناسب، والمحاور حيث تريدها، والأرقام تبدأ من نقطة أصلك. ثم اطبعه. إعداد المهندس عامر كريم.
+- [Amer-Karim-Gravimetric-Analysis](https://amerkarim8.github.io/Amer-Karim-Gravimetric-Analysis/): من كتلة الراسب الموزون إلى كتلة الأيون ونسبته المئوية في العينة، والعكس، مع معامل الوزن لكل راسب.
+- [Amer-Karim-Haber-and-Contact-Process](https://amerkarim8.github.io/Amer-Karim-Haber-and-Contact-Process/): ثابت الاتزان Kp لتفاعل النيتروجين والهيدروجين، والخليط عند الاتزان من Kp، وتأثير الحرارة على K، وظروف العملية الصناعية.
+- [Amer-Karim-Heat-Lab](https://amerkarim8.github.io/Amer-Karim-Heat-Lab/): الحرارة النوعية، خلط الكتل، التسخين الكهربي، والحرارة الكامنة للانصهار والتبخر
+- [Amer-Karim-Impulse-and-Force-Time](https://amerkarim8.github.io/Amer-Karim-Impulse-and-Force-Time/): الدفع: تغير كمية الحركة من الضربة، ومتوسط القوة على زمن التلامس، والتوقف من سرعة ومسافة، ومساحة منحنى القوة مع الزمن.
+- [Amer-Karim-ISBN-Check-Digit](https://amerkarim8.github.io/Amer-Karim-ISBN-Check-Digit/): يتغير رقم التحقق بتغير المجموع الموزون للأرقام السابقة. احسبه خطوة بخطوة، أو افحص رقمًا كاملًا.
+- [Amer-Karim-Kirchhoffs-Laws-and-Networks](https://amerkarim8.github.io/Amer-Karim-Kirchhoffs-Laws-and-Networks/): قوانين كيرشوف: توازن التيارات عند العقدة، ومجموع القوى الدافعة وهبوط الجهد في الحلقة، وشبكة بمسارين بتتحل لتيارين.
+- [Amer-Karim-Lattice-Point-Area](https://amerkarim8.github.io/Amer-Karim-Lattice-Point-Area/): عُدّ نقاط الشبكة داخل المضلع وعلى حدوده. مساحة المضلع تساوي عدد النقاط الداخلية زائد نصف عدد النقاط الحدّية ناقص واحد.
+- [Amer-Karim-Molar-Mass-of-a-Gas](https://amerkarim8.github.io/Amer-Karim-Molar-Mass-of-a-Gas/): M = m R T ÷ (p V)، و R = 8.314. الحجم بيتحول لمتر مكعب والكتلة لكيلوجرام جوه الحساب.
+- [Amer-Karim-Nuclear-Equations-Balancer](https://amerkarim8.github.io/Amer-Karim-Nuclear-Equations-Balancer/): تحلل ألفا وبيتا وجاما نواة نواة، والمجهول في المعادلة النووية من قانوني حفظ العدد الكتلي والشحنة
+- [Amer-Karim-Projectile-Motion](https://amerkarim8.github.io/Amer-Karim-Projectile-Motion/): القذف بزاوية: المركبتان، زمن الطيران، أقصى ارتفاع، المدى، والمسار مرسوم
+- [Amer-Karim-Radioactive-Decay](https://amerkarim8.github.io/Amer-Karim-Radioactive-Decay/): العمر = t½ × ln(1 ÷ النسبة) ÷ ln2، وثابت التحلل λ = ln2 ÷ t½.
+- [Amer-Karim-Reaction-Rates](https://amerkarim8.github.io/Amer-Karim-Reaction-Rates/): معدل التفاعل من قراءات التركيز، رتبة التفاعل من التجارب، ثابت المعدل، وعمر النصف
+- [Amer-Karim-Remainder-and-Factor-Theorem](https://amerkarim8.github.io/Amer-Karim-Remainder-and-Factor-Theorem/): باقي القسمة على (x − k) هو p(k)، وخارج القسمة من القسمة التركيبية، وهل (x − k) عامل من عوامل كثيرة الحدود.
+- [Amer-Karim-Rutherford-Scattering](https://amerkarim8.github.io/Amer-Karim-Rutherford-Scattering/): أقرب مسافة يوصلها جسيم ألفا لنواة، والطاقة اللازمة لها، وما تقوله التجربة عن حجم النواة، مع مقارنة بين العناصر.
+- [Amer-Karim-Science-Glossary](https://amerkarim8.github.io/Amer-Karim-Science-Glossary/): معجم ثنائي اللغة لمصطلحات الفيزياء والكيمياء والرياضيات في منهج الثانوية، بالبحث بالعربي أو الإنجليزي.
+- [Amer-Karim-Sheet-Metal-Bend-Allowance](https://amerkarim8.github.io/Amer-Karim-Sheet-Metal-Bend-Allowance/): عند ثني صاج لا يتساوى طول المحور المتعادل مع الطول الهندسي للزاوية، ولهذا يُحسب بدل الثنية من نصف قطر الثنية والسماكة وزاوية الثنية ومعامل K الذي يحدد موضع المحور المتعادل داخل السماكة.
+- [Amer-Karim-Sigma-Notation-and-Sums](https://amerkarim8.github.io/Amer-Karim-Sigma-Notation-and-Sums/): رمز المجموع: مجموع متسلسلة حسابية وهندسية، ومجموع لانهائي، والمجاميع القياسية لـ k و k² و k³ مع تحقق بجمع الحدود.
+- [Amer-Karim-Significant-Figures-Trainer](https://amerkarim8.github.io/Amer-Karim-Significant-Figures-Trainer/): عدّ الأرقام المعنوية في قياس، وقرّب عددًا إلى العدد الذي يطلبه السؤال، وتدرّب عليه حتى يصبح تلقائيًا. إعداد المهندس عامر كريم لفيزياء وكيمياء الثانوية العامة.
+- [Amer-Karim-Solids-Geometry](https://amerkarim8.github.io/Amer-Karim-Solids-Geometry/): حجم ومساحة سطح المكعب ومتوازي المستطيلات والأسطوانة والمخروط والكرة والهرم والمنشور
+- [Amer-Karim-Sound-and-Waves](https://amerkarim8.github.io/Amer-Karim-Sound-and-Waves/): سرعة الصوت والطول الموجي، الرنين في الأنابيب، الضربات، الديسيبل، والصدى
+- [Amer-Karim-Sound-Levels](https://amerkarim8.github.io/Amer-Karim-Sound-Levels/): شدة الصوت والديسيبل، ومستوى مصدر على مسافة، وجمع الأصوات، والبعد بيخفّض كام
+- [Amer-Karim-Strain-Energy-in-a-Wire](https://amerkarim8.github.io/Amer-Karim-Strain-Energy-in-a-Wire/): طاقة الوضع المرونية: الطاقة المخزونة في سلك مشدود من القوة والاستطالة، ومن الإجهاد والانفعال، ومن المساحة تحت منحنى القوة والاستطالة.
+- [Amer-Karim-Stretched-String](https://amerkarim8.github.io/Amer-Karim-Stretched-String/): سرعة الموجة على الوتر، والتوافقيات، وقوة الشد اللي النغمة محتاجاها
+- [Amer-Karim-Surface-Tension-and-Capillarity](https://amerkarim8.github.io/Amer-Karim-Surface-Tension-and-Capillarity/): قوة التوتر السطحي على سلك في غشاء، والتوتر نفسه من القوة، وارتفاع السائل في أنبوبة شعرية، والضغط الزائد داخل فقاعة أو قطرة، والطاقة اللازمة لسطح جديد. كل رقم على الصفحة يخرج من lib.js ، وهو نفس الملف الذي يشغّل...
+- [Amer-Karim-Thermocouple-and-EMF](https://amerkarim8.github.io/Amer-Karim-Thermocouple-and-EMF/): المعاملان من معايرتين، الجهد عند أي فرق حرارة، ودرجتا الحياد والانعكاس
+- [Amer-Karim-Transformer-Turns-Ratio](https://amerkarim8.github.io/Amer-Karim-Transformer-Turns-Ratio/): نسبة اللفات والجهد والتيار، وهل المحول رافع ولا خافض، والكفاءة والقدة المفقودة
+- [Amer-Karim-Viscosity-and-Terminal-Velocity](https://amerkarim8.github.io/Amer-Karim-Viscosity-and-Terminal-Velocity/): قوة الاحتكاك الداخلي في السائل، السرعة الحدية لكرة تسقط فيه، معامل اللزوجة من تجربة، وعدد رينولدز
+- [Amer-Karim-Work-Energy-Power](https://amerkarim8.github.io/Amer-Karim-Work-Energy-Power/): الشغل وطاقة الحركة وطاقة الوضع والقدرة والكفاءة ومسافة الفرملة
+- [Amer-Karim-XRay-Tube](https://amerkarim8.github.io/Amer-Karim-XRay-Tube/): فولت الأنبوبة وأقصر طول موجي للأشعة السينية، وأقصى طاقة فوتون وتردد، وسرعة الإلكترونات، والفولت المطلوب لطول موجي معين، مع رسم الطيف.
+- [amerkarim8.github.io](https://amerkarim8.github.io/): الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.
+- [Amer-Karim-AC-Generator](https://amerkarim996.github.io/Amer-Karim-AC-Generator/): ملف يدور في مجال مغناطيسي منتظم تولد فيه قوة دافعة مستحثة جيبية. الزاوية هنا بين العمودي على الملف والمجال، فالقوة الدافعة صفر عندما يكون العمودي موازيًا للمجال (المستوى متعامد عليه) وعظمى عندما يكون العمودي متعامدًا...
+- [Amer-Karim-Back-Titration](https://amerkarim996.github.io/Amer-Karim-Back-Titration/): المعايرة الراجعة لكربونات: الحمض المضاف، والحمض الزايد من قراءة القاعدة، والحمض اللي استهلكته العينة، وكتلة الكربونات ونسبتها.
+- [Amer-Karim-Barometer-and-Manometer](https://amerkarim996.github.io/Amer-Karim-Barometer-and-Manometer/): قياس الضغط: عمود البارومتر، وطول العمود اللي بيحتاجه الماء، وفرق المانومتر لضغط معين، والضغط المطلق والقياسي.
+- [Amer-Karim-Bearing-Life](https://amerkarim996.github.io/Amer-Karim-Bearing-Life/): عمر المدحرجة يعتمد على نسبة الحمل الديناميكي إلى الحمل المكافئ مرفوعة لأس يختلف بين المدحرجات الكرية والأسطوانية، ومنه العمر بالساعات عند سرعة معينة.
+- [Amer-Karim-Bond-Type](https://amerkarim996.github.io/Amer-Karim-Bond-Type/): نوع الرابطة من فرق الكهروسلبية، وصيغة المركب الأيوني واسمه، والقوى بين الجزيئات
+- [Amer-Karim-Cable-Sizing-and-Voltage-Drop](https://amerkarim996.github.io/Amer-Karim-Cable-Sizing-and-Voltage-Drop/): الكابل الطويل يهبط جهده قبل أن يصل إلى الحمل، والهبوط يتناسب مع طول المسار وشدة التيار ويعاكس مقطع الموصل، ولهذا تحتاج المسافات الطويلة إلى مقطع أكبر.
+- [Amer-Karim-Cathode-Ray-Oscilloscope](https://amerkarim996.github.io/Amer-Karim-Cathode-Ray-Oscilloscope/): الزمن الدوري والتردد من القاعدة الزمنية، وقيمة الذروة ومن الذروة للذروة والقيمة الفعالة من مكسب المحور الرأسي، وفرق الطور بين رسمين من الإزاحة الأفقية. كل رقم على الصفحة يخرج من lib.js ، وهو نفس الملف الذي يشغّل...
+- [Amer-Karim-Colligative-Properties](https://amerkarim996.github.io/Amer-Karim-Colligative-Properties/)
+- [Amer-Karim-Concentration-Units-Converter](https://amerkarim996.github.io/Amer-Karim-Concentration-Units-Converter/): المولارية، المولالية، الكسر المولي، النسبة الكتلية، وجزء في المليون
+- [Amer-Karim-Continued-Fractions](https://amerkarim996.github.io/Amer-Karim-Continued-Fractions/): اقسم البسط على المقام، ثم اقسم المقام على الباقي. كوّن الكسر المستمر من نواتج القسمة الصحيحة، وانظر كيف تقترب الكسور الناتجة من القيمة الأصلية.
+- [Amer-Karim-Dimensional-Analysis](https://amerkarim996.github.io/Amer-Karim-Dimensional-Analysis/): أي وحدة في المنهج تُفكَّك إلى أبعادها الأساسية، وتُقارن بالطرف الآخر من المعادلة. كل رقم على الصفحة يخرج من lib.js ، وهو نفس الملف الذي يشغّل الاختبارات.
+- [Amer-Karim-Domain-and-Range](https://amerkarim996.github.io/Amer-Karim-Domain-and-Range/): مجال سبع دوال قياسية ومداها، وهل قيمة معينة تدخل المجال، وهل الناتج داخل المدى، مع جدول يجمعهم.
+- [Amer-Karim-Fuel-Cell-Energy](https://amerkarim996.github.io/Amer-Karim-Fuel-Cell-Energy/): القوة الدافعة الكهربية لخلية الوقود من التغير في الطاقة الحرة، والطاقة في كيلوجرام هيدروجين، والكفاءة مقارنة بالحرق.
+- [Amer-Karim-Gravitational-Field-and-Orbits](https://amerkarim996.github.io/Amer-Karim-Gravitational-Field-and-Orbits/): شدة مجال الجذب، سرعة المدار ودورته، المدار الثابت، سرعة الإفلات والجهد، وقانون كبلر — على الأرض والقمر والمريخ.
+- [Amer-Karim-Grouped-Statistics](https://amerkarim996.github.io/Amer-Karim-Grouped-Statistics/): الفئات لازم تكون مرتبة ومش متداخلة، والتكرار عدد صحيح أكبر من صفر.
+- [Amer-Karim-Henrys-Law-Gas-Solubility](https://amerkarim996.github.io/Amer-Karim-Henrys-Law-Gas-Solubility/): قانون هنري: تركيز الغاز الذائب من الضغط الجزئي وثابت هنري، والثابت من قراءتين، والضغط اللازم لتركيز معين.
+- [Amer-Karim-Internal-Resistance](https://amerkarim996.github.io/Amer-Karim-Internal-Resistance/): القوة الدافعة والمقاومة الداخلية، وجهد الطرفين، وفين بيروح القدرة
+- [Amer-Karim-Ion-Tests](https://amerkarim996.github.io/Amer-Karim-Ion-Tests/): اختبارات اللهب والهيدروكسيد والغازات، وجدول مراجعة واختبار سريع
+- [Amer-Karim-Limits-and-Fits](https://amerkarim996.github.io/Amer-Karim-Limits-and-Fits/): المقاس الاسمي بانحرافه العلوي والسفلي يعطي حدين، والفرق بينهما هو التفاوت، وبين الفتحة والعمود ينتج خلوص أو تداخل أو توافق انتقالي.
+- [Amer-Karim-Loci-and-Constructions](https://amerkarim996.github.io/Amer-Karim-Loci-and-Constructions/): المحل الهندسي: شكل المحل من الشرط، ومعادلة المحور العمودي لقطعة، ونقط تقاطع شرطين مع بعض.
+- [Amer-Karim-Mole-and-Solution-Lab](https://amerkarim996.github.io/Amer-Karim-Mole-and-Solution-Lab/): اكتب صيغة فتجمع الصفحة كتلتها المولية، ثم تحل أسئلة المول التي يأتي بها الامتحان: الكتلة إلى مولات، والتركيز، والتخفيف، وحجم الغاز في الظروف القياسية. إعداد المهندس عامر كريم لكيمياء الثانوية العامة.
+- [Amer-Karim-Newtons-Second-Law](https://amerkarim996.github.io/Amer-Karim-Newtons-Second-Law/): العجلة من القوة والكتلة، وتجربة العربة والثقل المعلق مع الاحتكاك، والكتلة من قراءات التجربة
+- [Amer-Karim-Numerical-Root-Finding](https://amerkarim996.github.io/Amer-Karim-Numerical-Root-Finding/): حل f(x) = 0 بطريقة التنصيف وطريقة نيوتن، مع جدول التكرارات والدقة وعدد الخطوات، ومقارنة الطريقتين على نفس المسألة. كل رقم على الصفحة يخرج من lib.js ، وهو نفس الملف الذي يشغّل الاختبارات.
+- [Amer-Karim-Organic-Isomers](https://amerkarim996.github.io/Amer-Karim-Organic-Isomers/): المتصاوغات البنائية لصيغة جزيئية، ودرجة عدم التشبع، والصيغ اللي بيعتبروا متصاوغين
+- [Amer-Karim-Oxidation-Numbers](https://amerkarim996.github.io/Amer-Karim-Oxidation-Numbers/): لو عدد التأكسد زاد يبقى العنصر بيتأكسد ويفقد إلكترونات، ولو قل يبقى بيختزل ويكتسب إلكترونات.
+- [Amer-Karim-pH-and-Indicators](https://amerkarim996.github.io/Amer-Karim-pH-and-Indicators/): الأس الهيدروجيني للأحماض والقواعد القوية، التخفيف، المحاليل المنظمة، وحجوم التعادل والمؤشرات
+- [Amer-Karim-Practical-Report-Builder](https://amerkarim996.github.io/Amer-Karim-Practical-Report-Builder/): اختر التجربة، اكتب قراءاتك، والتقرير يخرج كامل: الهدف، الأدوات، الخطوات، جدول القراءات، محاور الرسم، الحساب بالخطوات، والاحتياطات. كل حساب على الصفحة يخرج من lib.js ، وهو نفس الملف الذي يشغّل الاختبارات.
+- [Amer-Karim-Recrystallisation-and-Purity](https://amerkarim996.github.io/Amer-Karim-Recrystallisation-and-Purity/): إعادة التبلور: النسبة المسترجعة، وأقل حجم مذيب ساخن تحتاجه الكتلة، واللي بيفضل في المحلول الأم، واختبار النقاء بمدى درجة الانصهار.
+- [Amer-Karim-Resistance-and-Temperature](https://amerkarim996.github.io/Amer-Karim-Resistance-and-Temperature/): مقاومة الموصل المعدني تزيد بالحرارة، ومقاومة الثرمستور تقل بها. العلاقة R = R₀(1 + αΔT) مع الحرارة بالسلزيوس.
+- [Amer-Karim-Resistivity-and-Wires](https://amerkarim996.github.io/Amer-Karim-Resistivity-and-Wires/): مقاومة السلك من طوله ومساحة مقطعه، والسلك اللازم لمقاومة معينة، وتحديد المعدن من قياس معملي
+- [Amer-Karim-Similar-Shapes](https://amerkarim996.github.io/Amer-Karim-Similar-Shapes/): معامل التكبير، والضلع الناقص، ونمو المساحة بالتربيع والحجم بالتكعيب، وهل الشكلان متشابهان فعلًا
+- [Amer-Karim-Specific-Charge](https://amerkarim996.github.io/Amer-Karim-Specific-Charge/): الشحنة النوعية للإلكترون والبروتون وجسيم ألفا، والسرعة اللي بياخدها الجسيم من فولت التعجيل، ونصف قطر مساره في مجال مغناطيسي، والقراءة العكسية من المجالات المتقاطعة.
+- [Amer-Karim-Springs-in-Series-and-Parallel](https://amerkarim996.github.io/Amer-Karim-Springs-in-Series-and-Parallel/): توصيل الزنبركات: الثابت المكافئ على التوالي والتوازي، وإزاي القوة أو الاستطالة بتتوزع، وليه التوازي أصلب من التوالي.
+- [Amer-Karim-Standard-Form](https://amerkarim996.github.io/Amer-Karim-Standard-Form/): كتابة العدد في الصورة القياسية، والجمع والضرب والقسمة فيها، ورتبة المقدار
+- [Amer-Karim-Stoichiometry-Lab](https://amerkarim996.github.io/Amer-Karim-Stoichiometry-Lab/): الكتلة الجزيئية، المولات، المتفاعل المحدد، الناتج النظري، التركيز، وحجم الغاز عند STP
+- [Amer-Karim-Straight-Line-Form](https://amerkarim996.github.io/Amer-Karim-Straight-Line-Form/): كثير من العلاقات في الفيزياء ليست خطية، لكن أخذ اللوغاريتم يحوّلها إلى خط مستقيم، فيصير الميل هو الأس والجزء المقطوع هو المعامل، وهذه هي طريقة الأسئلة العملية.
+- [Amer-Karim-Surds-and-Indices](https://amerkarim996.github.io/Amer-Karim-Surds-and-Indices/): a^(−n) = 1 ÷ a^n، و a^(p/q) = الجذر الـq للـa^p، و (a^m)^n = a^(mn).
+- [Amer-Karim-Thermal-Expansion](https://amerkarim996.github.io/Amer-Karim-Thermal-Expansion/): التمدد الطولي والسطحي والحجمي، والتمدد الظاهري للسوائل، والشريط الثنائي المعدن
+- [Amer-Karim-Uniform-Field-and-Charge-Density](https://amerkarim996.github.io/Amer-Karim-Uniform-Field-and-Charge-Density/): المجال المنتظم بين صفيحتين: شدة المجال من كثافة الشحنة، وفرق الجهد على المسافة، والقوة والشغل على شحنة بين الصفيحتين.
+- [Amer-Karim-Units-Converter](https://amerkarim996.github.io/Amer-Karim-Units-Converter/): تحويل الوحدات في الفيزياء: الطول والكتلة والزمن والمساحة والحجم والطاقة والضغط والقوة والسرعة
+- [Amer-Karim-Vapour-Pressure-and-Raoult](https://amerkarim996.github.io/Amer-Karim-Vapour-Pressure-and-Raoult/): مخلوط سائلين، الانخفاض النسبي لضغط البخار، والكتلة المولية لمذاب مجهول
+- [Amer-Karim-Venturi-Flow](https://amerkarim996.github.io/Amer-Karim-Venturi-Flow/): حيث يضيق الأنبوب تزيد السرعة ويقل الضغط، ومن فرق الضغط بين الأنبوب والحلق يُحسب التصريف، ومنه أيضًا فرق الضغط اللازم لتصريف معين وقراءة المانومتر.
+- [Amer-Karim-Volume-of-Revolution](https://amerkarim996.github.io/Amer-Karim-Volume-of-Revolution/): حجم الجسم الناتج من دوران منحنى: القرص حول محور x، والخط اللي بيدّي مخروط أو مخروط ناقص أو أسطوانة، وطريقة الأصداف حول محور y، مع تحقق عددي.
+- [amerkarim996.github.io](https://amerkarim996.github.io/): الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.
+- [dafaa-100](https://amerkarim996.github.io/dafaa-100/): دفعة الـ100% — منصة امتحانات الثانوية العامة. دخول مرة واحدة، تصحيح دقيق، وشهادة تقدير تلقائية عند 75%. إدارة: Amer & Ziad
+- [Amer-Karim-Algebraic-Fractions](https://amerkarimhamdy.github.io/Amer-Karim-Algebraic-Fractions/): الكسور الجبرية: تجزيب البسط والمقام، واختصار العامل المشترك، والقيم المستبعدة لـ x، وقيمة الكسر عند نقطة.
+- [Amer-Karim-Balancing-Equations-Lab](https://amerkarimhamdy.github.io/Amer-Karim-Balancing-Equations-Lab/): اكتب معادلة كيميائية فتجد الصفحة أصغر معاملات صحيحة تحفظ كل عنصر، بدقة وبلا تقريب. إعداد المهندس عامر كريم لكيمياء الثانوية العامة.
+- [Amer-Karim-Belt-and-Pulley-Drives](https://amerkarimhamdy.github.io/Amer-Karim-Belt-and-Pulley-Drives/): السير ينقل الحركة بين بكرتين، فتقل سرعة الدوران كلما زاد قطر البكرة المقودة، والقدرة المنقولة تساوي حاصل ضرب قوة الشد في سرعة السير.
+- [Amer-Karim-Binary-Text-Converter](https://amerkarimhamdy.github.io/Amer-Karim-Binary-Text-Converter/): اكتب أي كلام عربي أو إنجليزي وشوف كل حرف بالثنائي وكود يونيكود بتاعه، ونفس الكلام جاهز كنص برمجي في عشر لغات، وارجع من الثنائي للنص.
+- [Amer-Karim-Binomial-Expansion](https://amerkarimhamdy.github.io/Amer-Karim-Binomial-Expansion/): ⁿCr و ⁿPr والمضروب بأعداد كبيرة مضبوطة، وفك كامل لـ (ax + b)ⁿ ، وأي حد بمفرده، لمقرر ذات الحدين في الثانوية العامة. إعداد المهندس عامر كريم.
+- [Amer-Karim-Box-Plots](https://amerkarimhamdy.github.io/Amer-Karim-Box-Plots/): الأرباع الخمسة والمدى الربيعي والشوارب والقيم الشاذة، ومقارنة مجموعتين بالوسيط والانتشار
+- [Amer-Karim-Chemical-Equilibrium](https://amerkarimhamdy.github.io/Amer-Karim-Chemical-Equilibrium/): لو Q أصغر من Kc التفاعل بيمشي أمامي، ولو أكبر بيمشي عكسي، ولو اتساووا يبقى اتزان.
+- [Amer-Karim-Combustion-Analysis](https://amerkarimhamdy.github.io/Amer-Karim-Combustion-Analysis/): احتراق الوقود: الأكسجين اللازم، وثاني أكسيد الكربون والماء الناتجين، وحجم الهواء، والحرارة لكل جرام
+- [Amer-Karim-Concordant-Titres](https://amerkarimhamdy.github.io/Amer-Karim-Concordant-Titres/): اطرح قراءة السحاحة الابتدائية من النهائية لكل محاولة، ثم احسب متوسط القراءات المتوافقة دون إدخال المحاولة التقريبية.
+- [Amer-Karim-Cutting-Speed-and-Feed](https://amerkarimhamdy.github.io/Amer-Karim-Cutting-Speed-and-Feed/): سرعة القطع هي سرعة حركة حد القطع على سطح المشغولة، ومنها تُحسب سرعة دوران عمود المخرطة أو المثقاب، ثم زمن التشغيل من التغذية.
+- [Amer-Karim-Electric-Motor-and-Torque](https://amerkarimhamdy.github.io/Amer-Karim-Electric-Motor-and-Torque/): الموتور الكهربي: العزم على الملف، والجهد العكسي اللي بيحدد التيار، والقدرة الميكانيكية، والسرعة، والكفاءة.
+- [Amer-Karim-Electrical-Safety-and-Fuses](https://amerkarimhamdy.github.io/Amer-Karim-Electrical-Safety-and-Fuses/): الأمان الكهربائي: تيار الجهاز والصمام المناسب، والتيار اللي بيمشي في الجسم عند جهد معين، واستهلاك الطاقة وتكلفتها.
+- [Amer-Karim-Electrolysis-Lab](https://amerkarimhamdy.github.io/Amer-Karim-Electrolysis-Lab/): قوانين فاراداي للتحليل الكهربي: الشحنة، مولات الإلكترونات، الكتلة المترسبة وحجم الغاز
+- [Amer-Karim-Error-Budget-Notebook](https://amerkarimhamdy.github.io/Amer-Karim-Error-Budget-Notebook/): اكتب القراءات التي أخذتها وأصغر تدريج في الأداة. وتعرض الصفحة القيمة مع خطئها، وأي جزء من الخطأ هو الغالب: الأداة أم انتشار تكراراتك. إعداد المهندس عامر كريم لعملي الفيزياء في الثانوية العامة.
+- [Amer-Karim-Eudiometry-and-Gas-Volumes](https://amerkarimhamdy.github.io/Amer-Karim-Eudiometry-and-Gas-Volumes/): قانون النسب الحجمية: الحجوم المتفاعلة والناتجة، والانقباض، والغاز المحدد
+- [Amer-Karim-Flywheel-Energy](https://amerkarimhamdy.github.io/Amer-Karim-Flywheel-Energy/): العجلة الدوارة تخزن الطاقة في عزم قصورها وسرعتها الزاوية، وتعطي جزءًا منها عند هبوط سرعتها، وكتلتها تُحسب من الطاقة المطلوبة وسرعة التشغيل.
+- [Amer-Karim-Gas-and-Flame-Tests](https://amerkarimhamdy.github.io/Amer-Karim-Gas-and-Flame-Tests/): اختبار كل غاز ونتيجته، والكلام اللي في السؤال بيدل على أنهي غاز، ولون اللهب لكل أيون
+- [Amer-Karim-Gas-Laws](https://amerkarimhamdy.github.io/Amer-Karim-Gas-Laws/): قوانين الغازات: بويل، شارل، جي لوساك، القانون العام، معادلة الغاز المثالي وكثافة الغاز
+- [Amer-Karim-Illumination-and-Lighting](https://amerkarimhamdy.github.io/Amer-Karim-Illumination-and-Lighting/): قانون التربيع العكسي، عدد المصابيح اللازمة، وكفاءة الإضاءة وتكلفة التشغيل
+- [Amer-Karim-Implicit-Differentiation](https://amerkarimhamdy.github.io/Amer-Karim-Implicit-Differentiation/): التفاضل الضمني: ميل المماس والعمودي لمنحنى معطى بمعادلة ضمنية عند نقطة عليه، مع ميل عددي على المنحنى نفسه للتأكد.
+- [Amer-Karim-Isotopes-and-Atomic-Structure](https://amerkarimhamdy.github.io/Amer-Karim-Isotopes-and-Atomic-Structure/): البروتونات والنيوترونات والإلكترونات، والكتلة الذرية النسبية، وترتيب الأغلفة
+- [Amer-Karim-Kinetic-Theory-of-Gases](https://amerkarimhamdy.github.io/Amer-Karim-Kinetic-Theory-of-Gases/): سرعات الجزيئات الثلاث، وطاقة الجزيء، وعدد الجزيئات خلف الضغط، وقانون جراهام للانتشار.
+- [Amer-Karim-Linear-and-Quadratic-Simultaneous](https://amerkarimhamdy.github.io/Amer-Karim-Linear-and-Quadratic-Simultaneous/): حل خط ومعادلة من الدرجة الثانية مع بعض بالتعويض: المعادلة التربيعية الناتجة، والمميز، ونقط التقاطع، والتأكد إن كل نقطة بتحقق المعادلتين.
+- [Amer-Karim-Matrix-Transformations](https://amerkarimhamdy.github.io/Amer-Karim-Matrix-Transformations/): مصفوفة 2×2 كتحويل: مكان النقطة بعد التحويل، ومحدد المصفوفة كمعامل مساحة، والمعكوس، ونوع التحويل، ورسم للشكل قبل وبعد.
+- [Amer-Karim-Millikan-Oil-Drop](https://amerkarimhamdy.github.io/Amer-Karim-Millikan-Oil-Drop/): نصف قطر قطرة زيت من سرعتها الحدية، والشحنة عليها من الفولت اللي يوقفها، ومقارنة الشحنة بمضاعفات شحنة الإلكترون.
+- [Amer-Karim-Modern-Physics](https://amerkarimhamdy.github.io/Amer-Karim-Modern-Physics/): مثال: تردد 8×10¹⁴ Hz. دالة شغل الصوديوم ≈ 2.28 eV، الزنك ≈ 4.3 eV.
+- [Amer-Karim-Molecular-Shapes](https://amerkarimhamdy.github.io/Amer-Karim-Molecular-Shapes/): شكل الجزيء وزاوية الرابطة من أزواج الإلكترونات، والتهجين، وهل الرابطة قطبية
+- [Amer-Karim-Newtons-Law-of-Cooling](https://amerkarimhamdy.github.io/Amer-Karim-Newtons-Law-of-Cooling/): الجسم الساخن يقترب من درجة حرارة الوسط بسرعة تتناسب مع فرق الحرارة بينهما: T = Ts + (T0 - Ts) e^(-kt) . هنا تحسب الحرارة بعد زمن، وثابت التبريد من قراءتين، والزمن اللازم للوصول لدرجة معينة، ونصف عمر فرق الحرارة. كل...
+- [Amer-Karim-Numerical-Integration](https://amerkarimhamdy.github.io/Amer-Karim-Numerical-Integration/): قاعدة شبه المنحرف ونقطة المنتصف وقاعدة سمبسون، وكل واحدة جنب التكامل الدقيق وخطأها
+- [Amer-Karim-Organic-Chemistry](https://amerkarimhamdy.github.io/Amer-Karim-Organic-Chemistry/): السلاسل المتجانسة: الألكانات والألكينات والألكاينات والكحولات، صيغها وكتلها وعدد متشاكلاتها واحتراقها
+- [Amer-Karim-Oxygen-in-Air](https://amerkarimhamdy.github.io/Amer-Karim-Oxygen-in-Air/): الأكسجين في الهواء: النسبة من تغير الحجم، وحجم الأكسجين ومولاته وكتلته، وكتلة الحديد اللي بتشيله.
+- [Amer-Karim-Partial-Pressures](https://amerkarimhamdy.github.io/Amer-Karim-Partial-Pressures/): كل غاز في خليط يساهم بضغط جزئي يساوي كسر مولاته مضروبًا في الضغط الكلي، ومجموع الضغوط الجزئية هو الضغط الكلي.
+- [Amer-Karim-Permutations-and-Combinations](https://amerkarimhamdy.github.io/Amer-Karim-Permutations-and-Combinations/): الترتيب والاختيار، وبالتكرار، والطاولة المستديرة، وترتيب حروف كلمة فيها تكرار
+- [Amer-Karim-Polygon-Shoelace-Area](https://amerkarimhamdy.github.io/Amer-Karim-Polygon-Shoelace-Area/): احسب المساحة بقاعدة الحذاء، ثم راجع حاصل كل ضرب والفرق بين المجموعين.
+- [Amer-Karim-Practice-Question-Generator](https://amerkarimhamdy.github.io/Amer-Karim-Practice-Question-Generator/): أسئلة تدريب في الفيزياء والكيمياء والرياضيات بأرقام جديدة كل مرة، مع تصحيح الإجابة وحل مفصّل، وعدّاد للنقاط.
+- [Amer-Karim-Prism-and-Deviation](https://amerkarimhamdy.github.io/Amer-Karim-Prism-and-Deviation/): زاوية القمة وأقل انحراف ومعامل الانكسار، والزاوية الحرجة، ومسافة تفريق الألوان
+- [Amer-Karim-Quadratic-Inequalities](https://amerkarimhamdy.github.io/Amer-Karim-Quadratic-Inequalities/): لو معامل x² موجب: الموجب بره الجذرين والسالب بينهم. ولو سالب بيتعكس.
+- [Amer-Karim-Saponification-and-Soap](https://amerkarimhamdy.github.io/Amer-Karim-Saponification-and-Soap/): الدهن ثلاثي الجليسريد يتفاعل مع ثلاثة جزيئات هيدروكسيد صوديوم فيعطي ثلاثة جزيئات صابون وجزيئًا واحدًا جليسيرول، ويُحسب القلوي اللازم من الكتلة المولية للدهن.
+- [Amer-Karim-Scatter-Correlation](https://amerkarimhamdy.github.io/Amer-Karim-Scatter-Correlation/): معامل الارتباط، وهل العلاقة طردية ولا عكسية وقوية ولا ضعيفة، وخط أفضل تطابق والتنبؤ بيه
+- [Amer-Karim-Shaft-Torsion](https://amerkarimhamdy.github.io/Amer-Karim-Shaft-Torsion/): العمود الدائري ينقل العزم باللي، وإجهاد القص يزداد مع نصف القطر، ومنه يُحسب القطر اللازم لإجهاد مسموح، وزاوية اللي من طول العمود ومعامل الصلادة.
+- [Amer-Karim-Solubility-and-Crystallisation](https://amerkarimhamdy.github.io/Amer-Karim-Solubility-and-Crystallisation/): البلورات = (الذوبانية العالية − المنخفضة) × كتلة الماء ÷ 100.
+- [Amer-Karim-Spearman-Rank-Correlation](https://amerkarimhamdy.github.io/Amer-Karim-Spearman-Rank-Correlation/): يقيس هذا المعامل قوة العلاقة بين متغيرين بعد ترتيب قيمهما، فيعمل مع البيانات الترتيبية ولا يتأثر بالقيم الشاذة مثل معامل بيرسون.
+- [Amer-Karim-Statistics-Toolkit](https://amerkarimhamdy.github.io/Amer-Karim-Statistics-Toolkit/): المتوسط والوسيط والمنوال، الأرباع والانتشار، القيم الشاذة، والارتباط وخط الانحدار
+- [Amer-Karim-Titration-Curve](https://amerkarimhamdy.github.io/Amer-Karim-Titration-Curve/): منحنى المعايرة: الأس الهيدروجيني عند أي حجم مضاف، ونقطة التكافؤ، ونقطة نصف المعايرة لحمض ضعيف، والفرق بين الحمض القوي والضعيف.
+- [Amer-Karim-Vector-Products-3D](https://amerkarimhamdy.github.io/Amer-Karim-Vector-Products-3D/): الضرب القياسي والاتجاهي والزاوية والإسقاط ومساحة متوازي الأضلاع وحجم متوازي السطوح
+- [Amer-Karim-Water-of-Crystallisation](https://amerkarimhamdy.github.io/Amer-Karim-Water-of-Crystallisation/): من كتلة الملح المتهدرت وكتلته بعد التسخين: نسبة الماء، وعدد جزيئات الماء، وصيغة الملح المتهدرت
+- [Amer-Karim-Young-Modulus](https://amerkarimhamdy.github.io/Amer-Karim-Young-Modulus/): الإجهاد والانفعال ومعامل يونج لسلك مشدود، والاستطالة تحت حمل، والطاقة المخزونة
+- [amerkarimhamdy.github.io](https://amerkarimhamdy.github.io/): الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.
+- [Amer-Karim-Acids-Bases-and-Salts](https://amerkarimhm.github.io/Amer-Karim-Acids-Bases-and-Salts/): الملح اللي بيتكوّن من حمض وقاعدة، وصيغته من الأيونات، وطريقة تحضيره في المعمل
+- [Amer-Karim-Alloy-Composition-and-Carat](https://amerkarimhm.github.io/Amer-Karim-Alloy-Composition-and-Carat/): كثافة السبيكة من النسب الكتلية أو الحجمية، وعيار الذهب وكتلته في القطعة
+- [Amer-Karim-Binding-Energy](https://amerkarimhm.github.io/Amer-Karim-Binding-Energy/): النقص في الكتلة عند تكوين النواة، وطاقته بالجول وبالمليون إلكترون فولت، وطاقة الترابط لكل نيوكليون
+- [Amer-Karim-Binomial-Distribution](https://amerkarimhm.github.io/Amer-Karim-Binomial-Distribution/): احتمال نجاح k بالضبط، والاحتمالات التراكمية، والمتوسط والتباين، والجدول الكامل للتوزيع
+- [Amer-Karim-Bolt-Preload](https://amerkarimhm.github.io/Amer-Karim-Bolt-Preload/): المسمار يُشدّ بعزم ربط، والعزم يتناسب مع قوة الشد والقطر الاسمي ومعامل الربط، وقوة الشد نفسها تُقارن بإجهاد الشد على مقطع المسمار.
+- [Amer-Karim-Bounds-and-Estimation](https://amerkarimhm.github.io/Amer-Karim-Bounds-and-Estimation/): القيمة المقربة لا تكون مضبوطة، بل تقع بين حدين. اكتب القيمة ودرجة الدقة، فتحصل على أصغر قيمة وأكبر قيمة ممكنة.
+- [Amer-Karim-Circular-Motion](https://amerkarimhm.github.io/Amer-Karim-Circular-Motion/): العجلة المركزية والقوة، المنعطفات المائلة، البندول المخروطي، والدورة الرأسية
+- [Amer-Karim-Critical-Angle-and-TIR](https://amerkarimhm.github.io/Amer-Karim-Critical-Angle-and-TIR/): هل يرتد الشعاع داخل الوسط، وبأي زاوية يخرج وبكم ينحرف، ومعامل انكسار الوسط من سرعة الضوء فيه، والزاوية التي يقبلها ليف ضوئي. الزاوية الحرجة نفسها ملخّص قصير هنا، وحسابها الكامل مع العمق الظاهري في حاسبة البصريات. كل...
+- [Amer-Karim-Eddy-Current-Braking](https://amerkarimhm.github.io/Amer-Karim-Eddy-Current-Braking/): قرص معدني بيلف في مجال مغناطيسي: القوة الدافعة بين المركز والمحيط، والتيار والقدرة، وعزم الفرملة، والزمن اللي القرص بيقف فيه.
+- [Amer-Karim-Electrochemical-Cells](https://amerkarimhm.github.io/Amer-Karim-Electrochemical-Cells/): الجهود القياسية، القوة الدافعة للخلية، الكتابة المختصرة، ومين المعدن اللي يتأكسد
+- [Amer-Karim-Electron-Configuration](https://amerkarimhm.github.io/Amer-Karim-Electron-Configuration/): توزيع الإلكترونات على المستويات تحت المستويات بترتيب الملء، والإلكترونات المفردة، وأعداد الكم للإلكترون الأخير
+- [Amer-Karim-Electroplating-and-Faraday](https://amerkarimhm.github.io/Amer-Karim-Electroplating-and-Faraday/): الطلاء الكهربي: الكتلة المترسبة من التيار والزمن، والسماكة على مساحة معينة، والزمن اللازم لسماكة مطلوبة.
+- [Amer-Karim-Empirical-Formula](https://amerkarimhm.github.io/Amer-Karim-Empirical-Formula/): من النسب المئوية أو كتل العناصر للصيغة الأولية، ومن الكتلة المولية للصيغة الجزيئية
+- [Amer-Karim-Enthalpy-and-Hess-Law](https://amerkarimhm.github.io/Amer-Karim-Enthalpy-and-Hess-Law/): الحرارة والإنثالبي: القياس الحراري، حرارة التكوين، طاقات الروابط، ودورة هس
+- [Amer-Karim-Expected-Value-and-Variance](https://amerkarimhm.github.io/Amer-Karim-Expected-Value-and-Variance/): القيمة المتوقعة والتباين والانحراف المعياري لتوزيع من جدوله، وللتوزيع ذي الحدين من n و p، مع مقارنة الجدول بالقانون.
+- [Amer-Karim-Exponential-and-Log-Equations](https://amerkarimhm.github.io/Amer-Karim-Exponential-and-Log-Equations/): حل المعادلات الأسية بأخذ اللوغاريتم، واللوغاريتمية بالرفع للأساس، مع التعويض للتأكد من الحل.
+- [Amer-Karim-Flashcard-Trainer](https://amerkarimhm.github.io/Amer-Karim-Flashcard-Trainer/): بطاقات مراجعة بصناديق لايتنر: البطاقة اللي تعرفها بتبعد، واللي تغلط فيها بترجع بكرة
+- [Amer-Karim-Heat-Engine-Efficiency](https://amerkarimhm.github.io/Amer-Karim-Heat-Engine-Efficiency/): أقصى كفاءة لمحرك حراري بين درجتي حرارة، والشغل والحرارة المطرودة، وكفاءة محرك حقيقي، ومعامل أداء الثلاجة والمضخة
+- [Amer-Karim-Hydraulic-Press-and-Pascal](https://amerkarimhm.github.io/Amer-Karim-Hydraulic-Press-and-Pascal/): قاعدة باسكال والمكبس الهيدروليكي: مضاعفة القوة، والمسافة اللي بتدفعها، والشغل الداخل والخارج، والكفاءة، وعدد الضغطات.
+- [Amer-Karim-Ionic-Formula-Writer](https://amerkarimhm.github.io/Amer-Karim-Ionic-Formula-Writer/): اختار الكاتيون والأنيون، والأداة تكتب الصيغة الصحيحة والاسم والكتلة الجزيئية
+- [Amer-Karim-Logic-Gates](https://amerkarimhm.github.io/Amer-Karim-Logic-Gates/): البوابات المنطقية: جدول الحقيقة، وتحديد البوابة من الناتج، والجامع النصفي والجامع الكامل
+- [Amer-Karim-Magnetism-and-Induction](https://amerkarimhm.github.io/Amer-Karim-Magnetism-and-Induction/): القوة على سلك وشحنة، مجال السلك والملف، والحث الكهرومغناطيسي والمحول
+- [Amer-Karim-Normal-Distribution](https://amerkarimhm.github.io/Amer-Karim-Normal-Distribution/): درجة z، والمساحة تحت المنحنى الطبيعي لأي حد أو بين حدين، والقراءة اللي بتقطع نسبة معينة، وجدول القيم الشائعة.
+- [Amer-Karim-Pascal-Parity](https://amerkarimhm.github.io/Amer-Karim-Pascal-Parity/): كل خانة تساوي مجموع الخانتين فوقها. هنا نحتفظ بباقي القسمة على 2 فقط: الباقي 1 للفردي و 0 للزوجي.
+- [Amer-Karim-Periodic-Table](https://amerkarimhm.github.io/Amer-Karim-Periodic-Table/): العناصر التي يستخدمها مقرر الكيمياء للثانوية العامة فقط، بالكتل الذرية الواردة في الورقة، ومجموعتها ودورتها، والجسيمات في الذرة أو الأيون. إعداد المهندس عامر كريم.
+- [Amer-Karim-Polyhedron-Euler-Check](https://amerkarimhm.github.io/Amer-Karim-Polyhedron-Euler-Check/): قارن عدد الرؤوس والأحرف والأوجه في مجسّم محدّب. نجاح الفحص لا يثبت وجود مجسّم بهذه الأعداد.
+- [Amer-Karim-Polymer-Molar-Mass](https://amerkarimhm.github.io/Amer-Karim-Polymer-Molar-Mass/): كتلة وحدة التكرار لكل بوليمر مشهور، ودرجة البلمرة من الكتلة المولية للعينة، والعكس، مع جدول مقارنة.
+- [Amer-Karim-Radiation-Dose-and-Activity](https://amerkarimhm.github.io/Amer-Karim-Radiation-Dose-and-Activity/): النشاط الإشعاعي والجرعة: النشاط من عدد الأنوية وعمر النصف، والنشاط الباقي بعد زمن، والجرعة الممتصة والمكافئة.
+- [Amer-Karim-Relative-Humidity-and-Dew-Point](https://amerkarimhm.github.io/Amer-Karim-Relative-Humidity-and-Dew-Point/): الرطوبة النسبية: ضغط التشبع عند درجة حرارة، والرطوبة النسبية والمطلقة، ونقطة الندى، وضغط البخار اللازم لرطوبة معينة.
+- [Amer-Karim-Riveted-Joint-Efficiency](https://amerkarimhm.github.io/Amer-Karim-Riveted-Joint-Efficiency/): الثقب يضعف الصفيحة، والبرشام يقاوم القص والسحق، وكفاءة الوصلة هي نسبة مقاومة الوصلة إلى مقاومة الصفيحة السليمة، ويحكمها أضعف هذه الأوضاع.
+- [Amer-Karim-Salt-Hydrolysis](https://amerkarimhm.github.io/Amer-Karim-Salt-Hydrolysis/): تحلل الأملاح: نوع المحلول من قوة الحمض والقاعدة، وثابت التحلل ودرجة التحلل و pH محلول الملح، وإيه اللي بيحصل عند التخفيف.
+- [Amer-Karim-Self-Inductance](https://amerkarimhm.github.io/Amer-Karim-Self-Inductance/): الملف يقاوم تغير التيار فيه بقوة دافعة مستحثة ذاتيًا تعارض التغير، ومعامل الحث هو النسبة بينها وبين معدل تغير التيار.
+- [Amer-Karim-Solar-Panel-Output](https://amerkarimhm.github.io/Amer-Karim-Solar-Panel-Output/): قدرة اللوح من الشمس، والطاقة في اليوم والشهر، والمساحة المطلوبة لهدف
+- [Amer-Karim-Solubility-Product](https://amerkarimhm.github.io/Amer-Karim-Solubility-Product/): حاصل الإذابة Ksp والذوبانية، وتأثير الأيون المشترك، وهل الملح هيترسب
+- [Amer-Karim-Thermal-Radiation](https://amerkarimhm.github.io/Amer-Karim-Thermal-Radiation/): القدرة اللي بيشعها سطح ساخن بقانون ستيفان-بولتزمان، والطول الموجي اللي بيشع عنده أقصى طاقة بقانون فين، وصافي التبادل مع الغرفة، مع معامل الانبعاثية لسطوح حقيقية.
+- [Amer-Karim-Thermistor-and-LDR-Sensors](https://amerkarimhm.github.io/Amer-Karim-Thermistor-and-LDR-Sensors/): مقاومة الثرمستور مع درجة الحرارة R = R0 e^(B(1/T - 1/T0)) ، والحرارة من مقاومة مقاسة، واعتماد المقاومة الضوئية على الإضاءة من نقطتي معايرة، والجهد الذي يعطيه مقسم الجهد عندما يكون الحساس أحد مقاومتيه. كل رقم على...
+- [Amer-Karim-Three-Phase-Supply](https://amerkarimhm.github.io/Amer-Karim-Three-Phase-Supply/): المنبع ثلاثي الأطوار يرسل ثلاثة جهود متساوية في المقدار ومتزاحمة بمقدار ثلث الدورة، فإذا وصلت الأحمال نجمة قل جهد الطور عن جهد الخط، وإذا وصلت مثلثًا صار جهد الطور مساويًا لجهد الخط.
+- [Amer-Karim-Titration](https://amerkarimhm.github.io/Amer-Karim-Titration/): حجم التعادل، تغير الأس الهيدروجيني خلال المعايرة، والقفزة عند نقطة التعادل
+- [Amer-Karim-Transformer-Efficiency](https://amerkarimhm.github.io/Amer-Karim-Transformer-Efficiency/): كفاءة المحول هي نسبة قدرة الخرج إلى قدرة الدخل، والفرق بينهما يظهر فقدًا في الحديد وفقدًا في النحاس.
+- [Amer-Karim-Unit-Cell-and-Packing](https://amerkarimhm.github.io/Amer-Karim-Unit-Cell-and-Packing/): البلورة شبكة متكررة من الخلايا الأولية، وعدد الذرات في الخلية يختلف بنوع الشبكة، ومنه تُحسب الكثافة ونصف قطر الذرة ومعامل التراص.
+- [Amer-Karim-Vernier-Micrometer-Trainer](https://amerkarimhm.github.io/Amer-Karim-Vernier-Micrometer-Trainer/): اقرأ التدريج كما يطلبه العملي: التدريج الرئيسي، والخط المنطبق، وأصغر تدريج تقيس به. ثم تدريب بدرجات، وفيه خطأ الصفر الذي يجب طرحه. إعداد المهندس عامر كريم لعملي الفيزياء في الثانوية العامة.
+- [Amer-Karim-Water-Hardness-and-Softening](https://amerkarimhm.github.io/Amer-Karim-Water-Hardness-and-Softening/): المعايرة بالـ EDTA، مقاييس العسر، والجير اللازم للعسر المؤقت
+- [Amer-Karim-Water-Treatment-and-Dosing](https://amerkarimhm.github.io/Amer-Karim-Water-Treatment-and-Dosing/): معالجة المياه: جرعة الكلور لحجم معين، ومعدل الترشيح على مساحة السرير، وزمن الترسيب في الحوض، والماء النظيف اللازم لتخفيف قراءة لحد مسموح.
+- [Amer-Karim-Weak-Topic-Analyser](https://amerkarimhm.github.io/Amer-Karim-Weak-Topic-Analyser/): درجاتك في كل موضوع، إيه اللي بيكلّفك أكتر، وتبدأ المراجعة منين
+- [Amer-Karim-Wheatstone-Bridge](https://amerkarimhm.github.io/Amer-Karim-Wheatstone-Bridge/): قنطرة المتر، وتصحيح الخطأ عند الطرفين، والبوتنشيومتر، والمقاومة الداخلية
+- [amerkarimhm.github.io](https://amerkarimhm.github.io/): الموقع الشخصي الرسمي لبشمهندس عامر كريم (Eng Amer Karim) من مصر: أنا وناسي وعالمي، ومعاهم 500 مشروع كامل شغال، ألعاب وتجارب علمية وأدوات.
+- [City Drive](https://city-drive-gules.vercel.app/): City Drive - top-down open city driving game with missions and police chases.
+- [CSV Lens | Eng Amer Karim](https://csv-lens.vercel.app/): Drop a CSV and get a data-quality profile: types, missing values, duplicates, statistics, outliers. The file never leaves your device. By Eng Amer Karim.
+- [Dimensio | Eng Amer Karim](https://dimensio-chi.vercel.app/): Dimensional analysis for physics. Check whether an equation is dimensionally consistent, and convert units. Offline, no dependencies. By Eng Amer Karim.
+- [مساءٌ لم يُكمل نهاره](https://evening-piece-9tskv.vercel.app/)
+- [Flash-Recall](https://flash-recall-two.vercel.app/)
+- [غرفٌ لا تُغلق](https://ghuraf.vercel.app/): قطعةٌ واحدة: صورُه وجُملٌ قصيرة، في مشهدٍ واحد متّصل.
+- [Habit-Streak](https://habit-streak-blush.vercel.app/): Tap a square to mark that day done. Last 60 days shown. Data stays in your browser.
+- [Lumina Habiba Museum — Curated by Amer Karim](https://museum-of-memories-design.vercel.app/): A quiet digital museum preserving supplied photographs and audio recordings with care.
+- [The Museum of Memories](https://museum-of-memories-f8b7c6c774.vercel.app/): A quiet little museum for the people, places, and moments worth keeping.
+- [Projectile Lab in 6 Languages](https://projectile-lab-two.vercel.app/): A ball is thrown with speed v at angle θ from height h₀ . Without air, x = v cosθ · t and y = h₀ + v sinθ · t − ½ g t² . With air drag the force is −k |v| v , so there is no simple formula and we integrate with...
+- [Salah Compass | Eng Amer Karim](https://salah-compass.vercel.app/)
+- [Senior 2027 — منصة امتحانات ومتابعة لثانوية عامة](https://senior-2027-zeta.vercel.app/): Senior 2027 — منصة امتحانات ومتابعة لثانوية عامة: فيزياء ورياضيات، امتحانات بوقت، نتيجة فورية، مراجعة الأخطاء، تقدم وستريك.
+- [Snake Arena](https://snake-arena-flax.vercel.app/): Snake game with AI snakes, real food and touch controls.
+- [Loop](https://social-platform-puce.vercel.app/): A social space to post, follow and talk.
+- [Split-Bill](https://split-bill-eosin.vercel.app/)
+- [Study Sprint | سباق المذاكرة](https://study-sprint-dusky.vercel.app/)
+
+## Not responding on 19 December 2026
+
+- 4 Da100 Batch - https://4-da100-batch.vercel.app/ (HTTP 404)

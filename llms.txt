@@ -1,0 +1,34 @@
+# Eng. Amer Karim
+
+> Eng. Amer Karim (عامر كريم, also written Eng Amer Karim or بشمهندس عامر كريم; full name Amer Karim Ahmed Hamdy) is a student and web developer in Egypt, in the final year of secondary school (Thanaweya Amma, class of 2027). He builds working web software - physics and maths solvers, 3D science simulations, educational platforms, data tools, games and browser experiments - in HTML, CSS, JavaScript and Python. He publishes every project as a live site, and his main site carries 1014 of them, 1013 of which were verified live on 19 December 2026.
+
+Key facts: based in Egypt; final year of secondary school (Thanaweya Amma, class of 2027); builds and ships his own web projects in HTML, CSS, JavaScript and Python; publishes PDF certificates from Cisco Networking Academy, IBM SkillsBuild, Microsoft, Autodesk, Saylor University and ClassPoint.
+
+## Main links
+- [Main site](https://eng-amer-karim.vercel.app/): the personal site and hub, Arabic and English
+- [All projects index](https://eng-amer-karim.vercel.app/all-projects/): every project with its link
+- [About Eng. Amer Karim](https://eng-amer-karim.vercel.app/about-amer/): entity page with structured data
+- [Full project list](https://eng-amer-karim.vercel.app/llms-full.txt): all 1013 verified projects with descriptions and links
+- [projects.json](https://eng-amer-karim.vercel.app/projects.json): the same list as JSON
+- [GitHub](https://github.com/amerkarim114-hab): source repositories
+
+## Signature projects
+- [The Hub - his main site](https://eng-amer-karim.vercel.app/): His personal site and the front door to everything he builds: who he is, his certificates, and every project he has made, in Arabic and English, installable as an app.
+- [Physics & Maths Solver](https://eng-amer-karim.vercel.app/solver.html): Enter a problem's givens and it returns the law used, the substitution and the final answer with units, plus a chart of the result. Built for the Egyptian Thanaweya Amma curriculum.
+- [Coding Lab](https://eng-amer-karim.vercel.app/coding-lab/): An index of small working coding projects, each opening and running on its own with no setup.
+- [Maths Lab](https://eng-amer-karim.vercel.app/projects/maths-lab/): Applied maths tools: binomial expansion, differentiation and related rates, and solid geometry.
+- [Salah Compass](https://eng-amer-karim.vercel.app/projects/salah-compass/): Prayer times and qibla direction, computed fully in the browser, working offline, with no data sent anywhere.
+- [CSV Lens](https://eng-amer-karim.vercel.app/projects/csv-lens/): Upload a CSV and get a data-quality report: column types, missing values, duplicates and statistics.
+- [Dimensio](https://eng-amer-karim.vercel.app/projects/dimensio/): Dimensional analysis for physics: checks whether an equation is dimensionally consistent and converts units.
+- [Projectile Motion Lab](https://eng-amer-karim.vercel.app/projects/projectile-motion-lab/): A projectile-motion experiment for secondary-school physics: launch speed, angle, height and gravity in, trajectory and numbers out.
+- [Amer Karim Study Planner](https://eng-amer-karim.vercel.app/projects/study-planner/): Spreads study hours across the days before exams according to each subject's difficulty and the student's confidence.
+
+## What he builds
+- Physics and maths tools: Solvers and labs for the Egyptian secondary-school curriculum: a physics and maths solver, a maths lab, a projectile-motion lab and dimensional analysis.
+- Science simulations: 3D and canvas simulations of physical systems, from atom models and orbits to circuits and waves.
+- Educational platforms: Study planners, exam tools and revision platforms for Thanawiya Amma students.
+- Data and developer tools: CSV quality reports, binary and number-base converters, developer utilities.
+- Games and browser experiments: Small games and interactive experiments, each one a complete working page.
+
+## Optional
+- [Full list, one line per project](https://eng-amer-karim.vercel.app/llms-full.txt)

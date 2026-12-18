@@ -265,3 +265,8 @@ blockquote{padding:18px}
 #pwa-install{position:static;inset:auto;display:inline-block;padding:12px 26px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:inherit;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:none}
 #pwa-install .pi-ic{font-size:17px;line-height:1}
 @media (max-width:560px){#pwa-install{padding:8px 18px;font-size:14px}}
+
+/* chat launcher: bottom-left lane, beside the back-to-top button, never over text */
+#bot-fab{inset-inline-start:auto;inset-inline-end:76px;bottom:16px;width:52px;height:52px;padding:0;justify-content:center;border-radius:50%;gap:0}
+#bot-fab .fab-ic{width:22px;height:22px;display:block}
+#bot{inset-inline-start:auto;inset-inline-end:16px}

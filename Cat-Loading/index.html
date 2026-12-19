@@ -12,4 +12,13 @@
 <div id="t"><div id="dots"></div><svg id="cat" viewBox="0 0 120 100"><g class="tail"><path d="M18 62q-22-6-14-34" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/></g><ellipse cx="55" cy="60" rx="38" ry="24" fill="#111"/><circle cx="92" cy="42" r="19" fill="#111"/><path d="M80 28l2-17 12 11zM98 26l10-14 3 18z" fill="#111"/><circle cx="98" cy="42" r="3" fill="#fc3"/><circle cx="87" cy="42" r="3" fill="#fc3"/><g class="fl"><rect x="30" y="76" width="9" height="20" rx="4" fill="#111"/></g><g class="fr"><rect x="46" y="76" width="9" height="20" rx="4" fill="#111"/></g><g class="fr"><rect x="66" y="76" width="9" height="20" rx="4" fill="#111"/></g><g class="fl"><rect x="80" y="76" width="9" height="20" rx="4" fill="#111"/></g></svg></div><div id="pct">0%</div>
 <script>const D=document.getElementById('dots');for(let i=0;i<30;i++)D.appendChild(document.createElement('i'));const dots=D.children,cat=document.getElementById('cat'),pct=document.getElementById('pct'),box=document.getElementById('t');let p=0,hold=0;
 function f(){if(hold>0){hold--;if(!hold){p=0}}else{p+=.0035+Math.sin(p*9)*.0015;if(p>=1){p=1;hold=60}}const w=box.clientWidth-110;cat.style.left=(p*w)+'px';pct.textContent=Math.round(p*100)+'%';for(let i=0;i<30;i++)dots[i].classList.toggle('on',i/30<p);requestAnimationFrame(f)}
-document.getElementById('re').onclick=()=>{p=0;hold=0};const w0=+new URLSearchParams(location.search).get('p');if(w0)p=w0/100;f();</script></body></html>
+document.getElementById('re').onclick=()=>{p=0;hold=0};const w0=+new URLSearchParams(location.search).get('p');if(w0)p=w0/100;f();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#ffffff;color:#14181f;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Cat Loading</h2>
+<p>An orange screen with a dotted line across it and a black cat walking along the dots while a percentage counts up above.</p>
+<p>The cat's legs move in step with its progress, so the walk and the counter stay together: the cat arrives at the end of the line when the number reaches a hundred. A Replay button starts it again.</p>
+<p>It is a loading screen as a small scene, for the moments when a spinner alone would be dull.</p>
+</section>
+</body></html>

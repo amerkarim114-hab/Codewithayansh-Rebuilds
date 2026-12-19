@@ -22,4 +22,13 @@ function pos(e){const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.w
 function step(){const G=+$('#gr').value/100,e=+$('#bn').value/100;$('#gv').textContent=(+$('#gr').value/10).toFixed(1);$('#bv').textContent=Math.round(e*100)+'%';Bs.forEach(b=>{if(b==drag)return;b.vy+=G;b.x+=b.vx;b.y+=b.vy;if(b.x<b.r){b.x=b.r;b.vx*=-e}if(b.x>900-b.r){b.x=900-b.r;b.vx*=-e}if(b.y>480-b.r){b.y=480-b.r;b.vy*=-e;b.vx*=.99}if(b.y<b.r){b.y=b.r;b.vy*=-e}});
 if($('#cc').checked)for(let i=0;i<Bs.length;i++)for(let j=i+1;j<Bs.length;j++){const a=Bs[i],b=Bs[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;if(d<m&&d>0){const nx=dx/d,ny=dy/d,ma=a.r*a.r,mb=b.r*b.r;const ov=(m-d)/2;if(a!=drag){a.x-=nx*ov;a.y-=ny*ov}if(b!=drag){b.x+=nx*ov;b.y+=ny*ov}const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(rv<0){const J=-(1+e)*rv/(1/ma+1/mb);a.vx-=J*nx/ma;a.vy-=J*ny/ma;b.vx+=J*nx/mb;b.vy+=J*ny/mb}}}
 g.clearRect(0,0,900,480);let ke=0;Bs.forEach(b=>{g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fillStyle=b.c;g.fill();ke+=.5*b.r*b.r*(b.vx*b.vx+b.vy*b.vy)/100});$('#info').textContent='Balls: '+Bs.length+'   Total kinetic energy: '+ke.toFixed(0)+' (arbitrary units). Drag a ball and release to throw it.';requestAnimationFrame(step)}
-$('#ad').onclick=()=>add();$('#a20').onclick=()=>{for(let i=0;i<20;i++)add()};$('#cl').onclick=()=>Bs=[];step();</script></body></html>
+$('#ad').onclick=()=>add();$('#a20').onclick=()=>{for(let i=0;i<20;i++)add()};$('#cl').onclick=()=>Bs=[];step();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Bouncing Ball Physics Sandbox</h2>
+<p>A dark play area where coloured balls fall under gravity, bounce off the walls and push each other when they collide. Add ball drops one, Add 20 fills the box, and Clear empties it.</p>
+<p>Gravity and bounciness are sliders, so you can go from a heavy, dead ball to a light one that never settles. Each ball carries a position and a velocity, and every frame the velocity is updated by gravity, the position by the velocity, and overlapping pairs are separated along the line between their centres.</p>
+<p>It is a sandbox rather than a game: change the numbers while it runs and watch the whole set respond.</p>
+</section>
+</body></html>

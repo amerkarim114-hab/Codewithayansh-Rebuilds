@@ -20,4 +20,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 const AL=['SHA-1','SHA-256','SHA-384','SHA-512'];let buf=null;const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function run(){const data=buf||new TextEncoder().encode($('#tx').value);const ex=$('#ex').value.trim().toLowerCase();$('#info').textContent=data.byteLength+' bytes hashed'+(buf?' (file)':' (text)');let h='';for(const a of AL){const d=hex(await crypto.subtle.digest(a,data));const mt=ex&&d==ex;h+='<label>'+a+(mt?' <span class=ok>matches expected</span>':'')+'</label><div class=mono style="word-break:break-all;background:'+(mt?'#dcfce7':'#f1f5f9')+';padding:8px;border-radius:8px">'+d+'</div>'}
 $('#res').innerHTML=h+(ex&&!h.includes('matches')?'<p class=bad style="margin-top:10px">No algorithm produced the expected hash.</p>':'')}
-$('#tx').oninput=()=>{buf=null;run()};$('#ex').oninput=run;$('#fi').onchange=async e=>{const f=e.target.files[0];if(f){buf=await f.arrayBuffer();run()}};run();</script></body></html>
+$('#tx').oninput=()=>{buf=null;run()};$('#ex').oninput=run;$('#fi').onchange=async e=>{const f=e.target.files[0];if(f){buf=await f.arrayBuffer();run()}};run();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Hash Generator</h2>
+<p>Type or paste text, or drop in a file, and the page prints its hash under SHA-1, SHA-256, SHA-384 and SHA-512 at once.</p>
+<p>The hashing runs through the browser's own crypto.subtle API, so the bytes never leave the machine and there is no server to trust. The same panel takes an expected hash and tells you whether it matches, which is how you check a download against the value the publisher listed.</p>
+<p>It is the safe way to verify a file when you would rather not upload it to a website to find out what it is.</p>
+</section>
+</body></html>

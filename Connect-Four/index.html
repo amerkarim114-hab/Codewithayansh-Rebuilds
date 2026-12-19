@@ -4,4 +4,13 @@ function drop(k,p){for(let r=5;r>=0;r--)if(!B[r][k]){B[r][k]=p;return r}return -
 function win(p){for(let r=0;r<6;r++)for(let k=0;k<7;k++)for(const [a,b] of [[0,1],[1,0],[1,1],[1,-1]]){let n=0;for(let i=0;i<4;i++){const y=r+a*i,x=k+b*i;if(y>=0&&y<6&&x>=0&&x<7&&B[y][x]==p)n++}if(n==4)return true}return false}
 function ai(){for(const p of [2,1]){for(let k=0;k<7;k++){const r=drop(k,p);if(r>=0){const w=win(p);B[r][k]=0;if(w){drop(k,2);return}}}}const o=[3,2,4,1,5,0,6].filter(k=>!B[0][k]);drop(o[0],2)}
 function play(k){if(over||B[0][k])return;drop(k,1);if(win(1)){m.textContent='You win';over=true}else{ai();if(win(2)){m.textContent='Computer wins';over=true}else m.textContent='Your move'}d()}
-c.onclick=e=>play(Math.floor((e.clientX-c.getBoundingClientRect().left)/70));d();if(location.search.includes('demo'))[3,3,2,4,3].forEach(k=>play(k));</script></body></html>
+c.onclick=e=>play(Math.floor((e.clientX-c.getBoundingClientRect().left)/70));d();if(location.search.includes('demo'))[3,3,2,4,3].forEach(k=>play(k));</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Connect Four</h2>
+<p>A blue Connect Four board with seven columns. Click a column and your disc drops to the lowest free slot; the page then answers with a disc of its own and the message line reports what happened.</p>
+<p>Discs stack from the bottom, so a column fills up and stops accepting drops, and four in a row in any direction wins. The page checks for a win after each move rather than only at the end.</p>
+<p>It is the two-player game played against the page, with the board drawn in full.</p>
+</section>
+</body></html>

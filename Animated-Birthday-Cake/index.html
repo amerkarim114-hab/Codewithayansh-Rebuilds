@@ -23,4 +23,13 @@ function build(){S.innerHTML='';out=0;S.classList.remove('out');[[0,284,220],[1,
 function conf(){for(let i=0;i<60;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 90% 65%);animation-delay:${Math.random()}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),4200)}}
 build();const t=document.getElementById('t'),n=document.getElementById('n');
 document.getElementById('re').onclick=()=>{[t,n].forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation=''});build()};
-</script></body></html>
+</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#ffffff;color:#14181f;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Animated Birthday Cake</h2>
+<p>A pink scene with a three-tier cake, candles that flicker, and a birthday message that fades in a moment after the page opens. A Replay button restarts the whole sequence.</p>
+<p>Click a flame and that candle goes out; put out all of them and the page reacts. The flicker is drawn frame by frame, so each flame wobbles on its own instead of looping one shared animation.</p>
+<p>It is a small interactive card rather than a static picture: the point is that the visitor does something and the page answers.</p>
+</section>
+</body></html>

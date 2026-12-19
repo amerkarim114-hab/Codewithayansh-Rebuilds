@@ -2,4 +2,13 @@
 function heart(x,y,s){g.beginPath();g.moveTo(x,y+s*.3);g.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);g.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);g.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);g.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);g.closePath()}
 function loop(fn){const w=+(Q.get('warm')||0);for(let i=0;i<w;i++){fn();T++}(function f(){fn();T++;requestAnimationFrame(f)})()}
 let bx=.5,D=[],sc=0,mi=0;c.onmousemove=e=>bx=e.clientX/W;c.ontouchmove=e=>bx=e.touches[0].clientX/W;let au=true;c.onmousedown=()=>au=false;
-loop(()=>{g.fillStyle='#1d0a2b';g.fillRect(0,0,W,H);if(T%45==3)D.push({x:R(.05,.95)*W,y:-30,v:R(2,4.5),s:R(26,40)});const tg=D.find(d=>d.y>-30);if(au&&tg)bx+=(tg.x/W-bx)*.12;D.forEach(d=>{d.y+=d.v;g.fillStyle='#ff3d78';heart(d.x,d.y,d.s);g.fill();if(d.y>H-70&&Math.abs(d.x-bx*W)<60){d.dead=1;sc++}else if(d.y>H){d.dead=1;mi++}});D=D.filter(d=>!d.dead);g.fillStyle='#ffcf70';g.beginPath();g.moveTo(bx*W-60,H-70);g.lineTo(bx*W+60,H-70);g.lineTo(bx*W+44,H-20);g.lineTo(bx*W-44,H-20);g.fill();document.getElementById('sc').textContent='caught '+sc+'   missed '+mi});</script></body></html>
+loop(()=>{g.fillStyle='#1d0a2b';g.fillRect(0,0,W,H);if(T%45==3)D.push({x:R(.05,.95)*W,y:-30,v:R(2,4.5),s:R(26,40)});const tg=D.find(d=>d.y>-30);if(au&&tg)bx+=(tg.x/W-bx)*.12;D.forEach(d=>{d.y+=d.v;g.fillStyle='#ff3d78';heart(d.x,d.y,d.s);g.fill();if(d.y>H-70&&Math.abs(d.x-bx*W)<60){d.dead=1;sc++}else if(d.y>H){d.dead=1;mi++}});D=D.filter(d=>!d.dead);g.fillStyle='#ffcf70';g.beginPath();g.moveTo(bx*W-60,H-70);g.lineTo(bx*W+60,H-70);g.lineTo(bx*W+44,H-20);g.lineTo(bx*W-44,H-20);g.fill();document.getElementById('sc').textContent='caught '+sc+'   missed '+mi});</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Catch Hearts</h2>
+<p>Pink hearts fall from the top of a dark purple screen toward a yellow basket at the bottom that you move left and right to catch them.</p>
+<p>Every heart that lands in the basket adds to the caught counter; every one that reaches the floor adds to the missed count. The hearts fall at different speeds, so the basket has to keep moving rather than waiting in one place.</p>
+<p>It is a small arcade game with one rule, and the counters make the cost of a miss visible.</p>
+</section>
+</body></html>

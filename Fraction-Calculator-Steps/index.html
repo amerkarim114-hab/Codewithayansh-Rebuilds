@@ -21,4 +21,13 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);function parse(s){s=s.trim();let m=s.m
 const fr=([n,d])=>d==1?''+n:n+'/'+d,mix=([n,d])=>{if(d==1||Math.abs(n)<d)return fr([n,d]);const w=Math.trunc(n/d),r=Math.abs(n%d);return w+' '+r+'/'+d};
 function run(){const a=parse($('#a').value),b=parse($('#b').value),op=$('#op').value;if(!a||!b)return $('#out').innerHTML='<span class=bad>Check the input format (denominator cannot be 0)</span>';let n,d,st=[];if(op=='+'||op=='-'){const l=a[1]*b[1]/gcd(a[1],b[1]);const x=a[0]*l/a[1],y=b[0]*l/b[1];st.push('Common denominator: '+l,'Convert: '+x+'/'+l+' '+op+' '+y+'/'+l);n=op=='+'?x+y:x-y;d=l;st.push('Combine numerators: '+n+'/'+d)}else if(op=='x'){n=a[0]*b[0];d=a[1]*b[1];st.push('Multiply numerators and denominators: '+n+'/'+d)}else{if(!b[0])return $('#out').innerHTML='<span class=bad>Cannot divide by zero</span>';st.push('Flip the second fraction: '+b[1]+'/'+b[0]);n=a[0]*b[1];d=a[1]*b[0];st.push('Multiply: '+n+'/'+d)}
 if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;if(g>1)st.push('Divide top and bottom by GCD '+g);n/=g;d/=g;$('#out').innerHTML='<ol>'+st.map(s=>'<li>'+s).join('')+'</ol><div style="font-size:26px;font-weight:800">= '+fr([n,d])+'</div>Mixed number: <b>'+mix([n,d])+'</b><br>Decimal: <b>'+(+(n/d).toFixed(8))+'</b>'}
-$('#a').oninput=$('#b').oninput=$('#op').onchange=run;run();</script></body></html>
+$('#a').oninput=$('#b').oninput=$('#op').onchange=run;run();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Fraction Calculator</h2>
+<p>Two fractions or mixed numbers and an operation: add, subtract, multiply or divide. The answer comes back with the working shown, not just the result.</p>
+<p>The steps follow the method taught in class: convert mixed numbers to improper fractions, find a common denominator for addition and subtraction, combine, then simplify by the greatest common divisor and convert back to a mixed number. Multiplying and dividing skip the common denominator and go straight to the product or the reciprocal.</p>
+<p>It is a checker for homework: you see where your own line went wrong, not only the final fraction.</p>
+</section>
+</body></html>

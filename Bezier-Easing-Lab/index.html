@@ -42,4 +42,13 @@ function draw(){g.clearRect(0,0,S,S);g.strokeStyle='#243056';g.lineWidth=2;for(l
  const b3=document.getElementById('b3');b3.style.transform=`scale(${.4+e*1.2}) rotate(${e*180}deg)`;b3.style.opacity=Math.max(.15,Math.min(1,.3+e*.7));
  g.fillStyle='#ffb86b';g.beginPath();g.arc(X(k),Y(e),14,0,7);g.fill();
  requestAnimationFrame(draw)}draw();
-</script></body></html>
+</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Bezier Easing Lab</h2>
+<p>A cubic bezier curve editor for CSS easing. Two control points sit on a grid; drag either one and the curve redraws, while a ball bounces across the panel using the easing you have set and a second ball runs the same distance linearly for comparison.</p>
+<p>Presets load the common curves (ease, ease-in, ease-out, ease-in-out) so you can start from a known shape, and the panel prints the cubic-bezier() value, which the copy button puts on the clipboard.</p>
+<p>It is the tool you want when a transition feels wrong: you see the curve and the motion side by side instead of guessing numbers.</p>
+</section>
+</body></html>

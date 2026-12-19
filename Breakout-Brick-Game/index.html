@@ -25,4 +25,13 @@ if(ball.vy>0&&ball.y>492&&ball.y<506&&Math.abs(ball.x-px)<PW/2+6){const o=(ball.
 for(const b of bricks){if(b.hp>0&&ball.x>b.x-6&&ball.x<b.x+b.w+6&&ball.y>b.y-6&&ball.y<b.y+b.h+6){b.hp--;score+=10;const ox=Math.min(ball.x-b.x,b.x+b.w-ball.x),oy=Math.min(ball.y-b.y,b.y+b.h-ball.y);if(ox<oy)ball.vx*=-1;else ball.vy*=-1;break}}
 if(!bricks.some(b=>b.hp>0)){level++;mk();return}if(ball.y>530){lives--;if(lives<=0){if(score>hi){hi=score;save('hi',hi)}start()}else reset()}}
 g.clearRect(0,0,480,520);bricks.forEach(b=>{if(b.hp>0){g.fillStyle=b.hp>1?'#e2e8f0':b.c;g.fillRect(b.x,b.y,b.w,b.h)}});g.fillStyle='#f8fafc';g.fillRect(px-PW/2,498,PW,10);g.beginPath();g.arc(ball.x,ball.y,6,0,7);g.fillStyle='#facc15';g.fill();$('#hud').textContent='Score '+score+'   Level '+level+'   Lives '+'♥'.repeat(lives)+'   Best '+hi;requestAnimationFrame(step)}
-function mv(x){const b=cv.getBoundingClientRect();px=Math.max(PW/2,Math.min(480-PW/2,(x-b.left)/b.width*480))}cv.onmousemove=e=>mv(e.clientX);cv.ontouchmove=e=>{mv(e.touches[0].clientX);e.preventDefault()};cv.onclick=()=>{if(!launched){launched=true;const sp=4+level*.3;ball.vx=sp*.4;ball.vy=-sp}};start();step();</script></body></html>
+function mv(x){const b=cv.getBoundingClientRect();px=Math.max(PW/2,Math.min(480-PW/2,(x-b.left)/b.width*480))}cv.onmousemove=e=>mv(e.clientX);cv.ontouchmove=e=>{mv(e.touches[0].clientX);e.preventDefault()};cv.onclick=()=>{if(!launched){launched=true;const sp=4+level*.3;ball.vx=sp*.4;ball.vy=-sp}};start();step();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Breakout</h2>
+<p>A brick breaker: rows of coloured bricks at the top, a paddle you steer with the mouse at the bottom, and a ball that bounces between them.</p>
+<p>Clearing the bricks takes you to the next level, with the ball a little faster each time. The HUD keeps score, level, lives and the best score, and losing the ball costs a life until they run out.</p>
+<p>The ball's angle changes depending on where it hits the paddle, which is what gives the player control over the shot instead of leaving it to luck.</p>
+</section>
+</body></html>

@@ -66,4 +66,13 @@ const warm=+new URLSearchParams(location.search).get('warm')||0;if(warm){const R
 ['u','m','p'].forEach(i=>document.getElementById(i).addEventListener('input',()=>st.nod=6));
 form.addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('msg');if(!u.value||!/.+@.+\..+/.test(m2.value)||p.value.length<4){form.classList.remove('shake');void form.offsetWidth;form.classList.add('shake');m.textContent='Fill name, a valid email and a password (4+ characters).'}else{m.textContent='Welcome, '+u.value+'!'}});
 const m2=document.getElementById('m');
-</script></body></html>
+</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#ffffff;color:#14181f;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Animated Login Form</h2>
+<p>A sign-up card with three fields (name, email, password) and a flat-drawn character standing beside them. When a field gets focus the character covers its eyes for the password, and its pupils follow the pointer across the card.</p>
+<p>The face and the hands are SVG paths moved with transforms, and the state changes on focus and input events rather than on a timer. Submitting the form plays the closing animation and a Replay button resets it.</p>
+<p>It is a form-design demo: the interaction is the point, so the fields are not wired to a server.</p>
+</section>
+</body></html>

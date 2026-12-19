@@ -20,4 +20,13 @@ h1{position:fixed;left:8%;top:30%;margin:0;font-size:min(14vw,110px);line-height
 <div id="gift"><button id="x">Close</button><div id="bx"><div id="cd"><b>Happy Birthday!</b>To: <input value="Lovie" maxlength="14"></div><div class="b"><div class="rb"></div></div><div class="lid"></div></div></div>
 <script>for(let i=0;i<6;i++){const b=document.createElement('div');b.className='bl';b.style.cssText=`left:${8+i*16}%;animation-delay:${-i*1.1}s;animation-duration:${5+i%3}s;background:${['#ee6f86','#f6a4b3','#ffc857'][i%3]}`;document.body.appendChild(b)}
 const gift=document.getElementById('gift'),bx=document.getElementById('bx');btn.onclick=()=>{gift.classList.add('on');bx.classList.remove('open');setTimeout(()=>bx.classList.add('open'),400)};document.getElementById('x').onclick=()=>gift.classList.remove('on');
-if(location.search.includes('open'))btn.click()</script></body></html>
+if(location.search.includes('open'))btn.click()</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#ffffff;color:#14181f;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Animated Birthday Gift</h2>
+<p>A pink card scene with balloons, a smiling face and Happy Birthday lettering. The Open your gift button lifts the lid of the gift box, and a card slides out reading Happy Birthday! To: Lovie.</p>
+<p>The box, the lid and the card are SVG shapes moved by CSS transforms, so the lid opens on a hinge and the card rises along one axis. The balloons drift on their own slow loop behind the card.</p>
+<p>It is a one-page greeting: open it, press the button, and the message appears without leaving the page.</p>
+</section>
+</body></html>

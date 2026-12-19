@@ -25,4 +25,13 @@ g.font='11px system-ui';g.textAlign='center';for(let x=Math.ceil((V.cx-W/2/V.s)/
 g.strokeStyle='#334155';g.lineWidth=1.5;g.beginPath();g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.moveTo(X(0),0);g.lineTo(X(0),H);g.stroke();F.forEach((s,i)=>{const f=comp(s);if(!f)return;g.strokeStyle=cols[i];g.lineWidth=2.5;g.beginPath();let pen=false,py=0;for(let px=0;px<=W;px+=1){const x=V.cx+(px-W/2)/V.s;let y;try{y=f(x)}catch(e){y=NaN}if(!isFinite(y)||Math.abs(y)>1e6){pen=false;continue}const sy=Y(y);if(pen&&Math.abs(sy-py)>H*2){pen=false}pen?g.lineTo(px,sy):g.moveTo(px,sy);pen=true;py=sy}g.stroke()})}
 $$('#ctl input').forEach(e=>e.oninput=()=>{F[+e.dataset.i]=e.value;save('f',F);draw()});let dr=null;const cv=$('#cv');cv.onmousedown=e=>dr={x:e.clientX,y:e.clientY,cx:V.cx,cy:V.cy};addEventListener('mouseup',()=>dr=null);
 cv.onmousemove=e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(dr){V.cx=dr.cx-(e.clientX-dr.x)/V.s;V.cy=dr.cy+(e.clientY-dr.y)/V.s;draw()}const x=V.cx+(px-r.width/2)/V.s;$('#rd').innerHTML='x = '+x.toFixed(3)+' &nbsp; '+F.map((s,i)=>{const f=comp(s);if(!f)return'';let y;try{y=f(x)}catch(_){y=NaN}return '<span style="color:'+cols[i]+'">y'+(i+1)+' = '+(isFinite(y)?y.toFixed(3):'undefined')+'</span>'}).join(' &nbsp; ')};
-cv.onwheel=e=>{e.preventDefault();V.s=clamp(V.s*(e.deltaY<0?1.15:1/1.15),2,5000);draw()};$('#rs').onclick=()=>{V={cx:0,cy:0,s:60};draw()};addEventListener('resize',draw);draw();</script></body></html>
+cv.onwheel=e=>{e.preventDefault();V.s=clamp(V.s*(e.deltaY<0?1.15:1/1.15),2,5000);draw()};$('#rs').onclick=()=>{V={cx:0,cy:0,s:60};draw()};addEventListener('resize',draw);draw();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Function Grapher</h2>
+<p>Four input fields, each holding a function of x. Whatever you type is plotted as a coloured curve on a shared grid, so two or more functions can be compared on the same axes.</p>
+<p>The plot is sampled across the visible x range and drawn point by point, which means sharp corners and asymptotes show up as they are rather than being smoothed away. Panning and zooming change the visible range, and Reset view returns the axes to their starting scale.</p>
+<p>It is a quick way to see what a function looks like before plotting it properly, and to check where two of them cross.</p>
+</section>
+</body></html>

@@ -19,4 +19,13 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 
 const NM=['Top-left horizontal','Top-right horizontal','Bottom-right horizontal','Bottom-left horizontal','Top-left vertical','Top-right vertical','Bottom-right vertical','Bottom-left vertical'];let V=[20,20,20,20,20,20,20,20];$('#sl').innerHTML=NM.map((n,i)=>'<label>'+n+': <b id=v'+i+'></b>%</label><input type=range min=0 max=100 data-i='+i+'>').join('');
 function draw(){$$('#sl input').forEach(s=>{s.value=V[+s.dataset.i];$('#v'+s.dataset.i).textContent=V[+s.dataset.i]});const css=V.slice(0,4).map(v=>v+'%').join(' ')+' / '+V.slice(4).map(v=>v+'%').join(' ');$('#bx').style.borderRadius=css;$('#css').textContent='border-radius: '+css+';'}
-$('#sl').oninput=e=>{const i=+e.target.dataset.i,v=+e.target.value;if($('#lk').checked)V=V.map(()=>v);else V[i]=v;draw()};document.addEventListener('click',e=>{const p=e.target.dataset.pr;if(!p)return;V=p=='blob'?[30,70,70,30,30,30,70,70]:p=='leaf'?[0,100,0,100,0,100,0,100]:p=='pill'?[50,50,50,50,100,100,100,100]:[20,20,20,20,20,20,20,20];draw()});$('#cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('#css').textContent);draw();</script></body></html>
+$('#sl').oninput=e=>{const i=+e.target.dataset.i,v=+e.target.value;if($('#lk').checked)V=V.map(()=>v);else V[i]=v;draw()};document.addEventListener('click',e=>{const p=e.target.dataset.pr;if(!p)return;V=p=='blob'?[30,70,70,30,30,30,70,70]:p=='leaf'?[0,100,0,100,0,100,0,100]:p=='pill'?[50,50,50,50,100,100,100,100]:[20,20,20,20,20,20,20,20];draw()});$('#cp').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('#css').textContent);draw();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Border Radius Generator</h2>
+<p>Eight sliders, a horizontal and a vertical radius for each of the four corners, with a live preview of the shape they describe and the CSS that produces it.</p>
+<p>Splitting each corner into two values is what allows elliptical corners: a large horizontal radius with a small vertical one gives a curve that is wider than it is tall. Presets load the common shapes, including the blob-like radii that would take a long time to reach by hand.</p>
+<p>The copy button puts the whole border-radius declaration on the clipboard, ready to paste into a stylesheet.</p>
+</section>
+</body></html>

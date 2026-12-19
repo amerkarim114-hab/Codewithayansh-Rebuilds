@@ -2,4 +2,13 @@
 function step(){const nx=[];for(const s of acts){const st=6+Math.random()*10,a=s.a+(Math.random()-.5)*.35,x2=s.x+Math.cos(a)*st,y2=s.y+Math.sin(a)*st;segs.push([s.x,s.y,x2,y2,Math.min(1,2.2-s.l/s.max)]);s.x=x2;s.y=y2;s.a=a;s.l+=st;if(Math.random()<.04&&s.l<s.max)nx.push({x:x2,y:y2,a:a+(Math.random()<.5?-1:1)*.9,l:s.l,max:s.max*.6});if(s.l<s.max&&x2>-50&&x2<W+50&&y2>-50&&y2<H+50)nx.push(s)}acts=nx}
 let shake=0;c.onclick=e=>{crack(e.clientX,e.clientY);shake=8;document.getElementById('h').style.display='none'};
 function f(){g.fillStyle='#07090d';g.fillRect(0,0,W,H);const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#16202c');gr.addColorStop(1,'#0a0f16');g.fillStyle=gr;g.fillRect(0,0,W,H);g.save();if(shake>0){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85}if(acts.length)for(let k=0;k<2;k++)step();g.strokeStyle='rgba(235,245,255,.75)';g.lineWidth=1.1;g.beginPath();for(const s of segs){g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])}g.stroke();g.restore();T++;requestAnimationFrame(f)}
-if(Q.get('warm')){crack(W*.35,H*.45);crack(W*.7,H*.55);for(let i=0;i<60;i++)step()}f();</script></body></html>
+if(Q.get('warm')){crack(W*.35,H*.45);crack(W*.7,H*.55);for(let i=0;i<60;i++)step()}f();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Break the Glass</h2>
+<p>A dark screen that cracks where you click: white fractures spread outward from the point you touched, branching as they go.</p>
+<p>The cracks start at the click rather than at a fixed spot, so the break follows your hand. Each crack is a line that grows a little every frame and splits into smaller branches, which is what gives the pattern its shattered look.</p>
+<p>It is a one-gesture effect: click anywhere, watch the screen break there, and click again for another break.</p>
+</section>
+</body></html>

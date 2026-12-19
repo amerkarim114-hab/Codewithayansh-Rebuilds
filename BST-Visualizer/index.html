@@ -27,4 +27,13 @@ $('#tr').innerHTML='Nodes: <b>'+io(root).length+'</b> &nbsp; Height: <b>'+h+'</b
 const val=()=>{const x=$('#v').value;return x===''?null:Math.round(+x)};const say=t=>$('#msg').innerHTML=t;
 $('#ins').onclick=()=>{const k=val();if(k===null)return;hl=[];say(ins(k)?'Inserted '+k:'<span class=bad>'+k+' is already in the tree</span>');$('#v').value='';draw()};
 $('#sr').onclick=()=>{const k=val();if(k===null)return;hl=[];let n=root,steps=0;while(n){hl.push(n.k);steps++;if(k==n.k)break;n=k<n.k?n.l:n.r}say(n?'Found '+k+' after '+steps+' comparisons (highlighted path)':'<span class=bad>'+k+' not found after '+steps+' comparisons</span>');if(!n)hl=hl;draw()};
-$('#del').onclick=()=>{const k=val();if(k===null)return;hl=[];const had=io(root).includes(k);root=del(root,k);say(had?'Deleted '+k:'<span class=bad>'+k+' is not in the tree</span>');draw()};$('#rd').onclick=()=>{for(let i=0;i<10;i++)ins(ri(1,99));hl=[];draw()};$('#cl').onclick=()=>{root=null;hl=[];draw()};$('#v').onkeydown=e=>{if(e.key=='Enter')$('#ins').click()};[50,30,70,20,40,60,80,35].forEach(ins);addEventListener('resize',draw);draw();</script></body></html>
+$('#del').onclick=()=>{const k=val();if(k===null)return;hl=[];const had=io(root).includes(k);root=del(root,k);say(had?'Deleted '+k:'<span class=bad>'+k+' is not in the tree</span>');draw()};$('#rd').onclick=()=>{for(let i=0;i<10;i++)ins(ri(1,99));hl=[];draw()};$('#cl').onclick=()=>{root=null;hl=[];draw()};$('#v').onkeydown=e=>{if(e.key=='Enter')$('#ins').click()};[50,30,70,20,40,60,80,35].forEach(ins);addEventListener('resize',draw);draw();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Binary Search Tree Visualizer</h2>
+<p>Type a number and insert it, search for one, or delete one, and the tree redraws to show the result. Nodes are placed by depth and by the order of their branch, so the shape of the tree stays readable as it grows.</p>
+<p>Deleting a node with two children is handled the usual way, by promoting the smallest value from the right subtree, and the drawing updates to match. The current tree is kept in localStorage, so a reload does not lose it.</p>
+<p>It is a data-structure demo for studying how a binary search tree behaves, rather than a picture of one.</p>
+</section>
+</body></html>

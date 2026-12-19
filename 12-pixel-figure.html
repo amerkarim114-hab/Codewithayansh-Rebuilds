@@ -55,4 +55,12 @@ var i=0;
 setInterval(function(){drawFigure(i);i=(i+1)%FRAMES.length;},160);
 drawFigure(0);
 </script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#ffffff;color:#14181f;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Pixel Figure</h2>
+<p>A pixel-art figure animated on a canvas. The character is built from a small grid of coloured squares and moves through its frames in a loop.</p>
+<p>Keeping the figure on a fixed pixel grid is what holds the look together: the shapes stay blocky and the outlines do not blur when the canvas is scaled. The frames are drawn in code rather than loaded as images, so the whole animation is a few dozen lines.</p>
+<p>It is the companion piece to the pixel bat: the same technique applied to a figure instead of a flying shape.</p>
+</section>
 </body></html>

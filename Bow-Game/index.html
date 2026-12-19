@@ -25,4 +25,13 @@ function frame(){t+=.016;g.clearRect(0,0,W,H);g.fillStyle='#232426';g.fillRect(0
  requestAnimationFrame(frame)}
 const demo=new URLSearchParams(location.search).get('demo');if(demo){const f=window.requestAnimationFrame;window.requestAnimationFrame=()=>{};for(let i=0;i<70;i++)frame();fire(-0.05);for(let i=0;i<50;i++)frame();arrows.push({x:W-120,y:H*.5,vx:20,vy:0,a:0});for(let i=0;i<8;i++)frame();window.requestAnimationFrame=f}
 frame();
-</script></body></html>
+</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Bow and Arrow</h2>
+<p>A green bow on the left of the screen and a red target on the right, with a hits counter above them. Drag back from the bow and release to shoot; the pull sets the direction and the power of the arrow.</p>
+<p>The arrow travels along the line you pulled and slows as it goes, so a weak pull falls short and a strong one overshoots. Hits are counted when the arrow reaches the target.</p>
+<p>It is the same gesture as the other bow demo on the site, built as a scored game rather than a single shot.</p>
+</section>
+</body></html>

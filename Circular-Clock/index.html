@@ -6,4 +6,13 @@ ring(cx,cy,R*.93,[...Array(31).keys()].map(x=>x+1),d.getDate()-1,'#7a7f90','#ff4
 ring(cx,cy,R*.78,M,d.getMonth(),'#556','#4da3ff',R*.05);
 ring(cx,cy,R*.64,D,d.getDay(),'#556','#4dff88',R*.05);
 g.strokeStyle='#3a3d48';g.lineWidth=R*.07;g.beginPath();g.arc(cx,cy,R*.5,-Math.PI/2,Math.PI*1.5);g.stroke();g.strokeStyle='#e8e8ee';g.beginPath();g.arc(cx,cy,R*.5,-Math.PI/2,-Math.PI/2+mins/60*Math.PI*2);g.stroke();
-g.lineCap='round';function hand(a,l,w,c){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(a)*l,cy-Math.cos(a)*l);g.stroke()}hand(hrs/12*Math.PI*2,R*.3,R*.04,'#fff');hand(mins/60*Math.PI*2,R*.43,R*.025,'#fff');hand(secs/60*Math.PI*2,R*.45,2,'#ff4d4d');g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,5,0,7);g.fill();g.fillStyle='#889';g.font='12px system-ui';g.fillText(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),cx,cy+R*.15);requestAnimationFrame(f)}f();</script></body></html>
+g.lineCap='round';function hand(a,l,w,c){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(a)*l,cy-Math.cos(a)*l);g.stroke()}hand(hrs/12*Math.PI*2,R*.3,R*.04,'#fff');hand(mins/60*Math.PI*2,R*.43,R*.025,'#fff');hand(secs/60*Math.PI*2,R*.45,2,'#ff4d4d');g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,5,0,7);g.fill();g.fillStyle='#889';g.font='12px system-ui';g.fillText(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),cx,cy+R*.15);requestAnimationFrame(f)}f();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Circular Clock</h2>
+<p>A clock with the hands in the middle and rings of information around them: the date numbers, the month names and the weekdays, with today marked on each ring.</p>
+<p>The rings do not turn; the marks on them do the work, and the hands read the time against the innermost ring. Laying the date and the month out as circles means the current day and month are found by position rather than by reading a line of text.</p>
+<p>It is a clock designed to be read at a glance, where the date matters as much as the hour.</p>
+</section>
+</body></html>

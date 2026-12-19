@@ -4,4 +4,13 @@ function pt(i){const a=i/N*TW,r=Math.exp(Math.cos(a))-2*Math.cos(4*a)-Math.pow(M
 function f(){g.fillStyle='rgba(0,0,0,1)';g.fillRect(0,0,W,H);const n=Math.min(N,Math.floor(p));g.lineWidth=2.2;g.shadowBlur=12;
 for(let i=1;i<=n;i++){const a=pt(i-1),b=pt(i);g.strokeStyle='hsl('+(i/N*360)+',100%,60%)';g.shadowColor=g.strokeStyle;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();if(i%7==0){g.fillStyle='#fff';g.beginPath();g.arc(b[0],b[1],2.5,0,7);g.fill()}}
 if(n>0&&n<N){const h=pt(n);g.shadowBlur=24;g.shadowColor='#fff';g.fillStyle='#fff';g.beginPath();g.arc(h[0],h[1],6,0,7);g.fill()}
-p+=n>=N?0:5;if(p>N+240)p=0;requestAnimationFrame(f)}f();</script></body></html>
+p+=n>=N?0:5;if(p>N+240)p=0;requestAnimationFrame(f)}f();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Butterfly Curve</h2>
+<p>The butterfly curve drawn in yellow and green neon on black, traced by a bright dot that runs along the path as it is drawn.</p>
+<p>The curve comes from its polar equation, sampled point by point and joined into a line, which is why it is perfectly smooth and identical every time. The neon look is a glow layered under the stroke rather than a filter.</p>
+<p>It is a mathematical curve as an animation: the dot shows the order the points are visited, which a still picture cannot.</p>
+</section>
+</body></html>

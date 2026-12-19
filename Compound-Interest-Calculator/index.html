@@ -21,4 +21,13 @@ function calc(){const P=+$('#p').value,M=+$('#m').value,r=+$('#r').value/100,Y=M
 const L=rows[rows.length-1];$('#out').innerHTML='Final balance: <b style="font-size:24px">'+fmt(L[3],2)+'</b><br>Total deposited: '+fmt(L[1],2)+'<br>Interest earned: <span class=ok>'+fmt(L[2],2)+'</span><br>Interest share: '+(100*L[2]/L[3]).toFixed(1)+'%';
 $('#tb').innerHTML='<tr><th>Year<th>Deposited<th>Interest<th>Balance</tr>'+rows.map(x=>'<tr><td>'+x[0]+'<td>'+fmt(x[1],0)+'<td>'+fmt(x[2],0)+'<td>'+fmt(x[3],0)).join('');
 const g=fit($('#cv'),$('#cv').parentElement.clientWidth-36,240),W=g.canvas.W,H=240,mx=L[3];g.clearRect(0,0,W,H);rows.forEach((x,i)=>{const bw=(W-20)/rows.length,xx=10+i*bw,h1=x[1]/mx*(H-20),h2=x[2]/mx*(H-20);g.fillStyle='#6366f1';g.fillRect(xx,H-10-h1,bw-2,h1);g.fillStyle='#22c55e';g.fillRect(xx,H-10-h1-h2,bw-2,h2)});g.fillStyle='#1e1b4b';g.fillText('blue: deposits, green: interest',12,14)}
-$$('input,select').forEach(e=>e.oninput=calc);calc();</script></body></html>
+$$('input,select').forEach(e=>e.oninput=calc);calc();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Compound Interest Calculator</h2>
+<p>Enter a starting amount, a monthly deposit, an annual rate and how often interest compounds, and the page projects the balance forward with a year-by-year table.</p>
+<p>Interest is applied at the compounding interval to the balance at that moment, and the monthly deposit is added on its own schedule, which is why the result differs from a single multiplication by the rate. The table shows the balance at the end of each year so the effect of compounding is visible rather than asserted.</p>
+<p>It is the calculation behind a savings plan: change the rate or the deposit and watch the last row move.</p>
+</section>
+</body></html>

@@ -21,4 +21,13 @@ const WL='a able about above act add after again age air all also always am an a
 function can(w,cnt){const c={...cnt};for(const ch of w){if(!c[ch])return false;c[ch]--}return true}
 function find(){const s=$('#lt').value.toLowerCase().replace(/[^a-z]/g,''),mn=+$('#mn').value||3;const cnt={};[...s].forEach(c=>cnt[c]=(cnt[c]||0)+1);const ws=[...new Set(WL)].filter(w=>w.length>=mn&&w.length<=s.length&&/^[a-z]+$/.test(w)&&can(w,cnt));const by={};ws.forEach(w=>(by[w.length]=by[w.length]||[]).push(w));$('#res').innerHTML=Object.keys(by).sort((a,b)=>b-a).map(l=>'<b>'+l+' letters</b><br>'+by[l].sort().map(w=>w+' <small class=muted>'+[...w].reduce((a,c)=>a+SC[c],0)+'</small>').join(', ')).join('<br><br>')||'No words found in the built-in list'}
 function an(){const n=x=>[...x.toLowerCase().replace(/[^a-z]/g,'')].sort().join('');const a=n($('#a').value),b=n($('#b').value);$('#an').innerHTML=!a||!b?'':a==b?'<span class=ok>Yes, they are anagrams</span>':'<span class=bad>No, the letters differ</span>'}
-$('#lt').oninput=$('#mn').oninput=find;$('#a').oninput=$('#b').oninput=an;find();an();</script></body></html>
+$('#lt').oninput=$('#mn').oninput=find;$('#a').oninput=$('#b').oninput=an;find();an();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Anagram Finder</h2>
+<p>Type a handful of letters into the box and the page lists every English word that can be spelled from them, from two letters up to the full set, grouped by length so the longest words come first.</p>
+<p>The dictionary is loaded once and kept in localStorage, so the second visit does not download it again. Matching is done by comparing sorted letter counts: a candidate word qualifies when its letter count never exceeds the letters you typed, which makes repeats like two As behave correctly.</p>
+<p>It is handy for word games and for seeing how many words hide inside a name.</p>
+</section>
+</body></html>

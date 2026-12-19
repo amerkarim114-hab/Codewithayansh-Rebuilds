@@ -23,4 +23,13 @@ vy-=.8;y=Math.max(0,y+vy);if(y===0&&vy<0)vy=0;obs.forEach(o=>o.x-=sp);obs=obs.fi
 for(const o of obs){if(o.x<84&&o.x>40&&y<o.h-6){run=false;over=true;st.textContent='Game over - Restart';st.style.display='block'}}}
 obs.forEach(o=>cactus(o.x,o.h));dinoDraw(60,GY-y,(T>>3)%2);g.fillStyle='#222';g.font='bold 22px monospace';g.textAlign='right';g.fillText(String(Math.floor(score)).padStart(5,'0'),880,34);
 if(bot&&over)start();requestAnimationFrame(frame)}
-if(bot)start();const warm=+new URLSearchParams(location.search).get('warm')|0;if(warm){const f=window.requestAnimationFrame;window.requestAnimationFrame=()=>{};for(let i=0;i<warm;i++)frame();window.requestAnimationFrame=f}frame();</script></body></html>
+if(bot)start();const warm=+new URLSearchParams(location.search).get('warm')|0;if(warm){const f=window.requestAnimationFrame;window.requestAnimationFrame=()=>{};for(let i=0;i<warm;i++)frame();window.requestAnimationFrame=f}frame();</script>
+
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<section class="project-about">
+<h2>About Dino Game</h2>
+<p>A dino running inside a framed box, with cacti coming toward it and a score counting up as you survive.</p>
+<p>Space, the up arrow or a click makes the dino jump, and it can only jump again once it has landed, which is what keeps the timing honest. The ground scrolls and the cacti are spawned at intervals that shorten as the score climbs.</p>
+<p>It is the offline-browser game rebuilt as a page: one button, one obstacle, and a score that ends the run when you mistime a jump.</p>
+</section>
+</body></html>

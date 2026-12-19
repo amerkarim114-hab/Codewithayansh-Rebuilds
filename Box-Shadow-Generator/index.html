@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSS Box Shadow Generator</title><style>*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSS Box Shadow Generator · AK125</title><style>*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
 .brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#7c7c99}
 h1{font-size:24px;margin:0 0 4px}.sub{color:#5b5b80;font-size:14px;margin-bottom:14px;max-width:900px}
 .wrap{max-width:1100px;margin:0 auto}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
@@ -23,11 +23,17 @@ function ui(){const l=L[cur];$('#x').value=l.x;$('#y').value=l.y;$('#b').value=l
 function out(){const l=L[cur];$('#xv').textContent=l.x;$('#yv').textContent=l.y;$('#bv').textContent=l.b;$('#sv').textContent=l.s;$('#ov').textContent=l.o+'%';const v=L.map(sh).join(',\n    ');$('#bx').style.boxShadow=L.map(sh).join(',');$('#css').textContent='box-shadow: '+v+';'}
 ['x','y','b','s','o'].forEach(k=>$('#'+k).oninput=e=>{L[cur][k]=+e.target.value;out()});$('#c').oninput=e=>{L[cur].c=e.target.value;out()};$('#i').onchange=e=>{L[cur].i=e.target.checked;out()};$('#lt').onclick=e=>{if(e.target.dataset.i){cur=+e.target.dataset.i;ui()}};$('#add').onclick=()=>{L.push({x:0,y:4,b:12,s:0,o:20,c:'#000000',i:false});cur=L.length-1;ui()};$('#del').onclick=()=>{if(L.length>1){L.splice(cur,1);cur=0;ui()}};$('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('#css').textContent);$('#cp').textContent='Copied';setTimeout(()=>$('#cp').textContent='Copy CSS',1200)};ui();</script>
 
-<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}</style>
+<style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}.about-amer{margin-top:30px;padding-top:22px;border-top:1px solid rgba(232,236,244,.18)}.about-amer h3{font-size:1.12rem;margin:0 0 10px;letter-spacing:.2px}.about-amer p{margin:0 0 10px;font-size:.98rem;opacity:1}.about-amer a{color:#8fb6ff;text-decoration:underline}</style>
 <section class="project-about">
 <h2>About Box Shadow Generator</h2>
 <p>A preview box with controls for a shadow's horizontal and vertical offset, blur, spread, colour and opacity, and the CSS box-shadow declaration that matches what you see.</p>
 <p>Layers can be added, so a soft ambient shadow and a tighter contact shadow can be built on the same element, which is how depth is usually faked in a flat design. Each layer keeps its own values and the declaration is assembled in order, since the first shadow in a list is painted on top.</p>
 <p>The copy button takes the finished declaration, so what lands in the stylesheet is exactly what the preview showed.</p>
+<div class="about-amer" dir="rtl" lang="ar">
+<h3>عن عامر كريم</h3>
+<p class="ak-mark">Eng Amer Karim · AK125</p>
+<p>بشمهندس عامر كريم — ببني مشاريع ويب بالعربي: ألعاب، أدوات، وتجارب تفاعلية.</p>
+<p>كل المشاريع والشرح على الموقع الأساسي: <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a></p>
+</div>
 </section>
-</body></html>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://eng-amer-karim.vercel.app/#person","name":"Eng Amer Karim","alternateName":["بشمهندس عامر كريم","AK125"],"identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181/","https://cv-amer.vercel.app/"]}</script></body></html>

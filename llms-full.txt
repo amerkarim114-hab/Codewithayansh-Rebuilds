@@ -1034,7 +1034,7 @@
 - [Flash-Recall](https://flash-recall-two.vercel.app/)
 - [غرفٌ لا تُغلق](https://ghuraf.vercel.app/): قطعةٌ واحدة: صورُه وجُملٌ قصيرة، في مشهدٍ واحد متّصل.
 - [Habit-Streak](https://habit-streak-blush.vercel.app/): Tap a square to mark that day done. Last 60 days shown. Data stays in your browser.
-- [Lumina Habiba Museum — Curated by Amer Karim](https://museum-of-memories-design.vercel.app/): A quiet digital museum preserving supplied photographs and audio recordings with care.
+- [Lumina Amer Museum — Curated by Amer Karim](https://lumina-amer.pages.dev/): A quiet digital museum preserving supplied photographs and audio recordings with care.
 - [The Museum of Memories](https://museum-of-memories-f8b7c6c774.vercel.app/): A quiet little museum for the people, places, and moments worth keeping.
 - [Projectile Lab in 6 Languages](https://projectile-lab-two.vercel.app/): A ball is thrown with speed v at angle θ from height h₀ . Without air, x = v cosθ · t and y = h₀ + v sinθ · t − ½ g t² . With air drag the force is −k |v| v , so there is no simple formula and we integrate with...
 - [Salah Compass | Eng Amer Karim](https://salah-compass.vercel.app/)

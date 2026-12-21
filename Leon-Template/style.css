@@ -347,7 +347,7 @@ button { font: inherit; color: inherit; }
   border-bottom: 60px solid var(--main-color);
   border-left: 60px solid var(--main-color);
 }
-.about-text { flex: 1 1 420px; }
+.about-text { flex: 1 1 420px; position: relative; z-index: 1; }
 .about-text p:first-of-type { font-weight: 700; line-height: 2; margin-bottom: 40px; }
 .about-text hr {
   display: inline-block;

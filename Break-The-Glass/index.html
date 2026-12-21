@@ -1,4 +1,60 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Break the Glass · AK125</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:system-ui,sans-serif;background:#000}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}canvas{display:block}#h{position:fixed;top:48px;width:100%;text-align:center;color:#778;font-size:14px;letter-spacing:2px}.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="White cracks spread out from wherever you click on a dark screen, like breaking glass."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Break-The-Glass/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Break the Glass","url":"https://eng-amer-karim.vercel.app/Break-The-Glass/","description":"White cracks spread out from wherever you click on a dark screen, like breaking glass.","applicationCategory":"DesignApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script></head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><canvas id=c></canvas><div id=h>Click the glass</div><div class="credit">Idea: Codewithayansh (Facebook reel). Code written by Amer Karim.</div><script>const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=+(Q.get('warm')||0);const segs=[];let acts=[];function crack(x,y){const n=7+Math.floor(Math.random()*5);for(let i=0;i<n;i++)acts.push({x,y,a:i/n*6.28+Math.random()*.5,l:0,max:60+Math.random()*180,d:0})}
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Break the Glass</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:system-ui,sans-serif;background:#000}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}canvas{display:block}#h{position:fixed;top:48px;width:100%;text-align:center;color:#778;font-size:14px;letter-spacing:2px}.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="White cracks spread out from wherever you click on a dark screen, like breaking glass."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Break-The-Glass/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Break the Glass","url":"https://eng-amer-karim.vercel.app/Break-The-Glass/","description":"White cracks spread out from wherever you click on a dark screen, like breaking glass.","applicationCategory":"DesignApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": {
+    "@type": "Country",
+    "name": "Egypt"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Qalyubia",
+    "addressCountry": "EG"
+  },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+</head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><canvas id=c></canvas><div id=h>Click the glass</div><div class="credit">Idea: Codewithayansh (Facebook reel). Code written by Amer Karim.</div><script>const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=+(Q.get('warm')||0);const segs=[];let acts=[];function crack(x,y){const n=7+Math.floor(Math.random()*5);for(let i=0;i<n;i++)acts.push({x,y,a:i/n*6.28+Math.random()*.5,l:0,max:60+Math.random()*180,d:0})}
 function step(){const nx=[];for(const s of acts){const st=6+Math.random()*10,a=s.a+(Math.random()-.5)*.35,x2=s.x+Math.cos(a)*st,y2=s.y+Math.sin(a)*st;segs.push([s.x,s.y,x2,y2,Math.min(1,2.2-s.l/s.max)]);s.x=x2;s.y=y2;s.a=a;s.l+=st;if(Math.random()<.04&&s.l<s.max)nx.push({x:x2,y:y2,a:a+(Math.random()<.5?-1:1)*.9,l:s.l,max:s.max*.6});if(s.l<s.max&&x2>-50&&x2<W+50&&y2>-50&&y2<H+50)nx.push(s)}acts=nx}
 let shake=0;c.onclick=e=>{crack(e.clientX,e.clientY);shake=8;document.getElementById('h').style.display='none'};
 function f(){g.fillStyle='#07090d';g.fillRect(0,0,W,H);const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#16202c');gr.addColorStop(1,'#0a0f16');g.fillStyle=gr;g.fillRect(0,0,W,H);g.save();if(shake>0){g.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.85}if(acts.length)for(let k=0;k<2;k++)step();g.strokeStyle='rgba(235,245,255,.75)';g.lineWidth=1.1;g.beginPath();for(const s of segs){g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3])}g.stroke();g.restore();T++;requestAnimationFrame(f)}
@@ -12,9 +68,9 @@ if(Q.get('warm')){crack(W*.35,H*.45);crack(W*.7,H*.55);for(let i=0;i<60;i++)step
 <p>It is a one-gesture effect: click anywhere, watch the screen break there, and click again for another break.</p>
 <div class="about-amer" dir="rtl" lang="ar">
 <h3>عن عامر كريم</h3>
-<p class="ak-mark">Eng Amer Karim · AK125</p>
+<p class="ak-mark">Eng Amer Karim</p>
 <p>بشمهندس عامر كريم — ببني مشاريع ويب بالعربي: ألعاب، أدوات، وتجارب تفاعلية.</p>
 <p>كل المشاريع والشرح على الموقع الأساسي: <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a></p>
 </div>
 </section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://eng-amer-karim.vercel.app/#person","name":"Eng Amer Karim","alternateName":["بشمهندس عامر كريم","AK125"],"identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181/","https://cv-amer.vercel.app/"]}</script></body></html>
+</body></html>

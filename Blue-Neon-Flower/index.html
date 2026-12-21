@@ -1,4 +1,60 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Blue Neon Flower · AK125</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:system-ui,sans-serif;background:#000}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}canvas{display:block}.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="A glowing cyan flower with layered petals and a mandala pattern in the middle, on black."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Blue-Neon-Flower/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Blue Neon Flower","url":"https://eng-amer-karim.vercel.app/Blue-Neon-Flower/","description":"A glowing cyan flower with layered petals and a mandala pattern in the middle, on black.","applicationCategory":"EducationalApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script></head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><canvas id=c></canvas><div class="credit">Idea: Codewithayansh (Facebook reel). Code written by Amer Karim.</div><script>const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=+(Q.get('warm')||0);function f(){g.fillStyle='rgba(0,0,10,.3)';g.fillRect(0,0,W,H);const cx=W/2,cy=H/2,R=Math.min(W,H)*.34,grow=Math.min(1,T/200),rot=T*.002;g.globalCompositeOperation='lighter';for(let L=0;L<3;L++){const n=L==0?6:12;for(let k=0;k<n;k++){const a=rot*(L%2?-1:1)+k/n*Math.PI*2,len=R*grow*(1-L*.3);g.strokeStyle='hsla('+(190+L*25)+',100%,'+(55+L*8)+'%,.55)';g.lineWidth=1.4;g.shadowColor=g.strokeStyle;g.shadowBlur=10;g.beginPath();for(let s=0;s<=1.0001;s+=.04){const w=Math.sin(s*Math.PI)*len*.32,r=s*len;g.lineTo(cx+Math.cos(a)*r+Math.cos(a+1.57)*w,cy+Math.sin(a)*r+Math.sin(a+1.57)*w)}for(let s=1;s>=0;s-=.04){const w=-Math.sin(s*Math.PI)*len*.32,r=s*len;g.lineTo(cx+Math.cos(a)*r+Math.cos(a+1.57)*w,cy+Math.sin(a)*r+Math.sin(a+1.57)*w)}g.stroke()}}g.shadowBlur=0;g.globalCompositeOperation='source-over';T++;if(T>700){T=0}requestAnimationFrame(f)}f();</script>
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Blue Neon Flower</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:system-ui,sans-serif;background:#000}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}canvas{display:block}.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="A glowing cyan flower with layered petals and a mandala pattern in the middle, on black."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Blue-Neon-Flower/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Blue Neon Flower","url":"https://eng-amer-karim.vercel.app/Blue-Neon-Flower/","description":"A glowing cyan flower with layered petals and a mandala pattern in the middle, on black.","applicationCategory":"EducationalApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": {
+    "@type": "Country",
+    "name": "Egypt"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Qalyubia",
+    "addressCountry": "EG"
+  },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+</head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><canvas id=c></canvas><div class="credit">Idea: Codewithayansh (Facebook reel). Code written by Amer Karim.</div><script>const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=+(Q.get('warm')||0);function f(){g.fillStyle='rgba(0,0,10,.3)';g.fillRect(0,0,W,H);const cx=W/2,cy=H/2,R=Math.min(W,H)*.34,grow=Math.min(1,T/200),rot=T*.002;g.globalCompositeOperation='lighter';for(let L=0;L<3;L++){const n=L==0?6:12;for(let k=0;k<n;k++){const a=rot*(L%2?-1:1)+k/n*Math.PI*2,len=R*grow*(1-L*.3);g.strokeStyle='hsla('+(190+L*25)+',100%,'+(55+L*8)+'%,.55)';g.lineWidth=1.4;g.shadowColor=g.strokeStyle;g.shadowBlur=10;g.beginPath();for(let s=0;s<=1.0001;s+=.04){const w=Math.sin(s*Math.PI)*len*.32,r=s*len;g.lineTo(cx+Math.cos(a)*r+Math.cos(a+1.57)*w,cy+Math.sin(a)*r+Math.sin(a+1.57)*w)}for(let s=1;s>=0;s-=.04){const w=-Math.sin(s*Math.PI)*len*.32,r=s*len;g.lineTo(cx+Math.cos(a)*r+Math.cos(a+1.57)*w,cy+Math.sin(a)*r+Math.sin(a+1.57)*w)}g.stroke()}}g.shadowBlur=0;g.globalCompositeOperation='source-over';T++;if(T>700){T=0}requestAnimationFrame(f)}f();</script>
 
 <style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}.about-amer{margin-top:30px;padding-top:22px;border-top:1px solid rgba(232,236,244,.18)}.about-amer h3{font-size:1.12rem;margin:0 0 10px;letter-spacing:.2px}.about-amer p{margin:0 0 10px;font-size:.98rem;opacity:1}.about-amer a{color:#8fb6ff;text-decoration:underline}</style>
 <section class="project-about">
@@ -8,9 +64,9 @@
 <p>It is a generative ornament: the pattern comes from rotation and repetition, and the glow does the rest.</p>
 <div class="about-amer" dir="rtl" lang="ar">
 <h3>عن عامر كريم</h3>
-<p class="ak-mark">Eng Amer Karim · AK125</p>
+<p class="ak-mark">Eng Amer Karim</p>
 <p>بشمهندس عامر كريم — ببني مشاريع ويب بالعربي: ألعاب، أدوات، وتجارب تفاعلية.</p>
 <p>كل المشاريع والشرح على الموقع الأساسي: <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a></p>
 </div>
 </section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://eng-amer-karim.vercel.app/#person","name":"Eng Amer Karim","alternateName":["بشمهندس عامر كريم","AK125"],"identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181/","https://cv-amer.vercel.app/"]}</script></body></html>
+</body></html>

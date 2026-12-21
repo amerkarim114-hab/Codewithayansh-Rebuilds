@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSS Border Radius Generator · AK125</title><style>*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CSS Border Radius Generator</title><style>*{box-sizing:border-box;margin:0}html,body{min-height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(135deg,#eef2ff,#faf5ff 55%,#fff1f2);color:#1e1b4b;padding:46px 16px 40px}
 .brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#312e81}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#7c7c99}
 h1{font-size:24px;margin:0 0 4px}.sub{color:#5b5b80;font-size:14px;margin-bottom:14px;max-width:900px}
 .wrap{max-width:1100px;margin:0 auto}.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
@@ -11,7 +11,63 @@ canvas{display:block;max-width:100%;border-radius:12px;background:#0b1020}
 .big{font-size:30px;font-weight:800;color:#4f46e5;word-break:break-all}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}.muted{color:#6b6b90;font-size:13px}
 table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid #eceefc;text-align:left}th{color:#64648a;font-size:12px}
 .tag{display:inline-block;padding:2px 9px;border-radius:99px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:600}.ok{color:#059669}.bad{color:#e11d48}
-.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="Set a horizontal and a vertical radius for each corner or pick a preset, and copy the CSS."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Border-Radius-Generator/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSS Border Radius Generator","url":"https://eng-amer-karim.vercel.app/Border-Radius-Generator/","description":"Set a horizontal and a vertical radius for each corner or pick a preset, and copy the CSS.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script></head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><div class="wrap"><h1>CSS Border Radius Generator</h1><p class="sub">Shape elements with independent horizontal and vertical radii for each corner, linked or separate, with presets such as pill, blob and leaf, and copy-ready CSS.</p><div class="grid g2"><div class=card><label><input id=lk type=checkbox checked style="width:auto"> Link all corners</label><div id=sl></div><div class=row style="margin-top:8px"><button data-p="50 50 50 50 50 50 50 50" class=alt>Circle</button><button data-p="50 50 50 50 50 50 50 50" id=pill class=alt style="display:none"></button><button data-pr=blob class=alt>Blob</button><button data-pr=leaf class=alt>Leaf</button><button data-pr=pill class=alt>Pill</button><button data-pr=reset class=alt>Reset</button></div></div><div class=card><div style="background:#f1f5f9;padding:30px;border-radius:12px"><div id=bx style="width:260px;height:200px;margin:auto;background:linear-gradient(135deg,#6366f1,#ec4899)"></div></div><pre id=css style="background:#0f172a;color:#a5f3fc;padding:12px;border-radius:10px;margin-top:10px"></pre><button id=cp>Copy CSS</button></div></div></div><div class="credit">Original idea. Code written by Amer Karim.</div><script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="Set a horizontal and a vertical radius for each corner or pick a preset, and copy the CSS."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Border-Radius-Generator/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSS Border Radius Generator","url":"https://eng-amer-karim.vercel.app/Border-Radius-Generator/","description":"Set a horizontal and a vertical radius for each corner or pick a preset, and copy the CSS.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": {
+    "@type": "Country",
+    "name": "Egypt"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Qalyubia",
+    "addressCountry": "EG"
+  },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+</head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><div class="wrap"><h1>CSS Border Radius Generator</h1><p class="sub">Shape elements with independent horizontal and vertical radii for each corner, linked or separate, with presets such as pill, blob and leaf, and copy-ready CSS.</p><div class="grid g2"><div class=card><label><input id=lk type=checkbox checked style="width:auto"> Link all corners</label><div id=sl></div><div class=row style="margin-top:8px"><button data-p="50 50 50 50 50 50 50 50" class=alt>Circle</button><button data-p="50 50 50 50 50 50 50 50" id=pill class=alt style="display:none"></button><button data-pr=blob class=alt>Blob</button><button data-pr=leaf class=alt>Leaf</button><button data-pr=pill class=alt>Pill</button><button data-pr=reset class=alt>Reset</button></div></div><div class=card><div style="background:#f1f5f9;padding:30px;border-radius:12px"><div id=bx style="width:260px;height:200px;margin:auto;background:linear-gradient(135deg,#6366f1,#ec4899)"></div></div><pre id=css style="background:#0f172a;color:#a5f3fc;padding:12px;border-radius:10px;margin-top:10px"></pre><button id=cp>Copy CSS</button></div></div></div><div class="credit">Original idea. Code written by Amer Karim.</div><script>const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const KEY=location.pathname;const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
 function fit(c,w,h){const d=Math.min(devicePixelRatio||1,2);const W=w||c.clientWidth||c.parentElement.clientWidth,H=h||c.clientHeight||Math.round(W*.6);c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);c.W=W;c.H=H;return g}
 function fmt(n,d=2){return Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US'):'-'}
@@ -29,9 +85,9 @@ $('#sl').oninput=e=>{const i=+e.target.dataset.i,v=+e.target.value;if($('#lk').c
 <p>The copy button puts the whole border-radius declaration on the clipboard, ready to paste into a stylesheet.</p>
 <div class="about-amer" dir="rtl" lang="ar">
 <h3>عن عامر كريم</h3>
-<p class="ak-mark">Eng Amer Karim · AK125</p>
+<p class="ak-mark">Eng Amer Karim</p>
 <p>بشمهندس عامر كريم — ببني مشاريع ويب بالعربي: ألعاب، أدوات، وتجارب تفاعلية.</p>
 <p>كل المشاريع والشرح على الموقع الأساسي: <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a></p>
 </div>
 </section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://eng-amer-karim.vercel.app/#person","name":"Eng Amer Karim","alternateName":["بشمهندس عامر كريم","AK125"],"identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181/","https://cv-amer.vercel.app/"]}</script></body></html>
+</body></html>

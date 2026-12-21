@@ -1,4 +1,60 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Aurora Background · AK125</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:system-ui,sans-serif;background:#000}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}canvas{display:block}#t{position:fixed;width:100%;top:44%;text-align:center;color:#fff;font:200 56px system-ui;letter-spacing:8px;text-shadow:0 0 30px #0ff8}.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="An animated northern lights sky: green and violet ribbons ripple across a field of stars above the title Northern Lights."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Aurora-Background/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Background","url":"https://eng-amer-karim.vercel.app/Aurora-Background/","description":"An animated northern lights sky: green and violet ribbons ripple across a field of stars above the title Northern Lights.","applicationCategory":"DesignApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script></head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><canvas id=c></canvas><h1 id=t>Northern Lights</h1><div class="credit">Original idea. Code written by Amer Karim.</div><script>const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=+(Q.get('warm')||0);function f(){g.fillStyle='#02060f';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';for(let b=0;b<5;b++){const hue=[140,170,200,280,120][b];g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=20){const y=H*.45+Math.sin(x*.004+T*.01+b)*H*.12+Math.sin(x*.011+T*.017+b*2)*H*.05;g.lineTo(x,y)}g.lineTo(W,H);g.closePath();const gr=g.createLinearGradient(0,H*.2,0,H*.9);gr.addColorStop(0,'hsla('+hue+',100%,60%,.0)');gr.addColorStop(.5,'hsla('+hue+',100%,55%,.22)');gr.addColorStop(1,'hsla('+hue+',100%,50%,0)');g.fillStyle=gr;g.fill()}g.globalCompositeOperation='source-over';g.fillStyle='#fff';for(let i=0;i<80;i++){g.globalAlpha=.3+.7*Math.abs(Math.sin(T*.02+i));g.fillRect((i*137.5)%W,(i*71.3)%(H*.6),1.5,1.5)}g.globalAlpha=1;T++;requestAnimationFrame(f)}f();</script>
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Aurora Background</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:system-ui,sans-serif;background:#000}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}canvas{display:block}#t{position:fixed;width:100%;top:44%;text-align:center;color:#fff;font:200 56px system-ui;letter-spacing:8px;text-shadow:0 0 30px #0ff8}.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="An animated northern lights sky: green and violet ribbons ripple across a field of stars above the title Northern Lights."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Aurora-Background/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aurora Background","url":"https://eng-amer-karim.vercel.app/Aurora-Background/","description":"An animated northern lights sky: green and violet ribbons ripple across a field of stars above the title Northern Lights.","applicationCategory":"DesignApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": {
+    "@type": "Country",
+    "name": "Egypt"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Qalyubia",
+    "addressCountry": "EG"
+  },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+</head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><canvas id=c></canvas><h1 id=t>Northern Lights</h1><div class="credit">Original idea. Code written by Amer Karim.</div><script>const c=document.getElementById('c'),g=c.getContext('2d');let W,H;function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);const Q=new URLSearchParams(location.search);let T=+(Q.get('warm')||0);function f(){g.fillStyle='#02060f';g.fillRect(0,0,W,H);g.globalCompositeOperation='lighter';for(let b=0;b<5;b++){const hue=[140,170,200,280,120][b];g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=20){const y=H*.45+Math.sin(x*.004+T*.01+b)*H*.12+Math.sin(x*.011+T*.017+b*2)*H*.05;g.lineTo(x,y)}g.lineTo(W,H);g.closePath();const gr=g.createLinearGradient(0,H*.2,0,H*.9);gr.addColorStop(0,'hsla('+hue+',100%,60%,.0)');gr.addColorStop(.5,'hsla('+hue+',100%,55%,.22)');gr.addColorStop(1,'hsla('+hue+',100%,50%,0)');g.fillStyle=gr;g.fill()}g.globalCompositeOperation='source-over';g.fillStyle='#fff';for(let i=0;i<80;i++){g.globalAlpha=.3+.7*Math.abs(Math.sin(T*.02+i));g.fillRect((i*137.5)%W,(i*71.3)%(H*.6),1.5,1.5)}g.globalAlpha=1;T++;requestAnimationFrame(f)}f();</script>
 
 <style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}.about-amer{margin-top:30px;padding-top:22px;border-top:1px solid rgba(232,236,244,.18)}.about-amer h3{font-size:1.12rem;margin:0 0 10px;letter-spacing:.2px}.about-amer p{margin:0 0 10px;font-size:.98rem;opacity:1}.about-amer a{color:#8fb6ff;text-decoration:underline}</style>
 <section class="project-about">
@@ -8,9 +64,9 @@
 <p>It works as a page background: the motion is slow enough to sit behind text without pulling attention away from it.</p>
 <div class="about-amer" dir="rtl" lang="ar">
 <h3>عن عامر كريم</h3>
-<p class="ak-mark">Eng Amer Karim · AK125</p>
+<p class="ak-mark">Eng Amer Karim</p>
 <p>بشمهندس عامر كريم — ببني مشاريع ويب بالعربي: ألعاب، أدوات، وتجارب تفاعلية.</p>
 <p>كل المشاريع والشرح على الموقع الأساسي: <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a></p>
 </div>
 </section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://eng-amer-karim.vercel.app/#person","name":"Eng Amer Karim","alternateName":["بشمهندس عامر كريم","AK125"],"identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181/","https://cv-amer.vercel.app/"]}</script></body></html>
+</body></html>

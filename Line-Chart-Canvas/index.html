@@ -1,4 +1,60 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Line Chart Canvas · AK125</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:system-ui,sans-serif;background:#0f172a}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}canvas{display:block}body{display:flex;align-items:center;justify-content:center;background:#0f172a;font-family:system-ui}canvas{background:#1e293b;border-radius:20px}.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="A line chart on a dark card: a blue line joining white dots over faint grid lines."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Line-Chart-Canvas/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Line Chart Canvas","url":"https://eng-amer-karim.vercel.app/Line-Chart-Canvas/","description":"A line chart on a dark card: a blue line joining white dots over faint grid lines.","applicationCategory":"DesignApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script></head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><canvas id=c width=560 height=320></canvas><div class="credit">Original idea. Code written by Amer Karim.</div><script>const g=c.getContext('2d'),D=[20,45,30,70,55,90,65,100],n=D.length;let t=location.search.includes("demo")?70:0;(function f(){g.clearRect(0,0,560,320);g.strokeStyle='#334155';for(let i=0;i<5;i++){g.beginPath();g.moveTo(30,30+i*65);g.lineTo(540,30+i*65);g.stroke()}g.strokeStyle='#22d3ee';g.lineWidth=4;g.beginPath();const k=Math.min(1,t/60)*(n-1);for(let i=0;i<=Math.floor(k);i++){const x=30+i*(510/(n-1)),y=290-D[i]*2.6;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();for(let i=0;i<=Math.floor(k);i++){g.fillStyle='#fff';g.beginPath();g.arc(30+i*(510/(n-1)),290-D[i]*2.6,6,0,7);g.fill()}t++;if(t<70)requestAnimationFrame(f)})()</script>
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Line Chart Canvas</title><style>*{box-sizing:border-box;margin:0}body{height:100vh;overflow:hidden;font-family:system-ui,sans-serif;background:#0f172a}.brand{position:fixed;left:18px;top:12px;z-index:99;font-weight:800;letter-spacing:3px;font-size:15px;color:#fff}.credit{position:fixed;left:18px;bottom:10px;z-index:99;font-size:12px;color:#99a}canvas{display:block}body{display:flex;align-items:center;justify-content:center;background:#0f172a;font-family:system-ui}canvas{background:#1e293b;border-radius:20px}.ak-ava{width:34px;height:34px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:-10px;margin-right:9px;box-shadow:0 0 0 2px rgba(255,255,255,.28),0 3px 10px rgba(0,0,0,.45)}</style><meta name="description" content="A line chart on a dark card: a blue line joining white dots over faint grid lines."><link rel="canonical" href="https://eng-amer-karim.vercel.app/Line-Chart-Canvas/"><meta name="author" content="Eng. Amer Karim"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Line Chart Canvas","url":"https://eng-amer-karim.vercel.app/Line-Chart-Canvas/","description":"A line chart on a dark card: a blue line joining white dots over faint grid lines.","applicationCategory":"DesignApplication","operatingSystem":"Any","author":{"@id":"https://eng-amer-karim.vercel.app/#person"},"isPartOf":{"@id":"https://eng-amer-karim.vercel.app/#website"}}</script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://eng-amer-karim.vercel.app/#person",
+  "name": "Eng Amer Karim",
+  "alternateName": [
+    "Amer Karim Ahmed Hamdy",
+    "بشمهندس عامر كريم",
+    "Amer Karim",
+    "Eng. Amer Karim",
+    "عامر كريم",
+    "AK125"
+  ],
+  "identifier": "AK125",
+  "givenName": "Amer",
+  "familyName": "Karim",
+  "honorificPrefix": "Eng.",
+  "jobTitle": "Student Engineer",
+  "description": "Egyptian engineering student (class of 2027) and developer, Qalyubia, Egypt; creator of 870 public engineering and educational projects.",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "mainEntityOfPage": "https://eng-amer-karim.vercel.app/",
+  "image": "https://eng-amer-karim.vercel.app/amer.jpg",
+  "nationality": {
+    "@type": "Country",
+    "name": "Egypt"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Qalyubia",
+    "addressCountry": "EG"
+  },
+  "knowsAbout": [
+    "Web development",
+    "JavaScript",
+    "Physics simulations",
+    "Mathematics",
+    "Chemistry",
+    "Engineering calculations",
+    "Educational technology",
+    "3D graphics (three.js)"
+  ],
+  "sameAs": [
+    "https://cv-amer.vercel.app/",
+    "https://github.com/amerkarim114-hab",
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181/",
+    "https://www.facebook.com/eng.amer.karim.eg",
+    "https://huggingface.co/AmerKarim114",
+    "https://sites.google.com/view/engamerkarim",
+    "https://amer-karim-projects.pages.dev/",
+    "https://eng-amer-karim.vercel.app/all-projects/"
+  ]
+}
+</script>
+</head><body><div class="brand"><img class="ak-ava" src="../assets/9-amer-264.webp" alt="Eng. Amer Karim" width="34" height="34" decoding="async">AMER KARIM</div><canvas id=c width=560 height=320></canvas><div class="credit">Original idea. Code written by Amer Karim.</div><script>const g=c.getContext('2d'),D=[20,45,30,70,55,90,65,100],n=D.length;let t=location.search.includes("demo")?70:0;(function f(){g.clearRect(0,0,560,320);g.strokeStyle='#334155';for(let i=0;i<5;i++){g.beginPath();g.moveTo(30,30+i*65);g.lineTo(540,30+i*65);g.stroke()}g.strokeStyle='#22d3ee';g.lineWidth=4;g.beginPath();const k=Math.min(1,t/60)*(n-1);for(let i=0;i<=Math.floor(k);i++){const x=30+i*(510/(n-1)),y=290-D[i]*2.6;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();for(let i=0;i<=Math.floor(k);i++){g.fillStyle='#fff';g.beginPath();g.arc(30+i*(510/(n-1)),290-D[i]*2.6,6,0,7);g.fill()}t++;if(t<70)requestAnimationFrame(f)})()</script>
 
 <style>html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}html,body{overflow-y:auto!important}.project-about{position:absolute;top:100vh;left:0;right:0;margin:0 auto;max-width:760px;padding:56px 24px 80px;background:#0b0f17;color:#e8ecf4;line-height:1.65;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;z-index:10}.project-about h2{font-size:1.4rem;margin:0 0 16px;letter-spacing:.2px}.project-about p{margin:0 0 14px;font-size:1rem;opacity:1}.about-amer{margin-top:30px;padding-top:22px;border-top:1px solid rgba(232,236,244,.18)}.about-amer h3{font-size:1.12rem;margin:0 0 10px;letter-spacing:.2px}.about-amer p{margin:0 0 10px;font-size:.98rem;opacity:1}.about-amer a{color:#8fb6ff;text-decoration:underline}</style>
 <section class="project-about">
@@ -8,9 +64,9 @@
 <p>It is a small charting pattern to copy when a page needs one trend line and a full charting library would be more than the job needs.</p>
 <div class="about-amer" dir="rtl" lang="ar">
 <h3>عن عامر كريم</h3>
-<p class="ak-mark">Eng Amer Karim · AK125</p>
+<p class="ak-mark">Eng Amer Karim</p>
 <p>بشمهندس عامر كريم — ببني مشاريع ويب بالعربي: ألعاب، أدوات، وتجارب تفاعلية.</p>
 <p>كل المشاريع والشرح على الموقع الأساسي: <a href="https://eng-amer-karim.vercel.app/">eng-amer-karim.vercel.app</a></p>
 </div>
 </section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://eng-amer-karim.vercel.app/#person","name":"Eng Amer Karim","alternateName":["بشمهندس عامر كريم","AK125"],"identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","sameAs":["https://github.com/amerkarim114-hab","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181/","https://cv-amer.vercel.app/"]}</script></body></html>
+</body></html>
